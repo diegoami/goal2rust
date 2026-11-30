@@ -3,15 +3,22 @@
 The inherited methods are address helpers, kit registration/watch helpers, and
 snapshot/restore. Execution, register storage, memory IO, frames, guest calls,
 returns, sites, and listener delivery live in MachineCore. No oracle source is
-patched. install() is process-local and opt-in, including for Match.load replay.
+patched. Match can select a port backend for construction and checkpoint replay.
 """
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import partial
 
-from original_match.machine import Machine
-from original_match.port import runner as _kit_runner
+from original_match import port
+from original_match.machine import DS_PARAGRAPH, Machine
+from original_match.port import engine as _kit_engine
 from original_match.port.engine import _PortMemory
 from goal2rust_engine import MachineCore
+
+_kit_runner = port.runner
+_kit_port_machine = _kit_engine.PortMachine
+_kit_engine_getattr = getattr(_kit_engine, '__getattr__', None)
 
 
 class BridgeRunner:
@@ -48,7 +55,7 @@ class PortMachine(Machine):
                                  int(os.environ.get('GOAL2RUST_MACHINE_MUTANT', '0')) if mutant is None else mutant,
                                  os.environ.get('GOAL2RUST_FAST', '1') == '1' if fast is None else fast)
         self._memory, self._registers = self._core.memory, self._core.registers
-        self.load, self.DS = load, load + 0x2581
+        self.load, self.DS = load, load + DS_PARAGRAPH
         self.proving, self.foreign_hooks, self._recorder = False, 0, None
         self.stop_reason = self.error = None
         self._handlers = {}
@@ -99,7 +106,9 @@ class PortMachine(Machine):
         self._core.port(self, address, runner.entry, runner.variant, runner.mem, runner.calls)
 
 
-_installed = False
+_default_port_machine = _kit_port_machine
+_active_port_machine = ContextVar('goal2rust_port_machine', default=None)
+_port_machines = {'python': _kit_port_machine, 'rust': PortMachine}
 
 
 def _runner_for_memory(entry, variant, mem, calls):
@@ -109,12 +118,41 @@ def _runner_for_memory(entry, variant, mem, calls):
     return _kit_runner(entry, variant, mem, calls)
 
 
-def install():
-    """Select the Rust machine for the unmodified kit's engine='port' factory."""
-    global _installed
-    if not _installed:
-        from original_match import port
-        from original_match.port import engine
+def _engine_getattr(name):
+    if name == 'PortMachine':
+        return _active_port_machine.get() or _default_port_machine
+    if _kit_engine_getattr is not None:
+        return _kit_engine_getattr(name)
+    raise AttributeError(f'module {_kit_engine.__name__!r} has no attribute {name!r}')
+
+
+def _enable_backend_selection():
+    # The pinned kit imports PortMachine locally in both construction and load.
+    # Resolve that import to the actual class, including for direct kit callers.
+    if 'PortMachine' in vars(_kit_engine):
         port.runner = _runner_for_memory
-        engine.PortMachine = PortMachine
-        _installed = True
+        _kit_engine.__getattr__ = _engine_getattr
+        vars(_kit_engine).pop('PortMachine', None)
+
+
+@contextmanager
+def _use_port_backend(backend):
+    if backend is None:
+        machine = _active_port_machine.get() or PortMachine
+    elif backend in ('python', 'rust'):
+        machine = _port_machines[backend]
+    else:
+        raise ValueError("port_backend must be 'python' or 'rust'")
+    _enable_backend_selection()
+    token = _active_port_machine.set(machine)
+    try:
+        yield
+    finally:
+        _active_port_machine.reset(token)
+
+
+def install():
+    """Select Rust by default for the unmodified kit's engine='port' factory."""
+    global _default_port_machine
+    _enable_backend_selection()
+    _default_port_machine = PortMachine

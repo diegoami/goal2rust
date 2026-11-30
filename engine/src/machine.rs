@@ -17,6 +17,8 @@ use crate::mem::{self, MEM_SIZE};
 use crate::py::port_error;
 
 
+const DS_PARAGRAPH: u16 = 0x2581;
+
 const T20_BODIES: [&str;3] = ["0791:2EB8", "0791:2EF0", "0791:5729"];
 const T20_RETURNS: [&str;5] = ["0791:5740", "0791:5751", "0791:5766", "0791:5781", "0791:5796"];
 const T19_BODIES: [&str;5] = ["0791:2BB1", "0791:4532", "0791:4649", "0791:474D", "214B:06FA"];
@@ -211,7 +213,9 @@ impl MachineCore {
             load,
             ports: RefCell::new(HashMap::new()),
             frames: RefCell::new(Vec::new()),
-            native,
+            // Python port bodies retain an unwrapped DS base. Native bodies
+            // use u16 segments, so use the Python bodies if that base overflows.
+            native: native && load.checked_add(DS_PARAGRAPH).is_some(),
             mutant,
             fast,
             fast_u8: Cell::new(0), fast_u16: Cell::new(0), fast_write: Cell::new(0),
@@ -1483,7 +1487,8 @@ impl MachineCore {
         let arg = self.reg(m, "ss")? * 16 + ((e + 4) & 0xffff);
         let n = u16::from_le_bytes(self.bytes(py, arg, 2)?.as_bytes().try_into().unwrap());
         let product = n as u32 * 20;
-        let ptr = u32::from_le_bytes(self.bytes(py, (self.load as u32 + 0x2581) * 16 + 0xa91b, 4)?.as_bytes().try_into().unwrap());
+        let ds_base = (u32::from(self.load) + u32::from(DS_PARAGRAPH)) * 16;
+        let ptr = u32::from_le_bytes(self.bytes(py, ds_base + 0xa91b, 4)?.as_bytes().try_into().unwrap());
         let off = (ptr as u16).wrapping_add(product as u16);
         let seg = (ptr >> 16) as u16;
         let energy = self.bytes(py, seg as u32 * 16 + off.wrapping_add(14) as u32, 1)?.as_bytes()[0] as i8;
@@ -1575,7 +1580,7 @@ impl Host for NativeHost<'_, '_> {
         Ok(self.reg(Reg::Ss)? * 16 + (off & 0xffff))
     }
     fn ds(&self) -> u16 {
-        self.core.load.wrapping_add(0x2581)
+        self.core.seg(DS_PARAGRAPH)
     }
     fn seg(&self, p: u16) -> u16 {
         self.core.seg(p)

@@ -83,24 +83,29 @@ improvements remain, so this is an ablation flag. Performance before/after uses
 the preserved original source/binary baseline instead. The internal
 `bridge_fast_calls` counters prove the optimized paths execute.
 
-For oracle harnesses, call `goal2rust.install()` in the test process before
-constructing/loading a kit match with `engine="port"`. This changes the factory
-only in that process. It does not edit the oracle or change its default backend.
+`goal2rust.Match` defaults to `engine="port"` with `port_backend="rust"`.
+Pass `port_backend="python"` to construct a plain Python port match in the same
+process. Select `engine="original"` to use the kit's Unicorn backend.
 
-`install()` sets the kit's port-machine factory to Rust for the lifetime of the
-process. Port registration chooses its runner from the machine's memory view.
-A plain Python port machine, including one created from a class captured before
-installation, still gets the kit's runner. For match-level comparisons, use
-separate fresh subprocesses and install Rust only in its worker. Each receipt
-should identify the actual machine type and Rust native-call counts alongside
-source/extension hashes. Both port implementations report `engine="port"`.
+```python
+rust = Match(image, fixture)
+plain = Match(image, fixture, port_backend="python")
+plain_resumed = Match.load(rust.save(), port_backend="python")
+```
 
-`goal2rust.Match` defaults to `engine="port"` and installs the Rust adapter
-when using that backend. Select `engine="original"` to run the kit's Unicorn
-backend. `Match.load()` installs the adapter and delegates to the kit's loader,
-which selects the backend recorded in the checkpoint. Use port checkpoints for
-Rust replay and `original_match.Match` in a fresh worker for a plain-port baseline.
-Importing `goal2rust` alone leaves the factory as configured by the kit.
+`Match.load()` reads the checkpoint's recorded engine. For port checkpoints it
+defaults to Rust, and an explicit `port_backend` also applies to the replay
+origin. Both port implementations use the kit's existing checkpoint format and
+report `engine="port"`.
+
+For harnesses that use `original_match.Match` directly, `goal2rust.install()`
+sets Rust as the kit's default port backend for that process. Port registration
+uses the runner appropriate to each machine. Receipts should identify the
+machine type and Rust native-call counts alongside source and extension hashes.
+
+For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
+Those bodies use the kit's unwrapped data-segment base, which exceeds the native
+bodies' 16-bit segment representation at those addresses.
 
 The machine owns the register bank and shared guest memory. Unported Python
 bodies use the same state through the bridge. Availability, nearest-ball and effective-skill
