@@ -9,6 +9,7 @@ import os
 from functools import partial
 
 from original_match.machine import Machine
+from original_match.port import runner as _kit_runner
 from original_match.port.engine import _PortMemory
 from goal2rust_engine import MachineCore
 
@@ -101,12 +102,19 @@ class PortMachine(Machine):
 _installed = False
 
 
+def _runner_for_memory(entry, variant, mem, calls):
+    # The kit creates the memory view from the machine before registering ports.
+    if isinstance(mem, PortMemory):
+        return BridgeRunner(entry, variant, mem, calls)
+    return _kit_runner(entry, variant, mem, calls)
+
+
 def install():
     """Select the Rust machine for the unmodified kit's engine='port' factory."""
     global _installed
     if not _installed:
         from original_match import port
         from original_match.port import engine
+        port.runner = _runner_for_memory
         engine.PortMachine = PortMachine
-        port.runner = BridgeRunner
         _installed = True

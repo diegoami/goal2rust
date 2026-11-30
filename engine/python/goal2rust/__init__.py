@@ -4,11 +4,11 @@ from original_match import Match as _KitMatch
 
 
 class Match(_KitMatch):
-    """The kit's advance/events, answer, save/load API over the Rust machine."""
-    def __init__(self, *args, **kwargs):
-        install()
-        kwargs['engine'] = 'port'
-        super().__init__(*args, **kwargs)
+    """The kit's advance/events, answer, save/load API, using Rust by default."""
+    def __init__(self, *args, engine='port', **kwargs):
+        if engine == 'port':
+            install()
+        super().__init__(*args, engine=engine, **kwargs)
 
     @classmethod
     def load(cls, *args, **kwargs):
