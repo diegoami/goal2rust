@@ -39,6 +39,44 @@ if mode == 'invalid':
     try: Image.from_state(bad, tables)
     except ValueError: pass
     else: raise AssertionError('module bytes accepted')
+elif mode == 'backends':
+    from goal2rust import install
+    from goal2rust.machine import PortMachine as RustMachine
+    from original_match import Match as KitMatch
+    from original_match.port import engine
+
+    python_machine = engine.PortMachine
+    sealed = Image.from_state(state, tables)
+    fixture = Fixture(7, 19, index=9, kind=200)
+    rust = Match(sealed, fixture, managed=7)
+    plain = Match(sealed, fixture, managed=7, port_backend='python')
+    assert type(rust.m) is RustMachine
+    assert type(plain.m) is python_machine
+    assert type(KitMatch(sealed, fixture, managed=7, engine='port').m) is python_machine
+
+    origin = rust.save()
+    assert plain.save() == origin
+    checkpoint_state, memory = rust._save_state()
+    # A zero-event envelope exercises the kit's recursive load of the origin.
+    checkpoint_state['replay'] = dict(origin=origin.hex(), events=0, actions=[], frames=[])
+    replay = rust._encode_save(checkpoint_state, memory)
+    for data in (origin, replay):
+        assert type(Match.load(data, port_backend='python').m) is python_machine
+        assert type(Match.load(data).m) is RustMachine
+
+    try:
+        Match.load(b'invalid', port_backend='python')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid checkpoint accepted')
+    assert type(Match.load(origin).m) is RustMachine
+
+    install()
+    assert engine.PortMachine is RustMachine
+    assert type(KitMatch(sealed, fixture, managed=7, engine='port').m) is RustMachine
+    assert type(Match(sealed, fixture, managed=7, port_backend='python').m) is python_machine
+    assert type(Match.load(replay, port_backend='python').m) is python_machine
 else:
     sealed = Image.from_state(state, tables)
     match = Match(sealed, Fixture(7, 19, index=9, kind=200), managed=7)
@@ -58,14 +96,20 @@ print('PASS', mode)
 
 
 class SealedAPITests(unittest.TestCase):
+    def run_case(self, mode):
+        run = subprocess.run([sys.executable, '-B', '-c', CASE, mode],
+                             env=dict(os.environ, PYTHONHASHSEED='0'),
+                             text=True, capture_output=True, timeout=30)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn('PASS ' + mode, run.stdout)
+
     def test_state_records_and_checkpoint_through_rust(self):
         for mode in ('invalid', 'records', 'replay'):
             with self.subTest(mode=mode):
-                run = subprocess.run([sys.executable, '-B', '-c', CASE, mode],
-                                     env=dict(os.environ, PYTHONHASHSEED='0'),
-                                     text=True, capture_output=True, timeout=30)
-                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-                self.assertIn('PASS ' + mode, run.stdout)
+                self.run_case(mode)
+
+    def test_select_port_backend_for_construction_and_replay(self):
+        self.run_case('backends')
 
 
 if __name__ == '__main__':
