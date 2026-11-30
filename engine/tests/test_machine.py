@@ -11,12 +11,14 @@ from goal2rust.machine import PortMachine, BridgeRunner
 
 
 class MachineTests(unittest.TestCase):
-    def test_high_load_uses_port_body_with_unwrapped_data_segment(self):
+    def test_high_load_routes_to_synthetic_body_with_unwrapped_data_segment(self):
         memory = bytearray(0x110000)
         memory[0x100004:0x100006] = b'\x34\x12'
         load_address = 0xDA7F
         oracle = Oracle(memory, load_address)
         rust = PortMachine(memory, load_address, native=True)
+        self.assertFalse(rust._core.native_enabled)
+        self.assertEqual(rust._core.native_disabled_reason, 'data_segment_overflow')
 
         def read_high_data(mem, _):
             return mem.u16(mem.DS * 16 + 4)

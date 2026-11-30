@@ -14,7 +14,13 @@ from original_match import port
 from original_match.machine import DS_PARAGRAPH, Machine
 from original_match.port import engine as _kit_engine
 from original_match.port.engine import _PortMemory
-from goal2rust_engine import MachineCore
+from goal2rust_engine import DS_PARAGRAPH as _RUST_DS_PARAGRAPH, MachineCore
+
+if DS_PARAGRAPH != _RUST_DS_PARAGRAPH:
+    raise RuntimeError(
+        f'The pinned kit uses DS paragraph {DS_PARAGRAPH:#x}, '
+        f'but the Rust machine expects {_RUST_DS_PARAGRAPH:#x}'
+    )
 
 _kit_runner = port.runner
 _kit_port_machine = _kit_engine.PortMachine
@@ -129,15 +135,16 @@ def _engine_getattr(name):
 def _enable_backend_selection():
     # The pinned kit imports PortMachine locally in both construction and load.
     # Resolve that import to the actual class, including for direct kit callers.
-    if 'PortMachine' in vars(_kit_engine):
-        port.runner = _runner_for_memory
-        _kit_engine.__getattr__ = _engine_getattr
-        vars(_kit_engine).pop('PortMachine', None)
+    port.runner = _runner_for_memory
+    _kit_engine.__getattr__ = _engine_getattr
+    vars(_kit_engine).pop('PortMachine', None)
 
 
 @contextmanager
 def _use_port_backend(backend):
     if backend is None:
+        # Replay inherits the caller's choice. A top-level Match.load defaults
+        # to Rust independently of the unmodified kit's process default.
         machine = _active_port_machine.get() or PortMachine
     elif backend in ('python', 'rust'):
         machine = _port_machines[backend]
@@ -146,7 +153,7 @@ def _use_port_backend(backend):
     _enable_backend_selection()
     token = _active_port_machine.set(machine)
     try:
-        yield
+        yield machine
     finally:
         _active_port_machine.reset(token)
 

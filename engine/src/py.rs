@@ -299,6 +299,7 @@ include!("routines.inc.rs");
 #[pymodule]
 fn goal2rust_engine(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::machine::MachineCore>()?;
+    m.add("DS_PARAGRAPH", crate::machine::DS_PARAGRAPH)?;
     m.add_class::<GuestMemory>()?;
     m.add_function(wrap_pyfunction!(crossing, m)?)?;
     m.add_function(wrap_pyfunction!(noop, m)?)?;

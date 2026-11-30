@@ -17,7 +17,7 @@ use crate::mem::{self, MEM_SIZE};
 use crate::py::port_error;
 
 
-const DS_PARAGRAPH: u16 = 0x2581;
+pub(crate) const DS_PARAGRAPH: u16 = 0x2581;
 
 const T20_BODIES: [&str;3] = ["0791:2EB8", "0791:2EF0", "0791:5729"];
 const T20_RETURNS: [&str;5] = ["0791:5740", "0791:5751", "0791:5766", "0791:5781", "0791:5796"];
@@ -176,7 +176,7 @@ pub struct MachineCore {
     load: u16,
     ports: RefCell<HashMap<u32, Port>>,
     frames: RefCell<Vec<Frame>>,
-    native: bool,
+    native_disabled_reason: Option<&'static str>,
     mutant: u32,
     fast: bool,
     fast_u8: Cell<u64>,
@@ -207,15 +207,22 @@ impl MachineCore {
         }
         let mut regs = [0; 16];
         regs[8] = 2;
+        // Python port bodies retain an unwrapped DS base. Native bodies use
+        // u16 segments, so use the Python bodies if that base overflows.
+        let native_disabled_reason = if !native {
+            Some("disabled_by_configuration")
+        } else if load.checked_add(DS_PARAGRAPH).is_none() {
+            Some("data_segment_overflow")
+        } else {
+            None
+        };
         Ok(Self {
             memory: PyByteArray::new(py, &b.as_bytes()[..MEM_SIZE as usize]).unbind(),
             regs: Rc::new(RefCell::new(regs)),
             load,
             ports: RefCell::new(HashMap::new()),
             frames: RefCell::new(Vec::new()),
-            // Python port bodies retain an unwrapped DS base. Native bodies
-            // use u16 segments, so use the Python bodies if that base overflows.
-            native: native && load.checked_add(DS_PARAGRAPH).is_some(),
+            native_disabled_reason,
             mutant,
             fast,
             fast_u8: Cell::new(0), fast_u16: Cell::new(0), fast_write: Cell::new(0),
@@ -240,6 +247,14 @@ impl MachineCore {
         RegisterFile {
             regs: self.regs.clone(),
         }
+    }
+    #[getter]
+    fn native_enabled(&self) -> bool {
+        self.native_disabled_reason.is_none()
+    }
+    #[getter]
+    fn native_disabled_reason(&self) -> Option<&'static str> {
+        self.native_disabled_reason
     }
     #[getter]
     fn native_calls(&self) -> HashMap<String, u64> {
@@ -868,7 +883,7 @@ impl MachineCore {
             expect_sp: None,
             after_sp: None,
         };
-        if self.native && frame.port.variant.bind(py).is_none() {
+        if self.native_enabled() && frame.port.variant.bind(py).is_none() {
             frame.native = match address.extract::<String>()?.as_str() {
                 "0791:533B"=>Some(NativeContinuation::Receiver(false)),
                 ad @ ("1771:0AA7"|"1771:0BC4"|"1771:3041"|"1771:3088"|"1771:3179"|"1771:377E"|"214B:0C57")=>Some(NativeContinuation::Strength(crate::strength::Phase::Start,crate::strength::Saved::new(crate::strength::index(ad).unwrap()))),
@@ -919,7 +934,7 @@ impl MachineCore {
         let far: bool = frame.port.entry.bind(py).getattr("far")?.extract()?;
         entries.append((sp, far))?;
         let result = (|| {
-            if self.native && frame.port.variant.bind(py).is_none() {
+            if self.native_enabled() && frame.port.variant.bind(py).is_none() {
                 if let Some(value) = self.native_body(m, frame.port.mem.bind(py), (sp, far), &address.extract::<String>()?)? {
                     *self.native_calls.borrow_mut().entry(address.extract()?).or_insert(0) += 1;
                     return Ok(value.into_bound(py));

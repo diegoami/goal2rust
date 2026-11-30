@@ -85,7 +85,9 @@ the preserved original source/binary baseline instead. The internal
 
 `goal2rust.Match` defaults to `engine="port"` with `port_backend="rust"`.
 Pass `port_backend="python"` to construct a plain Python port match in the same
-process. Select `engine="original"` to use the kit's Unicorn backend.
+process. Select `engine="original"` to use the kit's Unicorn backend, which
+requires the optional `unicorn` Python package. `port_backend` applies to
+`engine="port"`.
 
 ```python
 rust = Match(image, fixture)
@@ -99,13 +101,28 @@ origin. Both port implementations use the kit's existing checkpoint format and
 report `engine="port"`.
 
 For harnesses that use `original_match.Match` directly, `goal2rust.install()`
-sets Rust as the kit's default port backend for that process. Port registration
-uses the runner appropriate to each machine. Receipts should identify the
-machine type and Rust native-call counts alongside source and extension hashes.
+sets Rust as the kit's default port backend for the lifetime of that process.
+Earlier versions set that default implicitly when constructing or loading a
+`goal2rust.Match`. Call `install()` explicitly when a harness relies on that
+default. Backend selection resolves `original_match.port.engine.PortMachine`
+dynamically. Attribute access and imports return the selected class, while the
+class entry is absent from the module dictionary.
+
+Port registration uses the runner appropriate to each machine. Record the
+machine type and, for Rust, `_core.native_enabled`,
+`_core.native_disabled_reason`, and `_core.native_calls` alongside source and
+extension hashes. The disabled reason is `disabled_by_configuration` when
+native dispatch is explicitly disabled, `data_segment_overflow` when the load
+address prevents it, and `None` when native dispatch is enabled.
 
 For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
 Those bodies use the kit's unwrapped data-segment base, which exceeds the native
 bodies' 16-bit segment representation at those addresses.
+
+This addresses the backend selection and explicit engine choice in issue #6 F1.
+The high-load F4 test verifies dispatch and the unwrapped base with a synthetic
+body. Existing T02 and T07 evidence describes the historical adapter and its
+original validation scope.
 
 The machine owns the register bank and shared guest memory. Unported Python
 bodies use the same state through the bridge. Availability, nearest-ball and effective-skill
