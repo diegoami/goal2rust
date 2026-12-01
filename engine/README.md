@@ -129,6 +129,18 @@ empty mappings for unavailable counters. Archived producers and receipts retain
 their original schemas. Issue #6 F3 remains open until a campaign's attestation
 producer adopts the helper.
 
+To record the backend used to load a port checkpoint, run this from the
+repository root with the pinned kit on `PYTHONPATH`:
+
+```sh
+python -B -m tools.attest_checkpoint saved.match --port-backend rust --out receipt.json
+```
+
+The command also accepts `--port-backend python`. It creates a new receipt with
+the checkpoint digest, replay event and frame counts, and backend identity.
+Counters measure activity during checkpoint loading, including replay when the
+checkpoint contains it.
+
 For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
 Those bodies use the kit's unwrapped data-segment base, which exceeds the native
 bodies' 16-bit segment representation at those addresses.

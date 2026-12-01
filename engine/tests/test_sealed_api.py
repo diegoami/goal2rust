@@ -1,9 +1,13 @@
 """Public state/tables API through Rust, using entirely authored synthetic data."""
+import hashlib
+import json
 import os
 import subprocess
 import sys
 import unittest
 from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 CASE = r'''
@@ -149,6 +153,19 @@ elif mode == 'original':
         loaded = Match.load(checkpoint, **options)
         assert loaded.engine == 'original' and type(loaded.m) is Machine
         assert loaded.m.snapshot() == match.m.snapshot()
+elif mode == 'write_checkpoint':
+    from pathlib import Path
+
+    sealed = Image.from_state(state, tables)
+    fixture = Fixture(7, 19, index=9, kind=200)
+    match = Match(sealed, fixture, managed=7)
+    Path(sys.argv[2]).write_bytes(match.save())
+    match._emit('synthetic', minute=1, score=(0, 0))
+    origin = match.save()
+    assert next(match.events()).kind == 'synthetic'
+    replay_state, memory = match._save_state()
+    replay_state['replay'] = dict(origin=origin.hex(), events=1, actions=[], frames=[])
+    Path(sys.argv[3]).write_bytes(match._encode_save(replay_state, memory))
 else:
     sealed = Image.from_state(state, tables)
     match = Match(sealed, Fixture(7, 19, index=9, kind=200), managed=7)
@@ -168,8 +185,8 @@ print('PASS', mode)
 
 
 class SealedAPITests(unittest.TestCase):
-    def run_case(self, mode):
-        run = subprocess.run([sys.executable, '-B', '-c', CASE, mode],
+    def run_case(self, mode, *args):
+        run = subprocess.run([sys.executable, '-B', '-c', CASE, mode, *args],
                              env=dict(os.environ, PYTHONHASHSEED='0'),
                              text=True, capture_output=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
@@ -189,6 +206,53 @@ class SealedAPITests(unittest.TestCase):
     @unittest.skipUnless(find_spec('unicorn') is not None, 'requires optional unicorn package')
     def test_original_engine_constructs_and_reloads_checkpoint(self):
         self.run_case('original')
+
+    def test_checkpoint_attestation_records_backend_and_preserves_receipt(self):
+        root = Path(__file__).resolve().parents[2]
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            checkpoint = folder / 'synthetic.match'
+            replay = folder / 'replay.match'
+            self.run_case('write_checkpoint', str(checkpoint), str(replay))
+            digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+            for backend, machine_type, native in (
+                ('python', 'original_match.port.engine.PortMachine', None),
+                ('rust', 'goal2rust.machine.PortMachine', True),
+            ):
+                with self.subTest(backend=backend):
+                    receipt = folder / f'{backend}.json'
+                    command = [sys.executable, '-B', '-m', 'tools.attest_checkpoint',
+                               str(checkpoint), '--port-backend', backend, '--out', str(receipt)]
+                    env = dict(os.environ, GOAL2RUST_NATIVE='1')
+                    result = subprocess.run(command, cwd=root, env=env, capture_output=True,
+                                            text=True, timeout=30)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    contents = receipt.read_bytes()
+                    record = json.loads(contents)
+                    self.assertEqual(record['checkpoint_sha256'], digest)
+                    self.assertEqual(record['checkpoint_kind'], 'snapshot')
+                    self.assertEqual(record['replay_events'], 0)
+                    self.assertEqual(record['port_backend'], backend)
+                    self.assertEqual(record['machine_type'], machine_type)
+                    self.assertIs(record['native_enabled'], native)
+                    self.assertEqual(record['native_calls'], {})
+                    self.assertEqual(record['live_frames'], 0)
+                    result = subprocess.run(command, cwd=root, env=env, capture_output=True,
+                                            text=True, timeout=30)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn('receipt already exists', result.stderr)
+                    self.assertEqual(receipt.read_bytes(), contents)
+
+            receipt = folder / 'replay.json'
+            result = subprocess.run(
+                [sys.executable, '-B', '-m', 'tools.attest_checkpoint', str(replay),
+                 '--port-backend', 'rust', '--out', str(receipt)],
+                cwd=root, capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            record = json.loads(receipt.read_bytes())
+            self.assertEqual(record['checkpoint_kind'], 'replay')
+            self.assertEqual(record['replay_events'], 1)
 
 
 if __name__ == '__main__':
