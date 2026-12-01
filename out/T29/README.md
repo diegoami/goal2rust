@@ -67,3 +67,28 @@ IT13. It stops on first failure,preserving the complete epoch. Do not overwrite
 receipts or restart a consumed version. Final canonical/differential template
 is prepared but NOT run by this controller;full combined campaign still remains.
 Current PIDs/status and any future retry authority stay in live checkpoint#1.
+
+## Canonical source and fidelity campaign
+
+Use the verified Ryder import and the existing runner admission checks.
+Commit the exact source set before preparation. Run the following in order
+with the prior controllers stopped.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -u -B out/T29/prepare_final.py
+PYTHONHASHSEED=0 .venv/bin/python -u -B out/T29/supervise.py
+```
+
+Preparation verifies the accepted T28 ledger and T29 development archives.
+It builds both final artifacts, runs the complete public suites, archives the
+extensions, and publishes the exclusive freeze. The fidelity supervisor
+replays the 102 prior jobs and five new proof jobs, verifies their receipts,
+then checks the ordered drive, runs the lifecycle/ALL75 gates and full profile,
+and checks the exact F40 subset plus four immutable prefixes. The two
+attestation producers use the shared backend identity helper and are verified
+after exit before the campaign publishes its fidelity receipt. Keep the
+candidate and frozen files fixed and preserve any rejected attempt.
+
+The separate four-arm timing controller still requires a verified fidelity
+receipt and the full three-round quiet-host campaign. Final process closure,
+timing, evidence indexing, review, and merge gates follow fidelity.
