@@ -1,9 +1,14 @@
 """Public state/tables API through Rust, using entirely authored synthetic data."""
+import hashlib
+import json
 import os
 import subprocess
 import sys
 import unittest
 from importlib.util import find_spec
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
 
 
 CASE = r'''
@@ -149,6 +154,19 @@ elif mode == 'original':
         loaded = Match.load(checkpoint, **options)
         assert loaded.engine == 'original' and type(loaded.m) is Machine
         assert loaded.m.snapshot() == match.m.snapshot()
+elif mode == 'write_checkpoint':
+    from pathlib import Path
+
+    sealed = Image.from_state(state, tables)
+    fixture = Fixture(7, 19, index=9, kind=200)
+    match = Match(sealed, fixture, managed=7)
+    Path(sys.argv[2]).write_bytes(match.save())
+    match._emit('synthetic', minute=1, score=(0, 0))
+    origin = match.save()
+    assert next(match.events()).kind == 'synthetic'
+    replay_state, memory = match._save_state()
+    replay_state['replay'] = dict(origin=origin.hex(), events=1, actions=[], frames=[])
+    Path(sys.argv[3]).write_bytes(match._encode_save(replay_state, memory))
 else:
     sealed = Image.from_state(state, tables)
     match = Match(sealed, Fixture(7, 19, index=9, kind=200), managed=7)
@@ -168,8 +186,8 @@ print('PASS', mode)
 
 
 class SealedAPITests(unittest.TestCase):
-    def run_case(self, mode):
-        run = subprocess.run([sys.executable, '-B', '-c', CASE, mode],
+    def run_case(self, mode, *args):
+        run = subprocess.run([sys.executable, '-B', '-c', CASE, mode, *args],
                              env=dict(os.environ, PYTHONHASHSEED='0'),
                              text=True, capture_output=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
@@ -189,6 +207,141 @@ class SealedAPITests(unittest.TestCase):
     @unittest.skipUnless(find_spec('unicorn') is not None, 'requires optional unicorn package')
     def test_original_engine_constructs_and_reloads_checkpoint(self):
         self.run_case('original')
+
+    def test_checkpoint_attestation_records_backend_and_preserves_receipt(self):
+        import goal2rust
+        import original_match
+        from goal2rust_engine import goal2rust_engine as native_extension
+
+        root = Path(__file__).resolve().parents[2]
+        env = dict(os.environ, GOAL2RUST_NATIVE='1')
+        extension_digest = hashlib.sha256(Path(native_extension.__file__).read_bytes()).hexdigest()
+
+        def attest(checkpoint, receipt, backend='rust', environment=env):
+            return subprocess.run(
+                [sys.executable, '-B', '-m', 'tools.attest_checkpoint', str(checkpoint),
+                 '--port-backend', backend, '--out', str(receipt)],
+                cwd=root, env=environment, capture_output=True, text=True, timeout=30,
+            )
+
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            checkpoint = folder / 'synthetic.match'
+            replay = folder / 'replay.match'
+            self.run_case('write_checkpoint', str(checkpoint), str(replay))
+            digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+            for backend, machine_type, native in (
+                ('python', 'original_match.port.engine.PortMachine', None),
+                ('rust', 'goal2rust.machine.PortMachine', True),
+            ):
+                with self.subTest(backend=backend):
+                    receipt = folder / f'{backend}.json'
+                    result = attest(checkpoint, receipt, backend)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    contents = receipt.read_bytes()
+                    record = json.loads(contents)
+                    self.assertEqual(record['checkpoint_sha256'], digest)
+                    self.assertEqual(record['oracle'], '2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c')
+                    self.assertEqual(record['extension_sha256'],
+                                     extension_digest if backend == 'rust' else None)
+                    self.assertEqual(record['adapter_source_sha256'], record['repo_adapter_source_sha256'])
+                    self.assertEqual(record['repo_adapter_source_sha256'] is None, backend == 'python')
+                    self.assertEqual(record['producer_sha256'], hashlib.sha256(
+                        (root / 'tools' / 'attest_checkpoint.py').read_bytes()).hexdigest())
+                    self.assertEqual(record['checkpoint_kind'], 'snapshot')
+                    self.assertEqual(record['replay_events'], 0)
+                    self.assertEqual(record['port_backend'], backend)
+                    self.assertEqual(record['machine_type'], machine_type)
+                    self.assertIs(record['native_enabled'], native)
+                    self.assertEqual(record['native_calls'], {})
+                    self.assertEqual(record['live_frames'], 0)
+                    result = attest(checkpoint, receipt, backend)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn('receipt already exists', result.stderr)
+                    self.assertEqual(receipt.read_bytes(), contents)
+
+            receipt = folder / 'replay.json'
+            result = attest(replay, receipt)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            record = json.loads(receipt.read_bytes())
+            self.assertEqual(record['checkpoint_kind'], 'replay')
+            self.assertEqual(record['replay_events'], 1)
+            self.assertEqual(record['machine_type'], 'goal2rust.machine.PortMachine')
+            self.assertIs(record['native_enabled'], True)
+            self.assertEqual(record['extension_sha256'], extension_digest)
+
+            invalid = folder / 'corrupt.match'
+            data = checkpoint.read_bytes()
+            header_end = 8 + int.from_bytes(data[4:8], 'little')
+            invalid.write_bytes(data[:header_end] + b'corrupt payload')
+            output = folder / 'invalid.json'
+            result = attest(invalid, output)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('checkpoint load failed', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+            self.assertFalse(output.exists())
+
+            dangling = folder / 'dangling.json'
+            dangling.symlink_to(folder / 'missing.json')
+            result = attest(checkpoint, dangling)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('receipt already exists', result.stderr)
+            self.assertTrue(dangling.is_symlink())
+
+            oracle_copy = folder / 'oracle-copy'
+            copytree(Path(original_match.__file__).parent, oracle_copy / 'original_match')
+            with (oracle_copy / 'original_match' / '__init__.py').open('a', encoding='utf-8') as stream:
+                stream.write('\n# Altered test checkout.\n')
+            oracle_paths = os.pathsep.join(filter(None, (str(oracle_copy), env.get('PYTHONPATH'))))
+            altered_env = dict(env, PYTHONPATH=oracle_paths)
+            result = attest(checkpoint, output, environment=altered_env)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('Python sources differ from pinned oracle', result.stderr)
+            self.assertFalse(output.exists())
+
+            adapter_copy = folder / 'adapter-copy'
+            copytree(Path(goal2rust.__file__).parent, adapter_copy / 'goal2rust')
+            with (adapter_copy / 'goal2rust' / '__init__.py').open('a', encoding='utf-8') as stream:
+                stream.write('\n# Altered test adapter.\n')
+            adapter_paths = os.pathsep.join(filter(None, (str(adapter_copy), env.get('PYTHONPATH'))))
+            result = attest(checkpoint, output, environment=dict(env, PYTHONPATH=adapter_paths))
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('adapter sources differ from the repository checkout', result.stderr)
+            self.assertFalse(output.exists())
+
+    def test_failed_receipt_write_can_retry_same_path(self):
+        probe = r'''
+import errno
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from tools.attest_checkpoint import write_receipt
+
+write_text = Path.write_text
+
+def fail_after_partial_write(path, data, **kwargs):
+    write_text(path, data[:5], **kwargs)
+    raise OSError(errno.ENOSPC, 'No space left on device')
+
+with TemporaryDirectory() as temporary:
+    folder = Path(temporary)
+    receipt = folder / 'receipt.json'
+    with patch.object(Path, 'write_text', fail_after_partial_write):
+        try:
+            write_receipt(receipt, {'port_backend': 'rust'})
+        except OSError as error:
+            assert error.errno == errno.ENOSPC
+        else:
+            raise AssertionError('write failure was swallowed')
+    assert not list(folder.iterdir())
+    write_receipt(receipt, {'port_backend': 'rust'})
+    assert json.loads(receipt.read_text()) == {'port_backend': 'rust'}
+'''
+        root = Path(__file__).resolve().parents[2]
+        result = subprocess.run([sys.executable, '-B', '-c', probe], cwd=root,
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == '__main__':

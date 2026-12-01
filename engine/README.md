@@ -129,6 +129,29 @@ empty mappings for unavailable counters. Archived producers and receipts retain
 their original schemas. Issue #6 F3 remains open until a campaign's attestation
 producer adopts the helper.
 
+To record the backend used to load a port checkpoint, run this from the
+repository root with the [pinned kit revision](../PROVENANCE.md) on
+`PYTHONPATH`. The Rust arm also requires the installed `goal2rust-engine` wheel:
+
+```sh
+python -B -m tools.attest_checkpoint saved.match --port-backend rust --out receipt.json
+```
+
+The command also accepts `--port-backend python`. The receipt binds the checkpoint
+digest, pinned oracle revision and verified Python source digest, and the producer
+and receipt helper source digests. Rust receipts also bind the loaded adapter
+sources, the repository adapter sources, and the extension binary. The command
+refuses a kit whose Python sources differ from the pin or an installed Rust
+adapter whose sources differ from the repository checkout. It rechecks these
+artifacts before publishing the receipt. The output directory must support hard
+links so the completed receipt can be published atomically without overwriting
+an existing path.
+
+Replay event and frame counts describe the restore. Rust counters measure
+activity during checkpoint loading, including replay when present. The plain
+Python backend records empty native and fast-bridge counter mappings and null
+native-dispatch status.
+
 For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
 Those bodies use the kit's unwrapped data-segment base, which exceeds the native
 bodies' 16-bit segment representation at those addresses.
