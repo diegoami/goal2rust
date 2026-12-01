@@ -28,8 +28,12 @@ Read the checkpoint for exact-head CI, merge and current continuation status.
 80 genuine captures,all prior69/new10 canonical proofs and strict ALL75/F40
 corpus validation. Read the checkpoint for final audit and CI/merge status.
 
-T26 is accepted on main. [T27](docs/tasks/T27.md) continues with the complete
-seven-body quick-result strength tree;its actual T26 comparator and56 genuine
-source-entry captures are preserved. The native candidate passes5,024 development
-comparisons and102 public tests per interpreter. Canonical validation and timings
-remain;no T27 speed result is claimed.
+The [T27 quick-result strength tree](out/T27/assessment.md) and
+[T28 pass-receiver destination path](out/T28/assessment.md) have merged.
+T28 covers the default path. Nondefault receiver variants still use Python.
+
+For a new port match, `goal2rust.Match(image, fixture)` uses Rust by default.
+Pass `port_backend="python"` to select the Python port for one match.
+When resuming a port checkpoint, use `Match.load(saved, port_backend="python")`
+to select Python for replay as well. See the [engine API](engine/README.md)
+for backend selection and checkpoint examples.
