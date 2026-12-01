@@ -109,17 +109,25 @@ default. Backend selection resolves `original_match.port.engine.PortMachine`
 dynamically. Attribute access and imports return the selected class, while the
 class entry is absent from the module dictionary.
 
-Port registration uses the runner appropriate to each machine. Future evidence
-producers can call `tools.backend_receipt.backend_identity(match.m)` with the
-repository root on `PYTHONPATH`. The helper works in plain workers without the
-Rust extension and returns the machine type, effective native-dispatch state,
-disabled reason, and native-call counts. Record these fields alongside source
-and extension hashes. A current Rust core reports `disabled_by_configuration`
-when native dispatch is explicitly disabled, `data_segment_overflow` when the
-load address prevents it, and `None` when native dispatch is enabled. Plain
-machines and older Rust cores that predate the status fields report `None` for
-the dispatch state and reason. Existing evidence producers and receipts retain
-their original schemas.
+Port registration uses the runner appropriate to each machine. For new evidence
+producers, use `tools.backend_receipt.backend_identity(match.m)` as the shared
+backend identity helper. It works in plain workers without the Rust extension
+and returns the machine type, effective native-dispatch state, disabled reason,
+native-call counts, and fast-bridge call counts. The producer adds its run arm
+and source and extension hashes. From the repository root, prepend that root to
+the producer's existing `PYTHONPATH` when launching its script:
+
+```sh
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python -u -B out/TXX/producer.py
+```
+
+`GOAL2RUST_NATIVE=0` or `PortMachine(..., native=False)` disables native dispatch
+and reports `disabled_by_configuration`. The high-load fallback reports
+`data_segment_overflow`. Enabled native dispatch has no disabled reason. Plain
+machines and older Rust cores report `None` for unavailable dispatch status and
+empty mappings for unavailable counters. Archived producers and receipts retain
+their original schemas. Issue #6 F3 remains open until a campaign's attestation
+producer adopts the helper.
 
 For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
 Those bodies use the kit's unwrapped data-segment base, which exceeds the native

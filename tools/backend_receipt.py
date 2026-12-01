@@ -6,8 +6,9 @@ def backend_identity(machine):
     machine_type = type(machine)
     core = getattr(machine, '_core', None)
     return {
-        'machine_type': f'{machine_type.__module__}.{machine_type.__qualname__}',
+        'machine_type': f'{machine_type.__module__}.{machine_type.__name__}',
         'native_enabled': getattr(core, 'native_enabled', None),
         'native_disabled_reason': getattr(core, 'native_disabled_reason', None),
-        'native_calls': {} if core is None else core.native_calls,
+        'native_calls': getattr(core, 'native_calls', {}),
+        'bridge_fast_calls': getattr(core, 'bridge_fast_calls', {}),
     }

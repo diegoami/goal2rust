@@ -64,10 +64,12 @@ class BackendProcessTests(unittest.TestCase):
         self.assertIsNone(plain_before['native_enabled'])
         self.assertIsNone(plain_before['native_disabled_reason'])
         self.assertEqual(plain_before['native_calls'], {})
+        self.assertEqual(plain_before['bridge_fast_calls'], {})
         self.assertEqual(rust['machine_type'], 'goal2rust.machine.PortMachine')
         self.assertIs(rust['native_enabled'], True)
         self.assertIsNone(rust['native_disabled_reason'])
         self.assertEqual(rust['native_calls'], {'0791:2BE5': 1})
+        self.assertEqual(set(rust['bridge_fast_calls']), {'u8', 'u16', 'write'})
         self.assertEqual(plain_before['outcome'], rust['outcome'])
         self.assertEqual(rust['outcome']['guest_calls'], {'0791:2BE5': 1})
         self.assertEqual(rust['outcome']['end_pc'], rust['outcome']['expected_end'])
@@ -81,6 +83,7 @@ class BackendProcessTests(unittest.TestCase):
         self.assertIs(rust['native_enabled'], False)
         self.assertEqual(rust['native_disabled_reason'], 'disabled_by_configuration')
         self.assertEqual(rust['native_calls'], {})
+        self.assertEqual(set(rust['bridge_fast_calls']), {'u8', 'u16', 'write'})
         self.assertEqual(rust['outcome'], self.worker('python')['outcome'])
 
 
