@@ -5,12 +5,14 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 import evidence as e
 from host_gate import idle, wait_idle
 
 B, O = e.BASE, e.OUT
+sys.path.insert(0, str(B))
 CP = str(B / ".venv/bin/python")
 PP = str(B / ".venv-pypy/bin/python")
 ORACLE_PATH = str(e.ORACLE / "runtime")

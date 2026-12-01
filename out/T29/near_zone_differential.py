@@ -52,7 +52,7 @@ def main():
         if not mutant:
             assert native.get(root) == 1
             if options.get('profile'):
-                assert ps['owned'] and not rs['owned'] 
+                assert ps['owned'] and not rs['owned']
                 closure[root] = closure.get(root, 0)+1
                 for name, n in ps['owned'].items():owned[name] = owned.get(name, 0)+n
 
