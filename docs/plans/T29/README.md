@@ -40,3 +40,27 @@ requires a fresh final evidence.py and frozen combined artifact, retaining all
 prior87 bodies/12 live matrices. The post-development controller does not run
 this canonical template or final build/freeze/timing/merge. No claim of native
 fidelity, performance or final acceptance follows from these prepared files.
+
+## Recovery from the v1 development build failure
+
+Use this recovery on the approved T29 host with the original wired source epoch,
+capture, and v1 journals intact. The v1 CPython build exited because its PATH
+omitted the installed Rust toolchain. The v1 post-development controller exited
+before either proof gate started.
+
+Run the commands below sequentially from the repository root, with the original
+controllers stopped. The second requires a successful first exit and verifies
+the v2 development receipt. Both use the existing runner admission checks and
+create exclusive v2 journals and stage logs. They reuse the verified v1 capture,
+negative proof, and source wiring. The proof producers keep their original
+receipt names because those paths are unused and opened exclusively.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -u -B docs/plans/T29/retry_development.py
+PYTHONHASHSEED=0 .venv/bin/python -u -B docs/plans/T29/retry_post_development.py
+```
+
+A failure leaves the v2 epoch in place. A successful retry reaches the same
+development and proof-plan milestone as the original controllers. Apply the
+campaign attestation integration to the eligible canonical source set before
+freezing it.
