@@ -97,8 +97,9 @@ plain_resumed = Match.load(rust.save(), port_backend="python")
 
 `Match.load()` reads the checkpoint's recorded engine. For port checkpoints it
 defaults to Rust, and an explicit `port_backend` also applies to the replay
-origin. Both port implementations use the kit's existing checkpoint format and
-report `engine="port"`.
+origin. An `original` checkpoint keeps its recorded engine even when
+`port_backend` is supplied. Both port implementations use the kit's existing
+checkpoint format and report `engine="port"`.
 
 For harnesses that use `original_match.Match` directly, `goal2rust.install()`
 sets Rust as the kit's default port backend for the lifetime of that process.
@@ -108,10 +109,11 @@ default. Backend selection resolves `original_match.port.engine.PortMachine`
 dynamically. Attribute access and imports return the selected class, while the
 class entry is absent from the module dictionary.
 
-Port registration uses the runner appropriate to each machine. Record the
-machine type and, for Rust, `_core.native_enabled`,
+Port registration uses the runner appropriate to each machine. Future evidence
+producers should record the machine type and, for Rust, `_core.native_enabled`,
 `_core.native_disabled_reason`, and `_core.native_calls` alongside source and
-extension hashes. The disabled reason is `disabled_by_configuration` when
+extension hashes. Existing evidence producers and receipts retain their original
+schemas. The disabled reason is `disabled_by_configuration` when
 native dispatch is explicitly disabled, `data_segment_overflow` when the load
 address prevents it, and `None` when native dispatch is enabled.
 

@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import unittest
+from importlib.util import find_spec
 
 
 CASE = r'''
@@ -136,6 +137,18 @@ elif mode == 'live_replay':
             assert resumed._replay_events == 1
             assert resumed._frame_state() == match._frame_state()
             assert resumed.save() == data
+elif mode == 'original':
+    from original_match.machine import Machine
+
+    sealed = Image.from_state(state, tables)
+    fixture = Fixture(7, 19, index=9, kind=200)
+    match = Match(sealed, fixture, managed=7, engine='original')
+    assert match.engine == 'original' and type(match.m) is Machine
+    checkpoint = match.save()
+    for options in ({}, {'port_backend': 'python'}):
+        loaded = Match.load(checkpoint, **options)
+        assert loaded.engine == 'original' and type(loaded.m) is Machine
+        assert loaded.m.snapshot() == match.m.snapshot()
 else:
     sealed = Image.from_state(state, tables)
     match = Match(sealed, Fixture(7, 19, index=9, kind=200), managed=7)
@@ -172,6 +185,10 @@ class SealedAPITests(unittest.TestCase):
 
     def test_replay_one_event_and_live_frame_across_port_backends(self):
         self.run_case('live_replay')
+
+    @unittest.skipUnless(find_spec('unicorn') is not None, 'requires optional unicorn package')
+    def test_original_engine_constructs_and_reloads_checkpoint(self):
+        self.run_case('original')
 
 
 if __name__ == '__main__':
