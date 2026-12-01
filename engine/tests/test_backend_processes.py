@@ -4,15 +4,17 @@ import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 
 WORKER = r'''
 import hashlib, json, sys
 from original_match import port
 from original_match.port import engine
+from tools.backend_receipt import backend_identity
 
 backend = sys.argv[1]
-if backend == 'rust':
+if backend != 'python':
     from goal2rust import install
     install()
 
@@ -29,13 +31,9 @@ m.run(end, fresh=True)
 m.io_tap = None
 snapshot = m.snapshot()
 digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, default=repr).encode()).hexdigest()
-core = getattr(m, '_core', None)
 print(json.dumps(dict(
     backend=backend,
-    machine_type=type(m).__module__ + '.' + type(m).__name__,
-    native_enabled=None if core is None else core.native_enabled,
-    native_disabled_reason=None if core is None else core.native_disabled_reason,
-    native_calls={} if core is None else core.native_calls,
+    **backend_identity(m),
     outcome=dict(memory_sha256=hashlib.sha256(snapshot['memory']).hexdigest(),
                  regs=snapshot['regs'], callbacks_sha256=digest(log),
                  guest_calls={ad: n for ad, n in installed.calls.items() if n},
@@ -45,9 +43,12 @@ print(json.dumps(dict(
 
 class BackendProcessTests(unittest.TestCase):
     def worker(self, backend):
+        env = dict(os.environ, PYTHONHASHSEED='0')
+        repo_root = str(Path(__file__).resolve().parents[2])
+        env['PYTHONPATH'] = os.pathsep.join(filter(None, (repo_root, env.get('PYTHONPATH'))))
+        env['GOAL2RUST_NATIVE'] = '0' if backend == 'rust_no_native' else '1'
         result = subprocess.run([sys.executable, '-B', '-c', WORKER, backend],
-                                env=dict(os.environ, PYTHONHASHSEED='0'),
-                                capture_output=True, text=True, timeout=30)
+                                env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
@@ -73,6 +74,14 @@ class BackendProcessTests(unittest.TestCase):
         self.assertEqual(rust['outcome']['final_sp'], 0x108)
         self.assertIs(engine.PortMachine, factory)
         self.assertIs(port.runner, runner)
+
+    def test_receipt_records_disabled_native_dispatch(self):
+        rust = self.worker('rust_no_native')
+        self.assertEqual(rust['machine_type'], 'goal2rust.machine.PortMachine')
+        self.assertIs(rust['native_enabled'], False)
+        self.assertEqual(rust['native_disabled_reason'], 'disabled_by_configuration')
+        self.assertEqual(rust['native_calls'], {})
+        self.assertEqual(rust['outcome'], self.worker('python')['outcome'])
 
 
 if __name__ == '__main__':

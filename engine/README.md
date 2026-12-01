@@ -110,12 +110,16 @@ dynamically. Attribute access and imports return the selected class, while the
 class entry is absent from the module dictionary.
 
 Port registration uses the runner appropriate to each machine. Future evidence
-producers should record the machine type and, for Rust, `_core.native_enabled`,
-`_core.native_disabled_reason`, and `_core.native_calls` alongside source and
-extension hashes. Existing evidence producers and receipts retain their original
-schemas. The disabled reason is `disabled_by_configuration` when
-native dispatch is explicitly disabled, `data_segment_overflow` when the load
-address prevents it, and `None` when native dispatch is enabled.
+producers can call `tools.backend_receipt.backend_identity(match.m)` with the
+repository root on `PYTHONPATH`. The helper works in plain workers without the
+Rust extension and returns the machine type, effective native-dispatch state,
+disabled reason, and native-call counts. Record these fields alongside source
+and extension hashes. A current Rust core reports `disabled_by_configuration`
+when native dispatch is explicitly disabled, `data_segment_overflow` when the
+load address prevents it, and `None` when native dispatch is enabled. Plain
+machines and older Rust cores that predate the status fields report `None` for
+the dispatch state and reason. Existing evidence producers and receipts retain
+their original schemas.
 
 For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
 Those bodies use the kit's unwrapped data-segment base, which exceeds the native
