@@ -209,6 +209,7 @@ class SealedAPITests(unittest.TestCase):
         self.run_case('original')
 
     def test_checkpoint_attestation_records_backend_and_preserves_receipt(self):
+        import goal2rust
         import original_match
         from goal2rust_engine import goal2rust_engine as native_extension
 
@@ -243,6 +244,8 @@ class SealedAPITests(unittest.TestCase):
                     self.assertEqual(record['oracle'], '2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c')
                     self.assertEqual(record['extension_sha256'],
                                      extension_digest if backend == 'rust' else None)
+                    self.assertEqual(record['adapter_source_sha256'], record['repo_adapter_source_sha256'])
+                    self.assertEqual(record['repo_adapter_source_sha256'] is None, backend == 'python')
                     self.assertEqual(record['producer_sha256'], hashlib.sha256(
                         (root / 'tools' / 'attest_checkpoint.py').read_bytes()).hexdigest())
                     self.assertEqual(record['checkpoint_kind'], 'snapshot')
@@ -295,6 +298,50 @@ class SealedAPITests(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertIn('Python sources differ from pinned oracle', result.stderr)
             self.assertFalse(output.exists())
+
+            adapter_copy = folder / 'adapter-copy'
+            copytree(Path(goal2rust.__file__).parent, adapter_copy / 'goal2rust')
+            with (adapter_copy / 'goal2rust' / '__init__.py').open('a', encoding='utf-8') as stream:
+                stream.write('\n# Altered test adapter.\n')
+            adapter_paths = os.pathsep.join(filter(None, (str(adapter_copy), env.get('PYTHONPATH'))))
+            result = attest(checkpoint, output, environment=dict(env, PYTHONPATH=adapter_paths))
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('adapter sources differ from the repository checkout', result.stderr)
+            self.assertFalse(output.exists())
+
+    def test_failed_receipt_write_can_retry_same_path(self):
+        probe = r'''
+import errno
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from tools.attest_checkpoint import write_receipt
+
+write_text = Path.write_text
+
+def fail_after_partial_write(path, data, **kwargs):
+    write_text(path, data[:5], **kwargs)
+    raise OSError(errno.ENOSPC, 'No space left on device')
+
+with TemporaryDirectory() as temporary:
+    folder = Path(temporary)
+    receipt = folder / 'receipt.json'
+    with patch.object(Path, 'write_text', fail_after_partial_write):
+        try:
+            write_receipt(receipt, {'port_backend': 'rust'})
+        except OSError as error:
+            assert error.errno == errno.ENOSPC
+        else:
+            raise AssertionError('write failure was swallowed')
+    assert not list(folder.iterdir())
+    write_receipt(receipt, {'port_backend': 'rust'})
+    assert json.loads(receipt.read_text()) == {'port_backend': 'rust'}
+'''
+        root = Path(__file__).resolve().parents[2]
+        result = subprocess.run([sys.executable, '-B', '-c', probe], cwd=root,
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == '__main__':

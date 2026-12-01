@@ -3,7 +3,9 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tools import backend_receipt
 
@@ -11,6 +13,7 @@ from tools import backend_receipt
 ORACLE_PIN = '2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c'
 # Digest of the sorted path-to-SHA256 map of Python files in runtime/original_match.
 ORACLE_SOURCE_SHA256 = 'cc30cd7dd1dfd4846321c7ad15fa8de27b64e2b0b21464c6db3c3f4c3863c60b'
+REPO_ADAPTER = Path(__file__).resolve().parents[1] / 'engine' / 'python' / 'goal2rust'
 
 
 def sha256_file(path):
@@ -28,8 +31,17 @@ def artifact_hashes(oracle_root, adapter_root, extension):
         'producer_sha256': sha256_file(Path(__file__)),
         'receipt_helper_sha256': sha256_file(Path(backend_receipt.__file__)),
         'adapter_source_sha256': None if adapter_root is None else sha256_python_tree(adapter_root),
+        'repo_adapter_source_sha256': None if adapter_root is None else sha256_python_tree(REPO_ADAPTER),
         'extension_sha256': None if extension is None else sha256_file(extension),
     }
+
+
+def write_receipt(path, receipt):
+    # Publish the completed file atomically without replacing an existing path.
+    with TemporaryDirectory(dir=path.parent, prefix='.receipt-') as temporary:
+        staged = Path(temporary) / 'receipt.json'
+        staged.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        os.link(staged, path)
 
 
 def main():
@@ -69,6 +81,8 @@ def main():
         parser.error(f'cannot identify checkpoint loader: {error}')
     if hashes['oracle_source_sha256'] != ORACLE_SOURCE_SHA256:
         parser.error('pinned oracle sources changed before restore')
+    if hashes['adapter_source_sha256'] != hashes['repo_adapter_source_sha256']:
+        parser.error('installed goal2rust adapter sources differ from the repository checkout')
 
     try:
         if args.port_backend == 'rust':
@@ -103,8 +117,7 @@ def main():
         parser.error('checkpoint loader artifacts changed during restore')
 
     try:
-        with args.out.open('x', encoding='utf-8') as stream:
-            stream.write(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+        write_receipt(args.out, receipt)
     except FileExistsError:
         parser.error(f'receipt already exists: {args.out}')
     except OSError as error:

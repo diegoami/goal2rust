@@ -140,8 +140,12 @@ python -B -m tools.attest_checkpoint saved.match --port-backend rust --out recei
 The command also accepts `--port-backend python`. The receipt binds the checkpoint
 digest, pinned oracle revision and verified Python source digest, and the producer
 and receipt helper source digests. Rust receipts also bind the loaded adapter
-sources and extension binary. The command checks these artifacts again before
-writing the receipt.
+sources, the repository adapter sources, and the extension binary. The command
+refuses a kit whose Python sources differ from the pin or an installed Rust
+adapter whose sources differ from the repository checkout. It rechecks these
+artifacts before publishing the receipt. The output directory must support hard
+links so the completed receipt can be published atomically without overwriting
+an existing path.
 
 Replay event and frame counts describe the restore. Rust counters measure
 activity during checkpoint loading, including replay when present. The plain
