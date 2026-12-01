@@ -4,13 +4,41 @@ PYTHONPATH=engine/python:.cache/goal2-archaeology/runtime .venv/bin/python -m un
 """
 import unittest
 
-from original_match.port import Entry, load
+from original_match.port import Entry, load, runner as oracle_runner
 from original_match.port.engine import PortMachine as Oracle
 from original_match.port.guest import PortFrame, call
 from goal2rust.machine import PortMachine, BridgeRunner
 
 
 class MachineTests(unittest.TestCase):
+    def test_high_load_routes_to_synthetic_body_with_unwrapped_data_segment(self):
+        memory = bytearray(0x110000)
+        memory[0x100004:0x100006] = b'\x34\x12'
+        load_address = 0xDA7F
+        oracle = Oracle(memory, load_address)
+        rust = PortMachine(memory, load_address, native=True)
+        self.assertFalse(rust._core.native_enabled)
+        self.assertEqual(rust._core.native_disabled_reason, 'data_segment_overflow')
+
+        def read_high_data(mem, _):
+            return mem.u16(mem.DS * 16 + 4)
+
+        # Choose an address with a native implementation to detect dispatch
+        # into the native body when the kit's data-segment base exceeds u16.
+        address = '0791:2BE5'
+        entry = Entry(address, 'retf 4', read_high_data, 'synthetic_high_address')
+        for machine, runner in ((oracle, oracle_runner), (rust, BridgeRunner)):
+            with self.subTest(machine=type(machine).__module__):
+                self.assertEqual(machine.DS, 0x10000)
+                calls = {}
+                machine.port(address, runner(entry, None, machine.port_memory(), calls))
+                end = machine.far_call(address, [0, 0], '000E:0300', 0x3000, 0x100)
+                machine.run(end, fresh=True)
+                self.assertEqual(machine.reg('ax'), 0x1234)
+                self.assertEqual(calls, {address: 1})
+        self.assertEqual(rust.snapshot(), oracle.snapshot())
+        self.assertEqual(rust._core.native_calls, {})
+
     def run_case(self, cls, *, far=True, caller_pops=False, tapped=True, stop=False, sp=0x100, value=None):
         m = cls(bytes(0x110000), 0x823)
         log = []
