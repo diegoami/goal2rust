@@ -83,28 +83,48 @@ improvements remain, so this is an ablation flag. Performance before/after uses
 the preserved original source/binary baseline instead. The internal
 `bridge_fast_calls` counters prove the optimized paths execute.
 
-For oracle harnesses, call `goal2rust.install()` in the test process before
-constructing/loading a kit match with `engine="port"`. This changes the factory
-only in that process. It does not edit the oracle or change its default backend.
+`goal2rust.Match` defaults to `engine="port"` with `port_backend="rust"`.
+Pass `port_backend="python"` to construct a plain Python port match in the same
+process. Select `engine="original"` to use the kit's Unicorn backend, which
+requires the optional `unicorn` Python package. `port_backend` applies to
+`engine="port"`.
 
-Select one port backend for the lifetime of each worker. `install()` permanently
-replaces both the kit's port-machine factory and its port runner in that process;
-it has no uninstall operation. A plain port-machine class captured before
-installation cannot subsequently run with the replaced runner. Compare plain
-Python and Rust in separate fresh subprocesses, installing Rust only in its
-worker before constructing or loading matches. Each receipt should identify the
-actual machine type and Rust native-call counts alongside source/extension hashes;
-`engine="port"` alone does not distinguish the two implementations.
+```python
+rust = Match(image, fixture)
+plain = Match(image, fixture, port_backend="python")
+plain_resumed = Match.load(rust.save(), port_backend="python")
+```
 
-Constructing `goal2rust.Match` selects the Rust port backend and overwrites a
-supplied `engine=` option. Its `load()` installs the adapter and delegates to the
-kit's checkpoint loader, which reads the checkpoint's recorded backend; use
-port checkpoints for Rust replay. Use the unchanged kit's `original_match.Match`
-in a fresh worker for a plain-port baseline. Importing goal2rust alone does not
-install the adapter; constructing/loading its Match or calling install() does.
-Same-process backend coexistence is unsupported by the current adapter (review
-[#6](https://github.com/diegoami/goal2rust/issues/6)); this contract does not
-change the kit's default original/Unicorn backend or its checkpoint format.
+`Match.load()` reads the checkpoint's recorded engine. For port checkpoints it
+defaults to Rust, and an explicit `port_backend` also applies to the replay
+origin. An `original` checkpoint keeps its recorded engine even when
+`port_backend` is supplied. Both port implementations use the kit's existing
+checkpoint format and report `engine="port"`.
+
+For harnesses that use `original_match.Match` directly, `goal2rust.install()`
+sets Rust as the kit's default port backend for the lifetime of that process.
+Earlier versions set that default implicitly when constructing or loading a
+`goal2rust.Match`. Call `install()` explicitly when a harness relies on that
+default. Backend selection resolves `original_match.port.engine.PortMachine`
+dynamically. Attribute access and imports return the selected class, while the
+class entry is absent from the module dictionary.
+
+Port registration uses the runner appropriate to each machine. Future evidence
+producers should record the machine type and, for Rust, `_core.native_enabled`,
+`_core.native_disabled_reason`, and `_core.native_calls` alongside source and
+extension hashes. Existing evidence producers and receipts retain their original
+schemas. The disabled reason is `disabled_by_configuration` when
+native dispatch is explicitly disabled, `data_segment_overflow` when the load
+address prevents it, and `None` when native dispatch is enabled.
+
+For load addresses above `0xDA7E`, the Rust machine uses Python port bodies.
+Those bodies use the kit's unwrapped data-segment base, which exceeds the native
+bodies' 16-bit segment representation at those addresses.
+
+This addresses the backend selection and explicit engine choice in issue #6 F1.
+The high-load F4 test verifies dispatch and the unwrapped base with a synthetic
+body. Existing T02 and T07 evidence describes the historical adapter and its
+original validation scope.
 
 The machine owns the register bank and shared guest memory. Unported Python
 bodies use the same state through the bridge. Availability, nearest-ball and effective-skill

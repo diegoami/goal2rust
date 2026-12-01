@@ -1,5 +1,9 @@
 # T02 review #6 F1: supported backend isolation
 
+This report describes the original T02 adapter and its evidence. See the
+[current engine API](../../../engine/README.md#rust-match-machine) for
+same-process backend selection after T02.
+
 The roadmap already chooses separate processes for Python/Rust comparisons.
 `engine/README.md` now states that supported contract explicitly: install once
 per Rust worker, keep the plain port in fresh workers, and identify the actual
