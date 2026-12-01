@@ -55,4 +55,5 @@ pub mod commentary;
 
 pub mod strength;
 
+pub mod near_zone;
 pub mod receiver;
