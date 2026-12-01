@@ -154,3 +154,10 @@ five-scenario live and positively reached preseal-plan producers. Read its
 README/latestcheckpoint before action;never duplicate it,edit bound templates,
 overwrite receipts or rerun consumed controllers. No canonical acceptance claim
 follows from prepared templates;all prior87proofs/12matrices remain required.
+
+T30's offside-candidate call tree is specified in docs/tasks/T30.md.
+Read out/T30/README.md, contract.md, inventory-v1.json and checkpoint #1
+before producers or builds. Preserve the accepted T29 snapshot and the sealed
+pure-oracle capture. Wait for the capture writer to exit and its independent
+audit to pass before changing the engine or building a candidate. The complete
+scope is 333F and 30EA, with five guest return sites and nine owned code objects.
