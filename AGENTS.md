@@ -158,6 +158,14 @@ follows from prepared templates;all prior87proofs/12matrices remain required.
 T30's offside-candidate call tree is specified in docs/tasks/T30.md.
 Read out/T30/README.md, contract.md, inventory-v1.json and checkpoint #1
 before producers or builds. Preserve the accepted T29 snapshot and the sealed
-pure-oracle capture. Wait for the capture writer to exit and its independent
-audit to pass before changing the engine or building a candidate. The complete
-scope is 333F and 30EA, with five guest return sites and nine owned code objects.
+pure-oracle capture. M1 is complete: eight genuine entries per body, audited.
+Development is complete on the v2 epoch (the v1 synthetic fixture used the far
+argument layout for the near-entered 333F and is superseded, preserved whole):
+engine/src/offside_candidate.rs translates both bodies over the native
+boundaries; 4,832 development comparisons, 121 public tests per interpreter,
+the 800-comparison live callback matrix and the sealed proof plan (67
+positively reached selectors, 15 branch outcomes, body/output/return controls
+445..465) are in the private Ryder import. Never edit the wired engine sources
+or bound templates while a producer lives, and never rerun a completed
+receipt. The combined frozen artifact campaign (M3), exact-head CI, owner
+review and merge approval remain.
