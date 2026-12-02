@@ -137,6 +137,7 @@ enum NativeContinuation {
     PlayerUpdate(crate::player_update::Phase,Option<crate::player_update::Saved>),
     SkillStart,
     SkillReturn(crate::skill::Saved),
+    OffsideCandidate(crate::offside_candidate::Phase,crate::offside_candidate::Saved),
 }
 
 struct Frame {
@@ -921,6 +922,8 @@ impl MachineCore {
                 "0791:94E8" => Some(NativeContinuation::Speaker(crate::speaker::Phase::NoiseStart)),
                 "0791:94C9" => Some(NativeContinuation::Speaker(crate::speaker::Phase::SeedStart)),
                 "0791:2FB1" => Some(NativeContinuation::NearestBall(crate::ball::Phase::Start)),
+                "0791:333F" => Some(NativeContinuation::OffsideCandidate(crate::offside_candidate::Phase::Start,crate::offside_candidate::Saved::new(0))),
+                "0791:30EA" => Some(NativeContinuation::OffsideCandidate(crate::offside_candidate::Phase::Start,crate::offside_candidate::Saved::new(1))),
                 _ => None,
             };
             if frame.native.is_some() {
@@ -1010,6 +1013,26 @@ impl MachineCore {
         let mut completed_value = py.None();
         let result = (|| -> PyResult<Option<Py<PyAny>>> {
             match f.native.take().unwrap() {
+                NativeContinuation::OffsideCandidate(phase,saved)=>{
+                    let first=phase==crate::offside_candidate::Phase::Start;
+                    let reply=if first{0}else{sent.extract::<u16>()?};
+                    let action=crate::offside_candidate::step(&mut h,phase,saved,reply)?;
+                    if first{let address:String=f.port.entry.bind(py).getattr("address")?.extract()?;*self.native_calls.borrow_mut().entry(address).or_insert(0)+=1;}
+                    match action{
+                        crate::offside_candidate::Action::Call(req)=>{let args=PyTuple::new(py,req.args)?;let call=self.call_type.bind(py).call1((req.target,args,req.ret_to,req.far,false))?;f.native=Some(NativeContinuation::OffsideCandidate(req.next,req.saved));Ok(Some(call.unbind()))}
+                        crate::offside_candidate::Action::Done(value)=>{
+                            let address:String=f.port.entry.bind(py).getattr("address")?.extract()?;
+                            if self.mutant==445&&address=="0791:333F"{crate::marking::corrupt(&mut h)?;}
+                            if self.mutant==446&&address=="0791:30EA"{crate::marking::corrupt(&mut h)?;}
+                            if (447..461).contains(&self.mutant){
+                                let reg=[Reg::Ax,Reg::Cx,Reg::Dx,Reg::Si,Reg::Di,Reg::Es,Reg::Eflags][((self.mutant-447) as usize)%7];
+                                let old=h.reg(reg)?;h.set_reg(reg,old^if reg==Reg::Eflags{0x400}else{0x8000})?;
+                            }
+                            if let Some(v)=value{completed_value=v.into_pyobject(py)?.into_any().unbind();}
+                            Ok(None)
+                        }
+                    }
+                }
                 NativeContinuation::NearZone(saved)=>{
                     let first=saved.is_none();let value=if first{0}else{sent.extract::<u16>()?};
                     let action=crate::near_zone::step(&mut h,saved,value)?;
@@ -1329,8 +1352,9 @@ impl MachineCore {
             let t19_mutant=(122..145).contains(&self.mutant) && T19_RETURNS[(self.mutant-122) as usize]==ret_to;
             let t18_mutant=(74..115).contains(&self.mutant) && T18_RETURNS[(self.mutant-74) as usize]==ret_to;
             let t28_mutant=self.mutant==435 && ret_to=="0791:5367";
+            let t30_mutant=(461..466).contains(&self.mutant) && crate::offside_candidate::RETURNS[(self.mutant-461) as usize]==ret_to;
             let t29_mutant=self.mutant==444 && ret_to=="0791:4500";
-            let corrupt = t29_mutant || t28_mutant || t27_mutant || t26_mutant || t25_mutant || t24_mutant || t22_mutant || t21_mutant || t20_mutant || t19_mutant || t18_mutant || site_mutant || (self.mutant == 27 && matches!(ret_to.as_str(),"0791:47CE"|"0791:47EF"|"0791:485D"|"0791:4888"|"0791:48E2"|"0791:4930"|"0791:494D"|"0791:496A"|"0791:4980"|"0791:499D"|"0791:49B2"|"0791:49C0"))
+            let corrupt = t30_mutant || t29_mutant || t28_mutant || t27_mutant || t26_mutant || t25_mutant || t24_mutant || t22_mutant || t21_mutant || t20_mutant || t19_mutant || t18_mutant || site_mutant || (self.mutant == 27 && matches!(ret_to.as_str(),"0791:47CE"|"0791:47EF"|"0791:485D"|"0791:4888"|"0791:48E2"|"0791:4930"|"0791:494D"|"0791:496A"|"0791:4980"|"0791:499D"|"0791:49B2"|"0791:49C0"))
                 || (self.mutant==29 && ret_to=="0791:4493")
                 || self.mutant == 1 || (self.mutant == 4
                 && matches!(ret_to.as_str(), "0791:3013" | "0791:3090" | "0791:30A3"))
