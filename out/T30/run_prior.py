@@ -1,0 +1,11 @@
+"""Run an accepted prior proof with its own evidence level on sys.path."""
+import runpy
+import sys
+from pathlib import Path
+
+prior = Path(sys.argv.pop(1))
+assert prior.is_dir() and prior.name.startswith("T")
+script = Path(sys.argv.pop(1))
+assert script == Path(script.name) and script.suffix == ".py"
+sys.path.insert(0, str(prior))
+runpy.run_path(str(prior / script), run_name="__main__")
