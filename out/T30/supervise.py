@@ -138,7 +138,9 @@ class Campaign:
             if name == "public-cpython-v1":
                 yield name, [CP, *test_command], {}
             elif name == "public-pypy-v1":
-                yield name, [PP, *test_command], {"PYTHONPATH": ORACLE_PATH + os.pathsep + str(B)}
+                yield name, [CP, "-B", str(O / "public_by_module.py"), "--python", PP,
+                             "--expect", str(NEW["public_tests"])], \
+                    {"PYTHONPATH": ORACLE_PATH + os.pathsep + str(B)}
             elif name == "rust-unit-v1":
                 yield name, ["cargo", "test", "--locked", "--manifest-path", "engine/Cargo.toml"], {}
             else:

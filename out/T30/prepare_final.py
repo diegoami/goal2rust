@@ -75,7 +75,11 @@ def prepare(journal):
     for name, python, paths in runtimes:
         search = os.pathsep.join(map(str, paths))
         stage = f"public-{name}-preflight-v1"
-        run(stage, [python, *tests], PYTHONPATH=search)
+        command = [python, *tests]
+        if name == "pypy":  # one process over the whole suite exceeds the cloud memory cap
+            command = [CP, "-B", str(O / "public_by_module.py"), "--python", PP,
+                       "--expect", str(expected_tests)]
+        run(stage, command, PYTHONPATH=search)
         log = O / f"{stage}.log"
         summary = log.read_text()
         assert f"Ran {expected_tests} tests" in summary
@@ -109,7 +113,8 @@ def prepare(journal):
     sources = e.all_bindings()
     save("freeze-v1.json", dict(oracle=e.PIN, revision=e.git("rev-parse", "HEAD"),
                                source_sha256=sources, artifact_archive="out/T30/artifact-archive-v1.json",
-                               prior_proof_jobs=107, new_proof_jobs=5, proof_pool_limit=3))
+                               prior_proof_jobs=107, new_proof_jobs=5, proof_pool_limit=3,
+                               public_pypy_mode="one-process-per-test-module"))
     assert e.all_bindings() == sources
     print("FROZEN", len(sources), "bindings", e.sha(O / "freeze-v1.json"), flush=True)
 
