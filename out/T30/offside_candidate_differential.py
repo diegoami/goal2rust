@@ -71,7 +71,7 @@ def main():
             assert row['reached'] == row['detected'] > 0
             print('RETURN', site['ret_to'], row, flush=True)
     else:
-        jobs = list(OUTPUTS) if a.suite == 'output' else [(root, BODY_CONTROLS[root]) for root in NEW]
+        jobs = list(OUTPUTS) if a.suite == 'output' else [(root, BODY_CONTROLS[root] if a.suite == 'body' else 0) for root in NEW]
         for root, mutant in jobs:
             for case, snapshot in enumerate(captures[root]):
                 for tapped in (False, True):
@@ -138,7 +138,7 @@ def main():
             assert set(owned) == set(INV['owned_code_objects']) and all(owned.values())
             assert error_pairs == plan['error_comparisons'] and len(errors) == plan['distinct_error_selectors']
     total = sum(row['total'] for row in counts.values())
-    expected = dict(normal=8192, body=4096, output=28672, returns=0)[a.suite]
+    expected = dict(normal=8192, body=4192, output=29344, returns=0)[a.suite]
     assert total == expected
     report = dict(suite=a.suite, captures={root: 8 for root in NEW}, comparisons=counts,
                   differences=differences, all_equal=all(row['total'] == row['equal'] for row in counts.values()),

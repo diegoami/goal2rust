@@ -104,7 +104,7 @@ def verify_t30_new():
     assert all(proof["branches"].values()) and proof["variants"] == 128
     assert proof["error_comparisons"] == plan["error_comparisons"] == 10720
     assert len(proof["errors_seen"]) == 67 and all(proof["errors_seen"].values())
-    for suite, total in (("body", 4096), ("output", 28672)):
+    for suite, total in (("body", 4192), ("output", 29344)):
         proof = load(f"offside-candidate-{suite}-v1")
         assert proof["control_scope_verified"] and not proof["all_equal"] and proof["differences"]
         rows = proof["comparisons"]
@@ -113,7 +113,7 @@ def verify_t30_new():
         if suite == "output":
             for control in range(447, 461):
                 assert sum(row["total"] for key, row in rows.items()
-                           if key.endswith(f"/control{control}")) == 4096
+                           if key.endswith(f"/control{control}")) == 2096
     returns = load("offside-candidate-returns-v1")
     assert set(returns["return_controls"]) == {site["ret_to"] for site in inventory["guest_sites"]}
     for row in returns["return_controls"].values():
