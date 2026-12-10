@@ -156,17 +156,21 @@ class Campaign:
     def fidelity(self):
         jobs = list(self.prior_jobs())
         assert len(jobs) == 107
+        # Attempt 16 failed in a stage that ran 11 hours after the cheap, never-run
+        # ones. The drive, lifecycle, ALL75, profile and attestation tail now runs
+        # first (about an hour); the long prior proofs and verify-proofs follow.
+        # Every stage and assertion is unchanged; only the order differs.
+        taps_python = [job for job in jobs if job[0] == "taps-python-v1"]
+        assert len(taps_python) == 1
+        long_jobs = [job for job in jobs if job[0] != "taps-python-v1"]
         for suite in ("normal", "body", "output", "returns"):
             name = f"offside-candidate-{suite}-v1"
             args = [CP, "-u", "-B", str(O / "offside_candidate_differential.py"), "--suite", suite,
                     "--out", str(O / (name + ".json"))]
-            jobs.append((name, args, {}))
-        jobs.append(("offside-candidate-live-v1", [CP, "-u", "-B", str(O / "live_observers.py"),
+            long_jobs.append((name, args, {}))
+        long_jobs.append(("offside-candidate-live-v1", [CP, "-u", "-B", str(O / "live_observers.py"),
                                                    "--out", str(O / "offside-candidate-live-v1.json")], {}))
-        self.drain(jobs, 1)
-        self.once("verify-proofs", lambda: subprocess.run(
-            [CP, "-B", str(O / "verify_proofs.py")], cwd=B, env=self.env, check=True))
-        self.drain([("taps-rust-v1", [
+        self.drain([*taps_python, ("taps-rust-v1", [
             CP, "-B", str(O / "run_prior.py"), "out/T28", "run_receipt.py", "--backend", "rust",
             "--mode", "taps", "--out", str(O / "taps-rust-v1.json"),
         ], {})], 1)
@@ -206,6 +210,9 @@ class Campaign:
         self.once("finish-family", lambda: subprocess.run(
             [CP, "-B", str(O / "finish_family.py")], cwd=B, env=self.env, check=True))
         self.verify_comparisons()
+        self.drain(long_jobs, 1)
+        self.once("verify-proofs", lambda: subprocess.run(
+            [CP, "-B", str(O / "verify_proofs.py")], cwd=B, env=self.env, check=True))
 
     def compare_drive(self):
         plain, rust = [e.load(O / f"taps-{backend}-v1.json") for backend in ("python", "rust")]
