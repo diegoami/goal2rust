@@ -36,8 +36,8 @@ def verify_prior_proofs():
             if name in {"profile-after-v1", "proof-plan-v1"}:
                 return e.load(e.BASE / "out/T28" / f"{name}.json")
             # T28's receiver chain names its 640-comparison, 4-scenario matrix
-            # live-observers-v1; in this campaign that run is near-zone-live-v1.
-            return load("near-zone-live-v1" if name == "live-observers-v1" else name)
+            # live-observers-v1; in this campaign that run is receiver-live-observers-v1.
+            return load("receiver-live-observers-v1" if name == "live-observers-v1" else name)
 
         check_new(load_receiver)
     finally:
