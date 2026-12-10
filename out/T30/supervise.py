@@ -155,7 +155,7 @@ class Campaign:
 
     def fidelity(self):
         jobs = list(self.prior_jobs())
-        assert len(jobs) == 106
+        assert len(jobs) == 107
         for suite in ("normal", "body", "output", "returns"):
             name = f"offside-candidate-{suite}-v1"
             args = [CP, "-u", "-B", str(O / "offside_candidate_differential.py"), "--suite", suite,
@@ -220,6 +220,10 @@ class Campaign:
     def verify_attestations(self, folders):
         from tools.campaign_attestation import verify_receipts
         address = NEW["native_address"]
+        # T30 adds two native bodies (the 0791:30EA closure root and 0791:333F), so
+        # the reached set is the T29 historical set plus both inventory bodies.
+        new_bodies = set(e.load(O / "inventory-v1.json")["bodies"])
+        assert len(new_bodies) == 2 and address in new_bodies
         for stage, count in (("check", NEW["lifecycle_machines"]),
                              ("family-ALL", NEW["all75_machines"])):
             historical = {name for name, calls in
@@ -228,7 +232,7 @@ class Campaign:
             result = verify_receipts(folders[stage], O / "freeze-v1.json", stage, "candidate",
                                      "cpython", count, NEW["native_bodies"], address)
             reached = {name for name, calls in result["native_calls"].items() if calls > 0}
-            assert reached == historical | {address}, (stage, sorted(reached ^ (historical | {address})))
+            assert reached == historical | new_bodies, (stage, sorted(reached ^ (historical | new_bodies)))
             e.write(O / f"attest-{stage}-verified-v1.json", result, self.frozen)
         check = e.load(O / "check-v1.json")
         assert check["state"] and check["exit_code"] == 0
@@ -292,7 +296,7 @@ def main():
             campaign.fidelity()
             e.write(O / "fidelity-v1.json", {
                 "pass_all": True, "freeze_sha256": e.sha(freeze), "revision": e.git("rev-parse", "HEAD"),
-                "controller_pid": os.getpid(), "fidelity_processes": 115,
+                "controller_pid": os.getpid(), "fidelity_processes": 116,
             }, campaign.frozen)
 
 

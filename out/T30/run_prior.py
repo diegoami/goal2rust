@@ -1,7 +1,9 @@
-"""Run an accepted prior proof with its own evidence level on sys.path."""
+"""Run an accepted prior proof with this campaign's evidence module imported first."""
 import runpy
 import sys
 from pathlib import Path
+
+import evidence
 
 prior = Path(sys.argv.pop(1))
 assert prior.is_dir() and prior.name.startswith("T")

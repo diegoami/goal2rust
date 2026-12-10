@@ -114,16 +114,22 @@ def run(cls, case, scenario, mutate):
             assert len(packets) == 2 and packets[1][1] == 0x7000, (case, packets)
     return result, dict(ctx['hits'])
 def main():
-    parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True)
+    parser.add_argument('--development', action='store_true'); args = parser.parse_args()
     pure.verify(); wait_idle(); dest = Path(args.out); assert not dest.exists(); import goal2rust_engine
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     files = sorted((pure.BASE / 'engine/src').glob('*.rs')) + [Path(__file__), pure.BASE / 'engine/tests/test_offside_candidate.py'] + sorted(Path(goal2rust_engine.__file__).parent.glob('*.so'))
-    before = {str(p.relative_to(pure.BASE)): sha(p) for p in files}; folder = pure.BASE / '.cache/T30-development-sources'; folder.mkdir(exist_ok=True); saved = {}
-    for p in files:
-        target = folder / sha(p)
-        if not target.exists():
-            with target.open('xb') as f: f.write(p.read_bytes())
-        assert sha(target) == sha(p); saved[str(p.relative_to(pure.BASE))] = str(target.relative_to(pure.BASE))
+    saved = {}
+    if args.development:
+        before = {str(p.relative_to(pure.BASE)): sha(p) for p in files}; folder = pure.BASE / '.cache/T30-development-sources'; folder.mkdir(exist_ok=True)
+        for p in files:
+            target = folder / sha(p)
+            if not target.exists():
+                with target.open('xb') as f: f.write(p.read_bytes())
+            assert sha(target) == sha(p); saved[str(p.relative_to(pure.BASE))] = str(target.relative_to(pure.BASE))
+    else:
+        import evidence as e
+        before = e.hashes()
     started = time.monotonic(); rows = {}
     for cls in (Oracle, PortMachine): cls.at = at; cls.on_write = on_write
     try:
@@ -141,11 +147,14 @@ def main():
     finally:
         for cls in (Oracle, PortMachine): cls.at = OLD_AT[cls]; cls.on_write = OLD_WRITE[cls]
     report = dict(pass_all=True, comparisons=800, scenarios=rows, pid=os.getpid(), pgid=os.getpgrp(),
-                  script_sha256=sha(Path(__file__)), wall_s=time.monotonic() - started,
-                  development_only=True, accepted_canonical_evidence=False,
-                  executed_source_sha256=before, preserved_source_map=saved)
-    assert before == {str(p.relative_to(pure.BASE)): sha(p) for p in files}
-    with dest.open('x') as f: json.dump(report, f, indent=2, sort_keys=True); f.write('\n')
+                  script_sha256=sha(Path(__file__)), wall_s=time.monotonic() - started)
+    if args.development:
+        assert before == {str(p.relative_to(pure.BASE)): sha(p) for p in files}
+        report.update(development_only=True, accepted_canonical_evidence=False,
+                      executed_source_sha256=before, preserved_source_map=saved)
+        with dest.open('x') as f: json.dump(report, f, indent=2, sort_keys=True); f.write('\n')
+    else:
+        e.write(dest, report, before)
     print('Live callback matrix passes 800 comparisons with positive witnesses', flush=True)
 if __name__ == '__main__':
     main()

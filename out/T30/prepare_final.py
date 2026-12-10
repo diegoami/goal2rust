@@ -30,7 +30,7 @@ def prepare(journal):
     for path, want in {**e.prior_bindings(), **e.development_bindings()}.items():
         assert e.sha(B / path) == want, path
     jobs = e.load(O / "prior-gates.json")
-    assert len(jobs) == len({row[0] for row in jobs}) == 106
+    assert len(jobs) == len({row[0] for row in jobs}) == 107
     for _, prior, script, *args in jobs:
         assert script == "tests" or (B / prior / script).is_file()
     assert not (O / "freeze-v1.json").exists()
