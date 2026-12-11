@@ -56,4 +56,5 @@ pub mod commentary;
 pub mod strength;
 
 pub mod near_zone;
+pub mod offside_candidate;
 pub mod receiver;
