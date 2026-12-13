@@ -49,7 +49,7 @@ REAL_SCHEDULES = {
 
 def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=None,
              failure=None, variant=None, mutant=0, direct=False, snapshot=None,
-             controlled=False, mutations=False, profile=False):
+             controlled=False, mutations=False, profile=False, replaced=False, loop_skip=True):
     rng = random.Random(case)
     m = cls(bytes(0x110000), 0x823, mutant=mutant) if cls is PortMachine else cls(bytes(0x110000), 0x823)
     mem = m.port_memory()
@@ -61,6 +61,7 @@ def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=N
     def put(at, value, n=1):
         m._memory[at:at+n] = (value & ((1 << (8*n))-1)).to_bytes(n, 'little')
 
+    used = {}
     for ad, original in ENTRIES.items():
         entry, v = original, variant if ad == root else None
         if controlled and ad != root:
@@ -70,12 +71,23 @@ def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=N
                 packet = tuple(view.u16(base+2*i) for i in range(ENTRIES[ad].pop//2))
                 ret = next(f.waiting.ret_to for f in reversed(m.frames)
                            if f.waiting is not None and f.waiting.target == ad)
+                ordinal = sum(1 for row in log if row[0] == 'abi' and row[1] == ad)
                 log.append(('abi', ad, packet, ret))
-                for reg, value in [('ax', [0, 1, 0xffff, 0x8000][case % 4]), ('dx', case ^ 0x1234)]:
+                ax = [0, 1, 0xffff, 0x8000][case % 4]
+                if loop_skip and ad == '0791:30EA' and ordinal == 1 and case % 8 < 2:
+                    ax += 1     # the lower bound above the upper local: 333F skips the loop (case%4 is 0 or 1)
+                for reg, value in [('ax', ax), ('dx', case ^ 0x1234)]:
                     view.set_reg(reg, value)
             entry = Entry(ad, original.ret, abi, 'controlled ' + ad, original.long,
                           original.stub, original.return_stack_delta)
             v = 'T30-controlled'
+        if replaced and ad == root:
+            def fn(view, variant, original=original):
+                log.append(('replacement', original.address))
+                return original.fn(view, variant)
+            entry = Entry(ad, original.ret, fn, 'replacement ' + ad, original.long, original.stub,
+                          original.return_stack_delta)
+        used[ad] = entry
         if cls is Oracle:
             def runner(machine, entry=entry, v=v):
                 calls[entry.address] = calls.get(entry.address, 0) + 1
@@ -229,9 +241,9 @@ def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=N
             scope['active'] = True
             if cls is Oracle:
                 calls[root] = 1
-                PortFrame(m, mem, ENTRIES[root], variant, finish).start()
+                PortFrame(m, mem, used[root], variant, finish).start()
             else:
-                BridgeRunner(ENTRIES[root], variant, mem, calls)(m, finish)
+                BridgeRunner(used[root], variant, mem, calls)(m, finish)
         reason = m.run(end, fresh=True)
         if reason == 'pause':
             suspended = [(f.entry.address, f.ss, f.sp, f.bp, f.ret_lin, f.expect_sp, f.after_sp,
@@ -299,6 +311,34 @@ class OffsideCandidateTests(unittest.TestCase):
             r, _, _ = exercise(PortMachine, 1, failure=failure)
             self.assertIsNotNone(p['error'], failure)
             self.assertEqual(p, r, failure)
+
+    def test_replaced_default_entries_stay_in_python(self):
+        # A replacement Entry with the same ABI and variant None is not the registry's entry: it must run
+        # in Python through registered dispatch and through a direct BridgeRunner call, never natively.
+        for root in NEW:
+            for direct in (False, True):
+                for case in range(4):
+                    p, _, _ = exercise(Oracle, case, root=root, replaced=True, direct=direct)
+                    r, n, _ = exercise(PortMachine, case, root=root, replaced=True, direct=direct)
+                    self.assertIsNone(p['error'], (root, direct, case))
+                    self.assertEqual(p, r, (root, direct, case))
+                    self.assertIn(('replacement', root), r['log'], (root, direct, case))
+                    self.assertIsNone(n.get(root), (root, direct, case))
+                p, _, _ = exercise(PortMachine, 1, root=root, direct=direct)
+                r, n, _ = exercise(PortMachine, 1, root=root, direct=direct)
+                self.assertEqual(n.get(root), 1, (root, direct))
+
+    def test_output_controls_are_scoped_to_their_body(self):
+        # 30EA runs alone here, so the controls named for 333F must leave it untouched.
+        p, _, _ = exercise(Oracle, 1, root='0791:30EA')
+        for site, mutant in OUTPUTS:
+            if site == '0791:333F':
+                r, _, _ = exercise(PortMachine, 1, root='0791:30EA', mutant=mutant)
+                self.assertEqual(p, r, mutant)
+        for site, mutant in OUTPUTS:
+            if site == '0791:30EA':
+                r, _, _ = exercise(PortMachine, 1, root='0791:30EA', mutant=mutant)
+                self.assertNotEqual(p, r, mutant)
 
     def test_body_output_return_controls(self):
         for root in NEW:

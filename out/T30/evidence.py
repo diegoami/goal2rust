@@ -51,6 +51,16 @@ def campaign_sources():
         *ORACLE.glob("experiments/E036-match-port/*.py"),
         ORACLE / "experiments/E033-original-match-kit/save_boundaries.py",
     }
+    # The cloud admission shim runs at interpreter start in every child: bind its tracked source and the
+    # bytes installed in each campaign interpreter, and require them to be identical.
+    shim = BASE / "tools/cloud_admission"
+    for name in ("goal2rust_cloud_admission.py", "goal2rust_cloud_admission.pth"):
+        paths.add(shim / name)
+        for venv in (".venv", ".venv-pypy"):
+            installed = list(BASE.glob(f"{venv}/lib/*/site-packages/{name}"))
+            assert len(installed) == 1, (venv, name, installed)
+            assert sha(installed[0]) == sha(shim / name), ("installed shim differs from its source", installed[0])
+            paths.add(installed[0])
     paths.update(BASE / name for name in [
         "engine/Cargo.toml", "engine/Cargo.lock", "engine/pyproject.toml", "requirements-build.txt",
         ".github/workflows/build.yml", "docs/plans/T30/attestation/sitecustomize.py",
@@ -114,11 +124,20 @@ def development_bindings():
                     for saved_path in saved.values():
                         assert sha(BASE / saved_path) == Path(saved_path).name, saved_path
                         earlier[saved_path] = Path(saved_path).name
+    # The development-epoch plan (v1) was sealed against the test source and probe of that epoch, which
+    # are preserved by hash; the live test file and probe are bound by the final plan (v2) below.
     plan = load(OUT / "proof-plan-v1.json")
+    archive = ".cache/T30-post-development-sources/"
     earlier.update({
-        "engine/tests/test_offside_candidate.py": plan["test_source_sha256"],
+        archive + plan["test_source_sha256"]: plan["test_source_sha256"],
         "out/T30/inventory-v1.json": plan["inventory_sha256"],
         "docs/plans/T30/branch_probe.py": plan["branch_probe_sha256"],
+    })
+    final = load(OUT / "proof-plan-v2.json")
+    assert final["inventory_sha256"] == plan["inventory_sha256"]
+    earlier.update({
+        "engine/tests/test_offside_candidate.py": final["test_source_sha256"],
+        "out/T30/branch_probe.py": final["branch_probe_sha256"],
     })
     return earlier
 
@@ -136,7 +155,8 @@ def all_bindings():
     paths.update(OUT / name for name in [
         "source-inputs-v1.json", "artifact-archive-v1.json",
         "inventory-v1.json", "capture-inputs-v1.json", "capture-drives-v1.jsonl",
-        "captures-v1.json", "capture-input-audit-v1.json", "proof-plan-v1.json",
+        "captures-v1.json", "capture-input-audit-v1.json", "proof-plan-v1.json", "proof-plan-v2.json",
+        "plan-proofs-v2.log",
         "development-probe-v2.json", "live-observers-v1.json", "development-controller-v2.json",
         "post-development-controller-v2.json", "development-controller-v1.json",
         "development-jobs-v1.jsonl", "development-jobs-v2.jsonl",

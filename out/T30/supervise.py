@@ -117,7 +117,7 @@ class Campaign:
                     assert f"Ran {NEW['public_tests']} tests" in summary
                     assert summary.rstrip().endswith(("OK", "OK (skipped=1)"))
                 else:
-                    assert "11 passed; 0 failed" in summary
+                    assert f"{NEW['rust_unit_tests']} passed; 0 failed" in summary
                 if not (O / f"{name}.status.json").exists():
                     e.write(O / f"{name}.status.json", {"exit_code": 0}, self.frozen)
 
@@ -163,13 +163,14 @@ class Campaign:
         taps_python = [job for job in jobs if job[0] == "taps-python-v1"]
         assert len(taps_python) == 1
         long_jobs = [job for job in jobs if job[0] != "taps-python-v1"]
+        new_jobs = []
         for suite in ("normal", "body", "output", "returns"):
             name = f"offside-candidate-{suite}-v1"
             args = [CP, "-u", "-B", str(O / "offside_candidate_differential.py"), "--suite", suite,
                     "--out", str(O / (name + ".json"))]
-            long_jobs.append((name, args, {}))
-        long_jobs.append(("offside-candidate-live-v1", [CP, "-u", "-B", str(O / "live_observers.py"),
-                                                   "--out", str(O / "offside-candidate-live-v1.json")], {}))
+            new_jobs.append((name, args, {}))
+        new_jobs.append(("offside-candidate-live-v1", [CP, "-u", "-B", str(O / "live_observers.py"),
+                                                  "--out", str(O / "offside-candidate-live-v1.json")], {}))
         self.drain([*taps_python, ("taps-rust-v1", [
             CP, "-B", str(O / "run_prior.py"), "out/T28", "run_receipt.py", "--backend", "rust",
             "--mode", "taps", "--out", str(O / "taps-rust-v1.json"),
@@ -210,6 +211,10 @@ class Campaign:
         self.once("finish-family", lambda: subprocess.run(
             [CP, "-B", str(O / "finish_family.py")], cwd=B, env=self.env, check=True))
         self.verify_comparisons()
+        # The new proofs and their verifier run before the eleven hours of inherited proofs.
+        self.drain(new_jobs, 1)
+        self.once("verify-new-proofs", lambda: subprocess.run(
+            [CP, "-B", str(O / "verify_proofs.py"), "--new-only"], cwd=B, env=self.env, check=True))
         self.drain(long_jobs, 1)
         self.once("verify-proofs", lambda: subprocess.run(
             [CP, "-B", str(O / "verify_proofs.py")], cwd=B, env=self.env, check=True))
@@ -221,7 +226,7 @@ class Campaign:
             assert plain[key] == rust[key], key
         assert plain["arm"] == "plain" and rust["arm"] == "candidate"
         assert len(rust["native_calls"]) == NEW["native_bodies"]
-        assert rust["native_calls"][NEW["native_address"]] > 0
+        assert all(rust["native_calls"][address] > 0 for address in NEW["native_addresses"])
         assert all(rust["bridge_fast_calls"][t] > 0 for t in ("u8", "u16", "write"))
 
     def verify_attestations(self, folders):
@@ -230,7 +235,7 @@ class Campaign:
         # T30 adds two native bodies (the 0791:30EA closure root and 0791:333F), so
         # the reached set is the T29 historical set plus both inventory bodies.
         new_bodies = set(e.load(O / "inventory-v1.json")["bodies"])
-        assert len(new_bodies) == 2 and address in new_bodies
+        assert new_bodies == set(NEW["native_addresses"]) and address in new_bodies
         for stage, count in (("check", NEW["lifecycle_machines"]),
                              ("family-ALL", NEW["all75_machines"])):
             historical = {name for name, calls in
@@ -265,7 +270,13 @@ class Campaign:
         assert profile["equal_to_fresh_state_v2"] and profile["total_guest_entries"] == NEW["profile_total_guest_entries"]
         assert len(profile["routines"]) == NEW["profile_routines"]
         assert len(profile["native_calls"]) == NEW["profile_native_calls"]
-        assert profile["native_calls"][NEW["native_address"]] > 0
+        # The migration claim, per body: each new body's native count is exactly its Python entry count
+        # in the saved T29 profile, and nothing else moved.
+        saved = e.load(e.PRIOR / "profile-after-v1.json")
+        moved = {address: saved["routines"][address]["python_entries"] for address in NEW["native_addresses"]}
+        assert moved == NEW["moved_entries"] and all(address not in saved["native_calls"] for address in moved)
+        assert profile["native_calls"] == {**saved["native_calls"], **moved}
+        assert profile["python_guest_entries"] == saved["python_guest_entries"] - sum(moved.values())
 
 
 def main():
@@ -279,8 +290,15 @@ def main():
         journal_path = O / "jobs-v1.jsonl"
         done, milestones = set(), set()
         if resume:
-            for line in journal_path.read_text().splitlines():
-                row = json.loads(line)
+            rows = [json.loads(line) for line in journal_path.read_text().splitlines()]
+            controllers = [row for row in rows if row["event"] == "controller"]
+            # A journal of another freeze (or a spliced one) must never carry exits or milestones across.
+            assert controllers and rows[0] is controllers[0] and not controllers[0]["resumed"], \
+                "the journal does not start with the original controller row"
+            assert all(row["freeze_sha256"] == e.sha(freeze) for row in controllers), \
+                "the journal belongs to another freeze: file it, do not resume it"
+            assert all(row["resumed"] for row in controllers[1:]), "a second original controller row"
+            for row in rows:
                 assert not (row["event"] == "exit" and row["code"]), \
                     "a stage failed: the attempt is rejected, not resumable; preserve it whole"
                 if row["event"] == "exit":

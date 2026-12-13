@@ -118,7 +118,7 @@ fn loop_step<H: Host>(h: &mut H, mut r: Regs, _s: Saved) -> Result<Step, H::Err>
         return Ok(Step::Done(Action::Done(None)));
     }
     let again = flocal16(h, &mut r, -2)?;
-    r.local16(h, -2, (again + 1) as u32)?;
+    r.local16(h, -2, u32::from(again.wrapping_add(1)))?;
     Ok(Step::Next(r))
 }
 
@@ -181,7 +181,7 @@ fn near_resume<H: Host>(h: &mut H, mut r: Regs, s: Saved) -> Result<Action, H::E
     r.set_al(h, al)?;
     cbw(h, &mut r)?;
     let mut ax = r.get(h, Reg::Ax)?;
-    if s16(ax) < 0 { ax = (-(ax as i16)) as u16; r.set(Reg::Ax, ax as u32); }
+    if s16(ax) < 0 { ax = (ax as i16).wrapping_neg() as u16; r.set(Reg::Ax, ax as u32); }
     r.set(Reg::Cx, ax as u32);
     // r.ax = local16(mem, r, -2); mul; r.di = r.ax; r.al = ds8((r.di + 0x80E9) & M16); cbw; abs
     let i = flocal16(h, &mut r, -2)?;
@@ -191,7 +191,7 @@ fn near_resume<H: Host>(h: &mut H, mut r: Regs, s: Saved) -> Result<Action, H::E
     r.set_al(h, al)?;
     cbw(h, &mut r)?;
     let mut ax = r.get(h, Reg::Ax)?;
-    if s16(ax) < 0 { ax = (-(ax as i16)) as u16; r.set(Reg::Ax, ax as u32); }
+    if s16(ax) < 0 { ax = (ax as i16).wrapping_neg() as u16; r.set(Reg::Ax, ax as u32); }
     // eligible = the candidate's |y| strictly above the side's, both signed
     let cx = r.get(h, Reg::Cx)?;
     if !((ax as i16) > (cx as i16)) {
@@ -330,4 +330,37 @@ pub fn step<H: Host>(h: &mut H, phase: Phase, mut s: Saved, sent: u16) -> Result
     esdi(&mut r, seg, off);
     r.store(h, true)?;
     Ok(call(s, Phase::Upper, "0791:30EA", "0791:3365", vec![11, seg, off], true))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::mem;
+    use crate::testhost::TestHost;
+
+    fn frame(counter: u16, upper: u16) -> (TestHost, Regs) {
+        let mut h = TestHost::new(0x0100);
+        h.regs[Reg::Ss as usize] = 0x3000;
+        h.regs[Reg::Bp as usize] = 0x0BB0;
+        mem::put_u16(&mut h.memory, 0x3000 * 16 + 0x0BB0 - 2, counter);
+        mem::put_u16(&mut h.memory, 0x3000 * 16 + 0x0BB0 - 4, upper);
+        (h, Regs::new(false))
+    }
+
+    /// The port wraps the loop counter at 16 bits (local16 stores `value & M16`); an observer can leave
+    /// 0xFFFF there with a different upper bound. A debug build must wrap, not panic.
+    #[test]
+    fn loop_counter_wraps_at_the_sixteen_bit_edge() {
+        let (mut h, r) = frame(0xFFFF, 0);
+        let step = loop_step(&mut h, r, Saved::new(0)).unwrap();
+        let Step::Next(mut r) = step else { panic!("the loop must continue") };
+        r.flush(&mut h).unwrap();
+        assert_eq!(mem::u16_at(&h.memory, 0x3000 * 16 + 0x0BB0 - 2), Some(0));
+    }
+
+    #[test]
+    fn loop_exhausts_at_the_upper_local() {
+        let (mut h, r) = frame(7, 7);
+        assert!(matches!(loop_step(&mut h, r, Saved::new(0)).unwrap(), Step::Done(Action::Done(None))));
+    }
 }

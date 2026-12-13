@@ -185,6 +185,8 @@ pub struct MachineCore {
     fast_u16: Cell<u64>,
     fast_write: Cell<u64>,
     native_calls: RefCell<HashMap<String, u64>>,
+    // The registry's own entries of the T30 roots; a replaced entry is never run natively.
+    canonical: RefCell<HashMap<String, Py<PyAny>>>,
     // Bridge type tests/StopIteration and NOOP identity resolved once, never per call.
     generator_type: Py<PyAny>,
     call_type: Py<PyAny>,
@@ -229,6 +231,7 @@ impl MachineCore {
             fast,
             fast_u8: Cell::new(0), fast_u16: Cell::new(0), fast_write: Cell::new(0),
             native_calls: RefCell::new(HashMap::new()),
+            canonical: RefCell::new(HashMap::new()),
             generator_type: py.import("types")?.getattr("GeneratorType")?.unbind(),
             call_type: py
                 .import("original_match.port.guest")?
@@ -622,6 +625,11 @@ impl MachineCore {
         visit.call(&self.generator_type)?;
         visit.call(&self.call_type)?;
         visit.call(&self.noop)?;
+        if let Ok(canonical) = self.canonical.try_borrow() {
+            for entry in canonical.values() {
+                visit.call(entry)?;
+            }
+        }
         if let Ok(ports) = self.ports.try_borrow() {
             for p in ports.values() {
                 p.traverse(&visit)?;
@@ -640,10 +648,32 @@ impl MachineCore {
     fn __clear__(&self) {
         self.ports.borrow_mut().clear();
         self.frames.borrow_mut().clear();
+        self.canonical.borrow_mut().clear();
     }
 }
 
 impl MachineCore {
+    /// True unless `address` is a T30 root whose registered entry is not the registry's own object.
+    /// A replacement with the same ABI and `variant=None` must keep running in Python.
+    fn default_entry(&self, py: Python<'_>, address: &str, entry: &Bound<'_, PyAny>) -> PyResult<bool> {
+        if !matches!(address, "0791:333F" | "0791:30EA") {
+            return Ok(true);
+        }
+        if self.canonical.borrow().is_empty() {
+            let mut found = HashMap::new();
+            for pair in py.import("original_match.port")?.call_method1("load", (vec!["all"],))?.try_iter()? {
+                let registry = pair?.get_item(0)?;
+                let entries = registry.getattr("entries")?;
+                for root in ["0791:333F", "0791:30EA"] {
+                    if let Ok(value) = entries.get_item(root) {
+                        found.insert(root.to_string(), value.unbind());
+                    }
+                }
+            }
+            *self.canonical.borrow_mut() = found;
+        }
+        Ok(self.canonical.borrow().get(address).is_some_and(|own| own.bind(py).is(entry)))
+    }
     fn seg(&self, p: u16) -> u16 {
         self.load.wrapping_add(p)
     }
@@ -885,7 +915,10 @@ impl MachineCore {
             expect_sp: None,
             after_sp: None,
         };
-        if self.native_enabled() && frame.port.variant.bind(py).is_none() {
+        if self.native_enabled()
+            && frame.port.variant.bind(py).is_none()
+            && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+        {
             frame.native = match address.extract::<String>()?.as_str() {
                 "0791:44C1"=>Some(NativeContinuation::NearZone(None)),
                 "0791:533B"=>Some(NativeContinuation::Receiver(false)),
@@ -939,7 +972,10 @@ impl MachineCore {
         let far: bool = frame.port.entry.bind(py).getattr("far")?.extract()?;
         entries.append((sp, far))?;
         let result = (|| {
-            if self.native_enabled() && frame.port.variant.bind(py).is_none() {
+            if self.native_enabled()
+                && frame.port.variant.bind(py).is_none()
+                && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+            {
                 if let Some(value) = self.native_body(m, frame.port.mem.bind(py), (sp, far), &address.extract::<String>()?)? {
                     *self.native_calls.borrow_mut().entry(address.extract()?).or_insert(0) += 1;
                     return Ok(value.into_bound(py));
@@ -1024,7 +1060,7 @@ impl MachineCore {
                             let address:String=f.port.entry.bind(py).getattr("address")?.extract()?;
                             if self.mutant==445&&address=="0791:333F"{crate::marking::corrupt(&mut h)?;}
                             if self.mutant==446&&address=="0791:30EA"{crate::marking::corrupt(&mut h)?;}
-                            if (447..461).contains(&self.mutant){
+                            if match self.mutant{447..=453=>address=="0791:30EA",454..=460=>address=="0791:333F",_=>false}{
                                 let reg=[Reg::Ax,Reg::Cx,Reg::Dx,Reg::Si,Reg::Di,Reg::Es,Reg::Eflags][((self.mutant-447) as usize)%7];
                                 let old=h.reg(reg)?;h.set_reg(reg,old^if reg==Reg::Eflags{0x400}else{0x8000})?;
                             }

@@ -53,6 +53,15 @@ if command -v uv >/dev/null; then
   .venv/bin/python --version; .venv-pypy/bin/python --version
 fi
 
+say "cloud admission shim (tracked in tools/cloud_admission; bound by the freeze)"
+for venv in .venv .venv-pypy; do
+  for site in "$venv"/lib/*/site-packages; do
+    [ -d "$site" ] || continue
+    cp tools/cloud_admission/goal2rust_cloud_admission.py tools/cloud_admission/goal2rust_cloud_admission.pth "$site"/ \
+      && echo "installed the admission shim into $site"
+  done
+done
+
 say "rclone"
 if ! command -v rclone >/dev/null && [ "$root" = yes ] && command -v apt-get >/dev/null; then
   apt-get install -y -qq rclone >/dev/null 2>&1 || true
@@ -124,7 +133,12 @@ else
     || echo "pulling $name failed"
   if [ -f ".cache/$name" ] && [ "$(sha256sum ".cache/$name" | cut -d' ' -f1)" = "$want" ]; then
     # Existing files are kept (tar -k): the checked-out branch's tracked files win.
-    tar -xzkf ".cache/$name" -C . 2>/dev/null; : > "$marker"; echo "extracted $name"
+    # --skip-old-files keeps existing files and still reports real failures (-k fails on every existing file).
+    if tar --skip-old-files -xzf ".cache/$name" -C .; then
+      : > "$marker"; echo "extracted $name"
+    else
+      echo "extraction of $name FAILED: no marker written, the next run retries" >&2
+    fi
   else
     echo "bundle missing or its SHA-256 is not $want: not extracted"
   fi

@@ -11,6 +11,8 @@ import time
 import evidence as e
 sys.path.insert(0, str(e.BASE/'engine/tests'))
 from test_offside_candidate import *
+import branch_probe
+assert Path(branch_probe.__file__).resolve() == e.BASE / 'out/T30/branch_probe.py', branch_probe.__file__
 from branch_probe import Probe
 
 
@@ -24,7 +26,7 @@ def main():
     before = e.hashes()
     e.deny_original()
     O = e.BASE/'out/T30'
-    plan = json.loads((O/'proof-plan-v1.json').read_text())
+    plan = json.loads((O/'proof-plan-v2.json').read_text())
     meta = json.loads((O/'captures-v1.json').read_text())
     raw = e.BASE/meta['private_file']
     assert hashlib.sha256(raw.read_bytes()).hexdigest() == meta['sha256']
@@ -147,7 +149,8 @@ def main():
                   outside_native_owned_calls=outside_owned, nondefault_owned_calls=variant_owned,
                   closure_checks=closure, return_controls=controls, branches=None if probe is None else probe.counts,
                   branch_comparisons=640 if probe else 0, variants=variants,
-                  errors_seen=errors, error_comparisons=error_pairs, wall_s=time.monotonic()-start)
+                  errors_seen=errors, error_comparisons=error_pairs, wall_s=time.monotonic()-start,
+                  plan_sha256=e.sha(O/'proof-plan-v2.json'), probe_source_sha256=e.sha(Path(branch_probe.__file__).resolve()))
     if a.suite in ['body', 'output']:assert not report['all_equal'] and all(row['equal'] == 0 for row in counts.values())
     e.write(a.out, report, before)
     print(a.suite, total, 'comparisons pass', flush=True)

@@ -1,0 +1,23 @@
+{
+  "all75_machines": 75,
+  "branch_outcomes": 17,
+  "distinct_error_selectors": 67,
+  "lifecycle_machines": 11,
+  "live_comparisons": 960,
+  "live_scenarios": 6,
+  "moved_entries": {
+    "0791:30EA": 978,
+    "0791:333F": 302
+  },
+  "native_address": "0791:333F",
+  "native_addresses": [
+    "0791:30EA",
+    "0791:333F"
+  ],
+  "native_bodies": 90,
+  "profile_native_calls": 90,
+  "profile_routines": 422,
+  "profile_total_guest_entries": 3103685,
+  "public_tests": 123,
+  "rust_unit_tests": 13
+}

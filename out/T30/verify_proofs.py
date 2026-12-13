@@ -87,11 +87,13 @@ def verify_t29_inherited():
 
 
 def verify_t30_new():
-    plan = load("proof-plan-v1")
+    plan = load("proof-plan-v2")
     inventory = load("inventory-v1")
     assert plan["test_source_sha256"] == e.sha(e.BASE / "engine/tests/test_offside_candidate.py")
     assert plan["inventory_sha256"] == e.sha(e.OUT / "inventory-v1.json")
-    assert plan["branch_probe_sha256"] == e.sha(e.BASE / "docs/plans/T30/branch_probe.py")
+    assert plan["branch_probe_sha256"] == e.sha(e.OUT / "branch_probe.py")
+    plan_sha, probe_sha = e.sha(e.OUT / "proof-plan-v2.json"), e.sha(e.OUT / "branch_probe.py")
+    selectors = {f"{root}/{row['selector']}" for root, rows in plan["errors"].items() for row in rows}
     assert plan["distinct_error_selectors"] == len(plan["preseal_reached_errors"]) == 67
     assert all(row["error"] is not None for row in plan["preseal_reached_errors"].values())
     proof = load("offside-candidate-normal-v1")
@@ -101,14 +103,16 @@ def verify_t30_new():
     assert proof["owned_code_objects"] == inventory["owned_code_objects"]
     for field in ("source_owned_calls", "outside_native_owned_calls", "nondefault_owned_calls"):
         assert set(proof[field]) == set(inventory["owned_code_objects"]) and all(proof[field].values())
-    assert all(value == 2096 for value in proof["closure_checks"].values())
+    assert proof["closure_checks"] == {root: 2096 for root in inventory["bodies"]}
+    assert proof["plan_sha256"] == plan_sha and proof["probe_source_sha256"] == probe_sha
     assert proof["branch_comparisons"] == 640 and sorted(proof["branches"]) == plan["branch_outcomes"]
     assert all(proof["branches"].values()) and proof["variants"] == 128
     assert proof["error_comparisons"] == plan["error_comparisons"] == 10720
-    assert len(proof["errors_seen"]) == 67 and all(proof["errors_seen"].values())
+    assert set(proof["errors_seen"]) == selectors and len(selectors) == 67 and all(proof["errors_seen"].values())
     for suite, total in (("body", 4192), ("output", 29344)):
         proof = load(f"offside-candidate-{suite}-v1")
         assert proof["control_scope_verified"] and not proof["all_equal"] and proof["differences"]
+        assert proof["plan_sha256"] == plan_sha
         rows = proof["comparisons"]
         assert sum(row["total"] for row in rows.values()) == total
         assert all(row["equal"] == 0 for row in rows.values())
@@ -121,7 +125,7 @@ def verify_t30_new():
     for row in returns["return_controls"].values():
         assert row["total"] == 160 and row["reached"] == row["detected"] > 0
     live = load("offside-candidate-live-v1")
-    assert live["pass_all"] and live["comparisons"] == 800 and len(live["scenarios"]) == 5
+    assert live["pass_all"] and live["comparisons"] == 960 and len(live["scenarios"]) == 6
     assert all(row["comparisons"] == row["effect_witnesses"] == 160 and row["hits"]
                and all(row["hits"].values()) for row in live["scenarios"].values())
 
@@ -129,6 +133,15 @@ def verify_t30_new():
 def main():
     e.verify()
     before = e.hashes()
+    if "--new-only" in sys.argv[1:]:
+        # Early check of the offside-candidate receipts alone (run right after they are written); the
+        # complete verification below still runs once every prior receipt exists. Writes nothing.
+        for suite in ("normal", "body", "output", "returns", "live"):
+            proof = e.load(e.OUT / f"offside-candidate-{suite}-v1.json")
+            assert proof["source_unchanged"] and proof["source_sha256"] == before, suite
+        verify_t30_new()
+        print("T30 offside-candidate receipts verified", flush=True)
+        return
     names = [name for name, prior, script, *extra in e.load(e.OUT / "prior-gates.json") if script != "tests"]
     names += ["public-cpython-v1.status", "public-pypy-v1.status", "rust-unit-v1.status"]
     names += ["near-zone-" + suite + "-v1" for suite in ("normal", "body", "output", "returns", "live")]
@@ -149,7 +162,8 @@ def main():
     verify_t29_inherited()
     verify_t30_new()
     e.write(e.OUT / "combined-proofs-v1.json", dict(pass_all=True, receipts=receipt_digests,
-                                                    distinct_error_selectors=67, branch_outcomes=15), before)
+                                                    distinct_error_selectors=67,
+                                                    branch_outcomes=len(load("proof-plan-v2")["branch_outcomes"])), before)
 
 
 if __name__ == "__main__":
