@@ -91,8 +91,8 @@ def verify_t30_new():
     inventory = load("inventory-v1")
     assert plan["test_source_sha256"] == e.sha(e.BASE / "engine/tests/test_offside_candidate.py")
     assert plan["inventory_sha256"] == e.sha(e.OUT / "inventory-v1.json")
-    assert plan["branch_probe_sha256"] == e.sha(e.OUT / "branch_probe.py")
-    plan_sha, probe_sha = e.sha(e.OUT / "proof-plan-v2.json"), e.sha(e.OUT / "branch_probe.py")
+    assert plan["branch_probe_sha256"] == e.sha(e.OUT / "offside_candidate_probe.py")
+    plan_sha, probe_sha = e.sha(e.OUT / "proof-plan-v2.json"), e.sha(e.OUT / "offside_candidate_probe.py")
     selectors = {f"{root}/{row['selector']}" for root, rows in plan["errors"].items() for row in rows}
     assert plan["distinct_error_selectors"] == len(plan["preseal_reached_errors"]) == 67
     assert all(row["error"] is not None for row in plan["preseal_reached_errors"].values())

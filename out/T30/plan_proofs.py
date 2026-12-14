@@ -9,9 +9,9 @@ import capture_support as e
 e.verify(); e.deny_original()
 sys.path[:0] = [str(e.BASE / 'engine/tests'), str(e.BASE / 'engine/python')]
 from test_offside_candidate import *
-import branch_probe
-assert Path(branch_probe.__file__).resolve() == e.BASE / 'out/T30/branch_probe.py', branch_probe.__file__
-from branch_probe import Probe
+import offside_candidate_probe
+assert Path(offside_candidate_probe.__file__).resolve() == e.BASE / 'out/T30/offside_candidate_probe.py', offside_candidate_probe.__file__
+from offside_candidate_probe import Probe
 from host_gate import wait_idle
 wait_idle()
 parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True); a = parser.parse_args(); assert not Path(a.out).exists()
@@ -66,7 +66,7 @@ report = dict(real_captures_per_body=8, authored_per_body=500, observer_modes=4,
               ordinal_scope='Bounded observed early/middle/last read AND write ordinals, plus every observed write PC/register/site; not exhaustive global fault coverage',
               test_source_sha256=sha(e.BASE / 'engine/tests/test_offside_candidate.py'),
               inventory_sha256=sha(e.BASE / 'out/T30/inventory-v1.json'),
-              branch_probe_sha256=sha(e.BASE / 'out/T30/branch_probe.py'))
+              branch_probe_sha256=sha(e.BASE / 'out/T30/offside_candidate_probe.py'))
 assert len(reached_errors) == rows
 report['preseal_reached_errors'] = reached_errors
 with Path(a.out).open('x') as f: json.dump(report, f, indent=2, sort_keys=True); f.write('\n')

@@ -25,7 +25,7 @@ def prepare(journal):
     assert plan["distinct_error_selectors"] == plan["error_execution_rows"] == 67
     assert plan["error_comparisons"] == 67 * 160 and len(plan["branch_outcomes"]) == 17
     assert plan["test_source_sha256"] == e.sha(B / "engine/tests/test_offside_candidate.py")
-    assert plan["branch_probe_sha256"] == e.sha(O / "branch_probe.py")
+    assert plan["branch_probe_sha256"] == e.sha(O / "offside_candidate_probe.py")
     assert "loop-enter:no" in plan["branch_outcomes"] and "identity-gate:no-flag" in plan["branch_outcomes"]
     for name in ["development-controller-v2.json", "post-development-controller-v2.json"]:
         report = e.load(O / name)

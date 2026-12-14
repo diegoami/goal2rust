@@ -137,7 +137,7 @@ def development_bindings():
     assert final["inventory_sha256"] == plan["inventory_sha256"]
     earlier.update({
         "engine/tests/test_offside_candidate.py": final["test_source_sha256"],
-        "out/T30/branch_probe.py": final["branch_probe_sha256"],
+        "out/T30/offside_candidate_probe.py": final["branch_probe_sha256"],
     })
     return earlier
 
