@@ -4,7 +4,7 @@ from pathlib import Path
 import capture_support as pure
 sys.path[:0] = [str(pure.BASE / 'engine/tests'), str(pure.BASE / 'engine/python')]
 from test_offside_candidate import *
-from host_gate import wait_idle
+from cloud_gate import wait_idle
 
 def main():
     pure.verify(); wait_idle(); O = pure.BASE / 'out/T30'; dest = O / (sys.argv[1] if len(sys.argv) > 1 else 'development-probe-v1.json'); assert not dest.exists()

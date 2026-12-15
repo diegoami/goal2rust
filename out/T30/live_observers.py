@@ -18,7 +18,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import capture_support as pure
 sys.path[:0] = [str(pure.BASE / 'engine/tests'), str(pure.BASE / 'engine/python')]
 from test_offside_candidate import *
-from host_gate import wait_idle
+from cloud_gate import wait_idle
 
 SCENARIOS = (
     'parent-frame-pointer-reread-through-live-SS-at-3365',

@@ -653,26 +653,78 @@ impl MachineCore {
 }
 
 impl MachineCore {
-    /// True unless `address` is a T30 root whose registered entry is not the registry's own object.
-    /// A replacement with the same ABI and `variant=None` must keep running in Python.
+    /// True unless `address` is a T30 root whose registered entry is not the pinned implementation.
+    ///
+    /// The reference is independent of the live registry (rereview finding 1): the pinned code
+    /// objects are loaded fresh from the port module's own source through its import loader, never
+    /// from `PORTS.entries` or the module's attributes, which a caller may replace or edit in place
+    /// before the first call. An entry runs natively only if its callable is a plain function of the
+    /// pinned module with exactly the pinned code, no closure and no defaults, and its ABI fields
+    /// (`ret`, `far`, `pop`, `long`, `stub`, `return_stack_delta`) are the pinned decorator's. A
+    /// replacement Entry, a replaced `fn` or an in-place edit of either therefore stays in Python;
+    /// an entry indistinguishable from the pinned one by these fields is, by construction, it.
+    /// (A caller who patches a helper the pinned body calls is a separate, callee-level route.)
     fn default_entry(&self, py: Python<'_>, address: &str, entry: &Bound<'_, PyAny>) -> PyResult<bool> {
-        if !matches!(address, "0791:333F" | "0791:30EA") {
+        const MODULE: &str = "original_match.port.ball";
+        // address, function name, ret, far, pop
+        const PINNED: [(&str, &str, &str, bool, u16); 2] = [
+            ("0791:333F", "mark_offside_candidate", "ret 2", false, 2),
+            ("0791:30EA", "slot_in_record_side", "retf 6", true, 6),
+        ];
+        let Some(&(_, _, ret, far, pop)) = PINNED.iter().find(|row| row.0 == address) else {
             return Ok(true);
-        }
+        };
         if self.canonical.borrow().is_empty() {
+            let spec = py.import("importlib.util")?.call_method1("find_spec", (MODULE,))?;
+            if spec.is_none() {
+                return Err(port_error(py, format!("cannot find {MODULE} to pin its code")));
+            }
+            let module_code = spec.getattr("loader")?.call_method1("get_code", (MODULE,))?;
             let mut found = HashMap::new();
-            for pair in py.import("original_match.port")?.call_method1("load", (vec!["all"],))?.try_iter()? {
-                let registry = pair?.get_item(0)?;
-                let entries = registry.getattr("entries")?;
-                for root in ["0791:333F", "0791:30EA"] {
-                    if let Ok(value) = entries.get_item(root) {
-                        found.insert(root.to_string(), value.unbind());
+            for (root, function, ..) in PINNED {
+                let mut matches = Vec::new();
+                for constant in module_code.getattr("co_consts")?.try_iter()? {
+                    let constant = constant?;
+                    if constant.hasattr("co_name")? && constant.getattr("co_name")?.extract::<String>()? == function {
+                        matches.push(constant);
                     }
                 }
+                if matches.len() != 1 {
+                    return Err(port_error(py, format!("{MODULE} has {} top-level code objects named {function}", matches.len())));
+                }
+                found.insert(root.to_string(), matches.remove(0).unbind());
             }
+            // The pinned module's globals, for the check that `fn` belongs to it (a module's dict is never replaced).
+            found.insert("globals".to_string(), py.import(MODULE)?.getattr("__dict__")?.unbind());
             *self.canonical.borrow_mut() = found;
         }
-        Ok(self.canonical.borrow().get(address).is_some_and(|own| own.bind(py).is(entry)))
+        let fields = (|| -> PyResult<bool> {
+            Ok(entry.getattr("ret")?.extract::<String>()? == ret
+                && entry.getattr("far")?.extract::<bool>()? == far
+                && entry.getattr("pop")?.extract::<u16>()? == pop
+                && !entry.getattr("long")?.is_truthy()?
+                && entry.getattr("stub")?.is_none()
+                && entry.getattr("return_stack_delta")?.extract::<i64>()? == 0)
+        })()
+        .unwrap_or(false);
+        if !fields {
+            return Ok(false);
+        }
+        let Ok(function) = entry.getattr("fn") else { return Ok(false) };
+        let canonical = self.canonical.borrow();
+        let (Some(pinned), Some(globals)) = (canonical.get(address), canonical.get("globals")) else {
+            return Ok(false);
+        };
+        // Any attribute a plain function has and a substitute may lack counts as "not the pinned function".
+        let none = |attribute: &str| function.getattr(attribute).map(|value| value.is_none()).unwrap_or(false);
+        let is_pinned = (|| -> PyResult<bool> {
+            Ok(function.getattr("__globals__")?.is(globals.bind(py))
+                && none("__closure__")
+                && none("__defaults__")
+                && none("__kwdefaults__")
+                && function.getattr("__code__")?.eq(pinned.bind(py))?)
+        })();
+        Ok(is_pinned.unwrap_or(false))
     }
     fn seg(&self, p: u16) -> u16 {
         self.load.wrapping_add(p)

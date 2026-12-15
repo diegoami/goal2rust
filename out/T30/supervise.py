@@ -10,6 +10,7 @@ import sys
 import time
 
 import evidence as e
+import resume_check
 from cloud_gate import idle
 
 B, O = e.BASE, e.OUT
@@ -281,6 +282,7 @@ class Campaign:
 
 def main():
     resume = "--resume" in sys.argv[1:]
+    admission = os.environ.get("GOAL2RUST_ADMISSION", "default")
     e.verify()
     freeze = O / "freeze-v1.json"
     assert e.load(freeze)["revision"] == e.git("rev-parse", "HEAD")
@@ -290,21 +292,9 @@ def main():
         journal_path = O / "jobs-v1.jsonl"
         done, milestones = set(), set()
         if resume:
-            rows = [json.loads(line) for line in journal_path.read_text().splitlines()]
-            controllers = [row for row in rows if row["event"] == "controller"]
-            # A journal of another freeze (or a spliced one) must never carry exits or milestones across.
-            assert controllers and rows[0] is controllers[0] and not controllers[0]["resumed"], \
-                "the journal does not start with the original controller row"
-            assert all(row["freeze_sha256"] == e.sha(freeze) for row in controllers), \
-                "the journal belongs to another freeze: file it, do not resume it"
-            assert all(row["resumed"] for row in controllers[1:]), "a second original controller row"
-            for row in rows:
-                assert not (row["event"] == "exit" and row["code"]), \
-                    "a stage failed: the attempt is rejected, not resumable; preserve it whole"
-                if row["event"] == "exit":
-                    done.add(row["name"])
-                elif row["event"] == "milestone":
-                    milestones.add(row["name"])
+            # A journal of another freeze or admission mode (or a spliced one) must never carry exits or
+            # milestones across; the checks live in resume_check.py, which has its own tests.
+            done, milestones = resume_check.load(journal_path, e.sha(freeze), admission)
         with journal_path.open("a" if resume else "x") as stream:
             lock.seek(0)
             lock.truncate()
@@ -316,7 +306,7 @@ def main():
                 stream.flush()
 
             journal(dict(event="controller", pid=os.getpid(), freeze_sha256=e.sha(freeze),
-                         resumed=resume, admission=os.environ.get("GOAL2RUST_ADMISSION", "default")))
+                         resumed=resume, admission=admission))
             campaign = Campaign(journal, done, milestones)
             campaign.fidelity()
             e.write(O / "fidelity-v1.json", {

@@ -53,14 +53,7 @@ if command -v uv >/dev/null; then
   .venv/bin/python --version; .venv-pypy/bin/python --version
 fi
 
-say "cloud admission shim (tracked in tools/cloud_admission; bound by the freeze)"
-for venv in .venv .venv-pypy; do
-  for site in "$venv"/lib/*/site-packages; do
-    [ -d "$site" ] || continue
-    cp tools/cloud_admission/goal2rust_cloud_admission.py tools/cloud_admission/goal2rust_cloud_admission.pth "$site"/ \
-      && echo "installed the admission shim into $site"
-  done
-done
+. "$(dirname "$0")/cloud_extract.sh"
 
 say "rclone"
 if ! command -v rclone >/dev/null && [ "$root" = yes ] && command -v apt-get >/dev/null; then
@@ -132,12 +125,11 @@ else
   rclone copyto "goal2drive:goal2rust/$name" ".cache/$name" --progress=false \
     || echo "pulling $name failed"
   if [ -f ".cache/$name" ] && [ "$(sha256sum ".cache/$name" | cut -d' ' -f1)" = "$want" ]; then
-    # Existing files are kept (tar -k): the checked-out branch's tracked files win.
-    # --skip-old-files keeps existing files and still reports real failures (-k fails on every existing file).
-    if tar --skip-old-files -xzf ".cache/$name" -C .; then
+    # Staged extraction (tools/cloud_extract.sh): existing files are kept, a failure leaves no partial file.
+    if extract_bundle ".cache/$name" ".cache/extract-$want"; then
       : > "$marker"; echo "extracted $name"
     else
-      echo "extraction of $name FAILED: no marker written, the next run retries" >&2
+      echo "extraction of $name FAILED: nothing was left half-written and no marker is written; the next run retries" >&2
     fi
   else
     echo "bundle missing or its SHA-256 is not $want: not extracted"

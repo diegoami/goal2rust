@@ -5,7 +5,7 @@ No canonical freeze, final acceptance, merge or post-writer audit is performed.
 import fcntl, hashlib, json, os, subprocess, time
 from pathlib import Path
 import capture_support as pure
-from host_gate import wait_idle
+from cloud_gate import wait_idle
 B = pure.BASE; O = B / 'out/T30'; sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 def sources():
     files = set(O.glob('*.py')) | set(O.glob('*.rs')) | set((B / 'engine/src').glob('*.rs')) | set((B / 'engine/tests').glob('*.py')) | set((B / 'engine/python').rglob('*.py'))

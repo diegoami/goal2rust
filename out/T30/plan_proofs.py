@@ -12,7 +12,7 @@ from test_offside_candidate import *
 import offside_candidate_probe
 assert Path(offside_candidate_probe.__file__).resolve() == e.BASE / 'out/T30/offside_candidate_probe.py', offside_candidate_probe.__file__
 from offside_candidate_probe import Probe
-from host_gate import wait_idle
+from cloud_gate import wait_idle
 wait_idle()
 parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True); a = parser.parse_args(); assert not Path(a.out).exists()
 probe = Probe(); errors = {}; maxima = {}

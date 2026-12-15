@@ -9,6 +9,7 @@ import types
 import unittest
 from pathlib import Path
 from original_match.port import Entry, load
+from original_match.port import ball as BALL
 from original_match.port.engine import PortMachine as Oracle
 from original_match.port.guest import PortFrame
 from original_match.port import runtime
@@ -47,7 +48,19 @@ REAL_SCHEDULES = {
 }
 
 
-def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=None,
+RESTORE = []
+
+
+def exercise(*args, **kwargs):
+    # Registry patches made by a run (replaced='registry' or 'inplace') are undone whatever happens.
+    try:
+        return _exercise(*args, **kwargs)
+    finally:
+        while RESTORE:
+            RESTORE.pop()()
+
+
+def _exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=None,
              failure=None, variant=None, mutant=0, direct=False, snapshot=None,
              controlled=False, mutations=False, profile=False, replaced=False, loop_skip=True):
     rng = random.Random(case)
@@ -82,11 +95,32 @@ def exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=N
                           original.stub, original.return_stack_delta)
             v = 'T30-controlled'
         if replaced and ad == root:
-            def fn(view, variant, original=original):
-                log.append(('replacement', original.address))
-                return original.fn(view, variant)
-            entry = Entry(ad, original.ret, fn, 'replacement ' + ad, original.long, original.stub,
-                          original.return_stack_delta)
+            # replaced: True = a detached Entry; 'registry' = that Entry also installed in the live registry
+            # before the machine's first call; 'inplace' = the registered Entry's own fn edited in place; 'callable' =
+            # the same with a callable object that has no __code__.
+            if replaced in ('inplace', 'callable'):
+                saved = original.fn
+
+                def fn(view, variant, original=original, saved=saved):
+                    log.append(('replacement', original.address))
+                    return saved(view, variant)
+                if replaced == 'callable':      # a callable object that is no function (no __code__)
+                    class Substitute:
+                        __call__ = staticmethod(fn)
+                    fn = Substitute()
+                original.fn = fn
+                RESTORE.append(lambda original=original, saved=saved: setattr(original, 'fn', saved))
+                entry = original
+            else:
+                def fn(view, variant, original=original):
+                    log.append(('replacement', original.address))
+                    return original.fn(view, variant)
+                entry = Entry(ad, original.ret, fn, 'replacement ' + ad, original.long, original.stub,
+                              original.return_stack_delta)
+                if replaced == 'registry':
+                    displaced = BALL.PORTS.entries[ad]
+                    BALL.PORTS.entries[ad] = entry
+                    RESTORE.append(lambda ad=ad, displaced=displaced: BALL.PORTS.entries.__setitem__(ad, displaced))
         used[ad] = entry
         if cls is Oracle:
             def runner(machine, entry=entry, v=v):
@@ -313,17 +347,19 @@ class OffsideCandidateTests(unittest.TestCase):
             self.assertEqual(p, r, failure)
 
     def test_replaced_default_entries_stay_in_python(self):
-        # A replacement Entry with the same ABI and variant None is not the registry's entry: it must run
+        # A replacement Entry with the same ABI and variant None (detached, installed in the live registry before
+        # the first call, or the registered fn edited in place) is not the pinned entry: it must run
         # in Python through registered dispatch and through a direct BridgeRunner call, never natively.
         for root in NEW:
             for direct in (False, True):
-                for case in range(4):
-                    p, _, _ = exercise(Oracle, case, root=root, replaced=True, direct=direct)
-                    r, n, _ = exercise(PortMachine, case, root=root, replaced=True, direct=direct)
-                    self.assertIsNone(p['error'], (root, direct, case))
-                    self.assertEqual(p, r, (root, direct, case))
-                    self.assertIn(('replacement', root), r['log'], (root, direct, case))
-                    self.assertIsNone(n.get(root), (root, direct, case))
+                for replaced in (True, 'registry', 'inplace', 'callable'):
+                    for case in range(4):
+                        p, _, _ = exercise(Oracle, case, root=root, replaced=replaced, direct=direct)
+                        r, n, _ = exercise(PortMachine, case, root=root, replaced=replaced, direct=direct)
+                        self.assertIsNone(p['error'], (root, direct, replaced, case))
+                        self.assertEqual(p, r, (root, direct, replaced, case))
+                        self.assertIn(('replacement', root), r['log'], (root, direct, replaced, case))
+                        self.assertIsNone(n.get(root), (root, direct, replaced, case))
                 p, _, _ = exercise(PortMachine, 1, root=root, direct=direct)
                 r, n, _ = exercise(PortMachine, 1, root=root, direct=direct)
                 self.assertEqual(n.get(root), 1, (root, direct))

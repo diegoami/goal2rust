@@ -10,6 +10,9 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 sys.path.insert(1, str(here.parent / 'T29'))
+import prior_admission
+
+prior_admission.install()    # before the prior script imports its own host_gate (cloud sessions only)
 import evidence
 
 original_write = evidence.write

@@ -51,16 +51,12 @@ def campaign_sources():
         *ORACLE.glob("experiments/E036-match-port/*.py"),
         ORACLE / "experiments/E033-original-match-kit/save_boundaries.py",
     }
-    # The cloud admission shim runs at interpreter start in every child: bind its tracked source and the
-    # bytes installed in each campaign interpreter, and require them to be identical.
-    shim = BASE / "tools/cloud_admission"
-    for name in ("goal2rust_cloud_admission.py", "goal2rust_cloud_admission.pth"):
-        paths.add(shim / name)
-        for venv in (".venv", ".venv-pypy"):
-            installed = list(BASE.glob(f"{venv}/lib/*/site-packages/{name}"))
-            assert len(installed) == 1, (venv, name, installed)
-            assert sha(installed[0]) == sha(shim / name), ("installed shim differs from its source", installed[0])
-            paths.add(installed[0])
+    # No startup hook is installed in any campaign interpreter (rereview finding 2): the cloud admission of
+    # the retained prior scripts is out/T30/prior_admission.py, bound above like every out/T30 source, and the
+    # supervisor refuses to run if an old admission shim is still installed in a campaign interpreter.
+    for venv in (".venv", ".venv-pypy"):
+        leftovers = list(BASE.glob(f"{venv}/lib/*/site-packages/goal2rust_cloud_admission.*"))
+        assert not leftovers, ("an old admission shim is still installed", leftovers)
     paths.update(BASE / name for name in [
         "engine/Cargo.toml", "engine/Cargo.lock", "engine/pyproject.toml", "requirements-build.txt",
         ".github/workflows/build.yml", "docs/plans/T30/attestation/sitecustomize.py",

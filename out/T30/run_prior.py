@@ -3,6 +3,9 @@ import runpy
 import sys
 from pathlib import Path
 
+import prior_admission
+
+prior_admission.install()    # before the prior script imports its own host_gate (cloud sessions only)
 import evidence
 
 prior = Path(sys.argv.pop(1))
