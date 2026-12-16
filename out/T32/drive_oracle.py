@@ -19,7 +19,9 @@ import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2]
-ORACLE = Path(subprocess.check_output([sys.executable, str(BASE / 'tools/oracle.py'), 'path'], text=True).strip())
+# GOAL2RUST_ORACLE_DIR overrides the pin (to compare with the previous oracle, .cache/goal2-archaeology/runtime)
+ORACLE = Path(os.environ.get('GOAL2RUST_ORACLE_DIR')
+              or subprocess.check_output([sys.executable, str(BASE / 'tools/oracle.py'), 'path'], text=True).strip())
 ARCH = BASE / '.cache/goal2-archaeology'            # only its test seal and the drive harness are used, not its port
 sys.path[:0] = [str(ORACLE), str(BASE / 'engine/python')]
 TABLES, STATE = BASE / '.cache/T07-tables', BASE / '.cache/T07-state-v2-v1.json'
@@ -33,10 +35,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('backend', choices=('python', 'rust'))
     ap.add_argument('out', type=Path)
+    ap.add_argument('--result-out', type=Path, help='write match.result() here (private: keep it out of the repository)')
     args = ap.parse_args()
     assert not args.out.exists(), args.out
     assert os.environ.get('PYTHONHASHSEED') == '0'
     pin = json.loads((BASE / 'oracle/pin.json').read_text())
+    if os.environ.get('GOAL2RUST_ORACLE_DIR'):
+        pin = dict(kind='override', commit=os.environ['GOAL2RUST_ORACLE_DIR'])
     spec = importlib.util.spec_from_file_location('seal_test', ARCH / 'tests/test_port_seal.py')
     seal = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(seal)
@@ -64,6 +69,9 @@ def main():
     observed = dict(events=len(events), events_sha256=digest(events), result_sha256=digest(match.result()),
                     records_sha256=digest(match.records_after()),
                     memory_sha256=hashlib.sha256(match.m.read(0, 0x110000)).hexdigest())
+    if args.result_out is not None:
+        with args.result_out.open('x') as f:
+            json.dump(match.result(), f, indent=1, sort_keys=True, default=repr)
     old = BASE / 'out/T26/taps-rust-v1.json'
     report = dict(oracle=f"{pin['kind']}:{pin['commit']}", backend=args.backend, machine_type=type(match.m).__module__ + '.'
                   + type(match.m).__name__, observed=observed, cpu_s=cpu, wall_s=wall, python=sys.version,
