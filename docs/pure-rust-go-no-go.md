@@ -27,12 +27,21 @@ the effort figure is an estimate. The spike answers both before the main work st
    --lib --target x86_64-pc-windows-gnu` (Finished), because 33 of the 36 files in `engine/src` (5,593 lines) carry
    no pyo3 reference (`machine.rs`, 1,779 lines with 123 references, `py.rs` and one include are the only ones).
    So (a) and (b) need the remaining work, not a rewrite.
-3. **What is unproven: speed.** The third-review profile (`out/T30/profile-after-v1.json`, a diagnostic cProfile of
-   one drive) puts the self-time of all non-native routine bodies at 2.2 s of 69.1 s, 3.2%. What remains is
-   machinery (frame driver, memory accessors, write listeners, the Python kit's hooks and watchers), not routine
-   bodies. A pure-Rust engine removes exactly that machinery, but I make no speed claim: M0 measures a Rust-only
-   run before anything else is built. If M0 shows the machinery does not dominate, the case for (c) is weak and the
-   case for (a) and (b) stands alone.
+3. **What is unproven: speed. (Corrected 2026-12-16, see below.)** The third-review profile
+   (`out/T30/profile-after-v1.prof`, a diagnostic cProfile of one drive, 69.4 s) splits as follows by `tottime`:
+   builtin methods of the Rust `MachineCore` 28.3 s (40.8%); the Python port modules about 53%, of which the 560
+   routine bodies themselves are only 2.2 s (3.2%) and the helpers those bodies call are the rest (`runtime`, the
+   `Regs` class and helpers, 12.4 s, 17.8%; `real` 7.9 s, 11.4%; `contests` 2.9 s; `engine` 3.8 s; `guest` 1.7 s;
+   `mem` 0.7 s); the kit (`match`, `machine`) 3.3%; other builtins, called from Python code, 8.9%. **My earlier text
+   said "what remains is machinery, not routine bodies". That was wrong:** I took the routine bodies' own self-time
+   for the whole cost of the routines, and left out their helper calls (24 million calls into `runtime` alone), which
+   disappear when the routines are native. The corrected reading is that most of the Python share belongs to the
+   non-native routines and their helpers. Two cautions apply, and M1 of T31 exists to resolve them: cProfile adds a
+   per-call cost to the Python side and cannot see inside Rust, so these shares are not uninstrumented ones; and the
+   28.3 s Rust figure is as large as the whole uninstrumented candidate CPU time of the timing campaigns (28.8 to
+   34.3 s on the same fixture family), which cannot both hold unless the profile's Rust figure includes call overhead
+   or the drives differ. If Rust turns out to be most of the candidate's real time, a pure-Rust engine gains little in
+   speed and the case for (c) fails; (a) and (b) would stand on their own. I make no speed claim.
 4. **The owner's decision** (scope, section 6): whether "zero Python bridge entries" covers the whole game's port
    modules (news, new game, ageing, assistant: 75 non-native routines) or the match and the Play action only
    (341 + 54).
@@ -220,8 +229,9 @@ task carries a full frozen campaign (T30's has 116 stages; it took 21 recorded a
 
 ### Risks (each with evidence)
 
-1. **Speed.** Non-native bodies are 3.2% of profile time; the gain is in the machinery, which has not been
-   measured in Rust. Mitigation: M0 first.
+1. **Speed.** The profile attributes about 53% of its time to Python port code, but cProfile inflates Python-side
+   time and its Rust figure (40.8%) is as large as the whole uninstrumented CPU time of the timing campaigns, so
+   the real split is unknown (item 3 of the Verdict). Mitigation: T31 M1 measures it without an in-process profiler.
 2. **Python integer semantics.** Counted in the vendored port modules: 2,272 unary minus, 982 right shifts, 1,495
    left shifts (unbounded until masked), **51 `//` and 43 `%`** (Python floors toward minus infinity, Rust truncates
    toward zero), 7,144 `&`. Mitigation: one signed 64-bit type (i128 where a shift can exceed it), `div_floor` and
