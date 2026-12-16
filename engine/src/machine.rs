@@ -137,6 +137,7 @@ enum NativeContinuation {
     PlayerUpdate(crate::player_update::Phase,Option<crate::player_update::Saved>),
     SkillStart,
     SkillReturn(crate::skill::Saved),
+    OffsideCandidate(crate::offside_candidate::Phase,crate::offside_candidate::Saved),
 }
 
 struct Frame {
@@ -184,6 +185,8 @@ pub struct MachineCore {
     fast_u16: Cell<u64>,
     fast_write: Cell<u64>,
     native_calls: RefCell<HashMap<String, u64>>,
+    // The registry's own entries of the T30 roots; a replaced entry is never run natively.
+    canonical: RefCell<HashMap<String, Py<PyAny>>>,
     // Bridge type tests/StopIteration and NOOP identity resolved once, never per call.
     generator_type: Py<PyAny>,
     call_type: Py<PyAny>,
@@ -228,6 +231,7 @@ impl MachineCore {
             fast,
             fast_u8: Cell::new(0), fast_u16: Cell::new(0), fast_write: Cell::new(0),
             native_calls: RefCell::new(HashMap::new()),
+            canonical: RefCell::new(HashMap::new()),
             generator_type: py.import("types")?.getattr("GeneratorType")?.unbind(),
             call_type: py
                 .import("original_match.port.guest")?
@@ -621,6 +625,11 @@ impl MachineCore {
         visit.call(&self.generator_type)?;
         visit.call(&self.call_type)?;
         visit.call(&self.noop)?;
+        if let Ok(canonical) = self.canonical.try_borrow() {
+            for entry in canonical.values() {
+                visit.call(entry)?;
+            }
+        }
         if let Ok(ports) = self.ports.try_borrow() {
             for p in ports.values() {
                 p.traverse(&visit)?;
@@ -639,10 +648,84 @@ impl MachineCore {
     fn __clear__(&self) {
         self.ports.borrow_mut().clear();
         self.frames.borrow_mut().clear();
+        self.canonical.borrow_mut().clear();
     }
 }
 
 impl MachineCore {
+    /// True unless `address` is a T30 root whose registered entry is not the pinned implementation.
+    ///
+    /// The reference is independent of the live registry (rereview finding 1): the pinned code
+    /// objects are loaded fresh from the port module's own source through its import loader, never
+    /// from `PORTS.entries` or the module's attributes, which a caller may replace or edit in place
+    /// before the first call. An entry runs natively only if its callable is a plain function of the
+    /// pinned module with exactly the pinned code, no closure and no defaults, and its ABI fields
+    /// (`ret`, `far`, `pop`, `long`, `stub`, `return_stack_delta`) are the pinned decorator's. A
+    /// replacement Entry, a replaced `fn` or an in-place edit of either therefore stays in Python;
+    /// an entry indistinguishable from the pinned one by these fields is, by construction, it.
+    /// (A caller who patches a helper the pinned body calls is a separate, callee-level route.)
+    fn default_entry(&self, py: Python<'_>, address: &str, entry: &Bound<'_, PyAny>) -> PyResult<bool> {
+        const MODULE: &str = "original_match.port.ball";
+        // address, function name, ret, far, pop
+        const PINNED: [(&str, &str, &str, bool, u16); 2] = [
+            ("0791:333F", "mark_offside_candidate", "ret 2", false, 2),
+            ("0791:30EA", "slot_in_record_side", "retf 6", true, 6),
+        ];
+        let Some(&(_, _, ret, far, pop)) = PINNED.iter().find(|row| row.0 == address) else {
+            return Ok(true);
+        };
+        if self.canonical.borrow().is_empty() {
+            let spec = py.import("importlib.util")?.call_method1("find_spec", (MODULE,))?;
+            if spec.is_none() {
+                return Err(port_error(py, format!("cannot find {MODULE} to pin its code")));
+            }
+            let module_code = spec.getattr("loader")?.call_method1("get_code", (MODULE,))?;
+            let mut found = HashMap::new();
+            for (root, function, ..) in PINNED {
+                let mut matches = Vec::new();
+                for constant in module_code.getattr("co_consts")?.try_iter()? {
+                    let constant = constant?;
+                    if constant.hasattr("co_name")? && constant.getattr("co_name")?.extract::<String>()? == function {
+                        matches.push(constant);
+                    }
+                }
+                if matches.len() != 1 {
+                    return Err(port_error(py, format!("{MODULE} has {} top-level code objects named {function}", matches.len())));
+                }
+                found.insert(root.to_string(), matches.remove(0).unbind());
+            }
+            // The pinned module's globals, for the check that `fn` belongs to it (a module's dict is never replaced).
+            found.insert("globals".to_string(), py.import(MODULE)?.getattr("__dict__")?.unbind());
+            *self.canonical.borrow_mut() = found;
+        }
+        let fields = (|| -> PyResult<bool> {
+            Ok(entry.getattr("ret")?.extract::<String>()? == ret
+                && entry.getattr("far")?.extract::<bool>()? == far
+                && entry.getattr("pop")?.extract::<u16>()? == pop
+                && !entry.getattr("long")?.is_truthy()?
+                && entry.getattr("stub")?.is_none()
+                && entry.getattr("return_stack_delta")?.extract::<i64>()? == 0)
+        })()
+        .unwrap_or(false);
+        if !fields {
+            return Ok(false);
+        }
+        let Ok(function) = entry.getattr("fn") else { return Ok(false) };
+        let canonical = self.canonical.borrow();
+        let (Some(pinned), Some(globals)) = (canonical.get(address), canonical.get("globals")) else {
+            return Ok(false);
+        };
+        // Any attribute a plain function has and a substitute may lack counts as "not the pinned function".
+        let none = |attribute: &str| function.getattr(attribute).map(|value| value.is_none()).unwrap_or(false);
+        let is_pinned = (|| -> PyResult<bool> {
+            Ok(function.getattr("__globals__")?.is(globals.bind(py))
+                && none("__closure__")
+                && none("__defaults__")
+                && none("__kwdefaults__")
+                && function.getattr("__code__")?.eq(pinned.bind(py))?)
+        })();
+        Ok(is_pinned.unwrap_or(false))
+    }
     fn seg(&self, p: u16) -> u16 {
         self.load.wrapping_add(p)
     }
@@ -884,7 +967,10 @@ impl MachineCore {
             expect_sp: None,
             after_sp: None,
         };
-        if self.native_enabled() && frame.port.variant.bind(py).is_none() {
+        if self.native_enabled()
+            && frame.port.variant.bind(py).is_none()
+            && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+        {
             frame.native = match address.extract::<String>()?.as_str() {
                 "0791:44C1"=>Some(NativeContinuation::NearZone(None)),
                 "0791:533B"=>Some(NativeContinuation::Receiver(false)),
@@ -921,6 +1007,8 @@ impl MachineCore {
                 "0791:94E8" => Some(NativeContinuation::Speaker(crate::speaker::Phase::NoiseStart)),
                 "0791:94C9" => Some(NativeContinuation::Speaker(crate::speaker::Phase::SeedStart)),
                 "0791:2FB1" => Some(NativeContinuation::NearestBall(crate::ball::Phase::Start)),
+                "0791:333F" => Some(NativeContinuation::OffsideCandidate(crate::offside_candidate::Phase::Start,crate::offside_candidate::Saved::new(0))),
+                "0791:30EA" => Some(NativeContinuation::OffsideCandidate(crate::offside_candidate::Phase::Start,crate::offside_candidate::Saved::new(1))),
                 _ => None,
             };
             if frame.native.is_some() {
@@ -936,7 +1024,10 @@ impl MachineCore {
         let far: bool = frame.port.entry.bind(py).getattr("far")?.extract()?;
         entries.append((sp, far))?;
         let result = (|| {
-            if self.native_enabled() && frame.port.variant.bind(py).is_none() {
+            if self.native_enabled()
+                && frame.port.variant.bind(py).is_none()
+                && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+            {
                 if let Some(value) = self.native_body(m, frame.port.mem.bind(py), (sp, far), &address.extract::<String>()?)? {
                     *self.native_calls.borrow_mut().entry(address.extract()?).or_insert(0) += 1;
                     return Ok(value.into_bound(py));
@@ -1010,6 +1101,26 @@ impl MachineCore {
         let mut completed_value = py.None();
         let result = (|| -> PyResult<Option<Py<PyAny>>> {
             match f.native.take().unwrap() {
+                NativeContinuation::OffsideCandidate(phase,saved)=>{
+                    let first=phase==crate::offside_candidate::Phase::Start;
+                    let reply=if first{0}else{sent.extract::<u16>()?};
+                    let action=crate::offside_candidate::step(&mut h,phase,saved,reply)?;
+                    if first{let address:String=f.port.entry.bind(py).getattr("address")?.extract()?;*self.native_calls.borrow_mut().entry(address).or_insert(0)+=1;}
+                    match action{
+                        crate::offside_candidate::Action::Call(req)=>{let args=PyTuple::new(py,req.args)?;let call=self.call_type.bind(py).call1((req.target,args,req.ret_to,req.far,false))?;f.native=Some(NativeContinuation::OffsideCandidate(req.next,req.saved));Ok(Some(call.unbind()))}
+                        crate::offside_candidate::Action::Done(value)=>{
+                            let address:String=f.port.entry.bind(py).getattr("address")?.extract()?;
+                            if self.mutant==445&&address=="0791:333F"{crate::marking::corrupt(&mut h)?;}
+                            if self.mutant==446&&address=="0791:30EA"{crate::marking::corrupt(&mut h)?;}
+                            if match self.mutant{447..=453=>address=="0791:30EA",454..=460=>address=="0791:333F",_=>false}{
+                                let reg=[Reg::Ax,Reg::Cx,Reg::Dx,Reg::Si,Reg::Di,Reg::Es,Reg::Eflags][((self.mutant-447) as usize)%7];
+                                let old=h.reg(reg)?;h.set_reg(reg,old^if reg==Reg::Eflags{0x400}else{0x8000})?;
+                            }
+                            if let Some(v)=value{completed_value=v.into_pyobject(py)?.into_any().unbind();}
+                            Ok(None)
+                        }
+                    }
+                }
                 NativeContinuation::NearZone(saved)=>{
                     let first=saved.is_none();let value=if first{0}else{sent.extract::<u16>()?};
                     let action=crate::near_zone::step(&mut h,saved,value)?;
@@ -1329,8 +1440,9 @@ impl MachineCore {
             let t19_mutant=(122..145).contains(&self.mutant) && T19_RETURNS[(self.mutant-122) as usize]==ret_to;
             let t18_mutant=(74..115).contains(&self.mutant) && T18_RETURNS[(self.mutant-74) as usize]==ret_to;
             let t28_mutant=self.mutant==435 && ret_to=="0791:5367";
+            let t30_mutant=(461..466).contains(&self.mutant) && crate::offside_candidate::RETURNS[(self.mutant-461) as usize]==ret_to;
             let t29_mutant=self.mutant==444 && ret_to=="0791:4500";
-            let corrupt = t29_mutant || t28_mutant || t27_mutant || t26_mutant || t25_mutant || t24_mutant || t22_mutant || t21_mutant || t20_mutant || t19_mutant || t18_mutant || site_mutant || (self.mutant == 27 && matches!(ret_to.as_str(),"0791:47CE"|"0791:47EF"|"0791:485D"|"0791:4888"|"0791:48E2"|"0791:4930"|"0791:494D"|"0791:496A"|"0791:4980"|"0791:499D"|"0791:49B2"|"0791:49C0"))
+            let corrupt = t30_mutant || t29_mutant || t28_mutant || t27_mutant || t26_mutant || t25_mutant || t24_mutant || t22_mutant || t21_mutant || t20_mutant || t19_mutant || t18_mutant || site_mutant || (self.mutant == 27 && matches!(ret_to.as_str(),"0791:47CE"|"0791:47EF"|"0791:485D"|"0791:4888"|"0791:48E2"|"0791:4930"|"0791:494D"|"0791:496A"|"0791:4980"|"0791:499D"|"0791:49B2"|"0791:49C0"))
                 || (self.mutant==29 && ret_to=="0791:4493")
                 || self.mutant == 1 || (self.mutant == 4
                 && matches!(ret_to.as_str(), "0791:3013" | "0791:3090" | "0791:30A3"))

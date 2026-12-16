@@ -1,0 +1,296 @@
+{
+  "bodies": {
+    "0791:30EA": {
+      "address": "0791:30EA",
+      "end_line": 170,
+      "line": 154,
+      "long": false,
+      "module": "original_match.port.ball",
+      "name": "slot_in_record_side",
+      "owned": {
+        "original_match.port.ball.slot_in_record_side:153": {
+          "line": 153,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "symbol": "original_match.port.ball.slot_in_record_side"
+        },
+        "original_match.port.geometry.cbw:54": {
+          "line": 54,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+          "symbol": "original_match.port.geometry.cbw"
+        },
+        "original_match.port.geometry.sx8:49": {
+          "line": 49,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+          "symbol": "original_match.port.geometry.sx8"
+        }
+      },
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "pop": 6,
+      "ret": "retf 6",
+      "return_stack_delta": 0,
+      "sites": [
+        {
+          "caller": "0791:30EA",
+          "far": true,
+          "line": 161,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "resolution": {
+            "kind": "call",
+            "loop_bindings": {}
+          },
+          "ret_to": "0791:30F9",
+          "target": "0791:2974"
+        }
+      ]
+    },
+    "0791:333F": {
+      "address": "0791:333F",
+      "end_line": 982,
+      "line": 877,
+      "long": false,
+      "module": "original_match.port.ball",
+      "name": "mark_offside_candidate",
+      "owned": {
+        "original_match.port.ball.local16:24": {
+          "line": 24,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "symbol": "original_match.port.ball.local16"
+        },
+        "original_match.port.ball.local8:19": {
+          "line": 19,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "symbol": "original_match.port.ball.local8"
+        },
+        "original_match.port.ball.mark_offside_candidate:876": {
+          "line": 876,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "symbol": "original_match.port.ball.mark_offside_candidate"
+        },
+        "original_match.port.geometry.cbw:54": {
+          "line": 54,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+          "symbol": "original_match.port.geometry.cbw"
+        },
+        "original_match.port.geometry.mul:62": {
+          "line": 62,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+          "symbol": "original_match.port.geometry.mul"
+        },
+        "original_match.port.geometry.sx8:49": {
+          "line": 49,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+          "symbol": "original_match.port.geometry.sx8"
+        },
+        "original_match.port.mem.s16:27": {
+          "line": 27,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/mem.py",
+          "symbol": "original_match.port.mem.s16"
+        },
+        "original_match.port.mem.s8:23": {
+          "line": 23,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/mem.py",
+          "symbol": "original_match.port.mem.s8"
+        }
+      },
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "pop": 2,
+      "ret": "ret 2",
+      "return_stack_delta": 0,
+      "sites": [
+        {
+          "caller": "0791:333F",
+          "far": true,
+          "line": 891,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "resolution": {
+            "kind": "call",
+            "loop_bindings": {}
+          },
+          "ret_to": "0791:3365",
+          "target": "0791:30EA"
+        },
+        {
+          "caller": "0791:333F",
+          "far": true,
+          "line": 900,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "resolution": {
+            "kind": "call",
+            "loop_bindings": {}
+          },
+          "ret_to": "0791:3379",
+          "target": "0791:30EA"
+        },
+        {
+          "caller": "0791:333F",
+          "far": false,
+          "line": 924,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "resolution": {
+            "kind": "call",
+            "loop_bindings": {}
+          },
+          "ret_to": "0791:33CB",
+          "target": "0791:2996"
+        },
+        {
+          "caller": "0791:333F",
+          "far": true,
+          "line": 952,
+          "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+          "resolution": {
+            "kind": "call",
+            "loop_bindings": {}
+          },
+          "ret_to": "0791:341A",
+          "target": "0791:2BE5"
+        }
+      ]
+    }
+  },
+  "boundaries": [
+    "0791:2974",
+    "0791:2996",
+    "0791:2BE5"
+  ],
+  "guest_sites": [
+    {
+      "caller": "0791:333F",
+      "far": true,
+      "line": 891,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "resolution": {
+        "kind": "call",
+        "loop_bindings": {}
+      },
+      "ret_to": "0791:3365",
+      "target": "0791:30EA"
+    },
+    {
+      "caller": "0791:333F",
+      "far": true,
+      "line": 900,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "resolution": {
+        "kind": "call",
+        "loop_bindings": {}
+      },
+      "ret_to": "0791:3379",
+      "target": "0791:30EA"
+    },
+    {
+      "caller": "0791:333F",
+      "far": false,
+      "line": 924,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "resolution": {
+        "kind": "call",
+        "loop_bindings": {}
+      },
+      "ret_to": "0791:33CB",
+      "target": "0791:2996"
+    },
+    {
+      "caller": "0791:333F",
+      "far": true,
+      "line": 952,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "resolution": {
+        "kind": "call",
+        "loop_bindings": {}
+      },
+      "ret_to": "0791:341A",
+      "target": "0791:2BE5"
+    },
+    {
+      "caller": "0791:30EA",
+      "far": true,
+      "line": 161,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "resolution": {
+        "kind": "call",
+        "loop_bindings": {}
+      },
+      "ret_to": "0791:30F9",
+      "target": "0791:2974"
+    }
+  ],
+  "higher_ranked_roots": [
+    "0791:6188",
+    "0791:5049",
+    "0791:5565",
+    "0791:73BA",
+    "0791:7621"
+  ],
+  "inventory_script_sha256": "e657cd21eaa5fa48ec47e3c022f947aa88b50cabd52d6e9cfda11dd23d4d008e",
+  "oracle": "2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c",
+  "owned_code_objects": {
+    "original_match.port.ball.local16:24": {
+      "line": 24,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "symbol": "original_match.port.ball.local16"
+    },
+    "original_match.port.ball.local8:19": {
+      "line": 19,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "symbol": "original_match.port.ball.local8"
+    },
+    "original_match.port.ball.mark_offside_candidate:876": {
+      "line": 876,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "symbol": "original_match.port.ball.mark_offside_candidate"
+    },
+    "original_match.port.ball.slot_in_record_side:153": {
+      "line": 153,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/ball.py",
+      "symbol": "original_match.port.ball.slot_in_record_side"
+    },
+    "original_match.port.geometry.cbw:54": {
+      "line": 54,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+      "symbol": "original_match.port.geometry.cbw"
+    },
+    "original_match.port.geometry.mul:62": {
+      "line": 62,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+      "symbol": "original_match.port.geometry.mul"
+    },
+    "original_match.port.geometry.sx8:49": {
+      "line": 49,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/geometry.py",
+      "symbol": "original_match.port.geometry.sx8"
+    },
+    "original_match.port.mem.s16:27": {
+      "line": 27,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/mem.py",
+      "symbol": "original_match.port.mem.s16"
+    },
+    "original_match.port.mem.s8:23": {
+      "line": 23,
+      "path": ".cache/goal2-archaeology/runtime/original_match/port/mem.py",
+      "symbol": "original_match.port.mem.s8"
+    }
+  },
+  "prediction": {
+    "native_bodies": 90,
+    "native_entries": 2815990,
+    "new_native_bodies": 2,
+    "new_native_entries": 1280,
+    "python_entries": 287695,
+    "scope": "Guest entry frequency on the bound fixture",
+    "total": 3103685
+  },
+  "profile_head": "c28e353f9f0b9b43ba200e225e29732248c288b2",
+  "profile_sha256": "8ac6a6db19950a666927f4cac73a1bbbe9e5a51f22e92f0ad6ed594fbc2c6f47",
+  "root": "0791:333F",
+  "selection_profile_rank": 6,
+  "site_count": 5,
+  "source_sha256": {
+    ".cache/goal2-archaeology/runtime/original_match/port/ball.py": "6b5f17ee9af3bf7dbb2bae4bd5ae00e1a012f6d6cf6e6e3c2cdd8464a7e2c72a",
+    ".cache/goal2-archaeology/runtime/original_match/port/engine.py": "6439370e3ffcc5977bb066506431a25a0c300ea374faf28ec3f4fbd9718c6f14",
+    ".cache/goal2-archaeology/runtime/original_match/port/geometry.py": "a665d830ed16c00833a27216393a3b6f406251f44cef1f7fc9e80f7eb6bd3e81",
+    ".cache/goal2-archaeology/runtime/original_match/port/guest.py": "1062b5ea7d72114b5f404485768f6aeca69a5d94ffb0285a31158b266c46de7f",
+    ".cache/goal2-archaeology/runtime/original_match/port/mem.py": "0105113f8102a3e8c3544942a445e156fecc0196f7911089e7f789a7775fe45c",
+    ".cache/goal2-archaeology/runtime/original_match/port/runtime.py": "2e94867069cd6e35c28af96426bfade7dcb381e370eb12af106627cbeeced0eb"
+  }
+}

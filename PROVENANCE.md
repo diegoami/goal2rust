@@ -493,3 +493,17 @@ is the complete guest boundary. Pointer traversal, pending writes, callback
 read order and nondefault Python fallback follow that source. Inventory/source
 hashes and private genuine-capture receipts are in `out/T28/`; no original bytes
 are committed. Development evidence does not establish final acceptance.
+
+## T30 offside-candidate path
+
+Accepted oracle remains `2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c`.
+`engine/src/offside_candidate.rs` translates `original_match.port.ball.mark_offside_candidate`
+(`0791:333F`, near, `ret 2`) and `original_match.port.ball.slot_in_record_side`
+(`0791:30EA`, far, `retf 6`) with their owned `local8`, `local16`, `cbw`, `sx8`,
+`mul`, `s8` and `s16` helpers; existing native `0791:2974`, `0791:2996` and
+`0791:2BE5` are the complete guest boundaries, and the five real guest returns
+(3365, 3379, 33CB, 341A, 30F9) follow that source. Parent-frame rereads through
+live SS, the captured index, pending-frame flush runs and nondefault Python
+fallback follow it too. Inventory/source hashes and private genuine-capture
+receipts are in `out/T30/`; no original bytes are committed. Development
+evidence does not establish final acceptance.
