@@ -192,6 +192,8 @@ pub struct MachineCore {
     canonical: RefCell<HashMap<String, Py<PyAny>>>,
     // Bridge type tests/StopIteration and NOOP identity resolved once, never per call.
     generator_type: Py<PyAny>,
+    // `types.FunctionType`, resolved once: the gate's plain-function test runs on every dispatch of a pinned root.
+    function_type: Py<PyAny>,
     call_type: Py<PyAny>,
     noop: Py<PyAny>,
 }
@@ -236,6 +238,7 @@ impl MachineCore {
             native_calls: RefCell::new(HashMap::new()),
             canonical: RefCell::new(HashMap::new()),
             generator_type: py.import("types")?.getattr("GeneratorType")?.unbind(),
+            function_type: py.import("types")?.getattr("FunctionType")?.unbind(),
             call_type: py
                 .import("original_match.port.guest")?
                 .getattr("Call")?
@@ -731,8 +734,7 @@ impl MachineCore {
         // Any attribute a plain function has and a substitute may lack counts as "not the pinned function".
         // A plain function (issue #76, limit 3): a bound method forwards `__globals__`, `__code__` and the rest of
         // a function's attributes but is called with an extra first argument.
-        let function_type = py.import("types")?.getattr("FunctionType")?;
-        if !function.get_type().is(&function_type) {
+        if !function.get_type().is(self.function_type.bind(py)) {
             return Ok(false);
         }
         let none = |attribute: &str| function.getattr(attribute).map(|value| value.is_none()).unwrap_or(false);
