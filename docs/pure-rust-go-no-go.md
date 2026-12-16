@@ -189,13 +189,16 @@ GOAL.EXE generates them locally) and the CLI refuses tables whose digests differ
 
 ### Milestones
 
-- **M0, spike (about 2 weeks), the go/no-go gate.** (i) Build `crates/core` plus `crates/cli`, with the existing
-  bodies and a minimal kit, and run **one ALL75 match with 90 native bodies and the rest still bridged** to measure the
-  speed of the Rust machine without the Python dispatcher; (ii) a transpiler or a hand translation of 20 routines
-  (5 leaf, 15 generators of 1 to 10 suspension sites) onto the async executor, byte-identical on the existing
-  per-body harness. **Stop conditions:** the executor cannot reproduce the `PortFrame` return/stack semantics on the
-  15 generators, or the Rust machine is not materially faster than the hybrid on the same fixture (then (c) is not
-  a reason, and (a)/(b) are decided on their own merit).
+- **M0, spike (about 2 weeks), the go/no-go gate.** (i) **Attribute the hybrid's time.** A Rust-only run is not
+  possible before every routine is native, so M0 measures what bounds it instead: on one drive of the current build,
+  split CPU time into Rust native bodies, bridge and dispatch, Python routine bodies, Python kit hooks and watchers,
+  and the rest. The Rust-native share is a lower bound of a pure-Rust run's time, so the receipt gives an *upper
+  bound* of the speed-up and nothing more. (ii) **The executor.** Translate 20 routines (5 leaf, 15 generators of 1 to
+  10 suspension sites) onto an `async fn` executor in a pyo3-free `crates/core`, byte-identical on the existing
+  per-body harness inputs, including the return and stack checks of `PortFrame`. **Stop conditions:** the executor
+  cannot reproduce the `PortFrame` return and stack semantics on the 15 generators, or the upper bound of (i) shows the
+  machinery is a small share of the hybrid's time (then (c) is not a reason, and (a) and (b) are decided on their own
+  merit).
 - **M1** oracle re-pin, receipts re-earned, pyo3-free core split, CLI, ratchet and no-pyo3 tests. **M2-M11** the ten
   tasks of section 2, in order. **M12** acceptance on ALL75/F40/A700 and the season receipts, wasm and win_amd64
   smokes, owner review of the engine milestone (roadmap section 3), then goal2's adoption gates.
@@ -252,7 +255,7 @@ task carries a full frozen campaign (T30's has 116 stages; it took 21 recorded a
 - **If whole-engine native turns out infeasible or not worth it**, the evidence that would say so: M0's stop
   conditions. I found none yet, and I am not claiming the favourable outcome.
 
-## Decisions asked of the owner
+## Decisions asked of the owner (answered 2026-12-16, see the next section)
 
 1. Re-pin the oracle to goal2's vendored file set (section 0), yes or no.
 2. Scope: tiers M and P only, or M, P and G (section 6).
@@ -262,3 +265,18 @@ task carries a full frozen campaign (T30's has 116 stages; it took 21 recorded a
 
 Nothing else in this document is started. The data, the method and the numbers are reproducible with
 `PYTHONPATH=<oracle dir> PYTHONHASHSEED=0 python tools/pure_rust_inventory.py OUT.json out/T30/profile-after-v1.json`.
+
+## Owner decisions, 2026-12-16
+
+[designed: owner, 2026-12-16, answers to the four questions above]
+1. **Re-pin: yes.** The oracle is goal2's vendored file set, pinned by goal2 commit `10fe5feb` and the SHA-256 of
+   each file (`docs/plans/pure-rust/oracle-goal2-vendored.sha256`), not one archaeology commit. The re-pin and the
+   re-earned receipts are the first deliverable of M1; M0 reads the vendored tree through `PYTHONPATH` and changes
+   no pin.
+2. **Scope: the match and the Play action** (tiers M and P, 395 routines). "Zero Python bridge entries" is claimed for
+   those; the whole-game tier G (75 routines) stays Python for now and is outside the final test of section 2.
+3. **M0 starts**, as the gate before any further translation. Task [T31](tasks/T31.md).
+4. **Process: one differential run per wave and one frozen campaign per pack of 40 to 66 routines** for generated
+   bodies. Every other gate stays: per-body proofs, fidelity, exact-head CI, owner review at milestones, rejected
+   attempts preserved whole, nothing of the original game in git. This changes the campaign grain only; the
+   implementer still never weakens a Done-when.
