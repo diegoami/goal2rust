@@ -1,0 +1,192 @@
+"""T31 M2: run one routine of the Python oracle under the frame protocol and record what its PortFrame does.
+
+A case is a small text file (the same one the Rust `case` binary reads). The oracle side builds a PortMachine on plain
+memory, sets the registers and the entry stack as the case says, starts a PortFrame for the routine, and answers each
+guest call as a scripted callee would (AX from the script, SP back where the callee's `ret n` leaves it), then lets
+the frame resume. Only what the routine and PortFrame do is recorded: register reads and writes (the io_tap events
+`g` and `s`), memory reads of the machine (`r`), writes with the instruction that makes them (`w`), the calls issued and
+the end state. What the scripted callee does (set AX, move SP) is not recorded: it is the machine's, not the frame's.
+
+    python oracle.py CASE > expected.txt
+Run with PYTHONPATH holding `original_match` (goal2's vendored tree) and PYTHONHASHSEED=0.
+"""
+import importlib
+import sys
+
+
+def xorshift(seed):
+    x = (seed * 0x9E3779B97F4A7C15 + 0x1234567) & 0xFFFFFFFFFFFFFFFF or 1
+    while True:
+        x ^= (x << 13) & 0xFFFFFFFFFFFFFFFF
+        x ^= x >> 7
+        x ^= (x << 17) & 0xFFFFFFFFFFFFFFFF
+        yield x
+
+
+def fill_bytes(length, seed, mode):
+    gen = xorshift(seed)
+    out = bytearray()
+    for _ in range(length):
+        v = next(gen) >> 24 & 0xFF
+        if mode == 'small':
+            v &= 3
+        elif mode == 'sparse':
+            v = v if v < 24 else 0
+        out.append(v)
+    return bytes(out)
+
+
+def parse(text):
+    case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[])
+    for line in text.splitlines():
+        t = line.split()
+        if not t or t[0].startswith('#'):
+            continue
+        if t[0] == 'routine':
+            case['routine'] = t[1]
+        elif t[0] == 'load':
+            case['load'] = int(t[1], 0)
+        elif t[0] == 'fill':
+            case['fills'].append((int(t[1], 0), int(t[2], 0), int(t[3], 0), t[4]))
+        elif t[0] == 'mem':
+            case['mems'].append((int(t[1], 0), bytes.fromhex(t[2])))
+        elif t[0] == 'reg':
+            case['regs'][t[1]] = int(t[2], 0)
+        elif t[0] == 'entry':
+            case['entry'] = (t[1] == 'far', int(t[2], 0))
+        elif t[0] == 'script':
+            case['script'] = [int(x, 0) for x in t[1:]]
+        elif t[0] == 'ss':
+            case['ss'] = int(t[1], 0)
+    return case
+
+
+def fnv(data):
+    h = 0xcbf29ce484222325
+    for b in data:
+        h = ((h ^ b) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF
+    return h
+
+
+def build(case, module_path='original_match.port'):
+    from original_match.port import load as load_ports
+    from original_match.port.engine import PortMachine
+    from original_match.port.guest import PortFrame
+    entries = {a: e for reg, _ in load_ports(['all']) for a, e in reg.entries.items()}
+    m = PortMachine(bytes(0x110000), case['load'])
+    mem = m.port_memory()
+    return m, mem, entries, PortFrame
+
+
+def run(case):
+    m, mem, entries, PortFrame = build(case)
+    entry = entries[case['routine']]
+    initial = None
+    for at, length, seed, mode in case['fills']:
+        m._memory[at:at + length] = fill_bytes(length, seed, mode)
+    for at, data in case['mems']:
+        m._memory[at:at + len(data)] = data
+    seg = int(case['routine'].split(':')[0], 16)
+    for name, value in case['regs'].items():
+        m._registers[name] = value & 0xFFFFFFFF
+    m._registers['ss'] = case['ss']
+    m._registers['ds'] = m._registers['es'] = m.DS
+    m._registers['cs'] = m.seg(seg)
+    far, sp = case['entry']
+    m._registers['esp'] = sp
+    initial = bytes(m._memory)
+    log = []
+    inside = [0]
+
+    def io(kind, at, value):
+        if inside[0]:
+            log.append(f"{kind} {at} {value.hex() if isinstance(value, (bytes, bytearray)) else value}")
+
+    def listen(at, n, value):
+        if inside[0]:
+            log.append(f"w {at} {n} {value.to_bytes(n, 'little').hex()} {m._pc_override}")
+    m.io_tap = io
+    m.on_write(0, 0x10ffff, listen)
+
+    def wrap(cls, name):
+        original = getattr(cls, name)
+
+        def inner(self, *a, **k):
+            inside[0] += 1
+            try:
+                return original(self, *a, **k)
+            finally:
+                inside[0] -= 1
+        setattr(cls, name, inner)
+    restore = []
+    for name in ('__init__', 'start', '_step', '_finish', 'returned', 'resume'):
+        restore.append((name, getattr(PortFrame, name)))
+        wrap(PortFrame, name)
+    issued = []
+    original_issue = PortFrame._issue
+
+    def issue(self, c):
+        issued.append(c)
+        log.append('call %s %s %s %s %d' % (c.target, ','.join(str(a & 0xFFFF) for a in c.args) or '-',
+                                            c.ret_to, int(c.far), int(c.caller_pops)))
+        inside[0] += 1
+        try:
+            return original_issue(self, c)
+        finally:
+            inside[0] -= 1
+    PortFrame._issue = issue
+    error = None
+    done = []
+    try:
+        frame = PortFrame(m, mem, entry, None, done=lambda f: done.append(f))
+        script = list(case['script'])
+        frame.start()
+        step = 0
+        while not done:
+            assert m.frames and m.frames[-1] is frame, 'frame is not waiting'
+            m.frames.pop()
+            ax = script[step % len(script)] if script else 0
+            step += 1
+            m._registers['eax'] = (m._registers['eax'] & 0xFFFF0000) | (ax & 0xFFFF)
+            m._registers['edx'] = (m._registers['edx'] & 0xFFFF0000) | (((ax * 7 + 3) >> 3) & 0xFFFF)
+            m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | frame.expect_sp
+            if not frame.returned(m):
+                log.append('not-returned')
+                break
+            frame.resume(m)
+    except Exception as e:
+        error = f'{type(e).__name__}: {e}'
+    finally:
+        PortFrame._issue = original_issue
+        for name, fn in restore:
+            setattr(PortFrame, name, fn)
+    out = list(log)
+    if error:
+        out.append('error ' + error)
+    else:
+        out.append('value %s' % (done[0].value,))
+    for name in sorted(m._registers):
+        out.append(f'final {name} {m._registers[name]}')
+    final = m._memory
+    changed = []
+    i = 0
+    n = len(final)
+    while i < n:
+        if final[i] != initial[i]:
+            changed.append(f'm {i} {final[i]}')
+        i += 1 if False else 1
+        if i % 4096 == 0:
+            pass
+    out.extend(changed)
+    out.append('end')
+    return '\n'.join(out) + '\n'
+
+
+def main(path):
+    text = open(path).read()
+    case = parse(text)
+    sys.stdout.write(run(case))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

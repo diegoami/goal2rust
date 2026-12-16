@@ -1,0 +1,46 @@
+"""T31 M2: compare the oracle's log with the Rust `case` binary's, line by line.
+
+One difference is tolerated and named: the order of the `s` lines inside one `Regs.store` is Python's set order of the
+dirty registers (hash order), which the Rust core does not reproduce; a maximal run of consecutive `s` lines is
+compared as a multiset (sorted). Everything else, including every `g`, `w`, `r`, `call` line, the final registers and
+every changed memory byte, is compared exactly and in order.
+"""
+import itertools
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import oracle  # noqa: E402
+
+CASE_BIN = Path(__file__).resolve().parents[1] / 'target/release/case'
+
+
+def normalise(lines):
+    out = []
+    for is_s, group in itertools.groupby(lines, key=lambda l: l.startswith('s ') and not l.startswith('s eip')):
+        group = list(group)
+        out.extend(sorted(group) if is_s else group)
+    return out
+
+
+def rust(path):
+    return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True).stdout
+
+
+def compare(path):
+    expected = oracle.run(oracle.parse(Path(path).read_text())).splitlines()
+    got = rust(path).splitlines()
+    a, b = normalise(expected), normalise(got)
+    if a == b:
+        return None
+    for i, (x, y) in enumerate(itertools.zip_longest(a, b)):
+        if x != y:
+            return f'line {i}: oracle {x!r} rust {y!r}'
+    return 'differs'
+
+
+if __name__ == '__main__':
+    problem = compare(sys.argv[1])
+    print('SAME' if problem is None else 'DIFF ' + problem)
+    sys.exit(0 if problem is None else 1)
