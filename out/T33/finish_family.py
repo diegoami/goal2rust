@@ -1,6 +1,6 @@
 """T33: the F40 selection and the unchanged strict ALL/F40 comparators, for a candidate log of either backend.
 
-    python out/T33/finish_family.py BACKEND        BACKEND: rust | python   (reads out/T33/family-ALL-BACKEND-v1.jsonl)
+    python out/T33/finish_family.py BACKEND [LOG]   BACKEND: rust | python   (reads out/T33/family-ALL-BACKEND-v1.jsonl, or LOG)
 Writes out/T33/family-F40-BACKEND-v1.jsonl, F40-selection-BACKEND-v1.json and compare-{ALL,F40}-BACKEND-v1.{log,status.json}.
 The comparators are goal2-archaeology's experiments/E036-match-port/compare.py as T30 ran them (--no-screen): the candidate
 must hold the 75 matches, each completed, equal to its reference (the original's, recorded once) in every compared field.
@@ -16,7 +16,7 @@ ARCH = BASE / '.cache/goal2-archaeology'
 backend = sys.argv[1]
 assert backend in ('rust', 'python')
 out = BASE / 'out/T33'
-path = out / f'family-ALL-{backend}-v1.jsonl'
+path = out / (sys.argv[2] if len(sys.argv) > 2 else f'family-ALL-{backend}-v1.jsonl')
 lines = path.read_bytes().splitlines(keepends=True)
 rows = [json.loads(x) for x in lines]
 assert len(rows) == len({r['id'] for r in rows}) == 75
