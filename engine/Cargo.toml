@@ -16,9 +16,5 @@ crate-type = ["cdylib", "rlib"]
 python = ["dep:pyo3"]
 
 [dependencies]
+goal2-core = { path = "../crates/core" }
 pyo3 = { version = "=0.30.1", optional = true }
-
-[profile.release]
-opt-level = 3
-lto = true
-codegen-units = 1

@@ -23,8 +23,7 @@ jobs:
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
       - name: cargo test (no interpreter linked)
-        working-directory: engine
-        run: cargo test --locked
+        run: cargo test --locked --workspace
       - name: build the bindings with maturin
         run: |
           python -m venv .venv
