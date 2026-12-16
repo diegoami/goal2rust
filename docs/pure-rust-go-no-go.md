@@ -58,7 +58,7 @@ at `8255673f`, 48 equal, 5 differ (`match.py`, `port/ageing.py`, `port/prove.py`
 commit reproduces what goal2 runs.**
 
 Recommendation: the oracle is the vendored file set itself, identified by goal2's commit and the SHA-256 of each
-file (`docs/plans/pure-rust/oracle-goal2-vendored.sha256`, 53 files, goal2 `10fe5feb`). Re-pin by taking goal2's
+file (`oracle/goal2-vendored.sha256`, 53 files, goal2 `10fe5feb`). Re-pin by taking goal2's
 copies, since goal2 is the consumer whose season receipts are the acceptance. Cost of the re-pin, measured by
 loading both trees' registries and comparing each routine's source:
 
@@ -280,7 +280,7 @@ Nothing else in this document is started. The data, the method and the numbers a
 
 [designed: owner, 2026-12-16, answers to the four questions above]
 1. **Re-pin: yes.** The oracle is goal2's vendored file set, pinned by goal2 commit `10fe5feb` and the SHA-256 of
-   each file (`docs/plans/pure-rust/oracle-goal2-vendored.sha256`), not one archaeology commit. The re-pin and the
+   each file (`oracle/goal2-vendored.sha256`), not one archaeology commit. The re-pin and the
    re-earned receipts are the first deliverable of M1; M0 reads the vendored tree through `PYTHONPATH` and changes
    no pin.
 2. **Scope: the match and the Play action** (tiers M and P, 395 routines). "Zero Python bridge entries" is claimed for

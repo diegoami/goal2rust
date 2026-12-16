@@ -100,7 +100,7 @@ fixes above. This is one sample of the simplest routines, written by hand withou
 
 ## What I would do next, for the owner to choose
 
-1. **Plan M1:** re-pin to goal2's vendored file set (hash list `docs/plans/pure-rust/oracle-goal2-vendored.sha256`), split the
+1. **Plan M1:** re-pin to goal2's vendored file set (hash list `oracle/goal2-vendored.sha256`), split the
    engine crate so `crates/core` is the library and the PyO3 crate depends on it, re-earn the fidelity receipts at the new oracle.
 2. **A second sample** before the ten packs: the first wave of the plan (the 000E-segment roots) plus a long routine from
    `rare` or `quick`, to measure the rate where it is hard, and one routine with `long`, `return_stack_delta` and a key wait.

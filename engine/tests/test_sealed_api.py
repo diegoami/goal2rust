@@ -241,7 +241,8 @@ class SealedAPITests(unittest.TestCase):
                     contents = receipt.read_bytes()
                     record = json.loads(contents)
                     self.assertEqual(record['checkpoint_sha256'], digest)
-                    self.assertEqual(record['oracle'], '2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c')
+                    pin = json.loads((root / 'oracle' / 'pin.json').read_text())
+                    self.assertEqual(record['oracle'], f"{pin['kind']}:{pin['commit']}")
                     self.assertEqual(record['extension_sha256'],
                                      extension_digest if backend == 'rust' else None)
                     self.assertEqual(record['adapter_source_sha256'], record['repo_adapter_source_sha256'])

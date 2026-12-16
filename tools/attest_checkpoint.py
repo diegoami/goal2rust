@@ -10,9 +10,12 @@ from tempfile import TemporaryDirectory
 from tools import backend_receipt
 
 
-ORACLE_PIN = '2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c'
-# Digest of the sorted path-to-SHA256 map of Python files in runtime/original_match.
-ORACLE_SOURCE_SHA256 = 'cc30cd7dd1dfd4846321c7ad15fa8de27b64e2b0b21464c6db3c3f4c3863c60b'
+# The oracle is the pin of oracle/pin.json (owner, 2026-12-16): goal2's vendored original_match at a goal2 commit.
+# Until then it was goal2-archaeology 2cbeb36f (its receipts keep that identity).
+_PIN = json.loads((Path(__file__).resolve().parents[1] / 'oracle' / 'pin.json').read_text())
+ORACLE_PIN = f"{_PIN['kind']}:{_PIN['commit']}"
+# Digest of the sorted path-to-SHA256 map of the Python files of original_match (tools/oracle.py tree_digest).
+ORACLE_SOURCE_SHA256 = _PIN['source_sha256']
 REPO_ADAPTER = Path(__file__).resolve().parents[1] / 'engine' / 'python' / 'goal2rust'
 
 

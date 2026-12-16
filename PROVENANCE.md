@@ -1,6 +1,17 @@
 # Provenance
 
-The current oracle is goal2-archaeology at
+**The current oracle (owner, 2026-12-16) is goal2's vendored `original_match`**: the 53 Python files of
+`goal2/engine/original_match` at goal2 commit `10fe5febf700516eeebfeec83484196112841aa9`, pinned by `oracle/pin.json`
+and `oracle/goal2-vendored.sha256` (tree digest `e387c892...`) and fetched and checked by `tools/oracle.py`. It is a set of
+files, not one goal2-archaeology commit, because goal2 vendors a mixture of per-file pins (docs/pure-rust-go-no-go.md,
+section 0). Against the previous oracle (`2cbeb36f`, below) 31 files are byte-identical, 8 changed (two routine
+sources, none native) and 14 were added; all 90 native bodies are unchanged. CI and `.cache/goal2-oracle` use this pin.
+The receipts of T03 to T30 are bound to the previous oracle and stay so; the receipts at this oracle are listed in
+`out/T32/`.
+
+## The previous oracle (T03 to T30)
+
+The oracle of T03 to T30 was goal2-archaeology at
 `2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c` (accepted PR640, state/2,
 including checkpoint-table retention and extractor-manifest fixes). CI and
 `.cache/goal2-archaeology` use this exact commit. T07 refreshes compatibility

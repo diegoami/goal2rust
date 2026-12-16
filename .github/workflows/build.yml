@@ -10,14 +10,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/goal2-archaeology
-          ref: 2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c
-          path: .cache/goal2-archaeology
+          # the oracle: goal2's vendored original_match at the commit of oracle/pin.json (tools/oracle.py verifies it)
+          repository: diegoami/goal2
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
+          path: .cache/goal2-oracle
+          sparse-checkout: goal2/engine/original_match
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
+      - name: the oracle is the pinned file set
+        run: python tools/oracle.py verify
       - name: cargo test (no interpreter linked)
         working-directory: engine
         run: cargo test --locked
@@ -34,19 +38,21 @@ jobs:
       - name: machine differential (synthetic memory; no private game image)
         env:
           PYTHONHASHSEED: "0"
-          PYTHONPATH: .cache/goal2-archaeology/runtime
+          PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: .venv/bin/python -m unittest discover -s engine/tests -v
   core:
     # T31 M2: the pyo3-free core: builds for native and wasm32, has no pyo3 in its tree, and matches the Python oracle
-    # (the pinned goal2-archaeology port) on generated cases for the twenty translated routines.
+    # (the pinned oracle of oracle/pin.json) on generated cases for the twenty translated routines.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/goal2-archaeology
-          ref: 2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c
-          path: .cache/goal2-archaeology
+          # the oracle: goal2's vendored original_match at the commit of oracle/pin.json (tools/oracle.py verifies it)
+          repository: diegoami/goal2
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
+          path: .cache/goal2-oracle
+          sparse-checkout: goal2/engine/original_match
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -65,8 +71,10 @@ jobs:
         run: |
           cargo tree --locked
           test "$(cargo tree --locked | grep -ci pyo3)" = 0
+      - name: the oracle is the pinned file set
+        run: python tools/oracle.py verify
       - name: the twenty routines against the oracle (generated cases)
         env:
           PYTHONHASHSEED: "0"
-          PYTHONPATH: .cache/goal2-archaeology/runtime
+          PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"
