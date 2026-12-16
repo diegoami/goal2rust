@@ -290,3 +290,14 @@ Nothing else in this document is started. The data, the method and the numbers a
    bodies. Every other gate stays: per-body proofs, fidelity, exact-head CI, owner review at milestones, rejected
    attempts preserved whole, nothing of the original game in git. This changes the campaign grain only; the
    implementer still never weakens a Done-when.
+
+## M1 result of T31 (2026-12-16)
+
+Measured on one drive of the current hybrid with a sampling profiler and no in-process profiler
+(`out/T31/attribution.md`): the samples whose leaf is the engine library's own code are 22.3%; the rest is the Rust
+machine working on Python objects (about 43%), Python port code (about 33%) and Python kit callbacks (3%). **The upper
+bound of a pure-Rust engine's speed-up over the hybrid is 4.5 times on this drive** (8,875 samples / 1,983); it is
+not an estimate, and the real figure is lower because translated bodies add Rust time. The two readings of the
+cProfile figures in the Verdict (item 3) are both withdrawn: the routine helpers are not negligible, and Rust is not
+most of the real time. The stop condition "the machinery is a small share" does not hold: it is 77.7% of the sampled
+time. M1 does not decide M2's stop conditions.

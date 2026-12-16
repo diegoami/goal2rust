@@ -1,0 +1,70 @@
+{
+  "engine_library_own_code_share": 0.22343661971830986,
+  "kit_callbacks": {
+    "Match._finish": 16,
+    "Match._hooks.<locals>.seed_write": 111,
+    "Match._on_keypressed": 61,
+    "Match._on_kicked": 2,
+    "Match._on_line": 2,
+    "Match._on_tick": 30,
+    "Match.records_after": 34,
+    "NOOP": 26
+  },
+  "limits": [
+    "One drive, one fixture, one machine; sampling at 250 Hz with py-spy errors on a few percent of samples.",
+    "The upper bound assumes the work now done in Python (and the pyo3 crossings) costs nothing in a pure-Rust engine and the engine library keeps exactly its present cost: translated routine bodies add Rust time, so it is an upper bound of the speed-up over the hybrid, not an estimate.",
+    "Interpreter and libc frames are not resolved (no symbols in the interpreter binary); the engine library is resolved. The interpreter share under Rust frames is Rust code calling the Python C API.",
+    "Not a PyPy measurement: the PyPy ratio comes from the T30 timing campaign, not from this drive."
+  ],
+  "method": "py-spy 0.4.4 record --native -r 250 -f raw on one drive of Fixture(7, 19, index=9, kind=200), managed=7, quick half time, no in-process profiler",
+  "owners": {
+    "Python kit callbacks (hooks, watchers, decisions), with everything they call": {
+      "leaf": {
+        "engine library code": 12,
+        "interpreter/libc": 271
+      },
+      "samples": 283,
+      "share": 0.03188732394366197
+    },
+    "Python port code (routine bodies and their helpers), with everything they call": {
+      "leaf": {
+        "engine library code": 135,
+        "interpreter/libc": 2811
+      },
+      "samples": 2946,
+      "share": 0.331943661971831
+    },
+    "goal2rust Python wrapper code": {
+      "leaf": {
+        "engine library code": 1,
+        "interpreter/libc": 10
+      },
+      "samples": 11,
+      "share": 0.0012394366197183099
+    },
+    "the Rust machine itself (run loop, native bodies, pyo3 glue)": {
+      "leaf": {
+        "engine library code": 1835,
+        "interpreter/libc": 3800
+      },
+      "samples": 5635,
+      "share": 0.6349295774647887
+    }
+  },
+  "port_modules": {
+    "ball": 45,
+    "contests": 722,
+    "display": 99,
+    "duels": 342,
+    "entrypoints": 73,
+    "geometry": 71,
+    "guest": 113,
+    "motion": 47,
+    "rare": 84,
+    "real": 907,
+    "restarts": 131,
+    "runtime": 122
+  },
+  "samples": 8875,
+  "upper_bound_speedup_vs_hybrid": 4.475542107917297
+}
