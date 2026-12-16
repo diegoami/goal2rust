@@ -11,5 +11,7 @@ pub mod mem;
 pub mod regs;
 
 pub mod frame;
+pub mod idiom;
+pub mod restarts;
 pub mod plain;
 pub mod real;

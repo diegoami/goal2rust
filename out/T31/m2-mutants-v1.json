@@ -1,0 +1,101 @@
+[
+ {
+  "file": "real.rs",
+  "what": "a flag toggle made a set (add_real, subtract path)",
+  "routines": {
+   "23E4:0C93": 9
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "real.rs",
+  "what": "a constant in multiply_real",
+  "routines": {
+   "23E4:0CA5": 63
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a written value (kickoff_taken)",
+  "routines": {
+   "0791:6AAD": 66
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a return address (corner_taker)",
+  "routines": {
+   "0791:70F6": 80
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a signed comparison (dead_ball_corner)",
+  "routines": {
+   "0791:6E6E": 11
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "EQUIVALENT: the order of two untapped stack reads (own): the oracle contract cannot see it",
+  "routines": {
+   "0791:715A": 0
+  },
+  "cases": 80,
+  "equivalent": true
+ },
+ {
+  "file": "restarts.rs",
+  "what": "the order of a tapped read and three writes (kickoff_taken)",
+  "routines": {
+   "0791:6AAD": 66
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "a table base (holder_record)",
+  "routines": {
+   "0791:6FB6": 80
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "the word order of a call (return address first)",
+  "routines": {
+   "0791:6DEA": 80
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "the stack pointer after a near return",
+  "routines": {
+   "0791:6FB6": 80
+  },
+  "cases": 80,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "EQUIVALENT: expect_sp for caller_pops, which none of these routines sets",
+  "routines": {
+   "0791:6FB6": 0
+  },
+  "cases": 80,
+  "equivalent": true
+ }
+]

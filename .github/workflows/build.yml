@@ -36,3 +36,37 @@ jobs:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-archaeology/runtime
         run: .venv/bin/python -m unittest discover -s engine/tests -v
+  core:
+    # T31 M2: the pyo3-free core: builds for native and wasm32, has no pyo3 in its tree, and matches the Python oracle
+    # (the pinned goal2-archaeology port) on generated cases for the twenty translated routines.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/goal2-archaeology
+          ref: 2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c
+          path: .cache/goal2-archaeology
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: build the core (native, locked)
+        working-directory: crates/core
+        run: cargo build --locked --release
+      - name: build the core for wasm32
+        working-directory: crates/core
+        run: cargo build --locked --release --lib --target wasm32-unknown-unknown
+      - name: no pyo3 in the core's tree
+        working-directory: crates/core
+        run: |
+          cargo tree --locked
+          test "$(cargo tree --locked | grep -ci pyo3)" = 0
+      - name: the twenty routines against the oracle (generated cases)
+        env:
+          PYTHONHASHSEED: "0"
+          PYTHONPATH: .cache/goal2-archaeology/runtime
+        run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"

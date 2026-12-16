@@ -28,8 +28,10 @@ def rust(path):
     return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True).stdout
 
 
-def compare(path):
-    expected = oracle.run(oracle.parse(Path(path).read_text())).splitlines()
+def compare(path, expected=None):
+    if expected is None:
+        expected = oracle.run(oracle.parse(Path(path).read_text()))
+    expected = expected.splitlines()
     got = rust(path).splitlines()
     a, b = normalise(expected), normalise(got)
     if a == b:

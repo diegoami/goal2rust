@@ -13,8 +13,23 @@ sys.path.insert(0, str(Path(__file__).parent))
 import compare  # noqa: E402
 
 SS = 0x1000
+# the routines whose entry is a far return (`retf`); the others return near
+ENTRIES = {'0791:715A': True, '0791:70F6': False, '0791:6FB6': False, '0791:698E': False, '0791:6DEA': False,
+           '0791:6F01': False, '0791:6AAD': True, '0791:6FEE': False, '0791:7287': True, '0791:6E6E': False,
+           '0791:6AF7': True, '0791:717F': False, '0791:690C': False, '0791:6F3E': False, '0791:71E8': False}
 SPECIAL_BYTES = [0, 1, 2, 0x7F, 0x80, 0x81, 0x88, 0x9F, 0xA0, 0xC0, 0xFE, 0xFF]
 SPECIAL_WORDS = [0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x0100, 0x00FF, 0xFF00, 0x4000]
+
+
+# data-segment bytes the restart routines branch on (offsets from DS) and the small values that steer them
+STEER = {
+    **{off: [0, 0, 0, 1, 2, 0xFF] for off in (0x8326, 0x8323, 0x830E, 0x7C39, 0x80FB, 0x8302, 0x9B55, 0x830C, 0x830D,
+                                              0x831A, 0x80FD)},
+    0x830B: [0, 1, 2, 5, 12, 22, 23, 0xFF], 0x8327: [0, 1, 2, 3, 4, 5, 6], 0x830A: [0, 1, 3, 9, 0xFD, 0xFF],
+    0x82F6: [0, 1, 2, 3, 4, 5, 0x7F, 0x80, 0xFB, 0xFC, 0xFF], 0x82F7: [0, 1, 2, 3, 0x7F, 0x80, 0xFD, 0xFE, 0xFF],
+}
+POKE_WORDS = [0x0644, 0x0640, 0x0642, 0x0824, 0x8315]
+DS_LINEAR = 0x2DA40
 
 
 def word(rng):
@@ -24,9 +39,17 @@ def word(rng):
 def case_text(routine, far, seed, args=0, script=None, fills='full'):
     rng = random.Random(seed)
     lines = [f'routine {routine}', 'load 0x823']
-    lines.append(f'fill {SS * 16:#x} 0x10000 {seed * 2 + 1} full')
-    lines.append(f'fill 0x2da40 0x10000 {seed * 2 + 2} {fills}')
-    lines.append(f'fill 0x2c070 0x10000 {seed * 2 + 3} full')
+    sp = rng.choice([0x100, 0x2000, 0xFFF0, 0xFFFC, 0xFFFE, rng.randrange(0x40, 0xFF00) & ~1])
+    lo = max(0, sp - 0x100)
+    lines.append(f'fill {SS * 16 + lo:#x} {min(0x10000, sp + 0x300) - lo:#x} {seed * 2 + 1} full')
+    lines.append(f'fill {DS_LINEAR + 0x7000:#x} 0x3000 {seed * 2 + 2} {["full", "small", "sparse"][seed % 3] if fills == "full" else fills}')
+    for off, values in STEER.items():
+        if rng.random() < 0.85:
+            lines.append(f'mem {DS_LINEAR + off:#x} {rng.choice(values):02x}')
+    for off in POKE_WORDS:
+        if rng.random() < 0.5:
+            value = rng.choice([0, 1, 0x100, 0x7FFF, 0xFFFF, rng.randrange(1 << 16)])
+            lines.append(f'mem {DS_LINEAR + off:#x} {value.to_bytes(2, "little").hex()}')
     for name in ('eax', 'ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp'):
         hi = rng.randrange(1 << 16)
         lo = word(rng)
@@ -37,12 +60,11 @@ def case_text(routine, far, seed, args=0, script=None, fills='full'):
         lines.append(f'reg {name} {hi << 16 | lo:#x}')
     flags = rng.randrange(1 << 16) & 0x8D5 | 0x202 | (rng.randrange(2) << 10)
     lines.append(f'reg eflags {flags:#x}')
-    sp = rng.choice([0x100, 0x2000, 0xFFF0, 0xFFFC, 0xFFFE, rng.randrange(0x40, 0xFF00) & ~1])
     lines.append(f'entry {"far" if far else "near"} {sp:#x}')
     lines.append(f'ss {SS:#x}')
     if script is None:
-        script = [rng.randrange(1 << 16) if rng.random() < 0.5 else rng.choice(SPECIAL_BYTES + [0x100, 1 << 8 | 1])
-                  for _ in range(16)]
+        script = [rng.randrange(1 << 16) if rng.random() < 0.3 else rng.choice([0, 0, 1, 1, 2, 5, 0x80, 0xFF, 0x100, 0x101])
+                  for _ in range(32)]
     lines.append('script ' + ' '.join(str(x) for x in script))
     return '\n'.join(lines) + '\n'
 
@@ -63,7 +85,7 @@ if __name__ == '__main__':
     routine = sys.argv[1]
     count = int(sys.argv[2])
     seed0 = int(sys.argv[3]) if len(sys.argv) > 3 else 0
-    far = True
+    far = ENTRIES.get(routine, True)
     bad = run(routine, far, count, seed0)
     for seed, problem in bad[:10]:
         print(f'seed {seed}: {problem}')

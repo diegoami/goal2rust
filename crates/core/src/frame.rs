@@ -20,6 +20,8 @@ pub trait Machine: Host {
     fn kit_read(&mut self, linear: u32, n: usize) -> Result<Vec<u8>, Self::Err>;
     fn push_entry(&mut self, sp: u32, far: bool);
     fn pop_entry(&mut self);
+    /// Told of a call as `_issue` begins (the oracle harness logs it there); nothing to do otherwise.
+    fn note_call(&mut self, _call: &Call) {}
 }
 
 /// `guest.Call`: a call of the guest, targets as `SSSS:OOOO` paragraphs and offsets.
@@ -76,6 +78,10 @@ impl<H> Cx<H> {
     /// The machine, for the length of a statement block. Never across an `.await`.
     pub fn h(&self) -> RefMut<'_, H> {
         RefMut::map(self.sh.borrow_mut(), |s| &mut s.host)
+    }
+    /// Run `f` with the machine; the guard is gone when it returns, so nothing is held across an `.await`.
+    pub fn with<T>(&self, f: impl FnOnce(&mut H) -> T) -> T {
+        f(&mut *self.h())
     }
     pub fn call(&self, call: Call) -> CallFut<'_, H> {
         CallFut { cx: self, call: Some(call) }
@@ -134,6 +140,7 @@ pub enum Step {
 
 pub struct PortFrame<'a, H: Machine> {
     cx: &'a Cx<H>,
+    address: String,
     entry: EntryInfo,
     fut: Routine<'a, H>,
     ss: u32,
@@ -146,12 +153,12 @@ pub struct PortFrame<'a, H: Machine> {
 
 impl<'a, H: Machine> PortFrame<'a, H> {
     /// `PortFrame.__init__`: SS, SP and BP read from the machine (three taps, in that order).
-    pub fn new(cx: &'a Cx<H>, entry: EntryInfo, fut: Routine<'a, H>) -> Result<Self, H::Err> {
+    pub fn new(cx: &'a Cx<H>, address: &str, entry: EntryInfo, fut: Routine<'a, H>) -> Result<Self, H::Err> {
         let (ss, sp, bp) = {
             let mut h = cx.h();
             (h.reg(Reg::Ss)?, h.reg(Reg::Sp)?, h.reg(Reg::Bp)?)
         };
-        Ok(PortFrame { cx, entry, fut, ss, sp, bp, waiting: None, expect_sp: 0, after_sp: 0 })
+        Ok(PortFrame { cx, address: address.to_string(), entry, fut, ss, sp, bp, waiting: None, expect_sp: 0, after_sp: 0 })
     }
 
     /// `PortFrame.start`.
@@ -189,13 +196,20 @@ impl<'a, H: Machine> PortFrame<'a, H> {
     /// `_issue`: the words pushed, SP, CS and EIP set; the frame now waits for the callee's return.
     fn issue(&mut self, c: Call) -> Result<Step, H::Err> {
         let mut h = self.cx.h();
+        h.note_call(&c);
         let (rseg, roff) = c.ret_to;
         let (tseg, toff) = c.target;
         if !c.far {
             // `m.seg(tseg) != m.reg("cs") or m.seg(rseg) != m.reg("cs")`: the second read only when the first is equal.
             let first = h.seg(tseg) as u32 != h.reg(Reg::Cs)?;
             if first || h.seg(rseg) as u32 != h.reg(Reg::Cs)? {
-                return Err(h.port_error("a near call stays in its segment".to_string()));
+                // The message names CS, read again (a tap) and shown as the listing's paragraph.
+                let cs = h.reg(Reg::Cs)?;
+                let listing = (cs as i64 - h.seg(0) as i64) & 0xFFFF;
+                return Err(h.port_error(format!(
+                    "port {}: a near call of {:04X}:{:04X} returning to {:04X}:{:04X} from CS {:04X}: a near call stays in its segment",
+                    self.address, tseg, toff, rseg, roff, listing
+                )));
             }
         }
         let mut sp = h.reg(Reg::Sp)?;

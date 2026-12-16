@@ -148,8 +148,15 @@ def run(case):
             ax = script[step % len(script)] if script else 0
             step += 1
             m._registers['eax'] = (m._registers['eax'] & 0xFFFF0000) | (ax & 0xFFFF)
-            m._registers['edx'] = (m._registers['edx'] & 0xFFFF0000) | (((ax * 7 + 3) >> 3) & 0xFFFF)
+            # the callee clobbers DX, BX, CX, SI and DI as a function of its answer and the call's number
+            for reg, value in (('edx', ((ax * 7 + 3) >> 3) & 0xFFFF), ('ebx', (ax * 31 + step * 7 + 5) & 0xFFFF),
+                               ('ecx', (ax * 17 + step * 13 + 11) & 0xFFFF), ('esi', (ax * 5 + step * 3 + 1) & 0xFFFF),
+                               ('edi', (ax * 3 + step * 29 + 9) & 0xFFFF)):
+                m._registers[reg] = (m._registers[reg] & 0xFFFF0000) | value
             m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | frame.expect_sp
+            rseg, roff = (int(x, 16) for x in frame.waiting.ret_to.split(':'))
+            m._registers['cs'] = m.seg(rseg)      # the callee's `ret` puts CS:IP back at the caller's return address
+            m._registers['eip'] = roff
             if not frame.returned(m):
                 log.append('not-returned')
                 break

@@ -1,7 +1,7 @@
 //! A plain host: the machine of port/engine.py's `PortMachine` with the io_tap and a write listener on, in Rust.
 //! Registers are the machine's 32-bit bases, a 16-bit name reads and writes its low word, a write is told to the
 //! log with the instruction that makes it. Every line it logs is the line the oracle's tap and listener give.
-use crate::frame::Machine;
+use crate::frame::{Call, Machine};
 use crate::host::{Host, Reg};
 use crate::mem::MEM_SIZE;
 
@@ -136,6 +136,9 @@ impl Machine for PlainHost {
         let data = self.memory[linear as usize..linear as usize + n].to_vec();
         self.log.push(format!("r {} {}", linear, hex(&data)));
         Ok(data)
+    }
+    fn note_call(&mut self, call: &Call) {
+        self.log.push(call.text());
     }
     fn push_entry(&mut self, sp: u32, far: bool) {
         self.entries.push((sp, far));
