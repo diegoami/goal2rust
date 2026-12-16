@@ -90,6 +90,8 @@ impl RegisterFile {
 }
 
 struct Port {
+    /// The address this port was registered under; the dispatch gate keys on it, never on `entry.address`.
+    address: String,
     entry: Py<PyAny>,
     variant: Py<PyAny>,
     mem: Py<PyAny>,
@@ -98,6 +100,7 @@ struct Port {
 impl Port {
     fn clone_ref(&self, py: Python<'_>) -> Self {
         Self {
+            address: self.address.clone(),
             entry: self.entry.clone_ref(py),
             variant: self.variant.clone_ref(py),
             mem: self.mem.clone_ref(py),
@@ -452,6 +455,7 @@ impl MachineCore {
         self.ports.borrow_mut().insert(
             lin,
             Port {
+                address: address.to_string(),
                 entry: entry.unbind(),
                 variant: variant.unbind(),
                 mem: mem.unbind(),
@@ -470,7 +474,10 @@ impl MachineCore {
         calls: Bound<'_, PyDict>,
         done: Option<Py<PyAny>>,
     ) -> PyResult<()> {
+        // A direct call has no registration: the entry's own address is all there is to key on.
+        let address = entry.getattr("address")?.extract::<String>()?;
         let p = Port {
+            address,
             entry: entry.unbind(),
             variant: variant.unbind(),
             mem: mem.unbind(),
@@ -671,6 +678,12 @@ impl MachineCore {
             ("0791:333F", "mark_offside_candidate", "ret 2", false, 2),
             ("0791:30EA", "slot_in_record_side", "retf 6", true, 6),
         ];
+        // The entry must still carry the address it was registered under (issue #76, limit 1): a relabelled
+        // entry (`entry.address = ...`) must not select another root's native body, whatever root that is.
+        match entry.getattr("address").and_then(|a| a.extract::<String>()) {
+            Ok(own) if own == address => {}
+            _ => return Ok(false),
+        }
         let Some(&(_, _, ret, far, pop)) = PINNED.iter().find(|row| row.0 == address) else {
             return Ok(true);
         };
@@ -716,6 +729,12 @@ impl MachineCore {
             return Ok(false);
         };
         // Any attribute a plain function has and a substitute may lack counts as "not the pinned function".
+        // A plain function (issue #76, limit 3): a bound method forwards `__globals__`, `__code__` and the rest of
+        // a function's attributes but is called with an extra first argument.
+        let function_type = py.import("types")?.getattr("FunctionType")?;
+        if !function.get_type().is(&function_type) {
+            return Ok(false);
+        }
         let none = |attribute: &str| function.getattr(attribute).map(|value| value.is_none()).unwrap_or(false);
         let is_pinned = (|| -> PyResult<bool> {
             Ok(function.getattr("__globals__")?.is(globals.bind(py))
@@ -969,7 +988,7 @@ impl MachineCore {
         };
         if self.native_enabled()
             && frame.port.variant.bind(py).is_none()
-            && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+            && self.default_entry(py, &frame.port.address, frame.port.entry.bind(py))?
         {
             frame.native = match address.extract::<String>()?.as_str() {
                 "0791:44C1"=>Some(NativeContinuation::NearZone(None)),
@@ -1026,7 +1045,7 @@ impl MachineCore {
         let result = (|| {
             if self.native_enabled()
                 && frame.port.variant.bind(py).is_none()
-                && self.default_entry(py, &address.extract::<String>()?, frame.port.entry.bind(py))?
+                && self.default_entry(py, &frame.port.address, frame.port.entry.bind(py))?
             {
                 if let Some(value) = self.native_body(m, frame.port.mem.bind(py), (sp, far), &address.extract::<String>()?)? {
                     *self.native_calls.borrow_mut().entry(address.extract()?).or_insert(0) += 1;
