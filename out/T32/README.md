@@ -28,3 +28,7 @@ M3 (the reference drive at the new oracle), measured the same day, private state
 **Not re-earned at the new oracle** (stated, not skipped): ALL75 and the derived F40, A700, the prefix and lifecycle proofs,
 the 90-body attestation, and the quiet timing. They need the T28 to T30 campaign scripts made oracle-agnostic (they assert the
 archaeology pin and bind their inputs to it). That is the first work of the next task.
+
+Correction found by CI (2026-12-16): after the split the build output is at the repository root (`target/`), and the harness
+looked in `crates/core/target/`; `compare.py` now finds either. The twenty routines were re-run with the post-split binary at
+the new oracle: `m2-core-cases-v1.json`, 1,200 of 1,200 equal (the M1 run above used the pre-split binary of the same sources).

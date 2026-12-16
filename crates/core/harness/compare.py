@@ -13,7 +13,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import oracle  # noqa: E402
 
-CASE_BIN = Path(__file__).resolve().parents[1] / 'target/release/case'
+# the workspace puts the build output at the repository root
+ROOT = Path(__file__).resolve().parents[3]
+CASE_BIN = next((p for p in (ROOT / 'target/release/case', ROOT / 'crates/core/target/release/case') if p.exists()),
+                ROOT / 'target/release/case')
 
 
 def normalise(lines):
