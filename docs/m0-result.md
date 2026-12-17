@@ -170,6 +170,10 @@ changed: F5 (the `Regs.store` order stays a documented multiset comparison), F6 
 not measured; stated in `docs/tasks/T34.md`), F10 (the scope was decided by the owner: the whole branch merges after the review).
 The first fix for F3 steered the wrong word (the BP register) and changed nothing; the measurement showed it, which is why the
 receipts compare the numbers before and after.
+The re-review of the fixes (`https://github.com/diegoami/goal2rust/pull/79#issuecomment-7803965959`) recommended "merge after fixes" and found flaws only in
+the fixture and the tests: the caller frame is now steered for the three near entries that call `nested` only, clear of the words the
+routine pushes (`out/PR79/README.md`, 22,000 of 22,000 equal again, `m2-results-frames-v2.json`), the exit status of the mutant gate has a test,
+and the assumptions of `Regs::get`/`set` (low 16 bits, `Ss` behind `ss()`) are documented.
 
 ### Which limit is exercised, and the test that fails without it
 

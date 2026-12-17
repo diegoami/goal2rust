@@ -33,6 +33,16 @@ class MutantGate(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn('labelled EQUIVALENT but differs', found[0])
 
+    def test_the_exit_status_of_a_run_and_of_a_check_is_one_for_a_violation(self):
+        # re-review of PR #79 (F2): with both `return 1` removed, the classifier tests alone stayed green
+        with tempfile.TemporaryDirectory() as tmp:
+            bad, good = [row({'r': 0})], [row({'r': 2}), row({'r': 0}, equivalent=True)]
+            self.assertEqual(mutants.finish(bad, Path(tmp) / 'bad.json'), 1)
+            self.assertEqual(mutants.finish(good, Path(tmp) / 'good.json'), 0)
+            self.assertTrue((Path(tmp) / 'bad.json').exists())      # the receipt is written before the verdict
+            self.assertEqual(mutants.check([Path(tmp) / 'bad.json']), 1)
+            self.assertEqual(mutants.check([Path(tmp) / 'good.json']), 0)
+
     def test_the_committed_receipts_pass_the_gate(self):
         base = Path(__file__).resolve().parents[3] / 'out'
         for name in ('T31/m2-mutants-v1.json', 'T34/m2-mutants-v1.json'):
@@ -73,14 +83,22 @@ class CallerFrame(unittest.TestCase):
             lo, hi = max(0, sp - 0x100), min(0x10000, sp + 0x300)
             pointer = int.from_bytes(bytes.fromhex(arg_line.split()[2]), 'little')
             self.assertTrue(lo <= pointer < hi, (seed, pointer, lo, hi))
+            # the ten bytes of the record clear the entry's words and what the routine pushes below SP (the re-review's seeds 33, 109)
+            self.assertTrue(pointer + 10 <= sp - 0x80 or pointer >= sp + 0x20, (seed, pointer, sp))
             self.assertEqual(int(arg_line.split()[1], 16), cases.SS * 16 + ((sp + (4 if far else 2)) & 0xFFFF))
             self.assertEqual(int(offset_line.split()[1], 16), cases.SS * 16 + pointer + 6)
             self.assertEqual(int(segment_line.split()[1], 16), cases.SS * 16 + pointer + 8)
         self.assertTrue(60 <= framed <= 140, framed)
 
     def test_the_routines_that_read_no_caller_frame_are_unchanged(self):
-        for seed in range(50):
-            self.assertEqual(self.lines('23E4:0C93', seed), self.lines('23E4:0C93', seed, frames=False))
+        # the Real routines, and the far entries: with a far entry the word `nested` reads is the return segment, not an argument
+        for routine in ('23E4:0C93', '0791:715A', '0791:6AAD', '0791:7287', '0791:6AF7'):
+            for seed in range(50):
+                self.assertEqual(self.lines(routine, seed), self.lines(routine, seed, frames=False), routine)
+
+    def test_the_caller_frame_goes_to_the_three_near_takers_that_call_nested(self):
+        self.assertEqual(cases.NESTED, ['0791:70F6', '0791:6FEE', '0791:71E8'])
+        self.assertFalse(any(cases.ENTRIES[a] for a in cases.NESTED))      # all near
 
 
 if __name__ == '__main__':
