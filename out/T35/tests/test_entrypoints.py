@@ -30,6 +30,7 @@ def invocations(out, oracle_dir, archaeology=None):
                            '--arm', 'candidate', '--interpreter', 'cpython', '--machines', '1', '--native-bodies', '1',
                            '--required-address', '0791:0000', '--out', str(out / 'w.json'), '--oracle', str(oracle_dir)],
         'timing': ['timing.py', *d, '--freeze', str(out / 'f.json'), '--baseline-engine', str(out / 'engine'), *o],
+        'freeze': ['freeze.py', '--archive', 'x.json', '--out', str(out / 'freeze.json'), '--oracle', str(oracle_dir)],
         'arm': ['run_receipt_arm.py', '--backend', 'rust', '--mode', 'cpu', '--out', str(out / 'cpu.json'), *o],
     }
 
@@ -82,7 +83,7 @@ class Refusals(unittest.TestCase):
         """The oracle passes (an unmodified copy); the harness checkout does not exist: still exit 3, nothing written."""
         checkout, _ = syn.real_oracle_copy(self.root / 'copy')
         for name, args in invocations(self.out, checkout, self.root / 'no-harness').items():
-            if name in ('lifecycle', 'attest checkpoint', 'attest workers'):
+            if name in ('lifecycle', 'attest checkpoint', 'attest workers', 'freeze'):
                 continue   # lifecycle's harness is read after the guard by deny_original; attestation uses none
             with self.subTest(name):
                 self.assert_refused(name, args, 'harness checkout .* unreadable')
@@ -158,6 +159,30 @@ class Logic(unittest.TestCase):
         (self.root / 'h.json').write_text(json.dumps(good))
         with self.assertRaisesRegex(oracle_bind.OracleRefused, 'differs from the freeze'):
             timing.check_freeze(self.root / 'h.json', self.found)
+
+    def test_freeze_binds_what_campaign_attestation_checks_and_names_the_oracle(self):
+        import freeze
+        from tools import campaign_attestation
+        work = syn.BASE / '.cache' / f't35-test-{os.getpid()}'
+        work.mkdir(parents=True)
+        self.addCleanup(__import__('shutil').rmtree, work)
+        rel = work.relative_to(syn.BASE).as_posix()
+        (work / 'ext.so').write_bytes(b'not a real extension')
+        archive = work / 'archive.json'
+        archive.write_text(json.dumps({'artifacts': [dict(interpreter=sys.implementation.name, original=f'{rel}/ext.so',
+                                                          archive='x', sha256=oracle_bind.sha256_file(work / 'ext.so'))]}))
+        sources = freeze.bindings(f'{rel}/archive.json', [])
+        for name in ('tools/campaign_attestation.py', 'tools/oracle_bind.py', 'oracle/pin.json', 'out/T35/freeze.py',
+                     f'{rel}/ext.so', f'{rel}/archive.json'):
+            self.assertIn(name, sources)
+        data = {'oracle': campaign_attestation.attest_checkpoint.ORACLE_PIN, 'source_sha256': sources, 'artifact_archive': f'{rel}/archive.json'}
+        path = work / 'freeze.json'
+        path.write_text(json.dumps(data))
+        digest, extension, bound = campaign_attestation.campaign_bindings(path, sys.implementation.name)
+        self.assertEqual((extension, len(bound)), (f'{rel}/ext.so', 8))
+        (work / 'ext.so').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'differs from the archive row'):
+            freeze.bindings(f'{rel}/archive.json', [])
 
     # --- the timing campaign, with fake arms ------------------------------------------------------------------------
     def fake_campaign(self, *, load=1.0, arm_load=None, runner_busy=False, commit=None, events=None, cpu=None):
