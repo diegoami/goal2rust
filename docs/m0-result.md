@@ -253,6 +253,6 @@ the outcomes of the bytecode's conditional jumps of its body and of the helper f
 - **A finding**: the one not steered is a port variant the Rust core does not implement (`restart-count-shifted`, 0791:6DEA): with the variant line the
   oracle and the core differ in 20 of 20 seeds. The core implements two variants (`wrap-high-inclusive`, `probe-alt`); the harness never handed the
   restart routines one. Open for the owner.
-- `run_all.py 500` with steering on is 100% equal (`out/T37/m2-results-steered-v1.json`); the mutant receipts pass `mutants.py --check` (not re-run on the steered cases).
+- `run_all.py 500` with steering on is 22,000 of 22,000 equal (`out/T37/m2-results-steered-v1.json`); the mutant receipts pass `mutants.py --check` (not re-run on the steered cases).
 - Limits: the oracle's Python only (no Rust coverage), a covered line is not a covered value, no minimum frequency; see `docs/tasks/T37.md`.
 
