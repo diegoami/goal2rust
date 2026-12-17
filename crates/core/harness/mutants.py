@@ -68,6 +68,9 @@ MUTANTS = [
      [('0791:717F', 'chain'), ('0791:6FB6', 'chain')], 'T34 `returned` accepts a return with SP off (the badret chain cases)'),
     ('frame.rs', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32) & 0xFFFF', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32 + 2) & 0xFFFF',
      ['0791:FFF0'], 'T34 caller_pops: the stack pointer the call returns to'),
+    # ---- review of PR #79, F3: `nested` (the parent frame's far pointer) read one word off ---------------------------------
+    ('idiom.rs', 'let v = ss16(h, r, bp + 4)?;\n    r.set(Reg::Di, v);\n    for _ in 1..levels', 'let v = ss16(h, r, bp + 6)?;\n    r.set(Reg::Di, v);\n    for _ in 1..levels',
+     ['0791:70F6', '0791:6FEE', '0791:71E8'], 'review F3: nested reads the parent BP one word off'),
     ('probe.rs', 'variant == Some("probe-alt")', 'variant == Some("probe-alt-x")', [('0791:FFF2', 'variant:probe-alt')], 'T34 the variant of the probe is ignored'),
 ]
 
@@ -109,6 +112,15 @@ def main(count, out):
         build()
     with open(out, 'x') as f:
         json.dump(report, f, indent=1)
+    # review F2: the evidence is a gate. A mutant not labelled EQUIVALENT must differ in some case of one of its routines; one
+    # labelled EQUIVALENT must differ in none (a label that is wrong either way fails the run).
+    wrong = [r['what'] for r in report if (not r['equivalent'] and not any(r['routines'].values()))
+             or (r['equivalent'] and any(r['routines'].values()))]
+    for what in wrong:
+        print('GATE: not as labelled:', what, flush=True)
+    if wrong:
+        sys.exit(1)
+    print(f'GATE ok: {sum(1 for r in report if not r["equivalent"])} caught, {sum(1 for r in report if r["equivalent"])} equivalent as labelled')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,33 @@
+real.rs      a flag toggle made a set (add_real, subtract path)                     differing cases {'23E4:0C93': 12}
+real.rs      a constant in multiply_real                                            differing cases {'23E4:0CA5': 98}
+restarts.rs  a written value (kickoff_taken)                                        differing cases {'0791:6AAD': 101}
+restarts.rs  a return address (corner_taker)                                        differing cases {'0791:70F6': 120}
+restarts.rs  a signed comparison (dead_ball_corner)                                 differing cases {'0791:6E6E': 17}
+idiom.rs     EQUIVALENT: the order of two untapped stack reads (own): the oracle contract cannot see it differing cases {'0791:715A': 0}
+restarts.rs  the order of a tapped read and three writes (kickoff_taken)            differing cases {'0791:6AAD': 101}
+idiom.rs     a table base (holder_record)                                           differing cases {'0791:6FB6': 120}
+frame.rs     the word order of a call (return address first)                        differing cases {'0791:6DEA': 120}
+frame.rs     the stack pointer after a near return                                  differing cases {'0791:6FB6': 120}
+frame.rs     T34 caller_pops ignored (was EQUIVALENT in T31, where no routine sets it: caught through the synthetic probe_long) differing cases {'0791:6FB6': 0, '0791:FFF0': 120}
+rtl.rs       T34 the quotient sign test of sys_long_div                             differing cases {'23E4:0294': 51}
+rtl.rs       T34 the parity flag of the pushed flags words (or_flags)               differing cases {'23E4:0294': 74}
+rtl.rs       EQUIVALENT: sys_long_div sets SP, but Regs.store without stack never stores SP and nothing taps it differing cases {'23E4:0294': 0}
+rtl.rs       T34 the lower-bound compare of wrap_add (negative delta)               differing cases {'214B:1C86': 10, '214B:1D6F': 8}
+rtl.rs       T34 the port variant is ignored (wrap-high-inclusive)                  differing cases {'214B:1C86': 5, '214B:1D6F': 5}
+rtl.rs       T34 a pushed argument of the nested invoke is not masked to a byte     differing cases {'214B:1D6F': 62}
+rtl.rs       T34 the instruction named by the final byte write                      differing cases {'214B:1D6F': 120}
+regs.rs      T34 the return word invoke pushes                                      differing cases {'214B:1D6F': 120}
+dos.rs       T34 the word pushed as the interrupt return offset                     differing cases {'235C:0000': 120}
+dos.rs       T34 the vector number times four                                       differing cases {'235C:0000': 120}
+dos.rs       T34 the interrupt call return address                                  differing cases {'235C:0000': 120}
+dos.rs       T34 the DS restored at the end                                         differing cases {'235C:0000': 120}
+dos.rs       T34 the instruction named by a record write                            differing cases {'235C:0000': 120}
+frame.rs     T34 return_stack_delta: the sign (dos_msdos -2, probe_delta +2)        differing cases {'235C:0000': 120, '0791:FFF2': 120}
+frame.rs     T34 return_stack_delta dropped (the one real routine that uses it)     differing cases {'235C:0000': 120}
+frame.rs     T34 long: DX not set from the value (only the probe returns a value with long) differing cases {'0791:FFF0': 120}
+frame.rs     T34 long: the high word taken from the wrong shift                     differing cases {'0791:FFF0': 117}
+frame.rs     T34 `returned` accepts a return with SP off (the badret chain cases)   differing cases {'0791:717F (chain)': 55, '0791:6FB6 (chain)': 41}
+frame.rs     T34 caller_pops: the stack pointer the call returns to                 differing cases {'0791:FFF0': 120}
+idiom.rs     review F3: nested reads the parent BP one word off                     differing cases {'0791:70F6': 120, '0791:6FEE': 120, '0791:71E8': 120}
+probe.rs     T34 the variant of the probe is ignored                                differing cases {'0791:FFF2 (variant:probe-alt)': 60}
+GATE ok: 30 caught, 2 equivalent as labelled

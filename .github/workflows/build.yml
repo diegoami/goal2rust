@@ -77,6 +77,11 @@ jobs:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"
+      - name: the mutants are caught (the harness has teeth; exits 1 if a mutant is not as labelled)
+        env:
+          PYTHONHASHSEED: "0"
+          PYTHONPATH: .cache/goal2-oracle/goal2/engine
+        run: python crates/core/harness/mutants.py 120 "$RUNNER_TEMP/m2-mutants.json"
   t35:
     # T35: the guard that binds a campaign step to the pinned oracle (tools/oracle_bind.py, out/T35). Synthetic fixtures
     # and the fetched oracle only; no private data.

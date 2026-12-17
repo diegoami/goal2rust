@@ -73,8 +73,26 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None)
     lines.append('script ' + ' '.join(str(x) for x in script))
     if routine in T34:
         lines.extend(t34_lines(routine, seed, sp))
+    if routine in NESTED:
+        lines.extend(nested_lines(seed, sp))
     lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
+
+
+# T34 review F3: the near routines that read the nested frame's far pointer (`idiom::nested`: the parent BP at BP+4, then
+# the pointer at that frame's +6 and +8). The random stack never held a sensible parent BP, so the pointer read came out of
+# an unfilled address in nearly every case and `nested` was barely tested.
+NESTED = ('0791:70F6', '0791:6FEE', '0791:71E8')
+
+
+def nested_lines(seed, sp):
+    rng = random.Random(seed * 15485863 + 3)
+    parent = (sp + 0x40 + 2 * rng.randrange(0, 0x60)) & 0xFFFF
+    lin = rng.randrange(0x34A40, 0x37A00)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    return [f'mem {SS * 16 + ((sp + 2) & 0xFFFF):#x} {word(parent)}',          # arg 0 of a near entry: the parent's BP
+            f'mem {SS * 16 + ((parent + 6) & 0xFFFF):#x} {word(lin & 0xF)}',    # the far pointer's offset
+            f'mem {SS * 16 + ((parent + 8) & 0xFFFF):#x} {word(lin >> 4)}']     # and its segment
 
 
 def t34_lines(routine, seed, sp, far=True):

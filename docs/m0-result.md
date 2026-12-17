@@ -148,8 +148,9 @@ distinct call sequences (the vector read from the interrupt table is random). 4 
 run; the one defect the harness showed at first was in the case generator, not a routine: with SP near 0xFFFC the argument
 offsets wrap in SS, and my steering wrote them past the wrap (seen as a write at linear 0).
 
-`out/T34/m2-mutants-v1.json` (sha256 `3bbaa4f5...`): 31 mutations (11 of T31's, 20 new), each run on 120 cases. 28 caught, 3
-equivalent. Each new routine has at least two real mutants caught: `dos_msdos` (pushed word, vector number, call return address,
+`out/T34/m2-mutants-v1.json` (sha256 `3bbaa4f5...`): 31 mutations (11 of T31's, 20 new), each run on 120 cases. **29 caught, 2
+equivalent** (corrected in the review of PR #79, F1: this line said 28 and 3, from the run before a label was fixed; the
+receipt has 31 entries and two with `"equivalent": true`). Each new routine has at least two real mutants caught: `dos_msdos` (pushed word, vector number, call return address,
 restored DS, a record write's instruction: 120 of 120 each), `sys_long_div` (quotient sign 51, parity of the pushed flags
 74), `wrap_add_in_range` and `_byte` (lower-bound compare 10 and 8, the variant ignored 5 and 5) and, for the byte form only, a pushed
 argument not masked (62), the final write's instruction (120), `invoke`'s return word (120). The equivalent ones: the order of two untapped
@@ -219,3 +220,12 @@ frame, so I expect the Python side to dominate; not measured.
   about 11 minutes at 120 cases). Short runs (60 cases as in CI) before the long ones keep it from dominating.
 - **Open for the owner:** the translator question is not moved by this sample. Both samples support "the idiom is regular
   and the order of reads is the risk"; neither measures the routines that make a translator worth building (long ones).
+
+### Review of PR #79: follow-up (F1, F2, F3)
+
+[confirmed: 2026-12-17.] F1: the count above is corrected. F2: `mutants.py` now exits non-zero when a mutant that is not
+labelled `EQUIVALENT:` differs in no case, or one that is labelled so differs in some; the CI job `core` runs it
+(`mutants.py 120`). F3: the generated cases for `0791:70F6`, `6FEE` and `71E8` now put a parent BP and a far pointer where
+`idiom::nested` reads them (`cases.nested_lines`); a new mutant, `nested` reading BP+6 instead of BP+4, was caught in 4 of 120
+cases per routine before and is caught in the numbers of `out/T34/review-fixes-mutants-v1.json` after. The receipts of
+T31 and T34 stay as they are (they hold the cases of their time); the new ones are `out/T34/review-fixes-*`.
