@@ -77,3 +77,25 @@ jobs:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"
+  t35:
+    # T35: the guard that binds a campaign step to the pinned oracle (tools/oracle_bind.py, out/T35). Synthetic fixtures
+    # and the fetched oracle only; no private data.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/goal2
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
+          path: .cache/goal2-oracle
+          sparse-checkout: goal2/engine/original_match
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the oracle is the pinned file set
+        run: python tools/oracle.py verify
+      - name: the T35 guard and entry points refuse a wrong oracle
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m unittest discover -s out/T35/tests -v
