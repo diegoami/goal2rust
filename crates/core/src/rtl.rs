@@ -221,3 +221,56 @@ pub fn wrap_add_in_range_byte<H: Host>(h: &mut H, variant: Variant) -> Res<Value
     r.store(h, false)?;
     Ok(None)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::frame::Machine;
+    use crate::plain::PlainHost;
+
+    fn host(sp: u32) -> PlainHost {
+        let mut h = PlainHost::new(0x823);
+        h.regs[12] = 0x1000; // SS
+        h.regs[7] = sp;
+        h.push_entry(sp, true);
+        h
+    }
+
+    fn word(h: &PlainHost, i: usize) -> u32 {
+        h.regs[i] & 0xFFFF
+    }
+
+    /// The quotient truncates towards zero and the remainder has the dividend's sign, as the listing's loop does
+    /// (`-7 / 2 = -3 rem -1`, `7 / -2 = -3 rem 1`, `-7 / -2 = 3 rem -1`, compared with Rust's own `/` and `%`). Fails if the sign fix-ups are dropped.
+    #[test]
+    fn long_div_signs() {
+        for (n, d) in [(-7i32, 2i32), (7, -2), (-7, -2), (7, 2), (0x1234_5678, 0x1234), (-0x1234_5678, 0x0001_0001)] {
+            let mut h = host(0x2000);
+            h.regs[0] = n as u32 & 0xFFFF; // AX
+            h.regs[3] = (n as u32) >> 16; // DX
+            h.regs[2] = d as u32 & 0xFFFF; // CX
+            h.regs[1] = (d as u32) >> 16; // BX
+            sys_long_div(&mut h).unwrap();
+            let got_q = ((word(&h, 3) << 16) | word(&h, 0)) as i32;
+            let got_r = ((word(&h, 1) << 16) | word(&h, 2)) as i32;
+            assert_eq!(got_q, n / d, "{n} / {d}");
+            assert_eq!(got_r, n % d, "{n} % {d}");
+        }
+    }
+
+    #[test]
+    fn long_div_by_zero_is_the_ports_refusal() {
+        let mut h = host(0x2000);
+        h.regs[0] = 5;
+        assert!(sys_long_div(&mut h).unwrap_err().contains("division by zero"));
+    }
+
+    /// 1C86's wrap: `v + delta` past `hi` goes to `v + delta - hi + lo - 1`; the variant makes `hi` itself wrap.
+    #[test]
+    fn wrap_add_variant_changes_the_boundary() {
+        assert_eq!(wrap_add(9, 1, 10, 1, None).0, 10); // 9 + 1 = hi: no wrap
+        assert_eq!(wrap_add(9, 1, 10, 1, Some("wrap-high-inclusive")).0, 0); // hi <= 10: wraps to 9 + 1 - 10 + 1 - 1
+        assert_eq!(wrap_add(10, 1, 10, 1, None).0, 1); // 11 > hi: wraps to 10 + 1 - 10 + 1 - 1 = 1
+        assert_eq!(wrap_add(1, 1, 10, 0xFFFF, None).0, 10); // 1 - 1 = 0 < lo: wraps to 0 + 10 - 1 + 1 = 10
+    }
+}

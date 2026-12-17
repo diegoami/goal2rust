@@ -35,8 +35,8 @@ MUTANTS = [
     ('frame.rs', 'words.push(roff);', 'words.insert(0, roff);', ['0791:6DEA'], 'the word order of a call (return address first)'),
     ('frame.rs', 'h.set_reg(Reg::Sp, (sp + 2 + self.entry.pop) & 0xFFFF)?;', 'h.set_reg(Reg::Sp, (sp + 4 + self.entry.pop) & 0xFFFF)?;',
      ['0791:6FB6'], 'the stack pointer after a near return'),
-    ('frame.rs', 'self.expect_sp = if !c.caller_pops {', 'self.expect_sp = if c.caller_pops || true {', ['0791:6FB6'],
-     'EQUIVALENT in T31 (no routine sets caller_pops); T34: caught through the synthetic probe_long, which does'),
+    ('frame.rs', 'self.expect_sp = if !c.caller_pops {', 'self.expect_sp = if c.caller_pops || true {', ['0791:6FB6', '0791:FFF0'],
+     'T34 caller_pops ignored (was EQUIVALENT in T31, where no routine sets it: caught through the synthetic probe_long)'),
     # ---- T34: the four routines of the second sample and the entry forms they and the probes exercise -------------------
     ('rtl.rs', 'if dividend_negative != divisor_negative {', 'if dividend_negative == divisor_negative {', ['23E4:0294'],
      'T34 the quotient sign test of sys_long_div'),
@@ -101,7 +101,7 @@ def main(count, out):
                     detected[routine + (f' ({mode})' if mode else '')] = bad
             path.write_text(saved[name])
             report.append(dict(file=name, what=what, routines=detected, cases=count,
-                               equivalent=what.startswith('EQUIVALENT')))
+                               equivalent=what.startswith('EQUIVALENT:')))
             print(f'{name:12s} {what:70s} differing cases {detected}', flush=True)
     finally:
         for name, text in saved.items():
