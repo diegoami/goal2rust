@@ -196,7 +196,7 @@ from work.
 | M1 four routines, `Reg::Ds`, `variant`/`stop`/`badret`, steering, probes, 20 cases equal | 00:15:20 → 00:24:21 | 0.15 h | a few minutes of build and 20-case runs |
 | M1b the 500-case receipt (22,000 cases) | 00:24:21 → 00:54:35 | 0.50 h | all of it (I wrote the mutants and `T34.md` meanwhile) |
 | M2 mutants (one run aborted to fix a routine list, one rerun for a label that wrongly set `equivalent`), `cargo test`, wasm, wheel, public suite (128 OK, 1 skipped, 193 s) | 00:54:48 → 01:28:24 | 0.56 h | about 0.4 h |
-| M3 this section, `T34.md`, sha256, push | after 01:28:24 | see the closing message | |
+| M3 this section, `T34.md`, sha256, push, CI (`core` and `engine` green on `128ba07`) | 01:28:24 → about 01:45 | 0.3 h | CI about 5 min |
 
 Work without the waiting is about 0.5 h for the four routines, their harness extensions and the mutants; the elapsed
 time is dominated by the harness's own run time (22,000 cases in 30 minutes, about 12 a second on this machine); the
