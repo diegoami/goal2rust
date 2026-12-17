@@ -1,0 +1,54 @@
+{
+ "chain": {
+  "214B:09A7": {
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 166,
+    "stopped": 174
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 200,
+    "4": 17,
+    "5": 19,
+    "6": 5,
+    "7": 3
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  }
+ },
+ "probes": {},
+ "routines": {
+  "1771:30D9": {
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "player_leadership",
+   "same": 500
+  },
+  "214B:09A7": {
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 382,
+    "5": 73,
+    "7": 39,
+    "9": 3,
+    "11": 3
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  }
+ }
+}

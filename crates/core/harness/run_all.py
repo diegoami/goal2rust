@@ -6,6 +6,7 @@ cases that end in an error, and the first differences. Exits 1 if any case diffe
 """
 import collections
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -76,20 +77,27 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
 
 
 def main(count, out):
+    only = set(os.environ.get('ROWS', '').split(',')) - {''}     # T36: ROWS=addr,addr runs only those rows (a re-run after a generator change)
     report = {'routines': {}, 'probes': {}, 'chain': {}}
     failed = False
     names = {a: n for a, _, n in ROUTINES + PROBES}
     with tempfile.TemporaryDirectory() as tmp:
         for address, far, name in ROUTINES:
+            if only and address not in only:
+                continue
             assert cases.ENTRIES.get(address, far) == far, address
             row, bad = one(address, far, name, count, tmp, variants=('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ())
             report['routines'][address] = row
             failed |= bad
         for address, far, name in PROBES:
+            if only and address not in only:
+                continue
             row, bad = one(address, far, name, count, tmp, variants=('probe-alt',) if address == '0791:FFF2' else ())
             report['probes'][address] = row
             failed |= bad
         for address in CHAIN:
+            if only and address not in only:
+                continue
             far = cases.ENTRIES[address]
             row, bad = one(address, far, names[address], count, tmp, chain=True)
             report['chain'][address] = row

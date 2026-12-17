@@ -82,7 +82,7 @@ jobs:
       - name: the harness's own tests, and the mutant receipts hold the gate (PR #79 review F2, F3, F4)
         run: |
           python -m unittest discover -s crates/core/harness -p 'test_*.py'
-          python crates/core/harness/mutants.py --check out/T31/m2-mutants-v1.json out/T34/m2-mutants-v1.json out/PR79/m3-nested-mutants-frames-v1.json
+          python crates/core/harness/mutants.py --check out/T31/m2-mutants-v1.json out/T34/m2-mutants-v1.json out/T36/m2-mutants-v1.json out/PR79/m3-nested-mutants-frames-v1.json
   t35:
     # T35: the guard that binds a campaign step to the pinned oracle (tools/oracle_bind.py, out/T35). Synthetic fixtures
     # and the fetched oracle only; no private data.

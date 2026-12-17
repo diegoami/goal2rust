@@ -238,3 +238,98 @@ frame, so I expect the Python side to dominate; not measured.
   about 11 minutes at 120 cases). Short runs (60 cases as in CI) before the long ones keep it from dominating.
 - **Open for the owner:** the translator question is not moved by this sample. Both samples support "the idiom is regular
   and the order of reads is the risk"; neither measures the routines that make a translator worth building (long ones).
+
+## Third sample (T36, wave 1)
+
+[confirmed: measured 2026-12-17 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T36/`; task: [T36](tasks/T36.md).]
+Branch `claude/t36-wave1`, based on `claude/pr79-review-followup` (PR #81); no PR from this session. The extrapolation at the
+end is an estimate and is labelled so.
+
+### Routines
+
+Twelve, listed with their reasons in `docs/tasks/T36.md` before any was written: four key waits and menu chains
+(`214B:09A7` wait_key_in_set, `214B:1560` menu_read_move, `0791:E2A0` substitution_instructions, `000E:05F6` news_key_wait);
+the random draw and its caller (`214B:06D0` random_is_one with `draw_is_one`, `rng_0688` and the seed step, `0791:287C`
+skill_draw_passes); two block copies (`23E4:025D` sys_move, `23E4:08BF` sys_set_compact); and four attributes of segment 1771
+(`2FFB` player_hardness, `2FAD` player_height, `30D9` player_leadership, `13D0` team_aggregate_memory: up to 25 guest calls
+in an 11-iteration loop, two port variants). Python: the 12 bodies are 150 lines, with the helpers they own (copy, rand,
+rng, `Rec`, `idiv`, `squad_of` and the rest) about 270. Rust: `wave_rt.rs` 165, `wave_ui.rs` 161, `wave_attr.rs` 272 (the
+longest of the three: the attributes module has its own idiom), `floor.rs` 26 without its tests; about 620, 2.3 times the
+Python (T31 2.5, T34 2.1).
+
+### What the receipts show
+
+`out/T36/m2-results-v1.json` (sha256 in `out/T36/sha256.txt`): **31,000 of 31,000 cases equal**: the 36 routine rows (the 24 older
+and the 12 new) at 500 each (18,000), the two probes (1,000) and 24 chain rows (12,000: the restarts, `dos_msdos`, the
+probes and the six new routines that suspend, with a stop or a refused return at the K-th call; 3,061 stops and 3,034 refused
+returns in all). `13D0` reaches 199 distinct call sequences (0 to 25 calls: the omit variant, the squad's eleven slots with
+`3216` answering AL zero or not); `wait_key_in_set` loops 1 to 5 times (5 sequences). `out/T36/m2-results-v2.json`: the two rows
+(`30D9`, `09A7` and its chain row, 500 each, 1,500 cases, all equal) re-run after the generator was steered at the two
+branches the mutant gate found uncovered (below); v2 supersedes those rows of v1.
+
+`out/T36/m2-mutants-v1.json`: 29 mutants of the new code, 26 caught and 3 equivalent, each run on 120 cases;
+`mutants.py --check` passes on it (and on the T31, T34 receipts). Each new routine has at least one real mutant caught
+(for example `sys_move` BX and the byte count 120 of 120; `13D0`'s divisor 96, the signed compare 76, the omit variant 24 of
+120; `skill_draw_passes`' quotient 54 and result 120; `idiv`'s sign-extended quotient 29). **The gate failed the first run, as it
+should**: it found four mutants caught in no case. Two were uncovered branches of the generator, which I steered
+(the key byte `DS:A976` was never in filled memory for `09A7`; the `p+1 >= 0x15` boundary of `30D9` was reached by chance
+1 in 256) and re-ran; two are equivalent by construction and are labelled so: `draw_is_one`'s `a == 1` read as `a <= 1`
+(the draw is `(new * n >> 16) + 1` with both below 0x10000, so 1 to 0xFFFF, never 0) and `skill_draw_passes`' `R.dx = skill % 0x20`
+(a dead write: `rng_0688` overwrites DX before the store). The third equivalent one is `idiv`'s remainder written as Rust's
+`%` (both truncate).
+
+### Floor division and modulo
+
+Not needed by any routine of this wave, and said plainly: every `//` and `%` is on an unsigned word (a register, a byte, the
+`idiv` remainder, which the port masks to 16 bits before halving it), where Python's floor and Rust's truncation agree.
+`floor.rs` holds `idiv` (used by `30D9`; its quotient mask is mutated and caught by the harness) and `floor_div`/`floor_mod`
+(unit tests that fail without the floor correction: `-3 // 2` is -2, Rust's `/` gives -1; verified by mutating the helper);
+no routine uses the two yet, so their use stays deferred to the first routine that divides a negative number. The plan's
+count (51 `//` and 43 `%`) is of operators, not of negative operands; this wave found none of the second kind.
+
+### What the harness could not express
+
+- **The kit's key service.** The four key waits are chains of guest calls; the call to `214B:08DD` is answered by the scripted
+  callee, not by `Match._on_readkey`. What a key *is* (DS:A976 as the kit writes it, the stop reasons) is not exercised.
+- **A callee that changes the flags.** `wait_key_in_set` loops until `23E4:08DF` leaves ZF clear; the harness's callee did not
+  touch the flags, so half the cases looped forever. The `zf` directive (the callee leaves ZF as the case's list says, in turn)
+  is the one harness extension this wave needed; a callee that computes a result from its arguments still cannot be scripted.
+- **Data with meaning.** The squad, the player records and the tables at `DS:0E46`/`0E54` are random bytes at steered
+  pointers; whether the aggregates of `13D0` are football-plausible is not tested, only that Rust and Python agree on them.
+- **Memory edges.** The block copies run at overlaps, wraps of the offset and counts up to 300; a count of 0xFFFF (65,535 log
+  lines per case) and out-of-range pointers were not generated.
+- **Still open from T31 and T34:** `Match.save`/`load` replay, kit-decided stops, the `Regs.store` order, branch coverage of the
+  oracle (T37 works on the measurement).
+
+### Hours, measured
+
+By the session container's clock (`out/T36/timing.log`).
+
+| Milestone | From → to (UTC) | Wall time | Of it, waiting for a run |
+| --- | --- | --- | --- |
+| M0 read, choose, `T36.md` | 13:51:50 → 13:53:06 | 0.02 h | none |
+| M1 twelve routines, helpers, `zf`, steering, 30 cases each equal | 13:53:06 → 14:01:09 | 0.13 h | a minute of builds |
+| M1b the 500-case receipt (31,000 cases) | 14:01:09 → 14:48:11 | 0.78 h | all of it (I wrote the mutants and notes meanwhile) |
+| M2 mutants (first run: gate failed), two steering fixes, two labels, 1,500-case re-run, second mutant run, checks | 14:48:27 → 15:16:10 | 0.46 h | about 0.4 h |
+| M3 this section, receipts, push, CI | after 15:16:10 | see the closing report | |
+
+### Revised extrapolation (an estimate from three samples, not a measurement of the rest)
+
+| Sample | Python lines | Work without waiting | Lines per hour |
+| --- | --- | --- | --- |
+| T31 (20 routines, executor and harness built) | about 740 | about 1.1 h | about 670 |
+| T34 (4 routines, harness extended) | about 200 | about 0.2 h | about 1,000 |
+| T36 (12 routines, three idioms, harness extended) | about 270 | about 0.16 h of translation, about 0.4 h with the fixes the gate found and the notes | about 1,700 and about 650 |
+
+- **By line pace** the 395 routines of tiers M and P (23,581 Python lines) are 14 to 36 hours of writing at 650 to 1,700 lines
+  an hour. **I keep the earlier planning range of 40 to 100 hours** (T31) as the upper figure and would not go below about
+  25 hours: the three samples are short routines (the longest 32 lines, against hundreds in `quick`, `rare` and `newgame_ui`),
+  each wave has found something the generator did not reach (the nested frame, the key byte, a boundary), and none has met a
+  kit hook or a negative floor division.
+- **The run time is now the larger cost.** 31,000 cases took 47 minutes (11 a second); a full mutant pass of the new code took
+  about 20 minutes at 120 cases. At that rate 395 routines at 500 cases are about 5 to 6 hours of runs per full pass, which parallel
+  sessions can split, but it is the schedule, not the typing.
+- **What would change it:** the gate and the generator's steering did the work of finding gaps (twice this wave); a generator
+  that derives its steering from the Python source (the branch constants it compares with) would remove most of the hand
+  steering. The translator question stays open: three samples say the idiom is regular and the cost is in the generator and the
+  runs, not in the Rust.

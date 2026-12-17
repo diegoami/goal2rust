@@ -217,6 +217,7 @@ def wave1_lines(routine, seed, sp):
         if not any(zf[(n - 1) % len(zf)] == 0 for n in range(3, 60, 2)):
             zf[2 % len(zf)] = 0
         out.append('zf ' + ' '.join(map(str, zf)))
+        out.append(f'fill {ds(0xA000):#x} 0x1000 {seed * 2 + 7} full')      # the key byte DS:A976 and its neighbour
     elif routine in ('214B:1560', '000E:05F6'):
         out.append(f'fill {ds(0xA000):#x} 0x1000 {seed * 2 + 7} full')
         if routine == '000E:05F6':
@@ -225,8 +226,14 @@ def wave1_lines(routine, seed, sp):
     elif routine == '0791:E2A0':
         out.append(f'mem {ds(0xC1B):#x} {word(rng.choice([0, 5, 10, 11, 12, 13, 20, rng.randrange(1 << 16)]))}')
     elif routine in ('1771:2FFB', '1771:2FAD', '1771:30D9'):
-        far_to(0xA91B)
-        out.append(f'mem {arg(0):#x} {word(rng.choice([0, 1, 2, 3, 11, 50, 100, rng.randrange(1 << 16)]))}')
+        base = far_to(0xA91B)
+        n = rng.choice([0, 1, 2, 3, 11, 50, 100, rng.randrange(1 << 16)])
+        out.append(f'mem {arg(0):#x} {word(n)}')
+        if routine == '1771:30D9' and n <= 100:
+            # the record's byte +1 is compared with 0x15: aim at the boundary, with the two bytes the difference is made of
+            rec = base + n * 0x14
+            out.append(f'mem {rec + 1:#x} {rng.choice([0x14, 0x15, 0x15, 0x16, rng.randrange(256)]):02x}')
+            out.append(f'mem {rec + 3:#x} {rng.randrange(256):02x}{rng.randrange(256):02x}{rng.randrange(256):02x}')
         if routine == '1771:2FAD':
             out.append(f'fill {ds(0xE00):#x} 0x200 {seed * 2 + 9} full')
     elif routine == '1771:13D0':
