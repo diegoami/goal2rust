@@ -1,0 +1,50 @@
+//! goal2rust core: everything of the engine that needs no interpreter. It is the library; the PyO3 crate `engine`
+//! depends on it and keeps only the Python bindings and the machine glue. [T32 M2: the pyo3-free sources of the old
+//! engine crate moved here unchanged.]
+//!
+//! `host` (what a routine asks of its machine), `mem` (accessors), `regs` (the port's Regs model) and the translated
+//! routines are plain Rust. T31 adds `frame` (the resumable-call executor of port/guest.py `PortFrame`, on `async fn`),
+//! `idiom` (the helpers the port modules share), `plain` (a host that logs the oracle's taps) and the twenty routines of
+//! `real` and `restarts`. No pyo3, no filesystem, no threads: the crate builds for wasm32-unknown-unknown.
+pub mod ball;
+pub mod speaker;
+pub mod skill;
+pub mod geometry;
+pub mod host;
+pub mod mem;
+pub mod regs;
+pub mod keys;
+pub mod ball_draw;
+pub mod sweep;
+pub mod play;
+pub mod player_update;
+pub mod player_sprite;
+pub mod run_step;
+pub mod marking;
+pub mod destination;
+pub mod destination_flow;
+pub mod depth;
+pub mod chase;
+pub mod travel;
+pub mod offside;
+pub mod pascal;
+pub mod keyboard;
+pub mod text;
+pub mod commentary;
+pub mod strength;
+pub mod near_zone;
+pub mod offside_candidate;
+pub mod receiver;
+#[cfg(test)]
+pub mod testhost;
+#[cfg(test)]
+mod tests;
+
+pub mod frame;
+pub mod idiom;
+pub mod plain;
+pub mod real;
+pub mod restarts;
+pub mod rtl;
+pub mod dos;
+pub mod probe;

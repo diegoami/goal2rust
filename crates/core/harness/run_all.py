@@ -1,0 +1,99 @@
+"""T31 M2: the twenty routines, N cases each, oracle against the Rust core; one JSON receipt.
+
+    python run_all.py N OUT.json
+Per routine: cases run, cases equal, the distribution of guest calls per case (which branches the cases reach),
+cases that end in an error, and the first differences. Exits 1 if any case differs.
+"""
+import collections
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import cases  # noqa: E402
+import compare  # noqa: E402
+import oracle  # noqa: E402
+
+ROUTINES = [
+    ('23E4:0C93', True, 'real_add'), ('23E4:0CA5', True, 'real_multiply'), ('23E4:0CAB', True, 'real_divide'),
+    ('23E4:0CB9', True, 'long_to_real'), ('23E4:0CC5', True, 'real_to_long'),
+    ('0791:715A', True, 'corner_state'), ('0791:70F6', False, 'corner_taker'), ('0791:6FB6', False, 'foul_restart'),
+    ('0791:698E', False, 'ball_out_at_goal_line'), ('0791:6DEA', False, 'restart_line_and_count'),
+    ('0791:6F01', False, 'dead_ball_goal_kick_or_free_kick'), ('0791:6AAD', True, 'kickoff_taken'),
+    ('0791:6FEE', False, 'throw_in_taker'), ('0791:7287', True, 'goal_kick_state'), ('0791:6E6E', False, 'dead_ball_corner'),
+    ('0791:6AF7', True, 'walk_off_state'), ('0791:717F', False, 'goal_area_clear'), ('0791:690C', False, 'penalty_contest'),
+    ('0791:6F3E', False, 'dead_ball_free_kick'), ('0791:71E8', False, 'goal_kick_taker'),
+    # T34: four further routines of the oracle (return_stack_delta, `long`, variants, nested `invoke`, far pointers)
+    ('235C:0000', True, 'dos_msdos'), ('23E4:0294', True, 'sys_long_div'), ('214B:1C86', True, 'wrap_add_in_range'),
+    ('214B:1D6F', True, 'wrap_add_in_range_byte'),
+]
+# T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
+PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')]
+# T34: the generators, run again with a chain that stops or comes back wrong (cases.chain_lines)
+CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
+
+
+def one(address, far, name, count, tmp, chain=False, variants=()):
+    calls = collections.Counter()
+    paths = set()
+    errors = collections.Counter()
+    diffs = []
+    same = 0
+    ends = collections.Counter()
+    for seed in range(count):
+        path = Path(tmp) / 'c.case'
+        extra = list(cases.chain_lines(seed)) if chain else []
+        if variants and seed % 2:
+            extra.append(f'variant {variants[0]}')
+        text = cases.case_text(address, far, seed, chain=extra)
+        path.write_text(text)
+        expected = oracle.run(oracle.parse(text))
+        log = expected.splitlines()
+        calls[sum(1 for l in log if l.startswith('call '))] += 1
+        paths.add(tuple(l.split()[1] for l in log if l.startswith('call ')) + tuple(l[:48] for l in log if l.startswith('error ')))
+        for l in log:
+            if l.startswith('error '):
+                errors[l[:48]] += 1
+            if l in ('stopped', 'not-returned'):
+                ends[l] += 1
+        problem = compare.compare(path, expected)
+        if problem:
+            diffs.append((seed, problem))
+        else:
+            same += 1
+    row = dict(name=name, cases=count, same=same, guest_calls_per_case=dict(sorted(calls.items())), distinct_call_sequences=len(paths),
+               errors=dict(errors), differences=diffs[:5])
+    if chain:
+        row['chain_ends'] = dict(ends)
+    print(f'{address} {name:26s} {"chain " if chain else ""}{same}/{count} equal  sequences {len(paths):3d}  guest calls per case {dict(sorted(calls.items()))}'
+          + (f'  errors {dict(errors)}' if errors else '') + (f'  ends {dict(ends)}' if chain else ''), flush=True)
+    return row, bool(diffs)
+
+
+def main(count, out):
+    report = {'routines': {}, 'probes': {}, 'chain': {}}
+    failed = False
+    names = {a: n for a, _, n in ROUTINES + PROBES}
+    with tempfile.TemporaryDirectory() as tmp:
+        for address, far, name in ROUTINES:
+            assert cases.ENTRIES.get(address, far) == far, address
+            row, bad = one(address, far, name, count, tmp, variants=('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ())
+            report['routines'][address] = row
+            failed |= bad
+        for address, far, name in PROBES:
+            row, bad = one(address, far, name, count, tmp, variants=('probe-alt',) if address == '0791:FFF2' else ())
+            report['probes'][address] = row
+            failed |= bad
+        for address in CHAIN:
+            far = cases.ENTRIES[address]
+            row, bad = one(address, far, names[address], count, tmp, chain=True)
+            report['chain'][address] = row
+            failed |= bad
+    with open(out, 'x') as f:
+        json.dump(report, f, indent=1, sort_keys=True)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main(int(sys.argv[1]), sys.argv[2])

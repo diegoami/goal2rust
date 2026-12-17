@@ -1,0 +1,35 @@
+[
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the frame pointer read one word off (bp + 4 -> bp + 6)",
+  "routines": {
+   "0791:70F6": 64,
+   "0791:6FEE": 64,
+   "0791:71E8": 64
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer segment read one word off (di + 8 -> di + 10)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer offset read one word off (di + 6 -> di + 4)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false
+ }
+]

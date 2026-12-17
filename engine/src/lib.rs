@@ -1,60 +1,38 @@
-//! goal2rust T01: hot routines of goal2-archaeology's Python match port in Rust.
-//! `mem` (accessors), `host` (what a routine asks of its machine), `regs` (the port's Regs model) and the
-//! translated routines are plain Rust, tested by `cargo test`; `py` (feature `python`) binds them for the port.
-pub mod ball;
-pub mod speaker;
-pub mod skill;
-pub mod geometry;
-pub mod host;
-pub mod mem;
-pub mod regs;
+//! goal2rust engine: the PyO3 bindings and the machine glue over `goal2_core`. Every pyo3-free module (host, mem, regs and
+//! the translated routines) lives in the core crate and is re-exported here under its old path, so `crate::geometry` and
+//! the rest still resolve in `machine` and `py`. [T32 M2]
+pub use goal2_core::{
+    ball,
+    speaker,
+    skill,
+    geometry,
+    host,
+    mem,
+    regs,
+    keys,
+    ball_draw,
+    sweep,
+    play,
+    player_update,
+    player_sprite,
+    run_step,
+    marking,
+    destination,
+    destination_flow,
+    depth,
+    chase,
+    travel,
+    offside,
+    pascal,
+    keyboard,
+    text,
+    commentary,
+    strength,
+    near_zone,
+    offside_candidate,
+    receiver,
+};
 #[cfg(feature = "python")]
 pub mod py;
 #[cfg(feature = "python")]
 pub mod machine;
-#[cfg(test)]
-pub mod testhost;
-#[cfg(test)]
-mod tests;
-
-pub mod keys;
-
-pub mod ball_draw;
-
-pub mod sweep;
-
-pub mod play;
-
-pub mod player_update;
-
-pub mod player_sprite;
-
-pub mod run_step;
-
-pub mod marking;
-
-pub mod destination;
-
-pub mod destination_flow;
-
-pub mod depth;
-
-pub mod chase;
-
-pub mod travel;
-
-pub mod offside;
-
-pub mod pascal;
-
-pub mod keyboard;
-
-pub mod text;
-
-pub mod commentary;
-
-pub mod strength;
-
-pub mod near_zone;
-pub mod offside_candidate;
-pub mod receiver;

@@ -1,0 +1,27 @@
+{
+  "cpu_s": 32.334926374,
+  "engine": "/home/user/goal2rust/engine/python/goal2rust_engine/__init__.py",
+  "equal_to_fresh_state_v2": true,
+  "guest_entries": 3103685,
+  "load_after": [
+    0.6279296875,
+    0.22802734375,
+    0.07470703125
+  ],
+  "load_before": [
+    0.42919921875,
+    0.134765625,
+    0.03759765625
+  ],
+  "native_entries": 2815990,
+  "node": "vm",
+  "observed": {
+    "events": 831,
+    "events_sha256": "aa402fb8c2fd912c6bed8150ee79de0c4429c3bb2835651cfeaa6c2ebd7f1dd1",
+    "memory_sha256": "0f4dd6b9b1951378dd6992363be7174d3f7fc5466e7e28aa545e8c46344d099b",
+    "records_sha256": "14554d094386773eaa9638d803f0cd906742e4516d834e6ac9b2eb159e83d5bd",
+    "result_sha256": "2d052360b2dc41760680b7d63faf356deb3566d5751fc4ed7ebda0430f35f18f"
+  },
+  "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+  "wall_s": 37.514726216000014
+}

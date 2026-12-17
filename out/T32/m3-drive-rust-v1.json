@@ -1,0 +1,17 @@
+{
+  "backend": "rust",
+  "cpu_s": 26.473359659,
+  "equal_to_the_receipt_at_the_previous_oracle": false,
+  "machine_type": "goal2rust.machine.PortMachine",
+  "node": "vm",
+  "observed": {
+    "events": 831,
+    "events_sha256": "aa402fb8c2fd912c6bed8150ee79de0c4429c3bb2835651cfeaa6c2ebd7f1dd1",
+    "memory_sha256": "0f4dd6b9b1951378dd6992363be7174d3f7fc5466e7e28aa545e8c46344d099b",
+    "records_sha256": "14554d094386773eaa9638d803f0cd906742e4516d834e6ac9b2eb159e83d5bd",
+    "result_sha256": "cf4b2f1c912e0a439781279b49bf1de8b26551570d18561451c2bf29cc9fd104"
+  },
+  "oracle": "goal2-vendored:10fe5febf700516eeebfeec83484196112841aa9",
+  "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+  "wall_s": 26.602872657000034
+}

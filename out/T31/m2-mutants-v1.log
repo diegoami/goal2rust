@@ -1,0 +1,11 @@
+real.rs      a flag toggle made a set (add_real, subtract path)                     differing cases {'23E4:0C93': 9}
+real.rs      a constant in multiply_real                                            differing cases {'23E4:0CA5': 63}
+restarts.rs  a written value (kickoff_taken)                                        differing cases {'0791:6AAD': 66}
+restarts.rs  a return address (corner_taker)                                        differing cases {'0791:70F6': 80}
+restarts.rs  a signed comparison (dead_ball_corner)                                 differing cases {'0791:6E6E': 11}
+idiom.rs     EQUIVALENT: the order of two untapped stack reads (own): the oracle contract cannot see it differing cases {'0791:715A': 0}
+restarts.rs  the order of a tapped read and three writes (kickoff_taken)            differing cases {'0791:6AAD': 66}
+idiom.rs     a table base (holder_record)                                           differing cases {'0791:6FB6': 80}
+frame.rs     the word order of a call (return address first)                        differing cases {'0791:6DEA': 80}
+frame.rs     the stack pointer after a near return                                  differing cases {'0791:6FB6': 80}
+frame.rs     EQUIVALENT: expect_sp for caller_pops, which none of these routines sets differing cases {'0791:6FB6': 0}

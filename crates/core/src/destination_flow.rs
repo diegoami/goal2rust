@@ -8,7 +8,7 @@ pub enum Phase { RootStart,RootKeeper,RootStateDirection,RootSpecialOwn,RootMemb
  MarkStart,MarkOwn,MarkGate,MarkAhead,MarkPostDone,MarkPostOther,MarkKeeper,MarkArea,MarkTacticArea,MarkAdvanced,MarkTarget,MarkDraw,MarkTactic,MarkDirection,
  AdvancedStart,AdvancedOwn,AdvancedHolder }
 #[derive(Clone,Copy,Default)]
-pub struct Saved {p:u32,seg:u16,off:u16,bp:u16,record:u32,pos:u8,own:bool,group:u16,t6:u16,write:u16}
+pub struct Saved {p:u32,seg:u16,off:u16,bp:u16,record:u32,pos:u8,own:bool,t6:u16,write:u16}
 pub struct Request {pub next:Phase,pub saved:Saved,pub target:&'static str,pub ret_to:&'static str,pub args:Vec<u16>,pub far:bool}
 pub enum Action { Call(Request),Done(Option<u16>) }
 fn ds8<H:Host>(h:&mut H,k:u32)->Result<u8,H::Err>{h.u8(lin(h.ds(),k as u16))}

@@ -1,0 +1,238 @@
+//! `case`: run one routine of the core on a case file (the one harness/oracle.py reads) and print the log in the
+//! oracle's format. Reads the file named by argv[1]. The checks are in harness/compare.py.
+use goal2_core::frame::{Cx, EntryInfo, Machine, PortFrame, Routine, Step, Value};
+use goal2_core::host::Host;
+use goal2_core::mem::MEM_SIZE;
+use goal2_core::plain::{PlainHost, NAMES};
+use goal2_core::dos;
+use goal2_core::probe;
+use goal2_core::real;
+use goal2_core::rtl;
+use goal2_core::restarts;
+use std::fs;
+
+fn xorshift(seed: u64) -> impl FnMut() -> u64 {
+    let mut x = (seed.wrapping_mul(0x9E3779B97F4A7C15).wrapping_add(0x1234567)) & 0xFFFF_FFFF_FFFF_FFFF;
+    if x == 0 {
+        x = 1;
+    }
+    move || {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        x
+    }
+}
+
+fn num(s: &str) -> u64 {
+    match s.strip_prefix("0x") {
+        Some(h) => u64::from_str_radix(h, 16).expect("hex"),
+        None => s.parse().expect("number"),
+    }
+}
+
+struct Case {
+    routine: String,
+    load: u16,
+    ss: u32,
+    far: bool,
+    sp: u32,
+    script: Vec<u32>,
+    regs: Vec<(String, u32)>,
+    /// T34: the port variant the frame hands the routine (`variant NAME`), None for the plain port
+    variant: Option<String>,
+    /// T34: the K-th guest call is never answered (a stop inside the suspended chain)
+    stop: Option<usize>,
+    /// T34: the K-th guest call returns with SP two bytes off (a deeper or a recursive reach, `returned` is false)
+    badret: Option<usize>,
+}
+
+fn entry_of(address: &str) -> EntryInfo {
+    match address {
+        real::ADD | real::MULTIPLY | real::DIVIDE | real::LONG_TO_REAL | real::REAL_TO_LONG => {
+            EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false }
+        }
+        dos::DOS_MSDOS => EntryInfo { far: true, pop: 6, return_stack_delta: -2, long: false },
+        probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
+        probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
+        rtl::SYS_LONG_DIV => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: true },
+        rtl::WRAP_ADD_IN_RANGE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: true },
+        rtl::WRAP_ADD_IN_RANGE_BYTE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
+        _ => {
+            let ret = restarts::ENTRIES.iter().find(|(a, _)| *a == address).unwrap_or_else(|| panic!("no routine {address}")).1;
+            let far = ret.starts_with("retf");
+            let pop = ret.split_whitespace().nth(1).map(|n| n.parse().unwrap()).unwrap_or(0);
+            EntryInfo { far, pop, return_stack_delta: 0, long: false }
+        }
+    }
+}
+
+fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'a str>) -> Routine<'a, H> {
+    match address {
+        real::ADD => Box::pin(async move { real::real_add(&mut *cx.h()) }),
+        real::MULTIPLY => Box::pin(async move { real::real_multiply(&mut *cx.h()) }),
+        real::DIVIDE => Box::pin(async move { real::real_divide(&mut *cx.h()) }),
+        real::LONG_TO_REAL => Box::pin(async move { real::long_to_real(&mut *cx.h()) }),
+        real::REAL_TO_LONG => Box::pin(async move { real::real_to_long(&mut *cx.h()) }),
+        dos::DOS_MSDOS => Box::pin(dos::dos_msdos(cx)),
+        probe::PROBE_LONG => Box::pin(probe::probe_long(cx)),
+        probe::PROBE_DELTA => Box::pin(probe::probe_delta(cx, variant)),
+        rtl::SYS_LONG_DIV => Box::pin(async move { rtl::sys_long_div(&mut *cx.h()) }),
+        rtl::WRAP_ADD_IN_RANGE => Box::pin(async move { rtl::wrap_add_in_range(&mut *cx.h(), variant) }),
+        rtl::WRAP_ADD_IN_RANGE_BYTE => Box::pin(async move { rtl::wrap_add_in_range_byte(&mut *cx.h(), variant) }),
+        "0791:715A" => Box::pin(restarts::corner_state(cx)),
+        "0791:70F6" => Box::pin(restarts::corner_taker(cx)),
+        "0791:6FB6" => Box::pin(restarts::foul_restart(cx)),
+        "0791:698E" => Box::pin(restarts::ball_out_at_goal_line(cx)),
+        "0791:6DEA" => Box::pin(restarts::restart_line_and_count(cx)),
+        "0791:6F01" => Box::pin(restarts::dead_ball_goal_kick_or_free_kick(cx)),
+        "0791:6AAD" => Box::pin(restarts::kickoff_taken(cx)),
+        "0791:6FEE" => Box::pin(restarts::throw_in_taker(cx)),
+        "0791:7287" => Box::pin(restarts::goal_kick_state(cx)),
+        "0791:6E6E" => Box::pin(restarts::dead_ball_corner(cx)),
+        "0791:6AF7" => Box::pin(restarts::walk_off_state(cx)),
+        "0791:717F" => Box::pin(restarts::goal_area_clear(cx)),
+        "0791:690C" => Box::pin(restarts::penalty_contest(cx)),
+        "0791:6F3E" => Box::pin(restarts::dead_ball_free_kick(cx)),
+        "0791:71E8" => Box::pin(restarts::goal_kick_taker(cx)),
+        _ => panic!("no routine {address}"),
+    }
+}
+
+fn main() {
+    let path = std::env::args().nth(1).expect("case file");
+    let text = fs::read_to_string(&path).expect("read case");
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None };
+    let mut host = PlainHost::new(0x823);
+    let mut fills: Vec<(u32, u32, u64, String)> = vec![];
+    let mut mems: Vec<(u32, Vec<u8>)> = vec![];
+    for line in text.lines() {
+        let t: Vec<&str> = line.split_whitespace().collect();
+        if t.is_empty() || t[0].starts_with('#') {
+            continue;
+        }
+        match t[0] {
+            "routine" => case.routine = t[1].to_string(),
+            "load" => case.load = num(t[1]) as u16,
+            "fill" => fills.push((num(t[1]) as u32, num(t[2]) as u32, num(t[3]), t[4].to_string())),
+            "mem" => mems.push((
+                num(t[1]) as u32,
+                (0..t[2].len() / 2).map(|i| u8::from_str_radix(&t[2][2 * i..2 * i + 2], 16).unwrap()).collect(),
+            )),
+            "reg" => case.regs.push((t[1].to_string(), num(t[2]) as u32)),
+            "entry" => {
+                case.far = t[1] == "far";
+                case.sp = num(t[2]) as u32;
+            }
+            "script" => case.script = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "ss" => case.ss = num(t[1]) as u32,
+            "variant" => case.variant = Some(t[1].to_string()),
+            "stop" => case.stop = Some(num(t[1]) as usize),
+            "badret" => case.badret = Some(num(t[1]) as usize),
+            _ => {}
+        }
+    }
+    host.load = case.load;
+    for (at, len, seed, mode) in &fills {
+        let mut next = xorshift(*seed);
+        for i in 0..*len {
+            let mut v = (next() >> 24 & 0xFF) as u8;
+            if mode == "small" {
+                v &= 3;
+            } else if mode == "sparse" && v >= 24 {
+                v = 0;
+            }
+            host.memory[(*at + i) as usize] = v;
+        }
+    }
+    for (at, data) in &mems {
+        host.memory[*at as usize..*at as usize + data.len()].copy_from_slice(data);
+    }
+    let seg = u32::from_str_radix(case.routine.split(':').next().unwrap(), 16).unwrap();
+    for (name, value) in &case.regs {
+        let i = NAMES.iter().position(|n| n == name).expect("register");
+        host.regs[i] = *value;
+    }
+    host.regs[12] = case.ss;
+    host.regs[10] = host.ds() as u32;
+    host.regs[11] = host.ds() as u32;
+    host.regs[9] = host.seg(seg as u16) as u32;
+    host.regs[7] = case.sp;
+    let initial = host.memory.clone();
+    let cx = Cx::new(host);
+    let entry = entry_of(&case.routine);
+    let mut out: Vec<String> = vec![];
+    let mut error: Option<String> = None;
+    let mut value: Option<Value> = None;
+    let mut calls: Vec<String> = vec![];
+    {
+        let fut = routine(&case.routine, &cx, case.variant.as_deref());
+        let result = (|| -> Result<Value, String> {
+            let mut frame = PortFrame::new(&cx, &case.routine, entry, fut)?;
+            let mut step = frame.start()?;
+            let mut n = 0usize;
+            loop {
+                match step {
+                    Step::Done(v) => return Ok(v),
+                    Step::Call(c) => {
+                        if case.stop == Some(n + 1) {
+                            cx.h().log.push("stopped".to_string());
+                            return Ok(None);
+                        }
+                        calls.push(c.text());
+                        let ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
+                        n += 1;
+                        {
+                            let mut h = cx.h();
+                            // the scripted callee: AX and DX as the oracle's driver sets them, SP where `ret n` leaves it
+                            let eax = h.regs[0];
+                            h.regs[0] = (eax & 0xFFFF_0000) | (ax & 0xFFFF);
+                            // the callee clobbers DX, BX, CX, SI and DI as a function of its answer and the call's number
+                            let k = n as u32;
+                            for (i, v) in [(3, (ax * 7 + 3) >> 3 & 0xFFFF), (1, (ax * 31 + k * 7 + 5) & 0xFFFF),
+                                           (2, (ax * 17 + k * 13 + 11) & 0xFFFF), (4, (ax * 5 + k * 3 + 1) & 0xFFFF),
+                                           (5, (ax * 3 + k * 29 + 9) & 0xFFFF)] {
+                                h.regs[i] = (h.regs[i] & 0xFFFF_0000) | v;
+                            }
+                            let esp = h.regs[7];
+                            let sp = if case.badret == Some(n) { (frame.expect_sp + 2) & 0xFFFF } else { frame.expect_sp };
+                            h.regs[7] = (esp & 0xFFFF_0000) | sp;
+                            h.regs[9] = h.seg(c.ret_to.0) as u32; // the callee's `ret` puts CS:IP back at the return
+                            h.regs[13] = c.ret_to.1 as u32;
+                        }
+                        if !frame.returned()? {
+                            cx.h().log.push("not-returned".to_string());
+                            return Ok(None);
+                        }
+                        step = frame.resume()?;
+                    }
+                }
+            }
+        })();
+        match result {
+            Ok(v) => value = Some(v),
+            Err(e) => error = Some(e),
+        }
+    }
+    let host = cx.into_host();
+    out.extend(host.log.iter().cloned());
+    match (&error, &value) {
+        (Some(e), _) => out.push(format!("error PortError: {e}")),
+        (None, Some(Some(v))) => out.push(format!("value {v}")),
+        _ => out.push("value None".to_string()),
+    }
+    let mut names: Vec<(&str, u32)> = NAMES.iter().cloned().zip(host.regs.iter().cloned()).collect();
+    names.push(("fs", 0));
+    names.push(("gs", 0));
+    names.sort();
+    for (n, v) in names {
+        out.push(format!("final {n} {v}"));
+    }
+    for i in 0..MEM_SIZE as usize {
+        if host.memory[i] != initial[i] {
+            out.push(format!("m {} {}", i, host.memory[i]));
+        }
+    }
+    out.push("end".to_string());
+    println!("{}", out.join("\n"));
+}

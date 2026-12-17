@@ -1,0 +1,257 @@
+{
+ "0791:690C": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 5,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 417,
+   "2": 35,
+   "5": 48
+  },
+  "name": "penalty_contest",
+  "same": 500
+ },
+ "0791:698E": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 3,
+  "errors": {},
+  "guest_calls_per_case": {
+   "2": 420,
+   "3": 80
+  },
+  "name": "ball_out_at_goal_line",
+  "same": 500
+ },
+ "0791:6AAD": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 80,
+   "5": 420
+  },
+  "name": "kickoff_taken",
+  "same": 500
+ },
+ "0791:6AF7": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 80,
+   "2": 420
+  },
+  "name": "walk_off_state",
+  "same": 500
+ },
+ "0791:6DEA": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 1,
+  "errors": {},
+  "guest_calls_per_case": {
+   "2": 500
+  },
+  "name": "restart_line_and_count",
+  "same": 500
+ },
+ "0791:6E6E": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "0": 268,
+   "6": 232
+  },
+  "name": "dead_ball_corner",
+  "same": 500
+ },
+ "0791:6F01": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 3,
+  "errors": {},
+  "guest_calls_per_case": {
+   "0": 268,
+   "3": 232
+  },
+  "name": "dead_ball_goal_kick_or_free_kick",
+  "same": 500
+ },
+ "0791:6F3E": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "4": 500
+  },
+  "name": "dead_ball_free_kick",
+  "same": 500
+ },
+ "0791:6FB6": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "3": 500
+  },
+  "name": "foul_restart",
+  "same": 500
+ },
+ "0791:6FEE": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 3,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 80,
+   "3": 232,
+   "4": 188
+  },
+  "name": "throw_in_taker",
+  "same": 500
+ },
+ "0791:70F6": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 3,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 80,
+   "3": 420
+  },
+  "name": "corner_taker",
+  "same": 500
+ },
+ "0791:715A": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 500
+  },
+  "name": "corner_state",
+  "same": 500
+ },
+ "0791:717F": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 484,
+  "errors": {},
+  "guest_calls_per_case": {
+   "22": 2,
+   "23": 22,
+   "24": 53,
+   "25": 78,
+   "26": 91,
+   "27": 86,
+   "28": 83,
+   "29": 50,
+   "30": 24,
+   "31": 7,
+   "32": 3,
+   "33": 1
+  },
+  "name": "goal_area_clear",
+  "same": 500
+ },
+ "0791:71E8": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 4,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 392,
+   "2": 9,
+   "3": 48,
+   "4": 51
+  },
+  "name": "goal_kick_taker",
+  "same": 500
+ },
+ "0791:7287": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 4,
+  "errors": {},
+  "guest_calls_per_case": {
+   "1": 82,
+   "2": 398,
+   "3": 20
+  },
+  "name": "goal_kick_state",
+  "same": 500
+ },
+ "23E4:0C93": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {
+   "error PortError: original real runtime error 205": 4
+  },
+  "guest_calls_per_case": {
+   "0": 500
+  },
+  "name": "real_add",
+  "same": 500
+ },
+ "23E4:0CA5": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {
+   "error PortError: original real runtime error 205": 96
+  },
+  "guest_calls_per_case": {
+   "0": 500
+  },
+  "name": "real_multiply",
+  "same": 500
+ },
+ "23E4:0CAB": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 3,
+  "errors": {
+   "error PortError: original real runtime error 200": 54,
+   "error PortError: original real runtime error 205": 53
+  },
+  "guest_calls_per_case": {
+   "0": 500
+  },
+  "name": "real_divide",
+  "same": 500
+ },
+ "23E4:0CB9": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 1,
+  "errors": {},
+  "guest_calls_per_case": {
+   "0": 500
+  },
+  "name": "long_to_real",
+  "same": 500
+ },
+ "23E4:0CC5": {
+  "cases": 500,
+  "differences": [],
+  "distinct_call_sequences": 2,
+  "errors": {
+   "error PortError: original real runtime error 207": 181
+  },
+  "guest_calls_per_case": {
+   "0": 500
+  },
+  "name": "real_to_long",
+  "same": 500
+ }
+}

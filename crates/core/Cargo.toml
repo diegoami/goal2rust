@@ -1,0 +1,15 @@
+[package]
+name = "goal2-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "goal2rust T31 M2: the pyo3-free core (frame executor and the first translated routines)"
+license = "MIT"
+
+[lib]
+name = "goal2_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "case"
+path = "src/bin/case.rs"

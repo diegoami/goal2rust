@@ -39,6 +39,10 @@ T01/T02's historical evidence stays bound to its original source.
   port (`runtime/original_match/port/`, accepted for the 75-match admitted family by T78d) and the
   findings it cites. Where a decompiled routine and the port disagree, the port (proved against the
   original) is right until shown otherwise there.
+  [designed: owner, 2026-12-16] The oracle is now goal2's vendored `original_match` (53 files of
+  `goal2/engine/original_match` at goal2 commit `10fe5feb`), pinned by `oracle/pin.json` and checked by
+  `tools/oracle.py verify`; goal2 vendors a mixture of per-file archaeology pins, so no single archaeology commit is the
+  oracle. The receipts of T03 to T30 stay bound to `2cbeb36f`. See PROVENANCE.md and `docs/pure-rust-go-no-go.md`.
 - **Structure**: its decompiled code (`named/seg_*.c`, the listings), for control flow, 16-bit
   fields and layouts. It is evidence to check, not truth.
 - **Oracle**: every translated routine is run against the Python port on the same inputs, and the
