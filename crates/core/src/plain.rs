@@ -24,6 +24,7 @@ const EBP: usize = 6;
 const ESP: usize = 7;
 const EFLAGS: usize = 8;
 const CS: usize = 9;
+const DS: usize = 10;
 const ES: usize = 11;
 const SS: usize = 12;
 const EIP: usize = 13;
@@ -45,6 +46,7 @@ fn slot(r: Reg) -> (usize, u32) {
         Reg::Ss => (SS, 0xFFFF),
         Reg::Eflags => (EFLAGS, 0xFFFF_FFFF),
         Reg::Cs => (CS, 0xFFFF),
+        Reg::Ds => (DS, 0xFFFF),
     }
 }
 

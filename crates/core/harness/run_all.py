@@ -24,41 +24,72 @@ ROUTINES = [
     ('0791:6FEE', False, 'throw_in_taker'), ('0791:7287', True, 'goal_kick_state'), ('0791:6E6E', False, 'dead_ball_corner'),
     ('0791:6AF7', True, 'walk_off_state'), ('0791:717F', False, 'goal_area_clear'), ('0791:690C', False, 'penalty_contest'),
     ('0791:6F3E', False, 'dead_ball_free_kick'), ('0791:71E8', False, 'goal_kick_taker'),
+    # T34: four further routines of the oracle (return_stack_delta, `long`, variants, nested `invoke`, far pointers)
+    ('235C:0000', True, 'dos_msdos'), ('23E4:0294', True, 'sys_long_div'), ('214B:1C86', True, 'wrap_add_in_range'),
+    ('214B:1D6F', True, 'wrap_add_in_range_byte'),
 ]
+# T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
+PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')]
+# T34: the generators, run again with a chain that stops or comes back wrong (cases.chain_lines)
+CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
+
+
+def one(address, far, name, count, tmp, chain=False, variants=()):
+    calls = collections.Counter()
+    paths = set()
+    errors = collections.Counter()
+    diffs = []
+    same = 0
+    ends = collections.Counter()
+    for seed in range(count):
+        path = Path(tmp) / 'c.case'
+        extra = list(cases.chain_lines(seed)) if chain else []
+        if variants and seed % 2:
+            extra.append(f'variant {variants[0]}')
+        text = cases.case_text(address, far, seed, chain=extra)
+        path.write_text(text)
+        expected = oracle.run(oracle.parse(text))
+        log = expected.splitlines()
+        calls[sum(1 for l in log if l.startswith('call '))] += 1
+        paths.add(tuple(l.split()[1] for l in log if l.startswith('call ')) + tuple(l[:48] for l in log if l.startswith('error ')))
+        for l in log:
+            if l.startswith('error '):
+                errors[l[:48]] += 1
+            if l in ('stopped', 'not-returned'):
+                ends[l] += 1
+        problem = compare.compare(path, expected)
+        if problem:
+            diffs.append((seed, problem))
+        else:
+            same += 1
+    row = dict(name=name, cases=count, same=same, guest_calls_per_case=dict(sorted(calls.items())), distinct_call_sequences=len(paths),
+               errors=dict(errors), differences=diffs[:5])
+    if chain:
+        row['chain_ends'] = dict(ends)
+    print(f'{address} {name:26s} {"chain " if chain else ""}{same}/{count} equal  sequences {len(paths):3d}  guest calls per case {dict(sorted(calls.items()))}'
+          + (f'  errors {dict(errors)}' if errors else '') + (f'  ends {dict(ends)}' if chain else ''), flush=True)
+    return row, bool(diffs)
 
 
 def main(count, out):
-    report = {}
+    report = {'routines': {}, 'probes': {}, 'chain': {}}
     failed = False
+    names = {a: n for a, _, n in ROUTINES + PROBES}
     with tempfile.TemporaryDirectory() as tmp:
         for address, far, name in ROUTINES:
             assert cases.ENTRIES.get(address, far) == far, address
-            calls = collections.Counter()
-            paths = set()
-            errors = collections.Counter()
-            diffs = []
-            same = 0
-            for seed in range(count):
-                path = Path(tmp) / 'c.case'
-                text = cases.case_text(address, far, seed)
-                path.write_text(text)
-                expected = oracle.run(oracle.parse(text))
-                log = expected.splitlines()
-                calls[sum(1 for l in log if l.startswith('call '))] += 1
-                paths.add(tuple(l.split()[1] for l in log if l.startswith('call ')) + tuple(l[:48] for l in log if l.startswith('error ')))
-                for l in log:
-                    if l.startswith('error '):
-                        errors[l[:48]] += 1
-                problem = compare.compare(path, expected)
-                if problem:
-                    diffs.append((seed, problem))
-                else:
-                    same += 1
-            report[address] = dict(name=name, cases=count, same=same, guest_calls_per_case=dict(sorted(calls.items())), distinct_call_sequences=len(paths),
-                                   errors=dict(errors), differences=diffs[:5])
-            failed |= bool(diffs)
-            print(f'{address} {name:34s} {same}/{count} equal  sequences {len(paths):3d}  guest calls per case {dict(sorted(calls.items()))}'
-                  + (f'  errors {dict(errors)}' if errors else ''), flush=True)
+            row, bad = one(address, far, name, count, tmp, variants=('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ())
+            report['routines'][address] = row
+            failed |= bad
+        for address, far, name in PROBES:
+            row, bad = one(address, far, name, count, tmp, variants=('probe-alt',) if address == '0791:FFF2' else ())
+            report['probes'][address] = row
+            failed |= bad
+        for address in CHAIN:
+            far = cases.ENTRIES[address]
+            row, bad = one(address, far, names[address], count, tmp, chain=True)
+            report['chain'][address] = row
+            failed |= bad
     with open(out, 'x') as f:
         json.dump(report, f, indent=1, sort_keys=True)
     sys.exit(1 if failed else 0)
