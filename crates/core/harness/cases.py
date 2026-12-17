@@ -40,8 +40,8 @@ DS_LINEAR = 0x2DA40
 
 # PR #79 review F3: the restart routines read `contests.nested` (the caller's frame: a pointer in the first argument word, the
 # far pointer it names at +6/+8) and `own`. The generic fill never put a pointer there, so `nested` read (0, 0) almost always.
-NESTED = ['0791:715A', '0791:70F6', '0791:6FB6', '0791:698E', '0791:6DEA', '0791:6F01', '0791:6AAD', '0791:6FEE', '0791:7287',
-          '0791:6E6E', '0791:6AF7', '0791:717F', '0791:690C', '0791:6F3E', '0791:71E8']
+# Only the three near entries that call `nested`: with a far entry the same word is the return segment (re-review of PR #79).
+NESTED = ['0791:70F6', '0791:6FEE', '0791:71E8']
 
 
 def word(rng):
@@ -92,8 +92,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
 
 def nested_lines(seed, sp, far):
     """The first argument word of the entry (the one `contests.nested` reads as BP+4 once the routine has built its frame) points
-    inside the filled part of the stack, and the far pointer it names (offset at +6, segment at +8) is aimed at the data segment's
-    filled bytes, so `nested` reads what a caller's frame holds. Later lines override the generic ones; an own random stream
+    inside the filled part of the stack, and the far pointer it names (offset at +6, segment at +8) is aimed, in about two cases of three,
+    at the data segment's filled bytes (the others get a random segment), so `nested` reads what a caller's frame holds. Later lines override the generic ones; an own random stream
     leaves the generic part unchanged (`frames=False` is the T31/T34 receipts' generator exactly). In the other half of the
     cases the word stays as the generic fill left it, a random value that mostly points outside every filled region."""
     rng = random.Random(seed * 1299709 + 31)
@@ -101,7 +101,11 @@ def nested_lines(seed, sp, far):
         return []
     lo = max(0, sp - 0x100)
     hi = min(0x10000, sp + 0x300)
-    pointer = rng.randrange(lo, hi - 12)
+    # the ten bytes of the record stay clear of the entry's words and of the stack words the routine pushes below SP
+    # (BP, locals, a call's words): the re-review of PR #79 saw the offset land on the pushed BP at SP=0x2000
+    spans = [(a, b) for a, b in ((lo, sp - 0x80 - 10), (sp + 0x20, hi - 12)) if b > a]
+    a, b = rng.choice(spans)
+    pointer = rng.randrange(a, b)
     segment = rng.choice([DS_LINEAR >> 4, DS_LINEAR >> 4, rng.randrange(1 << 16)])
     offset = rng.randrange(0x7000, 0xA000) if segment == DS_LINEAR >> 4 else rng.randrange(1 << 16)
     arg0 = SS * 16 + ((sp + (4 if far else 2)) & 0xFFFF)

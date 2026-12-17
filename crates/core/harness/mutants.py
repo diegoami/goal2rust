@@ -144,11 +144,17 @@ def main(count, out, select=None):
         for name, text in saved.items():
             (CRATE / 'src' / name).write_text(text)
         build()
+    return finish(report, out)
+
+
+def finish(report, out):
+    """Write the receipt, then the gate: the exit status of a run (1 for a violation)."""
     with open(out, 'x') as f:
         json.dump(report, f, indent=1)
-    for line in violations(report):
+    found = violations(report)
+    for line in found:
         print('VIOLATION', line)
-    return 1 if violations(report) else 0
+    return 1 if found else 0
 
 
 if __name__ == '__main__':
