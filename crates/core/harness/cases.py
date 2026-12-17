@@ -17,6 +17,11 @@ SS = 0x1000
 ENTRIES = {'0791:715A': True, '0791:70F6': False, '0791:6FB6': False, '0791:698E': False, '0791:6DEA': False,
            '0791:6F01': False, '0791:6AAD': True, '0791:6FEE': False, '0791:7287': True, '0791:6E6E': False,
            '0791:6AF7': True, '0791:717F': False, '0791:690C': False, '0791:6F3E': False, '0791:71E8': False}
+# T34: the four further routines (all far returns) and what each needs steered
+T34 = {'235C:0000': 'dos_msdos', '23E4:0294': 'sys_long_div', '214B:1C86': 'wrap_add_in_range', '214B:1D6F': 'wrap_add_in_range_byte'}
+ENTRIES.update({a: True for a in T34})
+PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta'}   # synthetic, labelled PROBE (oracle.probes)
+ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False})
 SPECIAL_BYTES = [0, 1, 2, 0x7F, 0x80, 0x81, 0x88, 0x9F, 0xA0, 0xC0, 0xFE, 0xFF]
 SPECIAL_WORDS = [0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x0100, 0x00FF, 0xFF00, 0x4000]
 
@@ -36,7 +41,7 @@ def word(rng):
     return rng.choice(SPECIAL_WORDS) if rng.random() < 0.4 else rng.randrange(1 << 16)
 
 
-def case_text(routine, far, seed, args=0, script=None, fills='full'):
+def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None):
     rng = random.Random(seed)
     lines = [f'routine {routine}', 'load 0x823']
     sp = rng.choice([0x100, 0x2000, 0xFFF0, 0xFFFC, 0xFFFE, rng.randrange(0x40, 0xFF00) & ~1])
@@ -66,7 +71,62 @@ def case_text(routine, far, seed, args=0, script=None, fills='full'):
         script = [rng.randrange(1 << 16) if rng.random() < 0.3 else rng.choice([0, 0, 1, 1, 2, 5, 0x80, 0xFF, 0x100, 0x101])
                   for _ in range(32)]
     lines.append('script ' + ' '.join(str(x) for x in script))
+    if routine in T34:
+        lines.extend(t34_lines(routine, seed, sp))
+    lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
+
+
+def t34_lines(routine, seed, sp, far=True):
+    """Extra case lines for the T34 routines (later lines override the generic ones): registers and stack words steered
+    to the branches, a port variant where the routine has one. Own random stream, so the generic part is unchanged."""
+    rng = random.Random(seed * 7919 + 13)
+    out = []
+    stack = SS * 16 + ((sp + 4) & 0xFFFF)   # the first argument word of a far entry (the offset wraps in SS, `args` reads on)
+    pointer = lambda: rng.randrange(0x34A40, 0x37A00)
+    if routine == '23E4:0294':
+        def pick():
+            return rng.choice([0, 1, 2, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0xFFFE, 0x0100, rng.randrange(1 << 16), rng.randrange(1 << 16)])
+        zero = rng.random() < 0.08
+        words = {'eax': pick(), 'edx': pick(), 'ebx': 0 if zero else pick(), 'ecx': 0 if zero else pick()}
+        if rng.random() < 0.3:
+            words['edx'] = rng.choice([0, 0xFFFF]) if rng.random() < 0.5 else words['edx']
+        for name, lo in words.items():
+            out.append(f'reg {name} {rng.randrange(1 << 16) << 16 | lo:#x}')
+        out.append(f'reg eflags {rng.randrange(1 << 16) & 0x8D5 | 0x202 | (rng.randrange(2) << 10):#x}')
+    elif routine in ('214B:1C86', '214B:1D6F'):
+        byte = routine == '214B:1D6F'
+        lin = pointer()
+        seg, off = lin >> 4, lin & 0xF | (rng.randrange(0, 0x400) << 4 if rng.random() < 0.0 else 0)
+        lo = rng.choice([0, 1, 5, 100, 0x7FFE, 0x8000, rng.randrange(1 << 16)]) & (0xFF if byte and rng.random() < 0.7 else 0xFFFF)
+        hi = (lo + rng.choice([0, 1, 2, 9, 99, 0x7FFF, rng.randrange(1 << 16)])) & 0xFFFF
+        lo2, hi2 = (lo & 0xFF, hi & 0xFF) if byte else (lo, hi)
+        v = rng.choice([lo2, hi2, (lo2 + hi2) // 2, (lo2 - 1) & 0xFFFF, (hi2 + 1) & 0xFFFF, rng.randrange(1 << 16)])
+        if rng.random() < 0.5:
+            delta = rng.choice([1, 2, 3, 5, 0x7FFF, 0x8000, 0xFFFF, 0xFFFE, 0xFFFB, rng.randrange(1 << 16)])
+        else:
+            delta = ((hi2 - v) if rng.random() < 0.5 else (lo2 - v - rng.choice([0, 1, 2]))) & 0xFFFF
+        words = [delta, hi, lo, off, seg]           # arg 0 is nearest the return address
+        for k, w in enumerate(words):
+            out.append(f'mem {stack + 2 * k:#x} {w.to_bytes(2, "little").hex()}')
+        out.append(f'mem {lin:#x} {(v & 0xFFFF).to_bytes(2, "little").hex()}')
+        if rng.random() < 0.5:
+            out.append('variant wrap-high-inclusive')
+    elif routine == '235C:0000':
+        lin = pointer()
+        # the popped words: SI, DX (sp), CX = offset and BX = segment of the register record (sp + 4, sp + 6)
+        out.append(f'mem {SS * 16 + ((sp + 4) & 0xFFFF):#x} {(lin & 0xF).to_bytes(2, "little").hex()}')
+        out.append(f'mem {SS * 16 + ((sp + 6) & 0xFFFF):#x} {(lin >> 4).to_bytes(2, "little").hex()}')
+        out.append(f'fill 0 0x400 {seed * 2 + 5} full')       # the interrupt vector table the handler is read from
+    return out
+
+
+def chain_lines(seed):
+    """T34: one of the two ways a chain of suspended calls ends other than by returning: the K-th guest call is never
+    answered (`stop K`: the kit stopped the match inside it), or it comes back with SP two bytes off (`badret K`:
+    `PortFrame.returned` is false, a deeper or recursive reach of the same address)."""
+    rng = random.Random(seed * 104729 + 7)
+    return [f'{rng.choice(["stop", "badret"])} {rng.choice([1, 1, 2, 2, 3, 4, 6, 9])}']
 
 
 def run(routine, far, count, seed0=0, keep=None, **kw):

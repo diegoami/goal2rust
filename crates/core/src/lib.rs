@@ -45,3 +45,6 @@ pub mod idiom;
 pub mod plain;
 pub mod real;
 pub mod restarts;
+pub mod rtl;
+pub mod dos;
+pub mod probe;

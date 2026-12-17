@@ -37,7 +37,8 @@ def fill_bytes(length, seed, mode):
 
 
 def parse(text):
-    case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[])
+    case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
+                variant=None, stop=None, badret=None)
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -58,6 +59,12 @@ def parse(text):
             case['script'] = [int(x, 0) for x in t[1:]]
         elif t[0] == 'ss':
             case['ss'] = int(t[1], 0)
+        elif t[0] == 'variant':
+            case['variant'] = t[1]       # T34: the port variant PortFrame hands the routine
+        elif t[0] == 'stop':
+            case['stop'] = int(t[1], 0)  # T34: the K-th guest call is never answered
+        elif t[0] == 'badret':
+            case['badret'] = int(t[1], 0)  # T34: the K-th call returns with SP two bytes off
     return case
 
 
@@ -68,11 +75,39 @@ def fnv(data):
     return h
 
 
+def probes():
+    """T34: two synthetic routines, labelled PROBE in every record, that use the entry forms none of the 24 translated
+    routines uses: a `long` return of a value, a guest call with `caller_pops`, a positive
+    `return_stack_delta` with a near return that pops, and a port variant. They test the executor against `PortFrame`
+    only; they are not the game's code."""
+    from original_match.port import Entry
+    from original_match.port.guest import call
+    from original_match.port.runtime import Regs
+
+    def probe_long(mem, variant):
+        r = Regs(mem)
+        a = r.ax
+        d = r.dx
+        x = yield call('0791:FFE0', a, d, ret_to='0791:FFF5', far=False, caller_pops=True)
+        y = yield call('0791:FFE8', x, ret_to='0791:FFF9', far=False)
+        return ((y & 0xFFFF) << 16) | ((x + d) & 0xFFFF)
+
+    def probe_delta(mem, variant):
+        r = Regs(mem)
+        a = r.ax
+        x = yield call('0791:FFD0', ret_to='0791:FFD5', far=True)
+        value = (x * 3 + a) & 0xFFFF
+        return value ^ 0x5A5A if variant == 'probe-alt' else value
+    return {'0791:FFF0': Entry('0791:FFF0', 'retf 4', probe_long, 'probe_long', long=True),
+            '0791:FFF2': Entry('0791:FFF2', 'ret 4', probe_delta, 'probe_delta', return_stack_delta=2)}
+
+
 def build(case, module_path='original_match.port'):
     from original_match.port import load as load_ports
     from original_match.port.engine import PortMachine
     from original_match.port.guest import PortFrame
     entries = {a: e for reg, _ in load_ports(['all']) for a, e in reg.entries.items()}
+    entries.update(probes())
     m = PortMachine(bytes(0x110000), case['load'])
     mem = m.port_memory()
     return m, mem, entries, PortFrame
@@ -138,12 +173,15 @@ def run(case):
     error = None
     done = []
     try:
-        frame = PortFrame(m, mem, entry, None, done=lambda f: done.append(f))
+        frame = PortFrame(m, mem, entry, case['variant'], done=lambda f: done.append(f))
         script = list(case['script'])
         frame.start()
         step = 0
         while not done:
             assert m.frames and m.frames[-1] is frame, 'frame is not waiting'
+            if case['stop'] == step + 1:
+                log.append('stopped')
+                break
             m.frames.pop()
             ax = script[step % len(script)] if script else 0
             step += 1
@@ -153,7 +191,8 @@ def run(case):
                                ('ecx', (ax * 17 + step * 13 + 11) & 0xFFFF), ('esi', (ax * 5 + step * 3 + 1) & 0xFFFF),
                                ('edi', (ax * 3 + step * 29 + 9) & 0xFFFF)):
                 m._registers[reg] = (m._registers[reg] & 0xFFFF0000) | value
-            m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | frame.expect_sp
+            sp = (frame.expect_sp + 2) & 0xFFFF if case['badret'] == step else frame.expect_sp
+            m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | sp
             rseg, roff = (int(x, 16) for x in frame.waiting.ret_to.split(':'))
             m._registers['cs'] = m.seg(rseg)      # the callee's `ret` puts CS:IP back at the caller's return address
             m._registers['eip'] = roff
@@ -171,7 +210,7 @@ def run(case):
     if error:
         out.append('error ' + error)
     else:
-        out.append('value %s' % (done[0].value,))
+        out.append('value %s' % (done[0].value if done else None,))   # none after a stop or a refused return
     for name in sorted(m._registers):
         out.append(f'final {name} {m._registers[name]}')
     final = m._memory

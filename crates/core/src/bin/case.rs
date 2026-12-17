@@ -4,7 +4,10 @@ use goal2_core::frame::{Cx, EntryInfo, Machine, PortFrame, Routine, Step, Value}
 use goal2_core::host::{Host, Reg};
 use goal2_core::mem::MEM_SIZE;
 use goal2_core::plain::{PlainHost, NAMES};
+use goal2_core::dos;
+use goal2_core::probe;
 use goal2_core::real;
+use goal2_core::rtl;
 use goal2_core::restarts;
 use std::fs;
 
@@ -36,6 +39,12 @@ struct Case {
     sp: u32,
     script: Vec<u32>,
     regs: Vec<(String, u32)>,
+    /// T34: the port variant the frame hands the routine (`variant NAME`), None for the plain port
+    variant: Option<String>,
+    /// T34: the K-th guest call is never answered (a stop inside the suspended chain)
+    stop: Option<usize>,
+    /// T34: the K-th guest call returns with SP two bytes off (a deeper or a recursive reach, `returned` is false)
+    badret: Option<usize>,
 }
 
 fn entry_of(address: &str) -> EntryInfo {
@@ -43,6 +52,12 @@ fn entry_of(address: &str) -> EntryInfo {
         real::ADD | real::MULTIPLY | real::DIVIDE | real::LONG_TO_REAL | real::REAL_TO_LONG => {
             EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false }
         }
+        dos::DOS_MSDOS => EntryInfo { far: true, pop: 6, return_stack_delta: -2, long: false },
+        probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
+        probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
+        rtl::SYS_LONG_DIV => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: true },
+        rtl::WRAP_ADD_IN_RANGE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: true },
+        rtl::WRAP_ADD_IN_RANGE_BYTE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
         _ => {
             let ret = restarts::ENTRIES.iter().find(|(a, _)| *a == address).unwrap_or_else(|| panic!("no routine {address}")).1;
             let far = ret.starts_with("retf");
@@ -52,13 +67,19 @@ fn entry_of(address: &str) -> EntryInfo {
     }
 }
 
-fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>) -> Routine<'a, H> {
+fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'a str>) -> Routine<'a, H> {
     match address {
         real::ADD => Box::pin(async move { real::real_add(&mut *cx.h()) }),
         real::MULTIPLY => Box::pin(async move { real::real_multiply(&mut *cx.h()) }),
         real::DIVIDE => Box::pin(async move { real::real_divide(&mut *cx.h()) }),
         real::LONG_TO_REAL => Box::pin(async move { real::long_to_real(&mut *cx.h()) }),
         real::REAL_TO_LONG => Box::pin(async move { real::real_to_long(&mut *cx.h()) }),
+        dos::DOS_MSDOS => Box::pin(dos::dos_msdos(cx)),
+        probe::PROBE_LONG => Box::pin(probe::probe_long(cx)),
+        probe::PROBE_DELTA => Box::pin(probe::probe_delta(cx, variant)),
+        rtl::SYS_LONG_DIV => Box::pin(async move { rtl::sys_long_div(&mut *cx.h()) }),
+        rtl::WRAP_ADD_IN_RANGE => Box::pin(async move { rtl::wrap_add_in_range(&mut *cx.h(), variant) }),
+        rtl::WRAP_ADD_IN_RANGE_BYTE => Box::pin(async move { rtl::wrap_add_in_range_byte(&mut *cx.h(), variant) }),
         "0791:715A" => Box::pin(restarts::corner_state(cx)),
         "0791:70F6" => Box::pin(restarts::corner_taker(cx)),
         "0791:6FB6" => Box::pin(restarts::foul_restart(cx)),
@@ -81,7 +102,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>) -> Routine<'a, H> 
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![] };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -105,6 +126,9 @@ fn main() {
             }
             "script" => case.script = t[1..].iter().map(|x| num(x) as u32).collect(),
             "ss" => case.ss = num(t[1]) as u32,
+            "variant" => case.variant = Some(t[1].to_string()),
+            "stop" => case.stop = Some(num(t[1]) as usize),
+            "badret" => case.badret = Some(num(t[1]) as usize),
             _ => {}
         }
     }
@@ -142,7 +166,7 @@ fn main() {
     let mut value: Option<Value> = None;
     let mut calls: Vec<String> = vec![];
     {
-        let fut = routine(&case.routine, &cx);
+        let fut = routine(&case.routine, &cx, case.variant.as_deref());
         let result = (|| -> Result<Value, String> {
             let mut frame = PortFrame::new(&cx, &case.routine, entry, fut)?;
             let mut step = frame.start()?;
@@ -151,6 +175,10 @@ fn main() {
                 match step {
                     Step::Done(v) => return Ok(v),
                     Step::Call(c) => {
+                        if case.stop == Some(n + 1) {
+                            cx.h().log.push("stopped".to_string());
+                            return Ok(None);
+                        }
                         calls.push(c.text());
                         let ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
                         n += 1;
@@ -167,7 +195,8 @@ fn main() {
                                 h.regs[i] = (h.regs[i] & 0xFFFF_0000) | v;
                             }
                             let esp = h.regs[7];
-                            h.regs[7] = (esp & 0xFFFF_0000) | frame.expect_sp;
+                            let sp = if case.badret == Some(n) { (frame.expect_sp + 2) & 0xFFFF } else { frame.expect_sp };
+                            h.regs[7] = (esp & 0xFFFF_0000) | sp;
                             h.regs[9] = h.seg(c.ret_to.0) as u32; // the callee's `ret` puts CS:IP back at the return
                             h.regs[13] = c.ret_to.1 as u32;
                         }

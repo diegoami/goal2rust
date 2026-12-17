@@ -106,3 +106,116 @@ fixes above. This is one sample of the simplest routines, written by hand withou
    `rare` or `quick`, to measure the rate where it is hard, and one routine with `long`, `return_stack_delta` and a key wait.
 3. **The translator question**, after that sample.
 Nothing beyond M0 has been started.
+
+## Second sample (T34)
+
+[confirmed: measured 2026-12-17 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T34/`; task:
+[T34](tasks/T34.md).] Branch `claude/t34-second-sample`, no PR. The extrapolation at the end is an estimate and is labelled so.
+
+### Routines chosen and why
+
+The coverage limits above named what the twenty routines of T31 did not use. The oracle's entries that use one of those
+forms are few: only four have `long=True` (`min_longint`, `max_longint`, `wrap_add_in_range`, `sys_long_div`) and all return `None` (the value path to DX is not taken by any), one has a
+non-zero `return_stack_delta` (`dos_msdos`), no port sets `caller_pops` (it appears in `port/guest.py`'s docstring and in `match.py`'s saved-frame record, which only copies the field), variants are read by many ports. I took four:
+
+| Routine | Why | Lines Python → Rust |
+| --- | --- | --- |
+| `235C:0000` `dos_msdos` (with `_dos_interrupt`, 235C:000B-0069) | the only `return_stack_delta` (-2); a suspension in the middle of 60 lines of stack and far-pointer work; `Regs.store(stack=True)`, `Regs(resumed=True)`, `mem.reg('ds')` and `set_reg('ds')` | ~66 → 170 (`dos.rs`) |
+| `23E4:0294` `sys_long_div` | `long=True` entry; 33-step shift-subtract loop with carries; flags words pushed; the port's refusal on a zero divisor | ~58 → 82 (`rtl.rs`) |
+| `214B:1C86` `wrap_add_in_range` | `long=True`; a port **variant** (`wrap-high-inclusive`); four write sites that name their instruction | ~51 → 60 (`rtl.rs`, with `wrap_add` and the core) |
+| `214B:1D6F` `wrap_add_in_range_byte` | `invoke` (a nested near call that pushes words and returns by SP) around 1C86's core; the same variant | ~27 → 28 (`rtl.rs`, plus the shared core) |
+
+I did not take `214B:08DD` `read_key` / `0723` `key_pressed`: they call `mem.read_key` / `mem.keypressed`, which are the kit's
+hooks (`_check_stop`, `stop_reason`); the harness's plain memory has no kit, so a key *wait* is not expressible (below).
+`214B:0983` `wait_key_clear` would give one guest call to `08DD`, which the harness can script, but it only repeats what the
+fifteen restarts already show. Python total ≈ 200 lines, Rust 424 (`rtl.rs` 223 without its three unit tests, `dos.rs` 170,
+`probe.rs` 31): 2.1 times, T31 had 2.5.
+
+Two **synthetic probes** (`0791:FFF0 probe_long`, `0791:FFF2 probe_delta`; `PROBE` in every record; Python twin in
+`harness/oracle.py probes()`, Rust in `probe.rs`) cover the forms no oracle routine uses: a `long` entry that *returns a
+value* (DX:AX), a call with `caller_pops`, a positive `return_stack_delta` with a near return that pops, a far call from a
+near entry, and a variant. They test the executor against `PortFrame`, not the game's code.
+
+### What the receipts show
+
+`out/T34/m2-results-v1.json` (sha256 `a3b6a609...`): 22,000 of 22,000 cases equal (events, every tap, write, call, final
+register, changed memory byte), in three blocks: the 24 routines 500 cases each (12,000), the two probes (1,000), and a
+**chain** block (9,000: the 15 restarts, `dos_msdos` and the probes, 500 each) in which the K-th guest call is never
+answered (`stop K`) or comes back with SP two bytes off (`badret K`, `returned` false). Per routine the case counts that end
+in a stop or a refused return are in the receipt (`chain_ends`: for example `717F` 264 stops and 236 refusals of 500, 25
+guest calls per uninterrupted case). `sys_long_div` ends in the zero-divisor refusal in 61 of 500 cases. `dos_msdos` has 500
+distinct call sequences (the vector read from the interrupt table is random). 4 of 4 new routines were equal at the first
+run; the one defect the harness showed at first was in the case generator, not a routine: with SP near 0xFFFC the argument
+offsets wrap in SS, and my steering wrote them past the wrap (seen as a write at linear 0).
+
+`out/T34/m2-mutants-v1.json` (sha256 `3bbaa4f5...`): 31 mutations (11 of T31's, 20 new), each run on 120 cases. 28 caught, 3
+equivalent. Each new routine has at least two real mutants caught: `dos_msdos` (pushed word, vector number, call return address,
+restored DS, a record write's instruction: 120 of 120 each), `sys_long_div` (quotient sign 51, parity of the pushed flags
+74), `wrap_add_in_range` and `_byte` (lower-bound compare 10 and 8, the variant ignored 5 and 5) and, for the byte form only, a pushed
+argument not masked (62), the final write's instruction (120), `invoke`'s return word (120). The equivalent ones: the order of two untapped
+stack reads (T31), `R.sp = R.sp + 6` in `sys_long_div` (SP is never stored without `stack=True`), and none else; the T31
+mutant "EQUIVALENT: `caller_pops` form of `expect_sp`" is now **caught** (120 of 120 on the probe), which is what the probe is for.
+
+### Which limit is exercised, and the test that fails without it
+
+| Limit of the first sample | State now | Test that fails without it |
+| --- | --- | --- |
+| non-zero `return_stack_delta` | exercised: `dos_msdos` (-2) and `probe_delta` (+2) | mutants: delta dropped (120 of 120 on `dos_msdos`), delta's sign flipped (120 and 120) |
+| `long` return | exercised **only by the probe**: no oracle routine returns a value with `long`, so `sys_long_div` and the wrap routines (long, value `None`) do not reach the DX path | mutants: DX not set (120 of 120 on `probe_long`), wrong shift (117) |
+| `caller_pops` | exercised **only by the probe**: no oracle routine sets it | mutant: `expect_sp` ignores it (120 of 120), its stack pointer off by a word (120) |
+| port variants | exercised: two variants of the oracle (`wrap-high-inclusive`, in both wrap routines) and one of the probe, passed through a `variant` line of the case | mutants: variant ignored (5 and 5 of 120 on the routines, 60 of 60 variant cases on the probe) |
+| a stop inside a suspended chain | exercised for the **state at the stop**: after the K-th call the stack words, SP, CS, EIP, registers and the log are equal to `PortFrame`'s, for 15 restart generators, `dos_msdos` and the two probes, a stop or refusal at the 1st to the 9th call (2,199 stops and 2,209 refused returns in 9,000 cases) | **no mutant is specific to it**: everything observable at a stop was already logged by the call's issue, so a mutant of the executor is also caught by the cases that do not stop. Not claimed beyond "equal at the stop" |
+| a return that is not the waiting call's (`returned` false) | exercised (`badret`, 2,209 cases) | mutant: `returned` accepts any SP (55 and 41 of 120 chain cases) |
+| `Match.save` / `Match.load` replay | **open** | the harness has no `Match` and no kit; nothing here replays a saved match |
+| a stop decided by the kit (key wait, decision menu) | **open** | `mem.read_key`, `keypressed`, `stop_reason`, `_check_stop` are the kit's; the plain memory has none of them |
+| `Regs.store` order | **open**, unchanged | `compare.py` still compares each run of register sets as a multiset |
+
+### What the harness could not express
+
+- **The kit.** Nothing that is a hook of `Match` (key reads, `stop_reason`, the draw record, watchers) runs; the two key
+  entries of the oracle and every routine that reads a key through `mem.read_key` were left out for that reason.
+- **Variants as the match loads them.** The harness hands `PortFrame` a variant name; `Match(ports=["module.variant"])`, the
+  registry's name check and the saved-match record of the variants were not exercised.
+- **The interrupt table.** `dos_msdos` reads the vector from linear 0x84 (the table of the real mode image) and calls its
+  target as a guest call; the case fills the table with random words, the callee is scripted. What a real handler does with
+  the register record is the guest's, not the port's.
+- **Effects that are not taps.** Untapped reads (`mem.u8`, `mem.u16`) are still not compared in order (T31's equivalent mutant).
+- **Memory edges.** A pointer past the 0x110000 bytes of plain memory is an error in both sides with the same message in the
+  cases tried, but the generator keeps pointers in range, so the edge is not covered for the new routines.
+- **Coverage.** Still no line or branch coverage of the oracle; the evidence is distinct call sequences, the write sites
+  seen (1C86: the four named ones and the stack's; 1D6F: those and the final byte write's) and the mutants.
+
+### Hours, measured
+
+By the session container's clock (`date -u` at each boundary, `out/T34/timing.log`). Waiting for the harness is separate
+from work.
+
+| Milestone | From → to (UTC) | Wall time | Of it, waiting for a run |
+| --- | --- | --- | --- |
+| M0 read the task, the oracle, the inventory; choose | 00:13:40 → 00:15:20 | 0.03 h | none |
+| M1 four routines, `Reg::Ds`, `variant`/`stop`/`badret`, steering, probes, 20 cases equal | 00:15:20 → 00:24:21 | 0.15 h | a few minutes of build and 20-case runs |
+| M1b the 500-case receipt (22,000 cases) | 00:24:21 → 00:54:35 | 0.50 h | all of it (I wrote the mutants and `T34.md` meanwhile) |
+| M2 mutants (one run aborted to fix a routine list, one rerun for a label that wrongly set `equivalent`), `cargo test`, wasm, wheel, public suite (128 OK, 1 skipped, 193 s) | 00:54:48 → 01:28:24 | 0.56 h | about 0.4 h |
+| M3 this section, `T34.md`, sha256, push, CI (`core` and `engine` green on `128ba07`) | 01:28:24 → 01:38:20 | 0.17 h | CI ran meanwhile |
+
+Work without the waiting is about 0.5 h for the four routines, their harness extensions and the mutants; the elapsed
+time is dominated by the harness's own run time (22,000 cases in 30 minutes, about 12 a second on this machine); the
+measured split between the Python oracle and the Rust `case` binary was not taken, but each case starts a process and runs the oracle's
+frame, so I expect the Python side to dominate; not measured.
+
+### Revised effort extrapolation (an estimate from two samples, not a measurement of the rest)
+
+- **Pace.** Sample 1: about 740 Python lines in about 1 h of work (2 h 10 min wall, about an hour of it waiting; it also built the
+  executor, helpers and harness). Sample 2: about 200 Python lines in about 0.2 h (M0 and M1, harness extensions included; the executor existing), i.e. roughly the same order, 10 to 20
+  Python lines a minute. Both samples are short routines by one author with the oracle at hand; sample 2's longest
+  routine, `dos_msdos`, is 66 lines. The second sample did not reach the hard cases: nothing 300 lines or longer, no
+  `Regs.store` order, no kit.
+- **Hand translation of the 395 routines of tiers M and P (23,581 Python lines):** by line pace, roughly 20 to 40 hours
+  of writing; **I would still keep the first sample's 40 to 100 hours** as the planning range and not lower it, because the
+  routines left are longer and the harness shows no defect in routines written by following the Python line by line, which
+  says nothing on the ones the harness cannot reach (kit hooks, stops).
+- **The harness is the schedule.** At 12 cases a second, 395 routines at 500 cases are about 4.6 hours of runs per full pass (an extrapolation from
+  22,000 cases; the longer routines cost more per case), more with chain cases and mutants (the rerun of the 31 mutants took
+  about 11 minutes at 120 cases). Short runs (60 cases as in CI) before the long ones keep it from dominating.
+- **Open for the owner:** the translator question is not moved by this sample. Both samples support "the idiom is regular
+  and the order of reads is the risk"; neither measures the routines that make a translator worth building (long ones).

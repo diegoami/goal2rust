@@ -1,0 +1,286 @@
+[
+ {
+  "file": "real.rs",
+  "what": "a flag toggle made a set (add_real, subtract path)",
+  "routines": {
+   "23E4:0C93": 12
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "real.rs",
+  "what": "a constant in multiply_real",
+  "routines": {
+   "23E4:0CA5": 98
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a written value (kickoff_taken)",
+  "routines": {
+   "0791:6AAD": 101
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a return address (corner_taker)",
+  "routines": {
+   "0791:70F6": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "restarts.rs",
+  "what": "a signed comparison (dead_ball_corner)",
+  "routines": {
+   "0791:6E6E": 17
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "EQUIVALENT: the order of two untapped stack reads (own): the oracle contract cannot see it",
+  "routines": {
+   "0791:715A": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ },
+ {
+  "file": "restarts.rs",
+  "what": "the order of a tapped read and three writes (kickoff_taken)",
+  "routines": {
+   "0791:6AAD": 101
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "idiom.rs",
+  "what": "a table base (holder_record)",
+  "routines": {
+   "0791:6FB6": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "the word order of a call (return address first)",
+  "routines": {
+   "0791:6DEA": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "the stack pointer after a near return",
+  "routines": {
+   "0791:6FB6": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 caller_pops ignored (was EQUIVALENT in T31, where no routine sets it: caught through the synthetic probe_long)",
+  "routines": {
+   "0791:6FB6": 0,
+   "0791:FFF0": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 the quotient sign test of sys_long_div",
+  "routines": {
+   "23E4:0294": 51
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 the parity flag of the pushed flags words (or_flags)",
+  "routines": {
+   "23E4:0294": 74
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "EQUIVALENT: sys_long_div sets SP, but Regs.store without stack never stores SP and nothing taps it",
+  "routines": {
+   "23E4:0294": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 the lower-bound compare of wrap_add (negative delta)",
+  "routines": {
+   "214B:1C86": 10,
+   "214B:1D6F": 8
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 the port variant is ignored (wrap-high-inclusive)",
+  "routines": {
+   "214B:1C86": 5,
+   "214B:1D6F": 5
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 a pushed argument of the nested invoke is not masked to a byte",
+  "routines": {
+   "214B:1D6F": 62
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "rtl.rs",
+  "what": "T34 the instruction named by the final byte write",
+  "routines": {
+   "214B:1D6F": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "regs.rs",
+  "what": "T34 the return word invoke pushes",
+  "routines": {
+   "214B:1D6F": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "dos.rs",
+  "what": "T34 the word pushed as the interrupt return offset",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "dos.rs",
+  "what": "T34 the vector number times four",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "dos.rs",
+  "what": "T34 the interrupt call return address",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "dos.rs",
+  "what": "T34 the DS restored at the end",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "dos.rs",
+  "what": "T34 the instruction named by a record write",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 return_stack_delta: the sign (dos_msdos -2, probe_delta +2)",
+  "routines": {
+   "235C:0000": 120,
+   "0791:FFF2": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 return_stack_delta dropped (the one real routine that uses it)",
+  "routines": {
+   "235C:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 long: DX not set from the value (only the probe returns a value with long)",
+  "routines": {
+   "0791:FFF0": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 long: the high word taken from the wrong shift",
+  "routines": {
+   "0791:FFF0": 117
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 `returned` accepts a return with SP off (the badret chain cases)",
+  "routines": {
+   "0791:717F (chain)": 55,
+   "0791:6FB6 (chain)": 41
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 caller_pops: the stack pointer the call returns to",
+  "routines": {
+   "0791:FFF0": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "probe.rs",
+  "what": "T34 the variant of the probe is ignored",
+  "routines": {
+   "0791:FFF2 (variant:probe-alt)": 60
+  },
+  "cases": 120,
+  "equivalent": false
+ }
+]

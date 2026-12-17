@@ -35,8 +35,40 @@ MUTANTS = [
     ('frame.rs', 'words.push(roff);', 'words.insert(0, roff);', ['0791:6DEA'], 'the word order of a call (return address first)'),
     ('frame.rs', 'h.set_reg(Reg::Sp, (sp + 2 + self.entry.pop) & 0xFFFF)?;', 'h.set_reg(Reg::Sp, (sp + 4 + self.entry.pop) & 0xFFFF)?;',
      ['0791:6FB6'], 'the stack pointer after a near return'),
-    ('frame.rs', 'self.expect_sp = if !c.caller_pops {', 'self.expect_sp = if c.caller_pops || true {', ['0791:6FB6'],
-     'EQUIVALENT: expect_sp for caller_pops, which none of these routines sets'),
+    ('frame.rs', 'self.expect_sp = if !c.caller_pops {', 'self.expect_sp = if c.caller_pops || true {', ['0791:6FB6', '0791:FFF0'],
+     'T34 caller_pops ignored (was EQUIVALENT in T31, where no routine sets it: caught through the synthetic probe_long)'),
+    # ---- T34: the four routines of the second sample and the entry forms they and the probes exercise -------------------
+    ('rtl.rs', 'if dividend_negative != divisor_negative {', 'if dividend_negative == divisor_negative {', ['23E4:0294'],
+     'T34 the quotient sign test of sys_long_div'),
+    ('rtl.rs', 'if (value & 0xFF).count_ones() % 2 == 0 {', 'if (value & 0xFFFF).count_ones() % 2 == 0 {', ['23E4:0294'],
+     'T34 the parity flag of the pushed flags words (or_flags)'),
+    ('rtl.rs', 'r.set(Reg::Sp, sp + 6);', 'r.set(Reg::Sp, sp + 8);', ['23E4:0294'],
+     'EQUIVALENT: sys_long_div sets SP, but Regs.store without stack never stores SP and nothing taps it'),
+    ('rtl.rs', 'lo > t_lo\n    };\n    if !wrap {\n        return ((v + delta) & M16, delta & M16, 0, "214B:1D2A"', 'lo >= t_lo\n    };\n    if !wrap {\n        return ((v + delta) & M16, delta & M16, 0, "214B:1D2A"',
+     ['214B:1C86', '214B:1D6F'], 'T34 the lower-bound compare of wrap_add (negative delta)'),
+    ('rtl.rs', 'variant == Some("wrap-high-inclusive")', 'variant == Some("wrap-high-inclusive-x")', ['214B:1C86', '214B:1D6F'],
+     'T34 the port variant is ignored (wrap-high-inclusive)'),
+    ('rtl.rs', '&[ss, local, lo & 0xFF, hi & 0xFF, delta]', '&[ss, local, lo & 0xFF, hi, delta]', ['214B:1D6F'],
+     'T34 a pushed argument of the nested invoke is not masked to a byte'),
+    ('rtl.rs', 'let at = code_at(h, "214B:1D9E");', 'let at = code_at(h, "214B:1D9F");', ['214B:1D6F'], 'T34 the instruction named by the final byte write'),
+    ('regs.rs', 'r.push(h, ret_ip as u32)?;', 'r.push(h, ret_ip as u32 + 1)?;', ['214B:1D6F'], 'T34 the return word invoke pushes'),
+    ('dos.rs', 'r.set(Reg::Bx, 0x45);', 'r.set(Reg::Bx, 0x46);', ['235C:0000'], 'T34 the word pushed as the interrupt return offset'),
+    ('dos.rs', 'r.set(Reg::Bx, number << 2);', 'r.set(Reg::Bx, number << 1);', ['235C:0000'], 'T34 the vector number times four'),
+    ('dos.rs', 'Call::new(&target, &[saved_flags], "235C:0045", true)', 'Call::new(&target, &[saved_flags], "235C:0046", true)',
+     ['235C:0000'], 'T34 the interrupt call return address'),
+    ('dos.rs', 'h.set_reg(Reg::Ds, restored_ds)?;', 'h.set_reg(Reg::Ds, input_ds)?;', ['235C:0000'], 'T34 the DS restored at the end'),
+    ('dos.rs', 'store(h, &mut r, v, "0055")?;', 'store(h, &mut r, v, "0056")?;', ['235C:0000'], 'T34 the instruction named by a record write'),
+    ('frame.rs', '(self.sp as i64 + self.entry.return_stack_delta as i64)', '(self.sp as i64 - self.entry.return_stack_delta as i64)',
+     ['235C:0000', '0791:FFF2'], 'T34 return_stack_delta: the sign (dos_msdos -2, probe_delta +2)'),
+    ('frame.rs', '(self.sp as i64 + self.entry.return_stack_delta as i64)', '(self.sp as i64 + 0 * self.entry.return_stack_delta as i64)',
+     ['235C:0000'], 'T34 return_stack_delta dropped (the one real routine that uses it)'),
+    ('frame.rs', 'if self.entry.long {', 'if false {', ['0791:FFF0'], 'T34 long: DX not set from the value (only the probe returns a value with long)'),
+    ('frame.rs', '((v >> 16) & 0xFFFF) as u32)?;', '((v >> 8) & 0xFFFF) as u32)?;', ['0791:FFF0'], 'T34 long: the high word taken from the wrong shift'),
+    ('frame.rs', 'Ok(h.reg(Reg::Ss)? == self.ss && h.reg(Reg::Sp)? == self.expect_sp)', 'Ok(h.reg(Reg::Ss)? == self.ss && (h.reg(Reg::Sp)? == self.expect_sp || true))',
+     [('0791:717F', 'chain'), ('0791:6FB6', 'chain')], 'T34 `returned` accepts a return with SP off (the badret chain cases)'),
+    ('frame.rs', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32) & 0xFFFF', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32 + 2) & 0xFFFF',
+     ['0791:FFF0'], 'T34 caller_pops: the stack pointer the call returns to'),
+    ('probe.rs', 'variant == Some("probe-alt")', 'variant == Some("probe-alt-x")', [('0791:FFF2', 'variant:probe-alt')], 'T34 the variant of the probe is ignored'),
 ]
 
 
@@ -57,17 +89,19 @@ def main(count, out):
             build()
             detected = {}
             with tempfile.TemporaryDirectory() as tmp:
-                for routine in routines:
+                for spec in routines:
+                    routine, mode = (spec, None) if isinstance(spec, str) else spec
                     far = cases.ENTRIES.get(routine, True)
                     bad = 0
                     for seed in range(count):
                         p = Path(tmp) / 'c.case'
-                        p.write_text(cases.case_text(routine, far, seed))
+                        extra = cases.chain_lines(seed) if mode == 'chain' else [f'variant {mode[8:]}'] if mode and mode.startswith('variant:') and seed % 2 else []
+                        p.write_text(cases.case_text(routine, far, seed, chain=extra))
                         bad += compare.compare(p) is not None
-                    detected[routine] = bad
+                    detected[routine + (f' ({mode})' if mode else '')] = bad
             path.write_text(saved[name])
             report.append(dict(file=name, what=what, routines=detected, cases=count,
-                               equivalent=what.startswith('EQUIVALENT')))
+                               equivalent=what.startswith('EQUIVALENT:')))
             print(f'{name:12s} {what:70s} differing cases {detected}', flush=True)
     finally:
         for name, text in saved.items():

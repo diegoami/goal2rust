@@ -19,9 +19,11 @@ pub enum Reg {
     Ss = 9,
     Eflags = 10,
     Cs = 11,
+    /// T34: `mem.reg("ds")` / `mem.set_reg("ds", v)` (dos_msdos reads and restores DS).
+    Ds = 12,
 }
 
-pub const REGS_NAMES: [&str; 12] = ["ax", "bx", "cx", "dx", "si", "di", "es", "sp", "bp", "ss", "eflags", "cs"];
+pub const REGS_NAMES: [&str; 13] = ["ax", "bx", "cx", "dx", "si", "di", "es", "sp", "bp", "ss", "eflags", "cs", "ds"];
 
 impl Reg {
     pub fn name(self) -> &'static str {
