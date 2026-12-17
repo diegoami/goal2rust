@@ -48,6 +48,7 @@ def main(argv):
     cmp.add_argument('reference', type=Path)
     cmp.add_argument('candidate', type=Path)
     cmp.add_argument('--subset', action='store_true')
+    cmp.add_argument('--tag', default='', help='names the binding receipt a700-compare-TAG-binding-v1.json (a second comparison in one directory)')
     for p in (run, cmp):
         common.add_options(p)
     args, extra = parser.parse_known_args(argv)
@@ -71,7 +72,7 @@ def main(argv):
     else:
         script = arch / 'experiments/E036-match-port/out/T79/compare_a700_v1.py'
         code = run_script(script, [str(args.reference), str(args.candidate)] + (['--subset'] if args.subset else []))
-        label = 'compare'
+        label = 'compare' + (f'-{args.tag}' if args.tag else '')
         outputs = {'reference_sha256': common.oracle_bind.sha256_file(args.reference),
                    'candidate_sha256': common.oracle_bind.sha256_file(args.candidate),
                    'comparator': 'out/T79/compare_a700_v1.py', 'subset': args.subset}
