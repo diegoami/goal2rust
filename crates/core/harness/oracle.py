@@ -38,7 +38,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None)
+                variant=None, stop=None, badret=None, zf=[])
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -63,6 +63,8 @@ def parse(text):
             case['variant'] = t[1]       # T34: the port variant PortFrame hands the routine
         elif t[0] == 'stop':
             case['stop'] = int(t[1], 0)  # T34: the K-th guest call is never answered
+        elif t[0] == 'zf':
+            case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
         elif t[0] == 'badret':
             case['badret'] = int(t[1], 0)  # T34: the K-th call returns with SP two bytes off
     return case
@@ -193,6 +195,8 @@ def run(case):
                 m._registers[reg] = (m._registers[reg] & 0xFFFF0000) | value
             sp = (frame.expect_sp + 2) & 0xFFFF if case['badret'] == step else frame.expect_sp
             m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | sp
+            if case['zf']:
+                m._registers['eflags'] = (m._registers['eflags'] & ~0x40) | (0x40 if case['zf'][(step - 1) % len(case['zf'])] else 0)
             rseg, roff = (int(x, 16) for x in frame.waiting.ret_to.split(':'))
             m._registers['cs'] = m.seg(rseg)      # the callee's `ret` puts CS:IP back at the caller's return address
             m._registers['eip'] = roff

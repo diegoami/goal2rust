@@ -48,3 +48,7 @@ pub mod restarts;
 pub mod rtl;
 pub mod dos;
 pub mod probe;
+pub mod floor;
+pub mod wave_rt;
+pub mod wave_ui;
+pub mod wave_attr;

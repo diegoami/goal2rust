@@ -27,11 +27,15 @@ ROUTINES = [
     # T34: four further routines of the oracle (return_stack_delta, `long`, variants, nested `invoke`, far pointers)
     ('235C:0000', True, 'dos_msdos'), ('23E4:0294', True, 'sys_long_div'), ('214B:1C86', True, 'wrap_add_in_range'),
     ('214B:1D6F', True, 'wrap_add_in_range_byte'),
+    # T36 wave 1: twelve more (cases.WAVE1)
+    *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
 ]
 # T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
 PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')]
 # T34: the generators, run again with a chain that stops or comes back wrong (cases.chain_lines)
 CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
+# T36: the wave-1 routines that suspend (the ones without guest calls have nothing to stop in)
+CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
 
 
 def one(address, far, name, count, tmp, chain=False, variants=()):

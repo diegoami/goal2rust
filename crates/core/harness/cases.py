@@ -21,6 +21,13 @@ ENTRIES = {'0791:715A': True, '0791:70F6': False, '0791:6FB6': False, '0791:698E
 # T34: the four further routines (all far returns) and what each needs steered
 T34 = {'235C:0000': 'dos_msdos', '23E4:0294': 'sys_long_div', '214B:1C86': 'wrap_add_in_range', '214B:1D6F': 'wrap_add_in_range_byte'}
 ENTRIES.update({a: True for a in T34})
+# T36 wave 1: twelve more routines; the far/near entry of each
+WAVE1 = {'23E4:025D': ('sys_move', True), '23E4:08BF': ('sys_set_compact', True), '214B:06D0': ('random_is_one', True),
+         '0791:287C': ('skill_draw_passes', True), '214B:09A7': ('wait_key_in_set', True), '214B:1560': ('menu_read_move', True),
+         '0791:E2A0': ('substitution_instructions', False), '000E:05F6': ('news_key_wait', False),
+         '1771:2FFB': ('player_hardness', True), '1771:2FAD': ('player_height', True), '1771:30D9': ('player_leadership', True),
+         '1771:13D0': ('team_aggregate_memory', False)}
+ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
 PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta'}   # synthetic, labelled PROBE (oracle.probes)
 ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False})
 SPECIAL_BYTES = [0, 1, 2, 0x7F, 0x80, 0x81, 0x88, 0x9F, 0xA0, 0xC0, 0xFE, 0xFF]
@@ -86,6 +93,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(nested_lines(seed, sp, far))
     if routine in T34:
         lines.extend(t34_lines(routine, seed, sp))
+    if routine in WAVE1:
+        lines.extend(wave1_lines(routine, seed, sp))
     lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
 
@@ -155,6 +164,78 @@ def t34_lines(routine, seed, sp, far=True):
         out.append(f'mem {SS * 16 + ((sp + 4) & 0xFFFF):#x} {(lin & 0xF).to_bytes(2, "little").hex()}')
         out.append(f'mem {SS * 16 + ((sp + 6) & 0xFFFF):#x} {(lin >> 4).to_bytes(2, "little").hex()}')
         out.append(f'fill 0 0x400 {seed * 2 + 5} full')       # the interrupt vector table the handler is read from
+    return out
+
+
+def wave1_lines(routine, seed, sp):
+    """T36: extra case lines for the wave-1 routines, in a stream of their own (the generic part of every case is unchanged):
+    pointers aimed at the filled data, small record indexes, counts that reach the branches of a copy, the flag the scripted
+    callee leaves for a key-wait loop, a port variant. Later lines override earlier ones."""
+    rng = random.Random(seed * 3571 + 17)
+    far = WAVE1[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)          # the stack word `mem.arg(k)` reads
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    region = lambda: rng.randrange(0x34A40, 0x37800)
+
+    def far_to(off, lin=None):                                     # a far pointer at DS:off to a linear address of the filled data
+        lin = region() if lin is None else lin
+        out.append(f'mem {ds(off):#x} {word(lin & 0xF)}{word(lin >> 4)}')
+        return lin
+
+    def pair(lin):                                                 # (segment, offset) of a linear address, the offset anywhere
+        j = rng.choice([0, 0, 1, 7, 0x100, 0xFFF])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    if routine in ('23E4:025D', '23E4:08BF'):
+        n = rng.choice([0, 1, 2, 7, 8, 9, 10, 16, 17, 33, 100, 255, 300])
+        shift = rng.choice([0, 0, 1, 5, 16, 100, 255]) if routine == '23E4:08BF' else 0
+        src = region()
+        mode = rng.choice(['apart', 'forward', 'backward', 'same', 'wrap', 'apart'])
+        dst = {'apart': src + 0x800 + rng.randrange(0, 0x400), 'forward': src + rng.randrange(1, 8), 'backward': src - rng.randrange(1, 8),
+               'same': src, 'wrap': region()}[mode]
+        sseg, soff = pair(src)
+        dseg, doff = pair(dst)
+        if mode == 'wrap':
+            sseg, soff = (src >> 4) - 0xFFF, (src & 0xF) + 0xFFF0
+            dseg, doff = (dst >> 4) - 0xFFF, (dst & 0xF) + 0xFFF0
+        if rng.random() < 0.03:
+            sseg = 0xFFFF
+        first_word = n if routine == '23E4:025D' else (shift << 8) | n
+        vals = [first_word, doff, dseg, soff, sseg]
+        for k, v in enumerate(vals):
+            out.append(f'mem {arg(k):#x} {word(v)}')
+    elif routine in ('214B:06D0', '0791:287C'):
+        seed_at = far_to(0xA978)
+        out.append(f'mem {seed_at:#x} {word(rng.randrange(1 << 16))}')
+        if routine == '214B:06D0':
+            out.append(f'mem {arg(0):#x} {word(rng.choice([0, 1, 2, 3, 100, 0xFFFF, rng.randrange(1 << 16)]))}')
+    elif routine == '214B:09A7':
+        zf = [rng.randrange(2) for _ in range(rng.choice([1, 2, 3, 4, 5, 6]))]
+        if not any(zf[(n - 1) % len(zf)] == 0 for n in range(3, 60, 2)):
+            zf[2 % len(zf)] = 0
+        out.append('zf ' + ' '.join(map(str, zf)))
+    elif routine in ('214B:1560', '000E:05F6'):
+        out.append(f'fill {ds(0xA000):#x} 0x1000 {seed * 2 + 7} full')
+        if routine == '000E:05F6':
+            for k in range(3):
+                out.append(f'mem {arg(k):#x} {word(rng.choice([0, 0, 0x100, 0x200, 1, 0x7F, rng.randrange(1 << 16)]))}')
+    elif routine == '0791:E2A0':
+        out.append(f'mem {ds(0xC1B):#x} {word(rng.choice([0, 5, 10, 11, 12, 13, 20, rng.randrange(1 << 16)]))}')
+    elif routine in ('1771:2FFB', '1771:2FAD', '1771:30D9'):
+        far_to(0xA91B)
+        out.append(f'mem {arg(0):#x} {word(rng.choice([0, 1, 2, 3, 11, 50, 100, rng.randrange(1 << 16)]))}')
+        if routine == '1771:2FAD':
+            out.append(f'fill {ds(0xE00):#x} 0x200 {seed * 2 + 9} full')
+    elif routine == '1771:13D0':
+        country = rng.choice([0, 1, 2, 5])
+        base = far_to(0xA917) + country * 0xBF                     # the country record; its first 22 bytes are the squad words
+        far_to(0xA91B)
+        out.append(f'mem {arg(0):#x} {word(country)}')
+        out.append(f'fill {base:#x} 0x16 {seed * 2 + 11} small')   # eleven small player indexes, so the records stay in the data
+        out.append(rng.choice(['variant aggregate-divisor-ten', 'variant omit-1771-13d0', '#', '#', '#']))
     return out
 
 
