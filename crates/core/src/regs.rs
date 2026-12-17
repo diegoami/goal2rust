@@ -2,7 +2,7 @@
 //! from the entry), 16-bit masked at every assignment, a dirty set written back by `store`, and the stack words
 //! the listing's code writes collected and flushed in runs. [confirmed: goal2-archaeology d3cf46a3,
 //! runtime/original_match/port/runtime.py Regs, invoke, _register_property]
-use crate::host::{Host, Reg};
+use crate::host::{Host, Reg, REGS_NAMES};
 use crate::mem::M16;
 
 /// The instruction a stack write names (runtime.py STACK_AT = "214B:0000").
@@ -23,7 +23,7 @@ struct Pending {
 }
 
 pub struct Regs {
-    v: [Option<u16>; 9],
+    v: [Option<u16>; REGS_NAMES.len()],
     inserted: Vec<Reg>,
     flags_on: u32,
     flags_off: u32,
@@ -37,7 +37,7 @@ impl Regs {
     /// `Regs(mem, resumed)`.
     pub fn new(resumed: bool) -> Self {
         Regs {
-            v: [None; 9],
+            v: [None; REGS_NAMES.len()],
             inserted: Vec::with_capacity(9),
             flags_on: 0,
             flags_off: 0,
@@ -213,7 +213,7 @@ impl Regs {
 
     /// After a call of the original's code: its registers are what the callee left.
     pub fn reload(&mut self) {
-        self.v = [None; 9];
+        self.v = [None; REGS_NAMES.len()];
         self.inserted.clear();
     }
 

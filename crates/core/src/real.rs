@@ -227,7 +227,7 @@ fn from_long<H: Host>(q: &mut Q<H>) -> Res<(), H> {
         return Ok(());
     }
     let dh = q.dh()?;
-    q.set_ch(dh as i64);
+    q.set_ch(dh as i64)?;
     let d = q.dx()?;
     q.logic(d, 16);
     if q.sign_f() {

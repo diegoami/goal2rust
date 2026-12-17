@@ -148,13 +148,28 @@ distinct call sequences (the vector read from the interrupt table is random). 4 
 run; the one defect the harness showed at first was in the case generator, not a routine: with SP near 0xFFFC the argument
 offsets wrap in SS, and my steering wrote them past the wrap (seen as a write at linear 0).
 
-`out/T34/m2-mutants-v1.json` (sha256 `3bbaa4f5...`): 31 mutations (11 of T31's, 20 new), each run on 120 cases. 28 caught, 3
-equivalent. Each new routine has at least two real mutants caught: `dos_msdos` (pushed word, vector number, call return address,
+`out/T34/m2-mutants-v1.json` (sha256 `3bbaa4f5...`): 31 mutations (11 of T31's, 20 new), each run on 120 cases. 29 caught, 2
+equivalent (corrected on 2026-12-17 after the PR #79 review, F1: this line said 28 and 3, and the PR description 28 and 2; the receipt
+holds 31 mutants of which exactly two carry `equivalent: true`). Each new routine has at least two real mutants caught: `dos_msdos` (pushed word, vector number, call return address,
 restored DS, a record write's instruction: 120 of 120 each), `sys_long_div` (quotient sign 51, parity of the pushed flags
 74), `wrap_add_in_range` and `_byte` (lower-bound compare 10 and 8, the variant ignored 5 and 5) and, for the byte form only, a pushed
 argument not masked (62), the final write's instruction (120), `invoke`'s return word (120). The equivalent ones: the order of two untapped
-stack reads (T31), `R.sp = R.sp + 6` in `sys_long_div` (SP is never stored without `stack=True`), and none else; the T31
+stack reads (T31), `R.sp = R.sp + 6` in `sys_long_div` (SP is never stored without `stack=True`), and no other; the T31
 mutant "EQUIVALENT: `caller_pops` form of `expect_sp`" is now **caught** (120 of 120 on the probe), which is what the probe is for.
+
+### The PR #79 review (2026-12-17)
+
+The independent review of PR #79 found no behavioural difference between the translated routines and the oracle and listed ten
+findings (`https://github.com/diegoami/goal2rust/pull/79#issuecomment-7794113893`). Closed on the branch: F1 (the mutant counts above),
+F2 (`mutants.py` exits 1 for an uncaught mutant not labelled EQUIVALENT or a labelled one that differs, and CI checks the receipts
+with `mutants.py --check`), F3 (the cases now put a caller frame where `nested` reads it: the three mutants of `nested` are caught in
+62 to 64 of 120 cases, against 2 to 4 before; `out/PR79/README.md`; the 500-case pass with the new generator is 22,000 of 22,000
+equal, `out/PR79/m2-results-frames-v1.json`), F4 (the `case` process has a 30 s timeout and a hang is a difference), F7 (the
+register cache has a slot for every `Reg`), F8 (noted in `docs/tasks/T31.md`), F9 (no warnings; CI checks with `-D warnings`). Not
+changed: F5 (the `Regs.store` order stays a documented multiset comparison), F6 (the branches of the four new routines are still
+not measured; stated in `docs/tasks/T34.md`), F10 (the scope was decided by the owner: the whole branch merges after the review).
+The first fix for F3 steered the wrong word (the BP register) and changed nothing; the measurement showed it, which is why the
+receipts compare the numbers before and after.
 
 ### Which limit is exercised, and the test that fails without it
 

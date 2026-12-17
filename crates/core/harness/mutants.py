@@ -2,7 +2,11 @@
 routine(s) it touches; the harness must report a difference. The source files are restored from their saved contents
 after every mutant (and at the end), never by git.
 
-    python mutants.py N OUT.json
+    python mutants.py N OUT.json [SELECT]       run (rebuilds the core per mutant); SELECT: only mutants whose text contains it
+    python mutants.py --check RECEIPT.json ...  no rebuild: the gate over receipts already written (CI runs this)
+
+The gate (PR #79 review F2): every mutant not labelled EQUIVALENT must differ in at least one case, and a mutant
+labelled EQUIVALENT must differ in none. A violation exits 1 (after the receipt is written).
 """
 import json
 import shutil
@@ -69,6 +73,13 @@ MUTANTS = [
     ('frame.rs', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32) & 0xFFFF', 'self.after_sp.wrapping_sub(2 * c.args.len() as u32 + 2) & 0xFFFF',
      ['0791:FFF0'], 'T34 caller_pops: the stack pointer the call returns to'),
     ('probe.rs', 'variant == Some("probe-alt")', 'variant == Some("probe-alt-x")', [('0791:FFF2', 'variant:probe-alt')], 'T34 the variant of the probe is ignored'),
+    # ---- PR #79 review F3: the helper `nested` (the caller's frame), read only by the restart routines -----------------
+    ('idiom.rs', 'let v = ss16(h, r, bp + 4)?;\n    r.set(Reg::Di, v);\n    for _', 'let v = ss16(h, r, bp + 6)?;\n    r.set(Reg::Di, v);\n    for _',
+     ['0791:70F6', '0791:6FEE', '0791:71E8'], 'F3 nested: the frame pointer read one word off (bp + 4 -> bp + 6)'),
+    ('idiom.rs', 'let es = ss16(h, r, di + 8)?;\n    let off = ss16(h, r, di + 6)?;\n    r.set(Reg::Es, es);', 'let es = ss16(h, r, di + 10)?;\n    let off = ss16(h, r, di + 6)?;\n    r.set(Reg::Es, es);',
+     ['0791:70F6', '0791:6FEE', '0791:71E8'], 'F3 nested: the far pointer segment read one word off (di + 8 -> di + 10)'),
+    ('idiom.rs', 'let es = ss16(h, r, di + 8)?;\n    let off = ss16(h, r, di + 6)?;\n    r.set(Reg::Es, es);', 'let es = ss16(h, r, di + 8)?;\n    let off = ss16(h, r, di + 4)?;\n    r.set(Reg::Es, es);',
+     ['0791:70F6', '0791:6FEE', '0791:71E8'], 'F3 nested: the far pointer offset read one word off (di + 6 -> di + 4)'),
 ]
 
 
@@ -76,11 +87,37 @@ def build():
     subprocess.run(['cargo', 'build', '--release', '--quiet'], cwd=CRATE, check=True, capture_output=True)
 
 
-def main(count, out):
+def violations(report):
+    """The mutants a receipt shows to be uncaught although not labelled equivalent, or caught although labelled so."""
+    out = []
+    for row in report:
+        differing = sum(row['routines'].values())
+        if row['equivalent'] and differing:
+            out.append(f"{row['file']}: labelled EQUIVALENT but differs in {differing} cases: {row['what']}")
+        if not row['equivalent'] and not differing:
+            out.append(f"{row['file']}: not labelled EQUIVALENT but caught in no case: {row['what']}")
+    return out
+
+
+def check(paths):
+    bad = []
+    for path in paths:
+        report = json.loads(Path(path).read_text())
+        found = violations(report)
+        print(f'{path}: {len(report)} mutants, {sum(1 for r in report if r["equivalent"])} equivalent, {len(found)} violations')
+        bad += [f'{path}: {v}' for v in found]
+    for line in bad:
+        print('VIOLATION', line)
+    return 1 if bad else 0
+
+
+def main(count, out, select=None):
     report = []
     saved = {}
     try:
         for name, old, new, routines, what in MUTANTS:
+            if select and select not in what and select not in old:
+                continue
             path = CRATE / 'src' / name
             saved.setdefault(name, path.read_text())
             text = saved[name]
@@ -109,7 +146,12 @@ def main(count, out):
         build()
     with open(out, 'x') as f:
         json.dump(report, f, indent=1)
+    for line in violations(report):
+        print('VIOLATION', line)
+    return 1 if violations(report) else 0
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]), sys.argv[2])
+    if sys.argv[1] == '--check':
+        sys.exit(check(sys.argv[2:]))
+    sys.exit(main(int(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None))

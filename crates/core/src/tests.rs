@@ -141,3 +141,16 @@ fn out_of_range_reads_are_errors_not_panics() {
     h.memory.truncate(0x100);
     assert!(geometry::slot_is_on_ball_side(&mut h).is_err());
 }
+
+#[test]
+fn every_named_register_can_be_read_and_set_through_regs() {
+    // PR #79 review F7: `Reg` has 13 variants, the cache of `Regs` had 9 slots; `Reg::Ss`, `Eflags`, `Cs` or `Ds` panicked.
+    for reg in [Reg::Ss, Reg::Eflags, Reg::Cs, Reg::Ds] {
+        let mut h = host();
+        h.regs[reg as usize] = 0x1234;
+        let mut r = Regs::new(false);
+        assert_eq!(r.get(&mut h, reg).unwrap(), 0x1234, "{reg:?}");
+        r.set(reg, 0xABCD);
+        assert_eq!(r.get(&mut h, reg).unwrap(), 0xABCD, "{reg:?}");
+    }
+}

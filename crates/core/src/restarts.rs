@@ -257,7 +257,7 @@ pub async fn kickoff_taken<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
             ax(h, &mut r)
         })?;
         guest!(cx, r, "2929", [a], "6AEA", false);
-        cx.with(|h| -> Res<(), H> {
+        cx.with(|_h| -> Res<(), H> {
             r.set(Reg::Ax, 2);
             Ok(())
         })?;
@@ -519,7 +519,7 @@ pub async fn penalty_contest<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
             if cx.with(|h| zero_flag(h))? {
                 goal = false;
             } else {
-                cx.with(|h| -> Res<(), H> {
+                cx.with(|_h| -> Res<(), H> {
                     r.set(Reg::Ax, 0x20);
                     Ok(())
                 })?;

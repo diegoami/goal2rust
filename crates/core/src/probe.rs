@@ -18,7 +18,7 @@ pub async fn probe_long<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
     c.caller_pops = true;
     let x = cx.call(c).await;
     let y = cx.call(Call::new("0791:FFE8", &[x], "0791:FFF9", false)).await;
-    Ok(Some(((((y & 0xFFFF) << 16) | ((x + d) & 0xFFFF)) as i64)))
+    Ok(Some((((y & 0xFFFF) << 16) | ((x + d) & 0xFFFF)) as i64))
 }
 
 /// `probe_delta`: AX = (3 x + a) & 0xFFFF, xor 0x5A5A in the variant `probe-alt`.

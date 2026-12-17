@@ -78,9 +78,7 @@ pub fn sys_long_div<H: Host>(h: &mut H) -> Res<Value, H> {
         let c = cx >> 15;
         cx = ((cx << 1) | carry) & M16;
         carry = c;
-        let c = bx >> 15;
-        bx = ((bx << 1) | carry) & M16;
-        carry = c;
+        bx = ((bx << 1) | carry) & M16; // the carry out of BX is not read: `carry` is assigned again below
         let t = cx as i64 - si as i64;
         let borrow = if t < 0 { 1 } else { 0 };
         cx = (t & M16 as i64) as u32;

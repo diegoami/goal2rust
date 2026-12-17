@@ -4,6 +4,7 @@
 Prints one line per failing case and a summary; the exit status is 1 if any case differs. Cases are text files in a
 temporary directory; `--keep DIR` keeps them. Run with PYTHONPATH holding `original_match`, PYTHONHASHSEED=0.
 """
+import os
 import random
 import sys
 import tempfile
@@ -37,11 +38,21 @@ POKE_WORDS = [0x0644, 0x0640, 0x0642, 0x0824, 0x8315]
 DS_LINEAR = 0x2DA40
 
 
+# PR #79 review F3: the restart routines read `contests.nested` (the caller's frame: a pointer in the first argument word, the
+# far pointer it names at +6/+8) and `own`. The generic fill never put a pointer there, so `nested` read (0, 0) almost always.
+NESTED = ['0791:715A', '0791:70F6', '0791:6FB6', '0791:698E', '0791:6DEA', '0791:6F01', '0791:6AAD', '0791:6FEE', '0791:7287',
+          '0791:6E6E', '0791:6AF7', '0791:717F', '0791:690C', '0791:6F3E', '0791:71E8']
+
+
 def word(rng):
     return rng.choice(SPECIAL_WORDS) if rng.random() < 0.4 else rng.randrange(1 << 16)
 
 
-def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None):
+# GOAL2_HARNESS_FRAMES=0 reproduces the generator of the T31/T34 receipts (no caller frame), to measure what it did not reach
+FRAMES = os.environ.get('GOAL2_HARNESS_FRAMES', '1') == '1'
+
+
+def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None, frames=None):
     rng = random.Random(seed)
     lines = [f'routine {routine}', 'load 0x823']
     sp = rng.choice([0x100, 0x2000, 0xFFF0, 0xFFFC, 0xFFFE, rng.randrange(0x40, 0xFF00) & ~1])
@@ -71,10 +82,32 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None)
         script = [rng.randrange(1 << 16) if rng.random() < 0.3 else rng.choice([0, 0, 1, 1, 2, 5, 0x80, 0xFF, 0x100, 0x101])
                   for _ in range(32)]
     lines.append('script ' + ' '.join(str(x) for x in script))
+    if (FRAMES if frames is None else frames) and routine in NESTED:
+        lines.extend(nested_lines(seed, sp, far))
     if routine in T34:
         lines.extend(t34_lines(routine, seed, sp))
     lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
+
+
+def nested_lines(seed, sp, far):
+    """The first argument word of the entry (the one `contests.nested` reads as BP+4 once the routine has built its frame) points
+    inside the filled part of the stack, and the far pointer it names (offset at +6, segment at +8) is aimed at the data segment's
+    filled bytes, so `nested` reads what a caller's frame holds. Later lines override the generic ones; an own random stream
+    leaves the generic part unchanged (`frames=False` is the T31/T34 receipts' generator exactly). In the other half of the
+    cases the word stays as the generic fill left it, a random value that mostly points outside every filled region."""
+    rng = random.Random(seed * 1299709 + 31)
+    if rng.random() < 0.5:
+        return []
+    lo = max(0, sp - 0x100)
+    hi = min(0x10000, sp + 0x300)
+    pointer = rng.randrange(lo, hi - 12)
+    segment = rng.choice([DS_LINEAR >> 4, DS_LINEAR >> 4, rng.randrange(1 << 16)])
+    offset = rng.randrange(0x7000, 0xA000) if segment == DS_LINEAR >> 4 else rng.randrange(1 << 16)
+    arg0 = SS * 16 + ((sp + (4 if far else 2)) & 0xFFFF)
+    return [f'mem {arg0:#x} {pointer.to_bytes(2, "little").hex()}',
+            f'mem {SS * 16 + pointer + 6:#x} {offset.to_bytes(2, "little").hex()}',
+            f'mem {SS * 16 + pointer + 8:#x} {segment.to_bytes(2, "little").hex()}']
 
 
 def t34_lines(routine, seed, sp, far=True):

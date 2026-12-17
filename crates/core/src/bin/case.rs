@@ -1,7 +1,7 @@
 //! `case`: run one routine of the core on a case file (the one harness/oracle.py reads) and print the log in the
 //! oracle's format. Reads the file named by argv[1]. The checks are in harness/compare.py.
 use goal2_core::frame::{Cx, EntryInfo, Machine, PortFrame, Routine, Step, Value};
-use goal2_core::host::{Host, Reg};
+use goal2_core::host::Host;
 use goal2_core::mem::MEM_SIZE;
 use goal2_core::plain::{PlainHost, NAMES};
 use goal2_core::dos;

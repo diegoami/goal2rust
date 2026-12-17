@@ -27,15 +27,31 @@ def normalise(lines):
     return out
 
 
-def rust(path):
-    return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True).stdout
+# PR #79 review F4: a translated routine that loops forever is a difference, not a stalled run. A case takes
+# milliseconds; the limit is generous for a loaded CI machine.
+RUST_TIMEOUT_S = 30
 
 
-def compare(path, expected=None):
+class RustHang(Exception):
+    pass
+
+
+def rust(path, timeout=RUST_TIMEOUT_S):
+    try:
+        return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired as exc:
+        raise RustHang(f'the Rust core did not finish within {timeout} s') from exc
+
+
+def compare(path, expected=None, timeout=RUST_TIMEOUT_S):
     if expected is None:
         expected = oracle.run(oracle.parse(Path(path).read_text()))
     expected = expected.splitlines()
-    got = rust(path).splitlines()
+    try:
+        got = rust(path, timeout).splitlines()
+    except RustHang as exc:
+        return f'HANG: {exc}'
+
     a, b = normalise(expected), normalise(got)
     if a == b:
         return None
