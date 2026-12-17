@@ -43,6 +43,7 @@ def main(argv):
     sub = parser.add_subparsers(dest='command', required=True)
     run = sub.add_parser('run')
     run.add_argument('backend', choices=('rust', 'python'))
+    run.add_argument('--tag', default='', help='a shard name: files become family-A700-BACKEND-TAG-v1.* (use with `-- ... --only IDS`)')
     cmp = sub.add_parser('compare')
     cmp.add_argument('reference', type=Path)
     cmp.add_argument('candidate', type=Path)
@@ -54,16 +55,18 @@ def main(argv):
         extra = extra[1:]
     if os.environ.get('PYTHONHASHSEED') != '0':
         parser.error('PYTHONHASHSEED=0 is required')
+    args.out_dir = args.out_dir.resolve()    # family.py runs with the harness as cwd: a relative path would land there
     step = common.begin('a700', args)
     if step is None:
         return common.REFUSED
     arch = args.archaeology
     if args.command == 'run':
-        family_log = args.out_dir / f'family-A700-{args.backend}-v1.jsonl'
-        sidecar = args.out_dir / f'family-A700-{args.backend}-v1.sidecar.json'
+        stem = f'family-A700-{args.backend}' + (f'-{args.tag}' if args.tag else '')
+        family_log = args.out_dir / f'{stem}-v1.jsonl'
+        sidecar = args.out_dir / f'{stem}-v1.sidecar.json'
         family_args = (extra or DEFAULT_FAMILY_ARGS + ['--cache', str(arch / '.cache/dl')]) + ['--out', str(family_log)]
         code = run_script(common.BASE / 'out/T33/run_family_oracle.py', [args.backend, str(sidecar), '--', *family_args])
-        label = f'run-{args.backend}'
+        label = f'run-{args.backend}' + (f'-{args.tag}' if args.tag else '')
         outputs = {'candidate': family_log.name, 'sidecar': sidecar.name}
     else:
         script = arch / 'experiments/E036-match-port/out/T79/compare_a700_v1.py'
