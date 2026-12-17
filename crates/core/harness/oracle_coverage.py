@@ -308,3 +308,45 @@ if __name__ == '__main__':
         steer = int(args[i + 1])
         del args[i:i + 2]
     main(int(args[0]), args[1], steer, set(args[2:]) or None)
+
+
+# ---- the report: the uncovered items of a receipt, joined with their classification --------------------------------
+def uncovered(report, row='main+chain'):
+    """Every line, arc and jump outcome never reached, as [(key, routine, text)]: the body's per routine, a helper's once
+    (what no routine that enters it reaches: the intersection over those routines). `row` falls back to `main` where a routine
+    has no chain row."""
+    items = []
+    helpers = {}
+    for address, r in sorted(report['routines'].items()):
+        m = r['rows'].get(row, r['rows']['main'])
+        b = m['body']
+        fid = f'{b["file"]}:{b["function"]}'
+        for l in b['missing_lines']:
+            items.append((f'body|{fid}|L{l}', address, b['source'].get(str(l), '')))
+        for a in b['missing_branches']:
+            items.append((f'body|{fid}|A{a}', address, b['source'].get(a.split('->')[0], '')))
+        for j in b['jumps']['missing']:
+            items.append((f'body|{fid}|J{j}', address, b['source'].get(j.split(':')[0], '')))
+        for h, v in m['helpers'].items():
+            cur = {f'L{l}': v['source'].get(str(l), '') for l in v['missing_lines']}
+            cur.update({f'A{a}': v['source'].get(a.split('->')[0], '') for a in v['missing_branches']})
+            cur.update({f'J{j}': v['source'].get(j.split(':')[0], '') for j in v['jumps']['missing']})
+            known = helpers.setdefault(h, dict(reached_by=[], missing=None))
+            known['reached_by'].append(address)
+            known['missing'] = cur if known['missing'] is None else {k: t for k, t in known['missing'].items() if k in cur}
+    for h, v in sorted(helpers.items()):
+        for k, t in sorted(v['missing'].items()):
+            items.append((f'helper|{h}|{k}', ','.join(v['reached_by']), t))
+    return items
+
+
+def summary(report, row='main+chain'):
+    """Per routine: lines, arcs and jump outcomes of the body, hit and total."""
+    out = {}
+    for address, r in sorted(report['routines'].items()):
+        m = r['rows'].get(row, r['rows']['main'])
+        b = m['body']
+        out[address] = dict(name=r['name'], lines=[b['lines_hit'], b['lines']], arcs=[b['branches_hit'], b['branches']],
+                            jumps=[b['jumps']['outcomes_hit'], b['jumps']['outcomes']],
+                            helpers=len(m['helpers']))
+    return out

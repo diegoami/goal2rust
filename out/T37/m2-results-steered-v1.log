@@ -1,0 +1,8 @@
+23E4:0C93 real_add                   500/500 equal  sequences   2  guest calls per case {0: 500}  errors {'error PortError: original real runtime error 205': 78}
+23E4:0CA5 real_multiply              500/500 equal  sequences   2  guest calls per case {0: 500}  errors {'error PortError: original real runtime error 205': 23}
+23E4:0CAB real_divide                500/500 equal  sequences   3  guest calls per case {0: 500}  errors {'error PortError: original real runtime error 205': 19, 'error PortError: original real runtime error 200': 29}
+23E4:0CB9 long_to_real               500/500 equal  sequences   1  guest calls per case {0: 500}
+23E4:0CC5 real_to_long               500/500 equal  sequences   2  guest calls per case {0: 500}  errors {'error PortError: original real runtime error 207': 105}
+0791:715A corner_state               500/500 equal  sequences   2  guest calls per case {1: 500}
+0791:70F6 corner_taker               500/500 equal  sequences   3  guest calls per case {1: 140, 3: 360}
+0791:6FB6 foul_restart               500/500 equal  sequences   2  guest calls per case {3: 500}

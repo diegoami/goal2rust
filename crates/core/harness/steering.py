@@ -83,6 +83,12 @@ def real_lines(routine, rng):
         elif mode < 0.55:                # a product that rounds up into a carry: both mantissas near one
             a = (a[0], 0xFF, 0xFFFF, rng.choice([0x7FFF, 0xFFFF]))
             b = (b[0], 0xFF, 0xFFFF, rng.choice([0x7FFF, 0xFFFF, 0xFFFE]))
+        elif mode < 0.8:                 # the product just below two: the normalising shift, then a rounding that carries out
+            am = rng.randrange((1 << 39) + (1 << 38), 1 << 40)
+            bm = ((1 << 79) - rng.randrange(1 << 34, 1 << 37)) // am
+            sign = rng.choice([0, 0x8000])
+            a = (a[0], am & 0xFF, am >> 8 & 0xFFFF, (am >> 24 & 0x7FFF) | sign)
+            b = (b[0], bm & 0xFF, bm >> 8 & 0xFFFF, (bm >> 24 & 0x7FFF) | rng.choice([0, 0x8000]))
         b = (rng.choice([b[0], rng.randrange(0x70, 0x92)]),) + b[1:]
         a = (rng.choice([a[0], rng.randrange(0x70, 0x92)]),) + a[1:]
     if routine == '23E4:0CAB':
@@ -91,7 +97,12 @@ def real_lines(routine, rng):
             b = (b[0], rng.choice([a[1], rng.randrange(256)]), a[2] if rng.random() < 0.7 else b[2], a[3] & 0x7FFF | b[3] & 0x8000)
         elif mode < 0.5:                 # exact: the same operand
             b = (b[0], a[1], a[2], a[3])
-        elif mode < 0.6:                 # the divisor is zero (CL = 0) or the dividend is
+        elif mode < 0.7:                 # a quotient next to one: B one or two units from A, the largest mantissas
+            am = rng.choice([rng.randrange(1 << 39, 1 << 40), (1 << 40) - 1 - rng.randrange(4), (1 << 39) + rng.randrange(4)])
+            bm = min(max(am + rng.choice([-2, -1, 0, 1, 2]), 1 << 39), (1 << 40) - 1)
+            a = (a[0], am & 0xFF, am >> 8 & 0xFFFF, (am >> 24 & 0x7FFF) | rng.choice([0, 0x8000]))
+            b = (b[0], bm & 0xFF, bm >> 8 & 0xFFFF, (bm >> 24 & 0x7FFF) | rng.choice([0, 0x8000]))
+        elif mode < 0.8:                 # the divisor is zero (CL = 0) or the dividend is
             if rng.random() < 0.5:
                 b = (0,) + b[1:]
             else:

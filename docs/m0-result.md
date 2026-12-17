@@ -201,7 +201,7 @@ and the assumptions of `Regs::get`/`set` (low 16 bits, `Ss` behind `ss()`) are d
 - **Effects that are not taps.** Untapped reads (`mem.u8`, `mem.u16`) are still not compared in order (T31's equivalent mutant).
 - **Memory edges.** A pointer past the 0x110000 bytes of plain memory is an error in both sides with the same message in the
   cases tried, but the generator keeps pointers in range, so the edge is not covered for the new routines.
-- **Coverage.** Still no line or branch coverage of the oracle; the evidence is distinct call sequences, the write sites
+- **Coverage.** *(Measured since: T37, below.)* Until then no line or branch coverage of the oracle; the evidence was distinct call sequences, the write sites
   seen (1C86: the four named ones and the stack's; 1D6F: those and the final byte write's) and the mutants.
 
 ### Hours, measured
@@ -238,3 +238,21 @@ frame, so I expect the Python side to dominate; not measured.
   about 11 minutes at 120 cases). Short runs (60 cases as in CI) before the long ones keep it from dominating.
 - **Open for the owner:** the translator question is not moved by this sample. Both samples support "the idiom is regular
   and the order of reads is the risk"; neither measures the routines that make a translator worth building (long ones).
+
+### Coverage of the oracle's routine bodies (T37, 2026-12-17)
+
+Closes the measurement half of the PR #79 review's F6 (`docs/tasks/T37.md`, receipts `out/T37`). `crates/core/harness/oracle_coverage.py`
+runs the 500 cases of each `run_all` row under coverage.py and under `sys.monitoring` and reports, per routine, the lines, the arcs and
+the outcomes of the bytecode's conditional jumps of its body and of the helper functions it enters.
+- **The bodies of all 24 routines were fully covered by the 500 cases of the T31/T34/PR #79 generator**: every line, every arc and every jump outcome, except one
+  (`restart_line_and_count`, the `restart-count-shifted` variant). F6's low frequencies (5 to 10 cases of 120) were frequency, not coverage, problems.
+- The gaps were in the helpers: 42 items (lines, arcs, jump outcomes) never reached before steering, in the Real arithmetic (`add_real`'s exact
+  cancellation, `round_add`'s rounding carry, `from_long`'s zero, `to_long`'s overflow, `round_product`'s carry). Steering of the Real routines
+  (`steering.py`, additive, `GOAL2_HARNESS_STEER=0` for the old cases) reached 15 of them; the other 27 are classified: 11 unreachable from the 24 (a fixed
+  caller), 6 by arithmetic, 3 by structure, 6 once-at-import, 1 reachable and not steered.
+- **A finding**: the one not steered is a port variant the Rust core does not implement (`restart-count-shifted`, 0791:6DEA): with the variant line the
+  oracle and the core differ in 20 of 20 seeds. The core implements two variants (`wrap-high-inclusive`, `probe-alt`); the harness never handed the
+  restart routines one. Open for the owner.
+- `run_all.py 500` with steering on is 100% equal (`out/T37/m2-results-steered-v1.json`); the mutant receipts pass `mutants.py --check` (not re-run on the steered cases).
+- Limits: the oracle's Python only (no Rust coverage), a covered line is not a covered value, no minimum frequency; see `docs/tasks/T37.md`.
+
