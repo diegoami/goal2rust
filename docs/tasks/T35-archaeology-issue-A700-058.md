@@ -22,8 +22,7 @@ original's recorded reference (`experiments/E036-match-port/out/T79/oracle.jsonl
 So the whole difference is the last bucket (minute 92): 417 draws missing (193547 − 193130 = 2903 − 2486).
 `draws.digest`, `result_sha256`, `after.seed`, `after.ds` and `after.ranges.records` differ as a consequence.
 The pure-Python port and the Rust hybrid agree with each other, so the Rust translation is not the cause: the
-vendored `original_match` itself diverges from the accepted port on this match. The other 698 matches, which include
-the other matches with 92-minute buckets, are identical.
+vendored `original_match` itself diverges from the accepted port on this match. The other 698 matches are identical.
 
 **Reproduce** (goal2rust branch `claude/T35-oracle-agnostic-campaign`, head `3954c52` for the run; private inputs from the Drive state):
 
