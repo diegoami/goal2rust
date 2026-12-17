@@ -48,6 +48,35 @@ class DispatchGateLimitTests(unittest.TestCase):
             fn = ENTRIES[root].fn
             self.check(root, lambda entry, fn=fn: Patch(entry, 'fn', fn.__get__(Object())))
 
+    def test_direct_route_with_the_expected_address_refuses_a_relabelled_entry(self):
+        # PR #77 F1: a direct BridgeRunner call has no registration, so the gate could only compare the entry with
+        # itself. Given the address the caller expects, a relabelled entry runs in Python, never as another root.
+        for root in NEW:
+            for case in range(4):
+                with Patch(ENTRIES[root], 'address', OTHER):
+                    p, _, _ = exercise(Oracle, case, root=root, direct=True)
+                    r, n, _ = exercise(PortMachine, case, root=root, direct=True, expected=True)
+                # `calls` is left out: the harness seeds the oracle's count under the root, while a started entry is
+                # counted under its own (relabelled) address; every other field must be equal.
+                self.assertEqual({k: v for k, v in p.items() if k != 'calls'},
+                                 {k: v for k, v in r.items() if k != 'calls'}, (root, case))
+                self.assertIsNone(n.get(root), (root, case))
+                self.assertIsNone(n.get(OTHER), (root, case))
+
+    def test_direct_route_without_the_address_keeps_the_documented_limit(self):
+        # Not closed on purpose: omitted, the address is the entry's own, so a relabelled entry still selects the
+        # body of the root it claims to be (docs/dispatch-gate.md). The test pins that statement to the code.
+        root = NEW[0]
+        with Patch(ENTRIES[root], 'address', OTHER):
+            _, n, _ = exercise(PortMachine, 1, root=root, direct=True)
+        self.assertEqual(n.get(OTHER), 1)
+
+    def test_direct_route_with_the_expected_address_still_runs_natively(self):
+        for root in NEW:
+            exercise(PortMachine, 1, root=root, direct=True, expected=True)
+            _, n, _ = exercise(PortMachine, 1, root=root, direct=True, expected=True)
+            self.assertEqual(n.get(root), 1, root)
+
     def test_the_untouched_entries_still_run_natively(self):
         for root in NEW:
             exercise(PortMachine, 1, root=root)

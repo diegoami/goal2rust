@@ -467,7 +467,7 @@ impl MachineCore {
         );
         self.placeholder(m, lin)
     }
-    #[pyo3(signature = (m, entry, variant, mem, calls, done=None))]
+    #[pyo3(signature = (m, entry, variant, mem, calls, done=None, address=None))]
     fn start(
         &self,
         m: &Bound<'_, PyAny>,
@@ -476,9 +476,15 @@ impl MachineCore {
         mem: Bound<'_, PyAny>,
         calls: Bound<'_, PyDict>,
         done: Option<Py<PyAny>>,
+        address: Option<String>,
     ) -> PyResult<()> {
-        // A direct call has no registration: the entry's own address is all there is to key on.
-        let address = entry.getattr("address")?.extract::<String>()?;
+        // A direct call has no registration. The caller may name the address it expects (`address`, the
+        // `BridgeRunner` argument): the gate then compares the entry with it, so a relabelled entry runs in
+        // Python. Without it the entry's own address is all there is to key on, which cannot disagree with itself.
+        let address = match address {
+            Some(address) => address,
+            None => entry.getattr("address")?.extract::<String>()?,
+        };
         let p = Port {
             address,
             entry: entry.unbind(),

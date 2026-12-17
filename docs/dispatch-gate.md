@@ -10,14 +10,15 @@ It was built in T30 (review findings of 2026-12-14 and 2026-12-16; issue #76 fol
 ## What the gate requires
 1. **The registered address.** The port keeps the address it was registered under (`Port.address`). The gate
    requires `entry.address` to equal it, for every root: a relabelled entry runs in Python and never selects
-   another root's native body. **This holds for registered dispatch only.** A direct `BridgeRunner` call
-   (`MachineCore.start`) has no registration, so its address check compares the entry with itself and cannot
-   fail: a relabelled entry on that route is still answered "native" and runs the body of the root it claims to
-   be (measured in the PR #77 review: `0791:333F` relabelled to `0791:44C1` runs the near-zone body). It is not
-   the kit's ordinary flow (`install()` registers through `Machine.port`), but the project's own suite uses it.
-   Options, the owner's decision: have the caller pass the address it expects, extend the gate to every native
-   root (limit 4, the only route that also covers a registered entry claiming a non-T30 address), or accept
-   the direct route as out of scope, as it stands.
+   another root's native body. **Registered dispatch is covered unconditionally; a direct `BridgeRunner` call
+   is covered when the caller names the address it expects.** A direct call (`MachineCore.start`) has no
+   registration, so without that address its check compares the entry with itself and cannot fail: a relabelled
+   entry is then still answered "native" and runs the body of the root it claims to be (measured in the PR #77
+   review: `0791:333F` relabelled to `0791:44C1` runs the near-zone body). Owner decision of 2026-12-17 (PR #77
+   F1): `BridgeRunner(entry, variant, mem, calls, address=...)` takes the expected address and the gate
+   compares the entry with it; the argument is optional, so the project's existing call sites keep their
+   behaviour and the limit stays open for a caller that omits it. Extending the gate to every native root
+   (limit 4) remains the only route that also covers a registered entry claiming a non-T30 address.
 2. **The ABI fields** of the pinned decorator: `ret`, `far`, `pop`, `long`, `stub`, `return_stack_delta`.
 3. **A plain function** (`type(fn) is types.FunctionType`): a bound method forwards `__globals__`, `__code__`
    and the other function attributes, but Python calls it with an extra argument.
@@ -48,7 +49,9 @@ It was built in T30 (review findings of 2026-12-14 and 2026-12-16; issue #76 fol
 in-place and callable replacements) and `engine/tests/test_dispatch_gate_limits.py` (relabelled entry, bound
 method, and a guard that the untouched entries still run natively). The relabel and bound-method tests fail
 on the build of `3f97b7f` and pass on this one; the third passes on both and is a regression guard, not
-fail-before evidence. The file exercises registered dispatch only; the direct route is not covered.
+fail-before evidence. The direct route is covered by three further tests: with `address=` a relabelled entry
+stays in Python (it ran natively as `0791:44C1` without it, measured), an untouched entry still runs
+natively, and without `address=` the documented limit is pinned to the code.
 
 `out/T30/canonical-expectations.json` keeps its 128 public tests: it is T30's record and its campaign is
 closed; a campaign that binds this suite takes the count from the tree it freezes.
