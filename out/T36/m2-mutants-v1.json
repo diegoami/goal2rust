@@ -1,0 +1,265 @@
+[
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 sys_move: BX is not the entry SP",
+  "routines": {
+   "23E4:025D": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 copy: a block read first even when the ranges overlap",
+  "routines": {
+   "23E4:025D": 7,
+   "23E4:08BF": 1
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 sys_set_compact: the start byte (bh)",
+  "routines": {
+   "23E4:08BF": 89
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 sys_move: one byte more",
+  "routines": {
+   "23E4:025D": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 rand: the seed step",
+  "routines": {
+   "214B:06D0": 120,
+   "0791:287C": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "EQUIVALENT: T36 draw_is_one `a == 1` as `a <= 1`: the draw is (new * n >> 16) + 1 with n and new below 0x10000, so 1 to 0xFFFF, never 0",
+  "routines": {
+   "214B:06D0": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "EQUIVALENT: T36 skill_draw_passes `R.dx = skill % 0x20` is a dead write, DX is overwritten by rng_0688 before the store",
+  "routines": {
+   "0791:287C": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 skill_draw_passes: the quotient",
+  "routines": {
+   "0791:287C": 54
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 skill_draw_passes: the inverted result",
+  "routines": {
+   "0791:287C": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: the set size",
+  "routines": {
+   "214B:09A7": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: a return address",
+  "routines": {
+   "214B:09A7 (chain)": 64
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: the key byte",
+  "routines": {
+   "214B:09A7": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 menu_read_move: the copy size",
+  "routines": {
+   "214B:1560": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 menu_read_move: the far pointer argument",
+  "routines": {
+   "214B:1560": 73
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 substitution_instructions: the threshold",
+  "routines": {
+   "0791:E2A0": 20
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 substitution_instructions: a template offset",
+  "routines": {
+   "0791:E2A0": 54
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 news_key_wait: one flag argument not tested",
+  "routines": {
+   "000E:05F6": 50
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 news_key_wait: the copy size",
+  "routines": {
+   "000E:05F6": 120
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_hardness: the bit",
+  "routines": {
+   "1771:2FFB": 33
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_height: the modulus",
+  "routines": {
+   "1771:2FAD": 63
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_leadership: the threshold",
+  "routines": {
+   "1771:30D9": 34
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_leadership: the modulus",
+  "routines": {
+   "1771:30D9": 13
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "floor.rs",
+  "what": "T36 idiv: the quotient is masked to 15 bits (a negative one differs)",
+  "routines": {
+   "1771:30D9": 29
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "floor.rs",
+  "what": "EQUIVALENT: T36 idiv's remainder as Rust % (both truncate toward zero, so a - q * b is a % b)",
+  "routines": {
+   "1771:30D9": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the divisor",
+  "routines": {
+   "1771:13D0": 96
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: an instruction named",
+  "routines": {
+   "1771:13D0": 88
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the signed compare",
+  "routines": {
+   "1771:13D0": 76
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the omit variant is ignored",
+  "routines": {
+   "1771:13D0": 24
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the floor of the first aggregate",
+  "routines": {
+   "1771:13D0": 3
+  },
+  "cases": 120,
+  "equivalent": false
+ }
+]
