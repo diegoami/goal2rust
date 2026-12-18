@@ -48,6 +48,9 @@ impl Regs {
         }
     }
 
+    /// A register read through the cache: the first read asks the host, later reads and `set` stay here. The value is the low
+    /// 16 bits, for every `Reg` (so `Eflags` loses its upper half here); `Ss` has a cache of its own behind `ss()`, which this
+    /// slot and `set(Reg::Ss, ..)` do not update. The translated routines use `ss()` for SS and `Host::set_reg` for DS.
     #[inline]
     pub fn get<H: Host>(&mut self, h: &mut H, r: Reg) -> Result<u16, H::Err> {
         let i = r as usize;
@@ -63,6 +66,7 @@ impl Regs {
         Ok(v)
     }
 
+    /// A register assigned through the cache (low 16 bits, see `get`); written back by `store` in insertion order.
     #[inline]
     pub fn set(&mut self, r: Reg, value: u32) {
         self.v[r as usize] = Some((value & M16) as u16);
