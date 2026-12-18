@@ -45,7 +45,7 @@ class MutantGate(unittest.TestCase):
 
     def test_the_committed_receipts_pass_the_gate(self):
         base = Path(__file__).resolve().parents[3] / 'out'
-        for name in ('T31/m2-mutants-v1.json', 'T34/m2-mutants-v1.json'):
+        for name in ('T31/m2-mutants-v1.json', 'T34/m2-mutants-v1.json', 'T36/m2-mutants-v1.json'):
             self.assertEqual(mutants.check([base / name]), 0, name)
 
 
@@ -99,6 +99,51 @@ class CallerFrame(unittest.TestCase):
     def test_the_caller_frame_goes_to_the_three_near_takers_that_call_nested(self):
         self.assertEqual(cases.NESTED, ['0791:70F6', '0791:6FEE', '0791:71E8'])
         self.assertFalse(any(cases.ENTRIES[a] for a in cases.NESTED))      # all near
+
+
+
+
+class Wave1(unittest.TestCase):
+    """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
+
+    def test_both_readers_take_the_zf_directive_the_same_way(self):
+        import oracle
+        case = oracle.parse('routine 214B:09A7\nzf 1 0 1\n')
+        self.assertEqual(case['zf'], [1, 0, 1])
+        self.assertEqual(oracle.parse('routine 214B:09A7\n')['zf'], [])
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        self.assertIn('"zf" => case.zf =', rust)
+        # both sides apply the flag after the n-th call (n counted from 1) with the index (n - 1) % len and the bit 0x40
+        self.assertIn('case.zf[(n - 1) % case.zf.len()]', rust)
+        self.assertIn("case['zf'][(step - 1) % len(case['zf'])]", (Path(__file__).parent / 'oracle.py').read_text())
+
+    def test_the_key_wait_loop_always_has_a_call_that_leaves_zf_clear(self):
+        # `wait_key_in_set` leaves its loop when the check call (the 3rd, 5th, ... guest call) leaves ZF clear
+        for seed in range(500):
+            zf = [list(map(int, l.split()[1:])) for l in cases.wave1_lines('214B:09A7', seed, 0x2000) if l.startswith('zf ')][0]
+            self.assertTrue(any(zf[(n - 1) % len(zf)] == 0 for n in range(3, 60, 2)), (seed, zf))
+
+    def test_every_wave1_routine_has_an_entry_form_in_the_core_and_the_harness(self):
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, (name, far) in cases.WAVE1.items():
+            self.assertEqual(cases.ENTRIES[address], far, address)
+            const = {'23E4:025D': 'SYS_MOVE', '23E4:08BF': 'SYS_SET_COMPACT', '214B:06D0': 'RANDOM_IS_ONE', '0791:287C': 'SKILL_DRAW_PASSES',
+                     '214B:09A7': 'WAIT_KEY_IN_SET', '214B:1560': 'MENU_READ_MOVE', '0791:E2A0': 'SUBSTITUTION_INSTRUCTIONS',
+                     '000E:05F6': 'NEWS_KEY_WAIT', '1771:2FFB': 'PLAYER_HARDNESS', '1771:2FAD': 'PLAYER_HEIGHT', '1771:30D9': 'PLAYER_LEADERSHIP',
+                     '1771:13D0': 'TEAM_AGGREGATE_MEMORY'}[address]
+            self.assertIn(const, rust, address)
+
+    def test_the_steering_for_the_two_uncovered_branches_is_there(self):
+        # review of the first gate run: DS:A976 (the key byte) must be in filled memory, and the 30D9 record's byte +1 is aimed at 0x15
+        lines = cases.wave1_lines('214B:09A7', 3, 0x2000)
+        self.assertTrue(any(l.startswith(f'fill {cases.DS_LINEAR + 0xA000:#x} ') for l in lines), lines)
+        bytes_at_boundary = set()
+        for seed in range(400):
+            for l in cases.wave1_lines('1771:30D9', seed, 0x2000):
+                t = l.split()
+                if t[0] == 'mem' and len(t[2]) == 2:
+                    bytes_at_boundary.add(int(t[2], 16))
+        self.assertTrue({0x14, 0x15, 0x16} <= bytes_at_boundary)
 
 
 if __name__ == '__main__':

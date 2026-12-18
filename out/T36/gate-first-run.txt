@@ -1,0 +1,17 @@
+Transcription (T36, PR #82 review F4). The first run of `mutants.py 120 ... T36` ended with the gate failing; its receipt
+(m2-mutants-v1.json) was overwritten by the re-run after the two steering fixes and the two labels, so no JSON of it exists.
+What follows is copied from the terminal output of that run (the log file was overwritten too). Counts are the differing
+cases of 120 for the mutants named; GATE lines are the tool's own.
+
+wave_rt.rs   T36 draw_is_one: AL when the draw is 1            differing cases {'214B:06D0': 0}
+wave_rt.rs   T36 skill_draw_passes: the remainder              differing cases {'0791:287C': 0}
+wave_ui.rs   T36 wait_key_in_set: the key byte                 differing cases {'214B:09A7': 0}
+wave_attr.rs T36 player_leadership: the threshold              differing cases {'1771:30D9': 0}
+VIOLATION wave_rt.rs: not labelled EQUIVALENT but caught in no case: T36 draw_is_one: AL when the draw is 1
+VIOLATION wave_rt.rs: not labelled EQUIVALENT but caught in no case: T36 skill_draw_passes: the remainder
+VIOLATION wave_ui.rs: not labelled EQUIVALENT but caught in no case: T36 wait_key_in_set: the key byte
+VIOLATION wave_attr.rs: not labelled EQUIVALENT but caught in no case: T36 player_leadership: the threshold
+
+The idiv-as-Rust-% mutant was already labelled EQUIVALENT before this run and showed 0 differing cases, as labelled; it is the
+third equivalent mutant of the final receipt. After the run: two mutants relabelled EQUIVALENT (draw_is_one, the dead write
+of DX), two generator gaps steered (DS:A976 filled for 214B:09A7; the byte +1 of the 30D9 record aimed at 0x14/0x15/0x16).

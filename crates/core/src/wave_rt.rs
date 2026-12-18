@@ -75,8 +75,10 @@ pub fn sys_set_compact<H: Host>(h: &mut H) -> Res<Value, H> {
     Ok(None)
 }
 
-/// `pilot.rand(mem, n)`: the seed word at the far pointer DS:A978 stepped, `(new * n >> 16) + 1`.
-fn rand<H: Host>(h: &mut H, n: u32) -> Res<u32, H> {
+/// `pilot.rand(mem, n)`: the seed word at the far pointer DS:A978 stepped, `(new * n >> 16) + 1`. `n` is a signed integer as
+/// in Python (0791:2B7B calls it with `0x21 - energy`, which can be negative): the shift floors, as Python's does, and the
+/// mask is two's complement (PR #82 review F9).
+fn rand<H: Host>(h: &mut H, n: i64) -> Res<u32, H> {
     let p = h.ds() as u32 * 16 + 0xA978;
     let off = h.u16(p)? as u32;
     let seg = h.u16(p + 2)? as u32;
@@ -84,7 +86,7 @@ fn rand<H: Host>(h: &mut H, n: u32) -> Res<u32, H> {
     let new = (h.u16(lin)? as u32 * 0x7ABD + 0x1B0F) & 0xFFFF;
     let at = code_at(h, "214B:069F");
     h.write(lin, &(new as u16).to_le_bytes(), at)?;
-    Ok((((new as u64 * n as u64) >> 16) as u32 + 1) & 0xFFFF)
+    Ok(((((new as i64 * n) >> 16) + 1) & 0xFFFF) as u32)
 }
 
 /// `rng_0688(mem, R, seed_off, seed_seg, n)`.
@@ -95,7 +97,7 @@ fn rng_0688<H: Host>(h: &mut H, r: &mut Regs, seed_off: u32, seed_seg: u32, n: u
     r.push(h, ds)?;
     r.push(h, seed_seg)?;
     r.push(h, seed_off)?;
-    let draw = rand(h, n)?;
+    let draw = rand(h, n as i64)?;
     r.set(Reg::Sp, sp0);
     r.local16(h, -2, draw)?;
     r.set(Reg::Ax, draw);
@@ -162,4 +164,38 @@ pub async fn skill_draw_passes<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
         r.store(h, false)?;
         Ok(None)
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::frame::Machine;
+    use crate::plain::PlainHost;
+
+    /// A host whose seed far pointer DS:A978 points at a word holding `seed`.
+    fn host(seed: u16) -> (PlainHost, u32) {
+        let mut h = PlainHost::new(0x823);
+        h.regs[12] = 0x1000;
+        h.regs[7] = 0x2000;
+        h.push_entry(0x2000, true);
+        let ds = h.ds() as u32 * 16;
+        let lin = 0x40000u32;
+        h.memory[(ds + 0xA978) as usize..(ds + 0xA97C) as usize].copy_from_slice(&[(lin & 0xF) as u8, 0, (lin >> 4) as u8, (lin >> 12) as u8]);
+        h.memory[lin as usize..lin as usize + 2].copy_from_slice(&seed.to_le_bytes());
+        (h, lin)
+    }
+
+    /// `pilot.rand` with a negative `n` (0791:2B7B's `0x21 - energy`): Python's `>>` floors and its `& 0xFFFF` is two's
+    /// complement. The expected values are computed by the Python expression itself (`(((new * n) >> 16) + 1) & 0xFFFF`).
+    /// A logical shift of an unsigned product, as the first version had, gives different words.
+    #[test]
+    fn rand_with_a_negative_count_floors_like_python() {
+        for (seed, n, new, expected) in [(0x1234u16, -5i64, 0x5373u32, 0xFFFFu32), (0x8000, -1, 0x9B0F, 0), (0x0001, -33, 0x95CC, 0xFFED), (0xFFFF, 100, 0xA052, 63)] {
+            let (mut h, lin) = host(seed);
+            let got = rand(&mut h, n).unwrap();
+            let stored = u16::from_le_bytes([h.memory[lin as usize], h.memory[lin as usize + 1]]) as u32;
+            assert_eq!(stored, new, "seed step for {seed:#x}");
+            assert_eq!(got, expected, "seed {seed:#x}, n {n}");
+        }
+    }
 }

@@ -72,7 +72,7 @@ jobs:
           test "$(cargo tree --locked | grep -ci pyo3)" = 0
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
-      - name: the twenty routines against the oracle (generated cases)
+      - name: the translated routines, the probes and the chain cases against the oracle (generated cases)
         env:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-oracle/goal2/engine

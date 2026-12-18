@@ -247,8 +247,9 @@ end is an estimate and is labelled so.
 
 ### Routines
 
-Twelve, listed with their reasons in `docs/tasks/T36.md` before any was written: four key waits and menu chains
-(`214B:09A7` wait_key_in_set, `214B:1560` menu_read_move, `0791:E2A0` substitution_instructions, `000E:05F6` news_key_wait);
+Twelve, listed with their reasons in `docs/tasks/T36.md` before any was written: three key waits
+(`214B:09A7` wait_key_in_set, `214B:1560` menu_read_move, `000E:05F6` news_key_wait) and one menu chain without a key read
+(`0791:E2A0` substitution_instructions);
 the random draw and its caller (`214B:06D0` random_is_one with `draw_is_one`, `rng_0688` and the seed step, `0791:287C`
 skill_draw_passes); two block copies (`23E4:025D` sys_move, `23E4:08BF` sys_set_compact); and four attributes of segment 1771
 (`2FFB` player_hardness, `2FAD` player_height, `30D9` player_leadership, `13D0` team_aggregate_memory: up to 25 guest calls
@@ -263,19 +264,24 @@ Python (T31 2.5, T34 2.1).
 and the 12 new) at 500 each (18,000), the two probes (1,000) and 24 chain rows (12,000: the restarts, `dos_msdos`, the
 probes and the six new routines that suspend, with a stop or a refused return at the K-th call; 3,061 stops and 3,034 refused
 returns in all). `13D0` reaches 199 distinct call sequences (0 to 25 calls: the omit variant, the squad's eleven slots with
-`3216` answering AL zero or not); `wait_key_in_set` loops 1 to 5 times (5 sequences). `out/T36/m2-results-v2.json`: the two rows
-(`30D9`, `09A7` and its chain row, 500 each, 1,500 cases, all equal) re-run after the generator was steered at the two
-branches the mutant gate found uncovered (below); v2 supersedes those rows of v1.
+`3216` answering AL zero or not); `wait_key_in_set` loops 1 to 5 times (5 sequences). `out/T36/m2-results-v2.json`: three rows
+(`30D9`, `09A7` and the chain row of `09A7`, 500 cases each, 1,500 in all, all equal) re-run after the generator was steered at the
+two branches the mutant gate found uncovered (below); v2 supersedes those rows of v1. Its counts equal v1's, because the steering
+changes bytes that the counts do not see; `out/T36/steering-evidence-v1.json` shows that the cases did change (the case texts of
+seeds 0 to 499 differ from those of the generator before the fix in 434 cases of `30D9` and in all 500 of `09A7`, with the digests),
+and receipts written from now on carry a `case_digest` per row and a `meta` entry saying whether the run was whole or a `ROWS` subset.
+v1 and v2 predate both.
 
 `out/T36/m2-mutants-v1.json`: 29 mutants of the new code, 26 caught and 3 equivalent, each run on 120 cases;
 `mutants.py --check` passes on it (and on the T31, T34 receipts). Each new routine has at least one real mutant caught
 (for example `sys_move` BX and the byte count 120 of 120; `13D0`'s divisor 96, the signed compare 76, the omit variant 24 of
-120; `skill_draw_passes`' quotient 54 and result 120; `idiv`'s sign-extended quotient 29). **The gate failed the first run, as it
-should**: it found four mutants caught in no case. Two were uncovered branches of the generator, which I steered
+120; `skill_draw_passes`' quotient 54 and result 120; `idiv`'s quotient masked to 15 bits 29). **The gate failed the first run, as it
+should**: it found four mutants caught in no case (its receipt was overwritten by the re-run; the terminal output is transcribed in
+`out/T36/gate-first-run.txt`). Two were uncovered branches of the generator, which I steered
 (the key byte `DS:A976` was never in filled memory for `09A7`; the `p+1 >= 0x15` boundary of `30D9` was reached by chance
 1 in 256) and re-ran; two are equivalent by construction and are labelled so: `draw_is_one`'s `a == 1` read as `a <= 1`
 (the draw is `(new * n >> 16) + 1` with both below 0x10000, so 1 to 0xFFFF, never 0) and `skill_draw_passes`' `R.dx = skill % 0x20`
-(a dead write: `rng_0688` overwrites DX before the store). The third equivalent one is `idiv`'s remainder written as Rust's
+(a dead write: `rng_0688` overwrites DX before the store). Of the three equivalent mutants of the final receipt, these two were found by that run; the third is `idiv`'s remainder written as Rust's
 `%` (both truncate).
 
 ### Floor division and modulo
@@ -285,11 +291,14 @@ Not needed by any routine of this wave, and said plainly: every `//` and `%` is 
 `floor.rs` holds `idiv` (used by `30D9`; its quotient mask is mutated and caught by the harness) and `floor_div`/`floor_mod`
 (unit tests that fail without the floor correction: `-3 // 2` is -2, Rust's `/` gives -1; verified by mutating the helper);
 no routine uses the two yet, so their use stays deferred to the first routine that divides a negative number. The plan's
-count (51 `//` and 43 `%`) is of operators, not of negative operands; this wave found none of the second kind.
+count (51 `//` and 43 `%`, over all the vendored port modules) is of operators, not of negative operands; this wave found none
+of the second kind. `rand` (`pilot.rand`, copied for `06D0` and `287C`) takes a signed `n` as Python's does, because `0791:2B7B` calls
+the original with `0x21 - energy`, which can be negative; its test (negative counts, expected values from the Python expression)
+fails with the unsigned shift the first version had (PR #82 review F9).
 
 ### What the harness could not express
 
-- **The kit's key service.** The four key waits are chains of guest calls; the call to `214B:08DD` is answered by the scripted
+- **The kit's key service.** The three key waits are chains of guest calls; the call to `214B:08DD` is answered by the scripted
   callee, not by `Match._on_readkey`. What a key *is* (DS:A976 as the kit writes it, the stop reasons) is not exercised.
 - **A callee that changes the flags.** `wait_key_in_set` loops until `23E4:08DF` leaves ZF clear; the harness's callee did not
   touch the flags, so half the cases looped forever. The `zf` directive (the callee leaves ZF as the case's list says, in turn)
@@ -311,7 +320,8 @@ By the session container's clock (`out/T36/timing.log`).
 | M1 twelve routines, helpers, `zf`, steering, 30 cases each equal | 13:53:06 → 14:01:09 | 0.13 h | a minute of builds |
 | M1b the 500-case receipt (31,000 cases) | 14:01:09 → 14:48:11 | 0.78 h | all of it (I wrote the mutants and notes meanwhile) |
 | M2 mutants (first run: gate failed), two steering fixes, two labels, 1,500-case re-run, second mutant run, checks | 14:48:27 → 15:16:10 | 0.46 h | about 0.4 h |
-| M3 this section, receipts, push, CI | after 15:16:10 | see the closing report | |
+| M3 this section, receipts, push | 15:16:10 → 15:17:13 (the commit) | 0.02 h | none; CI then took 7 minutes |
+| Follow-up for the review of PR #82 (F1 to F14) | after the review comment | see `out/T36/timing.log` | the 60-case CI run only |
 
 ### Revised extrapolation (an estimate from three samples, not a measurement of the rest)
 
@@ -321,13 +331,17 @@ By the session container's clock (`out/T36/timing.log`).
 | T34 (4 routines, harness extended) | about 200 | about 0.2 h | about 1,000 |
 | T36 (12 routines, three idioms, harness extended) | about 270 | about 0.16 h of translation, about 0.4 h with the fixes the gate found and the notes | about 1,700 and about 650 |
 
+The bases differ: T31's and T36's hours include the harness work they needed; T34's 0.2 h excludes its mutants (its own section
+says about 0.5 h for the routines, the harness extensions and the mutants), T36's 0.4 h includes the fixes and notes but not the
+waiting for the receipts. The rates are therefore of one order, not comparable to better than a factor of two.
+
 - **By line pace** the 395 routines of tiers M and P (23,581 Python lines) are 14 to 36 hours of writing at 650 to 1,700 lines
   an hour. **I keep the earlier planning range of 40 to 100 hours** (T31) as the upper figure and would not go below about
   25 hours: the three samples are short routines (the longest 32 lines, against hundreds in `quick`, `rare` and `newgame_ui`),
   each wave has found something the generator did not reach (the nested frame, the key byte, a boundary), and none has met a
   kit hook or a negative floor division.
 - **The run time is now the larger cost.** 31,000 cases took 47 minutes (11 a second); a full mutant pass of the new code took
-  about 20 minutes at 120 cases. At that rate 395 routines at 500 cases are about 5 to 6 hours of runs per full pass, which parallel
+  17 minutes (the first pass) and 10 (the re-run) at 120 cases. At that rate 395 routines at 500 cases are about 5 to 6 hours of runs per full pass, which parallel
   sessions can split, but it is the schedule, not the typing.
 - **What would change it:** the gate and the generator's steering did the work of finding gaps (twice this wave); a generator
   that derives its steering from the Python source (the branch constants it compares with) would remove most of the hand

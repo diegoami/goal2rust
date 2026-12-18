@@ -5,6 +5,7 @@ Per routine: cases run, cases equal, the distribution of guest calls per case (w
 cases that end in an error, and the first differences. Exits 1 if any case differs.
 """
 import collections
+import hashlib
 import json
 import os
 import sys
@@ -46,6 +47,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
     diffs = []
     same = 0
     ends = collections.Counter()
+    digest = hashlib.sha256()                      # T36 review F1: the cases themselves, so a receipt shows what was generated
     for seed in range(count):
         path = Path(tmp) / 'c.case'
         extra = list(cases.chain_lines(seed)) if chain else []
@@ -53,6 +55,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
             extra.append(f'variant {variants[0]}')
         text = cases.case_text(address, far, seed, chain=extra)
         path.write_text(text)
+        digest.update(text.encode())
         expected = oracle.run(oracle.parse(text))
         log = expected.splitlines()
         calls[sum(1 for l in log if l.startswith('call '))] += 1
@@ -68,7 +71,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
         else:
             same += 1
     row = dict(name=name, cases=count, same=same, guest_calls_per_case=dict(sorted(calls.items())), distinct_call_sequences=len(paths),
-               errors=dict(errors), differences=diffs[:5])
+               errors=dict(errors), differences=diffs[:5], case_digest=digest.hexdigest())
     if chain:
         row['chain_ends'] = dict(ends)
     print(f'{address} {name:26s} {"chain " if chain else ""}{same}/{count} equal  sequences {len(paths):3d}  guest calls per case {dict(sorted(calls.items()))}'
@@ -102,6 +105,8 @@ def main(count, out):
             row, bad = one(address, far, names[address], count, tmp, chain=True)
             report['chain'][address] = row
             failed |= bad
+    # T36 review F12: a receipt says whether it is a whole run or a ROWS subset (the older receipts have no such key)
+    report['meta'] = {'cases_per_row': count, 'rows': sorted(only) if only else 'all'}
     with open(out, 'x') as f:
         json.dump(report, f, indent=1, sort_keys=True)
     sys.exit(1 if failed else 0)
