@@ -107,6 +107,24 @@ pub fn ww<H: Host>(h: &mut H, r: &mut Regs, k: u32, value: u32, at: &str) -> Res
     h.write(linear, &((value & 0xFFFF) as u16).to_le_bytes(), at)
 }
 
+/// T40, `positioning.push_word`: a listing push kept live across the next guest call, straight to SS:SP-2 and SP, not through `Regs`.
+pub fn push_word<H: Host>(h: &mut H, value: u32, at: &str) -> Res<(), H> {
+    let sp = h.reg(Reg::Sp)?.wrapping_sub(2) & M16;
+    let linear = h.ss_lin(sp)?;
+    let at = code_at(h, at);
+    h.write(linear, &((value & 0xFFFF) as u16).to_le_bytes(), at)?;
+    h.set_reg(Reg::Sp, sp)
+}
+/// T40, `positioning.w8` / `w16`: a store at the linear address `address + k` (no wrap), as the listing's instruction `site` (a 0791 offset).
+pub fn w8_at<H: Host>(h: &mut H, address: u32, k: u32, value: u32, site: &str) -> Res<(), H> {
+    let at = code_at(h, site);
+    h.write(address + k, &[(value & 0xFF) as u8], at)
+}
+pub fn w16_at<H: Host>(h: &mut H, address: u32, k: u32, value: u32, site: &str) -> Res<(), H> {
+    let at = code_at(h, site);
+    h.write(address + k, &((value & 0xFFFF) as u16).to_le_bytes(), at)
+}
+
 /// contests.nested: the far pointer argument of the routine `levels` frames up, left in ES:DI.
 pub fn nested<H: Host>(h: &mut H, r: &mut Regs, levels: u32) -> Res<(u32, u32), H> {
     let bp = get(h, r, Reg::Bp)?;

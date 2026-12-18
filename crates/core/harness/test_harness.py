@@ -214,6 +214,82 @@ class ReceiptsNameTheirGenerator(unittest.TestCase):
         return rows
 
 
+class T40Audit(unittest.TestCase):
+    """T40: the audit of the survey's 26 helpers and 52 names, and the two idiom probes."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_the_audit_covers_exactly_the_survey_lists_and_its_rust_items_exist(self):
+        audit = json.loads((self.ROOT / 'out' / 'T40' / 'audit-v1.json').read_text())
+        survey = json.loads((self.ROOT / 'out' / 'T38' / 'survey-v1.json').read_text())
+        self.assertEqual(sorted(r['name'] for r in audit['helpers']), sorted(survey['classification']['hand_written_blocking_helpers']['functions']))
+        self.assertEqual(sorted(r['name'] for r in audit['names']),
+                         sorted(survey['classification']['scenario_B_MP']['outside_token_routines_of_unblocked']))
+        source = ''.join(p.read_text() for p in (self.ROOT / 'crates' / 'core' / 'src').rglob('*.rs'))
+        for row in audit['helpers'] + audit['names']:
+            self.assertIn(row['disposition'], ('in_core', 'added_t40', 'module_plumbing', 'routine_wave', 'python_construct', 'typed_accessor', 'with_module'))
+            if row['rust']:
+                self.assertTrue(re.search(r'\bfn ' + re.escape(row['rust']) + r'\b', source), row)
+            else:
+                self.assertNotIn(row['disposition'], ('in_core', 'added_t40', 'typed_accessor'), row)
+
+    def test_the_audit_receipt_is_what_the_tool_makes_and_its_digest_is_right(self):
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import t40_audit
+        path = self.ROOT / 'out' / 'T40' / 'audit-v1.json'
+        data = path.read_text()
+        self.assertEqual(json.loads(data), t40_audit.build())
+        self.assertEqual((path.parent / 'audit-v1.json.sha256').read_text().split()[0], hashlib.sha256(data.encode()).hexdigest())
+
+    def test_the_probe_receipt_names_its_generator_and_the_index_lists_every_file(self):
+        out = self.ROOT / 'out' / 'T40'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': ['0791:FFF4', '0791:FFF6']})
+        self.assertEqual(sorted(receipt['probes']), ['0791:FFF4', '0791:FFF6'])
+        for address, row in receipt['probes'].items():
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []))
+            digest = hashlib.sha256()
+            for text in run_all.case_texts(address, False, row['cases'], False, ()):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], address)
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_the_idiom_probes_are_registered_everywhere(self):
+        import oracle
+        addresses = ('0791:FFF4', '0791:FFF6')
+        probes = oracle.probes()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        for address, const in zip(addresses, ('PROBE_STRINGS', 'PROBE_STORES')):
+            self.assertIn(address, probes)
+            self.assertIn(address, cases.PROBES)
+            self.assertIs(cases.ENTRIES[address], False)
+            self.assertIn(address, [a for a, _, _ in run_all.PROBES])
+            self.assertIn(address, cases.IDIOM_PROBES)
+            self.assertEqual(case_rs.count('probe::' + const), 2, const)       # the entry form and the dispatch to the routine, as PROBE_DELTA has
+
+    def test_the_cases_of_the_strings_probe_reach_the_edges_of_the_helpers(self):
+        reached = dict(index_zero=0, index_negative=0, count_negative=0, long_negative=0, saturating=0, empty_first=0, full_first=0)
+        for seed in range(500):
+            lines = cases.idiom_probe_lines('0791:FFF4', seed)
+            memory = {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines if l.startswith('mem ')}
+            regs = {l.split()[1]: int(l.split()[2], 16) & 0xFFFF for l in lines if l.startswith('reg ')}
+            first, second = memory[cases.DS_LINEAR + 0xA000][0], memory[cases.DS_LINEAR + 0xA100][0]
+            reached['index_zero'] += regs['eax'] == 0
+            reached['index_negative'] += regs['eax'] >= 0x8000
+            reached['count_negative'] += regs['ebx'] >= 0x8000
+            reached['long_negative'] += regs['edx'] >= 0x8000
+            reached['saturating'] += first + second > 255
+            reached['empty_first'] += first == 0
+            reached['full_first'] += first == 255
+        for edge, count in reached.items():
+            self.assertGreaterEqual(count, 25, (edge, reached))
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 

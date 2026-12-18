@@ -33,7 +33,7 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
 ]
 # T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
-PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')]
+PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta'), ('0791:FFF4', False, 'probe_strings'), ('0791:FFF6', False, 'probe_stores')]   # T40: the last two
 # T34: the generators, run again with a chain that stops or comes back wrong (cases.chain_lines)
 CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
 # T36: the wave-1 routines that suspend (the ones without guest calls have nothing to stop in)

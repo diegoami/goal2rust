@@ -163,6 +163,20 @@ impl Regs {
         Ok(())
     }
 
+    /// T40, `Regs._put(off, data)`: a pending stack write at SS:`off` (wrapped in the segment), one byte or one word. The parent frame's
+    /// locals (`preplay`) are written this way; `local8` / `local16` are the same at BP offsets.
+    pub fn put8<H: Host>(&mut self, h: &mut H, off: u32, value: u32) -> Result<(), H::Err> {
+        let ss = self.ss(h)?;
+        self.pending.push(Pending { addr: ss as u32 * 16 + (off & M16), len: 1, data: [(value & 0xFF) as u8, 0] });
+        Ok(())
+    }
+
+    pub fn put16<H: Host>(&mut self, h: &mut H, off: u32, value: u32) -> Result<(), H::Err> {
+        let ss = self.ss(h)?;
+        self.pending.push(Pending { addr: ss as u32 * 16 + (off & M16), len: 2, data: ((value & M16) as u16).to_le_bytes() });
+        Ok(())
+    }
+
     /// The stack words collected so far, written in order (later writes win), one write per run of bytes.
     pub fn flush<H: Host>(&mut self, h: &mut H) -> Result<(), H::Err> {
         if self.pending.is_empty() {

@@ -1,0 +1,194 @@
+[
+ {
+  "file": "strings.rs",
+  "what": "T40 py_concat: the saturated length byte",
+  "routines": {
+   "0791:FFF4": 45
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 py_concat: one character too many when saturated",
+  "routines": {
+   "0791:FFF4": 45
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 py_copy: an index of 0 is not raised to 1",
+  "routines": {
+   "0791:FFF4": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 py_copy: the last character is lost (index equal to the length)",
+  "routines": {
+   "0791:FFF4": 8
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "EQUIVALENT: T40 py_copy: a count of 0 set to 0 (the same)",
+  "routines": {
+   "0791:FFF4": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 long_to_digits: the negation is a complement",
+  "routines": {
+   "0791:FFF4": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "EQUIVALENT: T40 str_of_long: the width clipped when equal to the maximum (an assignment of the same value)",
+  "routines": {
+   "0791:FFF4": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "EQUIVALENT: T40 str_of_long: the digits clipped when equal to the maximum (the same)",
+  "routines": {
+   "0791:FFF4": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "EQUIVALENT: T40 str_of_long: the width raised to the digit count when equal (the same)",
+  "routines": {
+   "0791:FFF4": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 str_of_long: one pad byte too many",
+  "routines": {
+   "0791:FFF4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "strings.rs",
+  "what": "T40 str_of_long: a negative maximum does not clip from the right",
+  "routines": {
+   "0791:FFF4": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF4": "41324faa7515955d7ec3078ba34793d7c4a0a2cc812f51077ca0c6b9ef2dc518"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "T40 push_word: the word lands two bytes too low",
+  "routines": {
+   "0791:FFF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF6": "99542a296ba9afcce1c58a159ca3318dd09950cccaf3a49ac766041b44bc5e18"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "T40 w8_at: one byte off",
+  "routines": {
+   "0791:FFF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF6": "99542a296ba9afcce1c58a159ca3318dd09950cccaf3a49ac766041b44bc5e18"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "T40 w16_at: one word off",
+  "routines": {
+   "0791:FFF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF6": "99542a296ba9afcce1c58a159ca3318dd09950cccaf3a49ac766041b44bc5e18"
+  }
+ },
+ {
+  "file": "regs.rs",
+  "what": "T40 Regs::put8: the offset is not wrapped in the segment",
+  "routines": {
+   "0791:FFF6": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF6": "99542a296ba9afcce1c58a159ca3318dd09950cccaf3a49ac766041b44bc5e18"
+  }
+ },
+ {
+  "file": "regs.rs",
+  "what": "T40 Regs::put16: the offset is not wrapped in the segment",
+  "routines": {
+   "0791:FFF6": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:FFF6": "99542a296ba9afcce1c58a159ca3318dd09950cccaf3a49ac766041b44bc5e18"
+  }
+ }
+]
