@@ -90,7 +90,7 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
                   for _ in range(32)]
     lines.append('script ' + ' '.join(str(x) for x in script))
     if (FRAMES if frames is None else frames) and routine in NESTED:
-        lines.extend(nested_lines(seed, sp, far))
+        lines.extend(nested_lines(seed, sp))
     if routine in T34:
         lines.extend(t34_lines(routine, seed, sp))
     if routine in WAVE1:
@@ -102,25 +102,30 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
     return '\n'.join(lines) + '\n'
 
 
-def nested_lines(seed, sp, far):
+def nested_spans(sp):
+    """Where the ten-byte record of `nested_lines` may start, as ranges of stack offsets. It stays clear of the entry's words and of the
+    stack words the routine pushes below SP (BP, locals, a call's words): the re-review of PR #79 saw the offset land on the pushed BP at
+    SP=0x2000. At least one range is non-empty for every SP of 0 to 0xFFFF (a test runs them all, so `rng.choice` below cannot raise)."""
+    lo = max(0, sp - 0x100)
+    hi = min(0x10000, sp + 0x300)
+    return [(a, b) for a, b in ((lo, sp - 0x80 - 10), (sp + 0x20, hi - 12)) if b > a]
+
+
+def nested_lines(seed, sp):
     """The first argument word of the entry (the one `contests.nested` reads as BP+4 once the routine has built its frame) points
     inside the filled part of the stack, and the far pointer it names (offset at +6, segment at +8) is aimed, in about two cases of three,
     at the data segment's filled bytes (the others get a random segment), so `nested` reads what a caller's frame holds. Later lines override the generic ones; an own random stream
     leaves the generic part unchanged (`frames=False` is the T31/T34 receipts' generator exactly). In the other half of the
-    cases the word stays as the generic fill left it, a random value that mostly points outside every filled region."""
+    cases the word stays as the generic fill left it, a random value that mostly points outside every filled region.
+    Only near entries: the argument is at SP+2 (a far entry has the return segment there; `NESTED` holds near entries only, a test says so)."""
     rng = random.Random(seed * 1299709 + 31)
     if rng.random() < 0.5:
         return []
-    lo = max(0, sp - 0x100)
-    hi = min(0x10000, sp + 0x300)
-    # the ten bytes of the record stay clear of the entry's words and of the stack words the routine pushes below SP
-    # (BP, locals, a call's words): the re-review of PR #79 saw the offset land on the pushed BP at SP=0x2000
-    spans = [(a, b) for a, b in ((lo, sp - 0x80 - 10), (sp + 0x20, hi - 12)) if b > a]
-    a, b = rng.choice(spans)
+    a, b = rng.choice(nested_spans(sp))
     pointer = rng.randrange(a, b)
     segment = rng.choice([DS_LINEAR >> 4, DS_LINEAR >> 4, rng.randrange(1 << 16)])
     offset = rng.randrange(0x7000, 0xA000) if segment == DS_LINEAR >> 4 else rng.randrange(1 << 16)
-    arg0 = SS * 16 + ((sp + (4 if far else 2)) & 0xFFFF)
+    arg0 = SS * 16 + ((sp + 2) & 0xFFFF)
     return [f'mem {arg0:#x} {pointer.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 6:#x} {offset.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 8:#x} {segment.to_bytes(2, "little").hex()}']

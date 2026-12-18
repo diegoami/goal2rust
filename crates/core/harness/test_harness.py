@@ -10,6 +10,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -114,6 +115,103 @@ class CallerFrame(unittest.TestCase):
         self.assertFalse(any(cases.ENTRIES[a] for a in cases.NESTED))      # all near
 
 
+
+
+class NestedFixture(unittest.TestCase):
+    """PR #81 review F3 and F4: what `nested_lines` assumes, as tests."""
+
+    def test_every_routine_that_gets_a_caller_frame_is_a_near_entry(self):
+        # F3: the argument is placed at SP+2; a far entry has the return segment there and `nested` reads something else
+        self.assertTrue(cases.NESTED)
+        for address in cases.NESTED:
+            self.assertFalse(cases.ENTRIES[address], address)
+
+    def test_the_record_has_room_for_every_stack_pointer(self):
+        # F4: `rng.choice(nested_spans(sp))` cannot raise for any 16-bit SP, so a later edit that empties both ranges for some SP fails here
+        empty = [sp for sp in range(0x10000) if not cases.nested_spans(sp)]
+        self.assertEqual(empty, [])
+
+    def test_the_argument_word_is_at_sp_plus_2_and_the_record_clear_of_the_pushed_words(self):
+        for seed in range(200):
+            sp = 0x2000
+            lines = cases.nested_lines(seed, sp)
+            if not lines:
+                continue
+            at = [int(l.split()[1], 16) for l in lines]
+            self.assertEqual(at[0], cases.SS * 16 + sp + 2)
+            pointer = int(lines[0].split()[2][2:] + lines[0].split()[2][:2], 16)
+            self.assertFalse(pointer < sp + 0x20 and pointer + 10 > sp - 0x80, (seed, hex(pointer)))     # [pointer, pointer+10) meets [SP-0x80, SP+0x20)
+
+
+class ReceiptsNameTheirGenerator(unittest.TestCase):
+    """PR #81 review F1 and F2: the PR79 receipts used to hold counts only. They now hold the sha256 of the cases they ran, and these
+    tests recompute those from the committed generator, so a receipt and a generator that disagree fail here."""
+    PR79 = Path(__file__).resolve().parents[3] / 'out' / 'PR79'
+
+    def test_the_nested_mutant_receipt_digests_are_those_of_the_committed_generator(self):
+        report = json.loads((self.PR79 / 'm3-nested-mutants-frames-v2.json').read_text())
+        self.assertEqual(len(report), 3)
+        for row in report:
+            self.assertEqual(sorted(row['case_digests']), sorted(row['routines']))
+            for routine, recorded in row['case_digests'].items():
+                digest = hashlib.sha256()
+                for text in mutants.mutant_case_texts(routine, cases.ENTRIES[routine], None, row['cases']):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), recorded, (row['what'], routine))
+
+    def test_the_receipt_index_lists_every_receipt_with_its_sha256(self):
+        listed = {}
+        for line in (self.PR79 / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in self.PR79.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((self.PR79 / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_the_nested_mutant_receipt_v2_is_v1_with_the_digests_added(self):
+        v1 = json.loads((self.PR79 / 'm3-nested-mutants-frames-v1.json').read_text())
+        v2 = json.loads((self.PR79 / 'm3-nested-mutants-frames-v2.json').read_text())
+        self.assertEqual([{k: v for k, v in row.items() if k != 'case_digests'} for row in v2], v1)
+
+    def test_the_frames_results_v3_holds_the_digest_of_every_row_and_v2s_counts(self):
+        v2 = json.loads((self.PR79 / 'm2-results-frames-v2.json').read_text())
+        v3 = json.loads((self.PR79 / 'm2-results-frames-v3.json').read_text())
+        self.assertEqual(v3['meta'], {'cases_per_row': 500, 'partial': False, 'rows': 'all'})
+        far = {a: f for a, f, _ in run_all.ROUTINES + run_all.PROBES}
+        kinds = {'routines': (False, ()), 'probes': (False, ()), 'chain': (True, None)}
+        # v3 was run on the generator before T37's steering: GOAL2_HARNESS_STEER=0 is that generator
+        with mock.patch.dict(os.environ, {'GOAL2_HARNESS_STEER': '0'}):
+            rows = self.check_v3_rows(v2, v3, far, kinds)
+        self.assertEqual(sum(len(v2[k]) for k in ('routines', 'probes', 'chain')), 44)
+        self.assertGreaterEqual(rows, 44)
+
+    def test_the_steering_of_t37_changes_exactly_the_five_real_arithmetic_rows_of_v3(self):
+        v3 = json.loads((self.PR79 / 'm2-results-frames-v3.json').read_text())
+        changed = set()
+        with mock.patch.dict(os.environ, {'GOAL2_HARNESS_STEER': '1'}):
+            for address, row in v3['routines'].items():
+                digest = hashlib.sha256()
+                far = {a: f for a, f, _ in run_all.ROUTINES}[address]
+                for text in run_all.case_texts(address, far, row['cases'], False, run_all.row_variants(address)):
+                    digest.update(text.encode())
+                if digest.hexdigest() != row['case_digest']:
+                    changed.add(address)
+        self.assertEqual(changed, {'23E4:0C93', '23E4:0CA5', '23E4:0CAB', '23E4:0CB9', '23E4:0CC5'})
+
+    def check_v3_rows(self, v2, v3, far, kinds):
+        rows = 0
+        for kind in ('routines', 'probes', 'chain'):
+            for address, row in v3[kind].items():
+                chain, fixed = kinds[kind]
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, far.get(address, cases.ENTRIES.get(address)), row['cases'], chain,
+                                               run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+                rows += 1
+                if address in v2.get(kind, {}):          # the 44 rows of the v2 receipt: the same counts, only the digest is new
+                    self.assertEqual({k: v for k, v in row.items() if k != 'case_digest'}, v2[kind][address], (kind, address))
+        return rows
 
 
 class Wave1(unittest.TestCase):

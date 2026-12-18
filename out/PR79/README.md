@@ -44,3 +44,19 @@ Receipts with the corrected generator: `m2-results-frames-v2.json`, `run_all.py 
 (`m2-results-frames-v1.json` stays as the record of the `f92038d` generator). The three `nested` mutants were run again and the
 receipt is **byte-identical** to `m3-nested-mutants-frames-v1.json` (64/64/64, 62/62/62, 62/62/62): the corrected fixture changes
 no count, so the second file was not kept.
+
+## After the review of PR #81 (the receipts name their generator)
+
+The review (F1, F2) found that the receipts above hold counts and no digest of what was generated, so nothing tied
+`m3-nested-mutants-frames-v1.json` or `m2-results-frames-v2.json` to the generator that is committed. Two new receipts,
+made with the generator of `main` at `22b91e5` (steering off, i.e. the PR #79 / T36 generator; `GOAL2_HARNESS_STEER=0` reproduces it once T37's steering is in):
+
+- `m3-nested-mutants-frames-v2.json`: the same three `nested` mutants, 120 cases of each of the three routines, with `case_digests`:
+  the sha256 of the case texts each routine ran. Everything else equals v1 (64/64/64, 62/62/62, 62/62/62), as a test checks.
+- `m2-results-frames-v3.json`: the whole of `run_all.py 500` (62 rows: 36 routines, 2 probes, 24 chain rows; **31,000 of 31,000 equal**),
+  each row with its `case_digest`. The 44 rows that v2 has equal v2's row apart from the digest (a test checks that), so the corrected
+  generator of v2 is the one that produced v3's digests.
+
+`test_harness.ReceiptsNameTheirGenerator` recomputes both from the committed generator; with the generator changed (a mutation
+of `nested_lines` or of the steering) both tests fail. v1 and v2 stay as they were. `sha256.txt` lists all the receipts and a test
+checks it against the files.

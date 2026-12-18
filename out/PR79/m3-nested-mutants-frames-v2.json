@@ -1,0 +1,50 @@
+[
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the frame pointer read one word off (bp + 4 -> bp + 6)",
+  "routines": {
+   "0791:70F6": 64,
+   "0791:6FEE": 64,
+   "0791:71E8": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer segment read one word off (di + 8 -> di + 10)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer offset read one word off (di + 6 -> di + 4)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ }
+]

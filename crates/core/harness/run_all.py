@@ -45,6 +45,21 @@ def receipt_meta(count, only):
     return {'cases_per_row': count, 'partial': bool(only), 'rows': sorted(only) if only else 'all'}
 
 
+def row_variants(address):
+    """The port variant a row's odd seeds ask for (none for most rows)."""
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ()
+
+
+def case_texts(address, far, count, chain=False, variants=()):
+    """The cases of one row, in seed order: what `one` runs and what its `case_digest` covers (PR #81 review F2: a test recomputes the
+    digests of a receipt from the committed generator with this)."""
+    for seed in range(count):
+        extra = list(cases.chain_lines(seed)) if chain else []
+        if variants and seed % 2:
+            extra.append(f'variant {variants[0]}')
+        yield cases.case_text(address, far, seed, chain=extra)
+
+
 def one(address, far, name, count, tmp, chain=False, variants=()):
     calls = collections.Counter()
     paths = set()
@@ -53,12 +68,8 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
     same = 0
     ends = collections.Counter()
     digest = hashlib.sha256()                      # T36 review F1: the cases themselves, so a receipt shows what was generated
-    for seed in range(count):
+    for seed, text in enumerate(case_texts(address, far, count, chain, variants)):
         path = Path(tmp) / 'c.case'
-        extra = list(cases.chain_lines(seed)) if chain else []
-        if variants and seed % 2:
-            extra.append(f'variant {variants[0]}')
-        text = cases.case_text(address, far, seed, chain=extra)
         path.write_text(text)
         digest.update(text.encode())
         expected = oracle.run(oracle.parse(text))
@@ -94,13 +105,13 @@ def main(count, out):
             if only and address not in only:
                 continue
             assert cases.ENTRIES.get(address, far) == far, address
-            row, bad = one(address, far, name, count, tmp, variants=('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ())
+            row, bad = one(address, far, name, count, tmp, variants=row_variants(address))
             report['routines'][address] = row
             failed |= bad
         for address, far, name in PROBES:
             if only and address not in only:
                 continue
-            row, bad = one(address, far, name, count, tmp, variants=('probe-alt',) if address == '0791:FFF2' else ())
+            row, bad = one(address, far, name, count, tmp, variants=row_variants(address))
             report['probes'][address] = row
             failed |= bad
         for address in CHAIN:
