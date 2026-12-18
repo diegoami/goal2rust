@@ -1,0 +1,115 @@
+{
+ "break_even": {
+  "earlier_samples": 0.178,
+  "high": 0.14,
+  "low": 0.04,
+  "source": "docs/translator-question.md section 5"
+ },
+ "by_routine_to_equal": {
+  "0791:7B77": {
+   "hours": 0.04,
+   "hours_per_100_lines": 0.0094,
+   "python_lines": 424,
+   "wall_minutes_to_equal": 2.4
+  },
+  "0791:D5C1": {
+   "hours": 0.163,
+   "hours_per_100_lines": 0.0367,
+   "python_lines": 444,
+   "wall_minutes_to_equal": 9.79
+  }
+ },
+ "note": "phase kinds and the waiting estimates are judgments; the timestamps are the log",
+ "phases": [
+  {
+   "from_utc": "2026-12-18T20:37:53Z",
+   "kind": "reading",
+   "label": "the task file (scope and Done-when) and the reading of D5C1 and of the instruction vocabulary of both routines",
+   "routine": "0791:D5C1",
+   "to_utc": "2026-12-18T20:39:51Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 1.97
+  },
+  {
+   "from_utc": "2026-12-18T20:39:51Z",
+   "kind": "writing",
+   "label": "listing.rs (the shared idioms) and pilot_quick.rs, compiling clean with -D warnings",
+   "routine": "0791:D5C1",
+   "to_utc": "2026-12-18T20:42:09Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 2.3
+  },
+  {
+   "from_utc": "2026-12-18T20:42:09Z",
+   "kind": "getting equal",
+   "label": "registered in the harness; equal on 100 cases of the main row and the chain row; the first steering (pilot_script)",
+   "routine": "0791:D5C1",
+   "to_utc": "2026-12-18T20:47:40Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 5.52
+  },
+  {
+   "from_utc": "2026-12-18T20:47:40Z",
+   "kind": "reading",
+   "label": "the source of 7B77 (read while the first D5C1 coverage run was waiting)",
+   "routine": "0791:7B77",
+   "to_utc": "2026-12-18T20:48:31Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 0.85
+  },
+  {
+   "from_utc": "2026-12-18T20:48:31Z",
+   "kind": "writing",
+   "label": "pilot_rare.rs and the extra idioms in listing.rs, compiling clean",
+   "routine": "0791:7B77",
+   "to_utc": "2026-12-18T20:49:48Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 1.28
+  },
+  {
+   "from_utc": "2026-12-18T20:49:48Z",
+   "kind": "getting equal",
+   "label": "registered; equal on the first run (60 cases, main and chain)",
+   "routine": "0791:7B77",
+   "to_utc": "2026-12-18T20:50:04Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 0.27
+  },
+  {
+   "from_utc": "2026-12-18T20:50:04Z",
+   "kind": "reach and gate, first round",
+   "label": "coverage of both bodies, the data steering of 7B77 (pilot_lines), the 19 mutants written and run, the tests of the steering",
+   "routine": "both",
+   "to_utc": "2026-12-18T21:02:27Z",
+   "waiting_minutes_estimated": 5.0,
+   "wall_minutes": 12.38
+  },
+  {
+   "from_utc": "2026-12-18T21:02:27Z",
+   "kind": "reach and gate, second round",
+   "label": "the two uncaught mutants traced to the steering (DS:0668, DS:8321, DS:0A90, an equal compare), the coverage and the gate rerun, the 500-case receipts",
+   "routine": "both",
+   "to_utc": "2026-12-18T21:10:47Z",
+   "waiting_minutes_estimated": 6.0,
+   "wall_minutes": 8.33
+  }
+ ],
+ "python_lines": {
+  "0791:7B77": 424,
+  "0791:D5C1": 444
+ },
+ "schema": "t41-hours-v1",
+ "source": "out/T41/timing.log",
+ "totals": {
+  "hours_per_100_python_lines": {
+   "all_in_wall": 0.0632,
+   "all_in_without_waiting": 0.0421,
+   "to_first_equal": 0.0234
+  },
+  "to_equal_minutes": 12.19,
+  "waiting_minutes_estimated": 11.0,
+  "wall_hours": 0.548,
+  "wall_minutes": 32.9,
+  "without_waiting_hours": 0.365
+ }
+}

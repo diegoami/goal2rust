@@ -1,0 +1,25 @@
+# T41 first run of the mutant gate (before the steering of DS:0668, DS:8321, DS:0A90 and the equal compare of D5C1): 17 of 19 mutants caught
+# command: python crates/core/harness/mutants.py 120 out/T41/m3-mutants-v1.json T41  (exit status 1: the gate failed)
+pilot_quick.rs T41 D5C1: the loop over the two sides runs the wrong way (D606 jne)    differing cases {'0791:D5C1': 120}
+pilot_quick.rs T41 D5C1: jb taken on equal (D69C)                                     differing cases {'0791:D5C1': 8}
+pilot_quick.rs T41 D5C1: jle not taken on equal (D703)                                differing cases {'0791:D5C1': 2}
+pilot_quick.rs T41 D5C1: the table at DS:0A90 read one byte off (D5D7)                differing cases {'0791:D5C1': 2}
+pilot_quick.rs T41 D5C1: the far pointer local stored one byte off (D65C)             differing cases {'0791:D5C1': 43}
+pilot_quick.rs T41 D5C1: the byte stored at DS:830C one byte off (D710)               differing cases {'0791:D5C1': 20}
+pilot_quick.rs T41 D5C1: the second 278A call pops two words (D696)                   differing cases {'0791:D5C1': 43}
+pilot_quick.rs T41 D5C1: the word pushed for 1771:2FFB read one byte off (D6DA)       differing cases {'0791:D5C1': 13}
+pilot_quick.rs T41 D5C1: the random-chance call goes to the wrong routine (D6B6)      differing cases {'0791:D5C1': 12}
+pilot_rare.rs T41 7B77: jae not taken on equal (7BE6)                                differing cases {'0791:7B77': 0}
+pilot_rare.rs T41 7B77: the side chosen the wrong way (7C1A je)                      differing cases {'0791:7B77': 0}
+pilot_rare.rs T41 7B77: the loop over the eleven records runs the wrong way (7C60 jne) differing cases {'0791:7B77': 97}
+pilot_rare.rs T41 7B77: the loop runs one record too many (7C5C cmp ..., 0xb)        differing cases {'0791:7B77': 97}
+pilot_rare.rs T41 7B77: the record size of the table at DS:A917 (7C94 mov dx, 0xbf)  differing cases {'0791:7B77': 6}
+pilot_rare.rs T41 7B77: the far pointer at DS:A917 read from the wrong place (7C99)  differing cases {'0791:7B77': 7}
+pilot_rare.rs T41 7B77: the flag at DS:9B40 stored as 0 (7CBA)                       differing cases {'0791:7B77': 60}
+pilot_rare.rs T41 7B77: the word pushed for 90C5 (7BAF mov ax, 0xcfe)                differing cases {'0791:7B77': 97}
+pilot_rare.rs T41 7B77: the 90C5 call pops three words (7BBD)                        differing cases {'0791:7B77': 97}
+pilot_rare.rs T41 7B77: the byte pushed for 2AD4 (7BA9 mov al, 0x33)                 differing cases {'0791:7B77': 97}
+VIOLATION pilot_rare.rs: not labelled EQUIVALENT but caught in no case: T41 7B77: jae not taken on equal (7BE6)
+VIOLATION pilot_rare.rs: not labelled EQUIVALENT but caught in no case: T41 7B77: the side chosen the wrong way (7C1A je)
+VIOLATION pilot_rare.rs: not labelled EQUIVALENT but caught in no case: T41 7B77: jae not taken on equal (7BE6)
+VIOLATION pilot_rare.rs: not labelled EQUIVALENT but caught in no case: T41 7B77: the side chosen the wrong way (7C1A je)

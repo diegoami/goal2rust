@@ -5,6 +5,8 @@ use goal2_core::host::Host;
 use goal2_core::mem::MEM_SIZE;
 use goal2_core::plain::{PlainHost, NAMES};
 use goal2_core::dos;
+use goal2_core::pilot_quick;
+use goal2_core::pilot_rare;
 use goal2_core::probe;
 use goal2_core::wave_attr;
 use goal2_core::wave_rt;
@@ -72,6 +74,8 @@ fn entry_of(address: &str) -> EntryInfo {
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        pilot_quick::LISTING_D5C1 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        pilot_rare::LISTING_7B77 => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         rtl::SYS_LONG_DIV => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: true },
         rtl::WRAP_ADD_IN_RANGE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: true },
         rtl::WRAP_ADD_IN_RANGE_BYTE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
@@ -108,6 +112,8 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         probe::PROBE_DELTA => Box::pin(probe::probe_delta(cx, variant)),
         probe::PROBE_STRINGS => Box::pin(async move { probe::probe_strings(&mut *cx.h()) }),
         probe::PROBE_STORES => Box::pin(async move { probe::probe_stores(&mut *cx.h()) }),
+        pilot_quick::LISTING_D5C1 => Box::pin(pilot_quick::listing_d5c1(cx)),
+        pilot_rare::LISTING_7B77 => Box::pin(pilot_rare::listing_7b77(cx)),
         rtl::SYS_LONG_DIV => Box::pin(async move { rtl::sys_long_div(&mut *cx.h()) }),
         rtl::WRAP_ADD_IN_RANGE => Box::pin(async move { rtl::wrap_add_in_range(&mut *cx.h(), variant) }),
         rtl::WRAP_ADD_IN_RANGE_BYTE => Box::pin(async move { rtl::wrap_add_in_range_byte(&mut *cx.h(), variant) }),

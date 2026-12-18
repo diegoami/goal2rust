@@ -1,0 +1,14 @@
+2026-12-18T20:37:53Z T41 start: read the two routines, branch claude/t41-pilot
+2026-12-18T20:38:51Z T41.md written (Done-when); M1 D5C1: reading the remaining source and the instruction vocabulary of both routines
+2026-12-18T20:39:51Z M1 D5C1: reading done (D5C1 source and the instruction vocabulary of both routines); writing listing.rs (shared idioms) and pilot_quick.rs
+2026-12-18T20:42:09Z M1 D5C1: first full draft of pilot_quick.rs + listing.rs written and compiling clean (-D warnings); next: register in the harness (cases.py, run_all.py) and compare with the oracle
+2026-12-18T20:47:40Z M1 D5C1: equal on 100/100 main and chain with the first steering (pilot_script); coverage run after steering started in the background (waiting)
+2026-12-18T20:48:31Z M2 7B77: source read in full (while the D5C1 coverage run was waiting); writing pilot_rare.rs and the extra helpers in listing.rs
+2026-12-18T20:49:48Z M2 7B77: first full draft written and compiling; first harness run done (see next line)
+2026-12-18T20:50:04Z M2 7B77: equal 60/60 main and chain on first run; coverage run (before steering) started in the background (waiting)
+2026-12-18T20:52:39Z M1 D5C1: coverage after pilot_script steering measured: lines 289/290, arcs 45/46, jumps 65/66 (before: 274/290, 42/46, 57/66); the one item left is the unreachable dispatch 'raise AssertionError(pc)'. mutants for both routines written (18), not yet run
+2026-12-18T20:55:53Z M2/M3: 7B77 data steering (pilot_lines) added, equal 200/200 on both routines main and chain; 7B77 coverage-after and the mutant gate for both routines started in the background (waiting)
+2026-12-18T21:02:27Z M3: first mutant gate run 17/19 caught (2 uncaught: 7BE6 jae, 7C1A je) -> steering added for DS:0668, DS:8321 (7B77) and DS:0A90 + equal compares (D5C1); equal again on 200; re-running coverage and the gate (waiting)
+2026-12-18T21:10:47Z M3: gate 19/19 caught after the steering; coverage after: both routines all but the unreachable 'raise AssertionError(pc)'; 500-case receipt written
+2026-12-18T21:11:26Z M3: receipts copied (coverage before/after), writing README, the hours table and the report section (docs/m0-result.md)
+2026-12-18T21:13:18Z M3: report (docs/m0-result.md), README, hours table and tests written; running the CI-equivalent checks, then the PR
