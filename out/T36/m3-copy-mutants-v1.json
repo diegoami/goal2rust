@@ -1,0 +1,22 @@
+[
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 copy: a block read first even when the ranges overlap",
+  "routines": {
+   "23E4:025D": 26,
+   "23E4:08BF": 24
+  },
+  "cases": 120,
+  "equivalent": false
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "EQUIVALENT: T36 copy: the n > 8 threshold of the block-read path is unobservable (the path needs both ranges inside one 64 KiB segment, so no address leaves memory, and for disjoint ranges it writes the same bytes in the same order)",
+  "routines": {
+   "23E4:025D": 0,
+   "23E4:08BF": 0
+  },
+  "cases": 120,
+  "equivalent": true
+ }
+]

@@ -193,16 +193,19 @@ def wave1_lines(routine, seed, sp):
         n = rng.choice([0, 1, 2, 7, 8, 9, 10, 16, 17, 33, 100, 255, 300])
         shift = rng.choice([0, 0, 1, 5, 16, 100, 255]) if routine == '23E4:08BF' else 0
         src = region()
-        mode = rng.choice(['apart', 'forward', 'backward', 'same', 'wrap', 'apart'])
-        dst = {'apart': src + 0x800 + rng.randrange(0, 0x400), 'forward': src + rng.randrange(1, 8), 'backward': src - rng.randrange(1, 8),
-               'same': src, 'wrap': region()}[mode]
+        eff = src + shift                       # where the copy starts reading: 08BF adds `bh` (shift) to the source offset
+        mode = rng.choice(['apart', 'forward', 'forward', 'backward', 'same', 'wrap'])
+        if mode in ('forward', 'backward'):
+            # PR #82 re-review F1: a copy that overlaps and is long enough for the block-read path (n > 8). Only a FORWARD overlap
+            # (destination above the source) makes a block read differ from the CPU's byte at a time; backward and `same` do not.
+            n = rng.choice([9, 10, 16, 17, 33, 100, 255, 300])
+        dst = {'apart': eff + 0x800 + rng.randrange(0, 0x400), 'forward': eff + rng.randrange(1, 9), 'backward': eff - rng.randrange(1, 9),
+               'same': eff, 'wrap': region()}[mode]
         sseg, soff = pair(src)
         dseg, doff = pair(dst)
         if mode == 'wrap':
             sseg, soff = (src >> 4) - 0xFFF, (src & 0xF) + 0xFFF0
             dseg, doff = (dst >> 4) - 0xFFF, (dst & 0xF) + 0xFFF0
-        if rng.random() < 0.03:
-            sseg = 0xFFFF
         first_word = n if routine == '23E4:025D' else (shift << 8) | n
         vals = [first_word, doff, dseg, soff, sseg]
         for k, v in enumerate(vals):

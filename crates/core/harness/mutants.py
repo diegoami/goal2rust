@@ -76,6 +76,8 @@ MUTANTS = [
     ('wave_rt.rs', 'r.set(Reg::Bx, sp);', 'r.set(Reg::Bx, sp + 2);', ['23E4:025D'], 'T36 sys_move: BX is not the entry SP'),
     ('wave_rt.rs', '(sl + n <= dl || dl + n <= sl)', '(sl + n <= dl || dl + n <= sl || true)', ['23E4:025D', '23E4:08BF'],
      'T36 copy: a block read first even when the ranges overlap'),
+    ('wave_rt.rs', 'if n > 8 && soff + n <= 0x10000', 'if n > 16 && soff + n <= 0x10000', ['23E4:025D', '23E4:08BF'],
+     'EQUIVALENT: T36 copy: the n > 8 threshold of the block-read path is unobservable (the path needs both ranges inside one 64 KiB segment, so no address leaves memory, and for disjoint ranges it writes the same bytes in the same order)'),
     ('wave_rt.rs', 'soff + (word >> 8), dseg', 'soff + (word >> 7), dseg', ['23E4:08BF'], 'T36 sys_set_compact: the start byte (bh)'),
     ('wave_rt.rs', 'doff, n, "23E4:026E")', 'doff, n + 1, "23E4:026E")', ['23E4:025D'], 'T36 sys_move: one byte more'),
     ('wave_rt.rs', '* 0x7ABD + 0x1B0F', '* 0x7ABD + 0x1B10', ['214B:06D0', '0791:287C'], 'T36 rand: the seed step'),

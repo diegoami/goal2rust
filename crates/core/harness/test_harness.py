@@ -2,7 +2,10 @@
 
     python -m unittest discover -s crates/core/harness -p 'test_*.py'
 """
+import hashlib
+import json
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -34,6 +37,15 @@ class MutantGate(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn('labelled EQUIVALENT but differs', found[0])
 
+    def test_the_recreated_first_gate_run_fails_with_exactly_the_four_recorded_violations(self):
+        # out/T36/m2-mutants-v0.json: the first run of the T36 mutants, re-created at 7a8d608 (see gate-first-run.txt)
+        v0 = Path(__file__).resolve().parents[3] / 'out' / 'T36' / 'm2-mutants-v0.json'
+        with open(v0) as f:
+            report = json.load(f)
+        uncaught = sorted(r['what'].split(':', 1)[1].strip() for r in report if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(uncaught, ['AL when the draw is 1', 'the key byte', 'the remainder', 'the threshold'])
+        self.assertEqual(mutants.check([v0]), 1)
+
     def test_the_exit_status_of_a_run_and_of_a_check_is_one_for_a_violation(self):
         # re-review of PR #79 (F2): with both `return 1` removed, the classifier tests alone stayed green
         with tempfile.TemporaryDirectory() as tmp:
@@ -46,7 +58,7 @@ class MutantGate(unittest.TestCase):
 
     def test_the_committed_receipts_pass_the_gate(self):
         base = Path(__file__).resolve().parents[3] / 'out'
-        for name in ('T31/m2-mutants-v1.json', 'T34/m2-mutants-v1.json', 'T36/m2-mutants-v1.json'):
+        for name in ('T31/m2-mutants-v1.json', 'T34/m2-mutants-v1.json', 'T36/m2-mutants-v1.json', 'T36/m3-copy-mutants-v1.json'):
             self.assertEqual(mutants.check([base / name]), 0, name)
 
 
@@ -160,6 +172,64 @@ class Wave1(unittest.TestCase):
         near = sum(b in (0x14, 0x15, 0x16) for b in steered)
         self.assertGreater(len(steered), 100)
         self.assertGreater(near / len(steered), 0.5, (near, len(steered)))     # 4 of 5 by design; 1 in 85 by chance
+
+
+class WithOracleAndCore(unittest.TestCase):
+    """PR #82 re-reviews (F5, N1, N2, N3): tests that run the oracle and the built `case` binary on a few cases, so they test
+    the behaviour and not the spelling. CI's `core` job has both (the oracle at PYTHONPATH and `cargo build --release`);
+    locally: PYTHONPATH=.cache/goal2-oracle/goal2/engine PYTHONHASHSEED=0 and a built core. They fail, not skip, without them."""
+
+    def setUp(self):
+        import oracle
+        self.oracle = oracle
+        self.assertTrue(compare.CASE_BIN.exists(), f'build the core first: {compare.CASE_BIN}')
+
+    def run_case(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'c.case'
+            path.write_text(text)
+            expected = self.oracle.run(self.oracle.parse(text))
+            return expected.splitlines(), compare.compare(path, expected)
+
+    def test_the_zf_flag_sequence_makes_both_sides_loop_the_same_number_of_times(self):
+        # wait_key_in_set leaves its loop at the first check call (3rd, 5th, ...) that leaves ZF clear. With `zf 1 1 1 1 0` the
+        # 5th call does (index 4): 08BF, 08DD, 08DF, 08DD, 08DF. An off-by-one index on either side changes the count or hangs.
+        text = cases.case_text('214B:09A7', True, 7, chain=['zf 1 1 1 1 0'])
+        log, problem = self.run_case(text)
+        self.assertEqual(sum(l.startswith('call ') for l in log), 5)
+        self.assertIsNone(problem)
+        text = cases.case_text('214B:09A7', True, 7, chain=['zf 1 1 0'])         # the 3rd call leaves it clear: one trip
+        log, problem = self.run_case(text)
+        self.assertEqual(sum(l.startswith('call ') for l in log), 3)
+        self.assertIsNone(problem)
+
+    def test_the_wave1_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        consts = {'23E4:025D': 'SYS_MOVE', '23E4:08BF': 'SYS_SET_COMPACT', '214B:06D0': 'RANDOM_IS_ONE', '0791:287C': 'SKILL_DRAW_PASSES',
+                  '214B:09A7': 'WAIT_KEY_IN_SET', '214B:1560': 'MENU_READ_MOVE', '0791:E2A0': 'SUBSTITUTION_INSTRUCTIONS',
+                  '000E:05F6': 'NEWS_KEY_WAIT', '1771:2FFB': 'PLAYER_HARDNESS', '1771:2FAD': 'PLAYER_HEIGHT', '1771:30D9': 'PLAYER_LEADERSHIP',
+                  '1771:13D0': 'TEAM_AGGREGATE_MEMORY'}
+        for address, const in consts.items():
+            entry = entries[address]
+            m = re.search(r'\b' + const + r'\b[^=]*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2)), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
+        import run_all
+        with tempfile.TemporaryDirectory() as tmp:
+            row, bad = run_all.one('23E4:025D', True, 'sys_move', 3, tmp)
+            self.assertFalse(bad)
+            chain_row, bad = run_all.one('214B:09A7', True, 'wait_key_in_set', 3, tmp, chain=True)
+            self.assertFalse(bad)
+        want = hashlib.sha256(''.join(cases.case_text('23E4:025D', True, s, chain=[]) for s in range(3)).encode()).hexdigest()
+        self.assertEqual(row['case_digest'], want)
+        want = hashlib.sha256(''.join(cases.case_text('214B:09A7', True, s, chain=cases.chain_lines(s)) for s in range(3)).encode()).hexdigest()
+        self.assertEqual(chain_row['case_digest'], want)
 
 
 if __name__ == '__main__':

@@ -15,8 +15,12 @@ pub const SKILL_DRAW_PASSES: &str = "0791:287C";
 
 /// `_copy_forward(mem, sseg, soff, dseg, doff, n, at)`: `rep movsb` with DF clear, one write per byte, each byte read just
 /// before it is written (so an overlap is the CPU's); returns the two offsets after. The Python reads first, in one block,
-/// when n > 8 and the ranges do not overlap or wrap: the same bytes written in the same order, but an out-of-range source
-/// fails before any write, so the branch is kept.
+/// when n > 8 and the ranges do not overlap or wrap. That branch is an optimisation and unobservable: it runs only when both
+/// ranges lie inside one 64 KiB segment (`soff + n <= 0x10000`, `doff + n <= 0x10000`), so every address is at most
+/// 0xFFFF0 + 0xFFFF < 0x110000 (never out of range), and for disjoint ranges the block read and the byte at a time write the
+/// same bytes in the same order. It is kept for line-for-line fidelity (PR #82 re-review F2: the threshold mutants are
+/// equivalent by construction, labelled so in mutants.py). The overlap test is what matters: a forward overlap must not be
+/// read first.
 fn copy_forward<H: Host>(h: &mut H, sseg: i64, soff: i64, dseg: i64, doff: i64, n: i64, at: &str) -> Res<(u32, u32), H> {
     if n <= 0 {
         return Ok(((soff & 0xFFFF) as u32, (doff & 0xFFFF) as u32));

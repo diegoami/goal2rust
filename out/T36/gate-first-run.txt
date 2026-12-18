@@ -1,6 +1,10 @@
-Transcription (T36, PR #82 review F4). The first run of `mutants.py 120 ... T36` ended with the gate failing; its receipt
-(m2-mutants-v1.json) was overwritten by the re-run after the two steering fixes and the two labels, so no JSON of it exists.
-What follows is copied from the terminal output of that run (the log file was overwritten too). Counts are the differing
+Transcription (T36, PR #82 review F4). The first run of `mutants.py 120 ... T36` ended with the gate failing. Its receipt file was
+removed before the re-run (mutants.py creates its receipt exclusively and refuses to overwrite one; the log was overwritten by the
+shell redirect), so no JSON of the original run exists. What follows is copied from the terminal output of that run. A machine-
+checkable re-creation exists since the third review round: `m2-mutants-v0.json` and `.log`, made by checking out `7a8d608` (the
+generator before the two steering fixes, the mutants before the two EQUIVALENT labels) in a scratch worktree, adding the one label
+tweak the first run had ("T36" in the idiv label), building it and running `mutants.py 120 OUT T36`. It fails the gate with exactly
+these four violations, as designed, so it is NOT in the CI gate list; test_harness.py checks that it has exactly these four. Counts are the differing
 cases of 120 for the mutants named; GATE lines are the tool's own.
 
 wave_rt.rs   T36 draw_is_one: AL when the draw is 1            differing cases {'214B:06D0': 0}
