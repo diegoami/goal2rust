@@ -1,0 +1,110 @@
+{
+ "body|restarts.py:restart_line_and_count|J537:POP_JUMP_IF_FALSE@544:fallthrough": {
+  "class": "reachable-not-steered",
+  "reason": "the table base `0x7B7F if variant == \"restart-count-shifted\" else 0x7B7E`: reachable with a `variant restart-count-shifted` case line, but the Rust core implements only the variants `wrap-high-inclusive` and `probe-alt` and ignores this one, so a steered case differs from the oracle (20 of 20 seeds: oracle writes DS:7B7F+k, Rust DS:7B7E+k). A finding for the owner (T36 or a later task: implement the variant in the core), not a harness gap; no variant line is generated for it, so run_all stays 100% equal."
+ },
+ "helper|contests.py:nested|A55->56": {
+  "class": "unreachable-caller",
+  "reason": "`for _ in range(levels - 1)` runs only for `levels` > 1; the three routines of the 24 that call `nested` (corner_taker 70F6, throw_in_taker 6FEE, goal_kick_taker 71E8) all call `nested(mem, r)` with the default levels=1 (restarts.py 674-769); the `nested(mem, r, 2)` callers are routines of contests.py outside the 24."
+ },
+ "helper|contests.py:nested|J55:FOR_ITER@92:fallthrough": {
+  "class": "unreachable-caller",
+  "reason": "`for _ in range(levels - 1)` runs only for `levels` > 1; the three routines of the 24 that call `nested` (corner_taker 70F6, throw_in_taker 6FEE, goal_kick_taker 71E8) all call `nested(mem, r)` with the default levels=1 (restarts.py 674-769); the `nested(mem, r, 2)` callers are routines of contests.py outside the 24."
+ },
+ "helper|contests.py:nested|L56": {
+  "class": "unreachable-caller",
+  "reason": "`for _ in range(levels - 1)` runs only for `levels` > 1; the three routines of the 24 that call `nested` (corner_taker 70F6, throw_in_taker 6FEE, goal_kick_taker 71E8) all call `nested(mem, r)` with the default levels=1 (restarts.py 674-769); the `nested(mem, r, 2)` callers are routines of contests.py outside the 24."
+ },
+ "helper|real.py:_byte|A71->72": {
+  "class": "import-time",
+  "reason": "`_byte` builds the CL/CH/DL/DH properties of RealRegs (real.py:75-76) and runs when real.py is imported; the arcs and lines are those of its nested definitions and its return, executed before the first case. The properties it makes are exercised (their `get` and `put` lines are on the `def` lines, which are covered)."
+ },
+ "helper|real.py:_byte|A72->73": {
+  "class": "import-time",
+  "reason": "`_byte` builds the CL/CH/DL/DH properties of RealRegs (real.py:75-76) and runs when real.py is imported; the arcs and lines are those of its nested definitions and its return, executed before the first case. The properties it makes are exercised (their `get` and `put` lines are on the `def` lines, which are covered)."
+ },
+ "helper|real.py:_byte|L73": {
+  "class": "import-time",
+  "reason": "`_byte` builds the CL/CH/DL/DH properties of RealRegs (real.py:75-76) and runs when real.py is imported; the arcs and lines are those of its nested definitions and its return, executed before the first case. The properties it makes are exercised (their `get` and `put` lines are on the `def` lines, which are covered)."
+ },
+ "helper|real.py:to_long|A123->126": {
+  "class": "unreachable-caller",
+  "reason": "`if not R.zero:` after `R.logic(R.ch, 8)`: CH is zero only if the caller leaves it so, but real_to_long (23E4:0CC5, the one routine that calls to_long) sets `R.ch = 1` before the call (real.py:299) and to_long never writes CH, so the test is true at every call."
+ },
+ "helper|real.py:to_long|J123:POP_JUMP_IF_TRUE@1460:jump": {
+  "class": "unreachable-caller",
+  "reason": "`if not R.zero:` after `R.logic(R.ch, 8)`: CH is zero only if the caller leaves it so, but real_to_long (23E4:0CC5, the one routine that calls to_long) sets `R.ch = 1` before the call (real.py:299) and to_long never writes CH, so the test is true at every call."
+ },
+ "helper|restarts.py:_taker_wait|A684->686": {
+  "class": "unreachable-caller",
+  "reason": "`if at.get(\"26C2\")` is false only for the call at restarts.py:749 (a routine outside the 24); the two callers among them (corner_taker, throw_in_taker, restarts.py:711 and 731) both pass a \"26C2\" return address."
+ },
+ "helper|restarts.py:_taker_wait|J684:POP_JUMP_IF_FALSE@364:jump": {
+  "class": "unreachable-caller",
+  "reason": "`if at.get(\"26C2\")` is false only for the call at restarts.py:749 (a routine outside the 24); the two callers among them (corner_taker, throw_in_taker, restarts.py:711 and 731) both pass a \"26C2\" return address."
+ },
+ "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+  "class": "unreachable-structure",
+  "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+ },
+ "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+  "class": "unreachable-structure",
+  "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+ },
+ "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+  "class": "unreachable-structure",
+  "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+ },
+ "helper|runtime.py:_register_property|L215": {
+  "class": "import-time",
+  "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+ },
+ "helper|runtime.py:_register_property|L225": {
+  "class": "import-time",
+  "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+ },
+ "helper|runtime.py:_register_property|L228": {
+  "class": "import-time",
+  "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+ },
+ "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+  "class": "unreachable-caller",
+  "reason": "`args` reads at `sp + (4 if far else 2)`; its callers among the 24 (wrap_add_in_range, wrap_add_in_range_byte, both `retf`) are far entries, so the near arm is not taken."
+ },
+ "helper|runtime.py:invoke|A242->244": {
+  "class": "unreachable-caller",
+  "reason": "`if cs_paragraph is not None` is false for a near `invoke` (no segment pushed); the only caller among the 24, wrap_add_byte, passes 0x214B (a far call)."
+ },
+ "helper|runtime.py:invoke|J242:POP_JUMP_IF_NONE@76:jump": {
+  "class": "unreachable-caller",
+  "reason": "`if cs_paragraph is not None` is false for a near `invoke` (no segment pushed); the only caller among the 24, wrap_add_byte, passes 0x214B (a far call)."
+ },
+ "helper|runtime.py:wrap_add|A931->932": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta > 0 the total is v + delta in 1..0x17FFE, so t_hi is 0 or 1 and `s16(0) > s16(t_hi)` (t_hi negative) never holds."
+ },
+ "helper|runtime.py:wrap_add|A943->944": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta <= 0 the total is v + delta in -0x8000..0xFFFF, so t_hi is 0 or 0xFFFF (-1) and `s16(0) < s16(t_hi)` (t_hi positive) never holds."
+ },
+ "helper|runtime.py:wrap_add|J931:POP_JUMP_IF_FALSE@146:fallthrough": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta > 0 the total is v + delta in 1..0x17FFE, so t_hi is 0 or 1 and `s16(0) > s16(t_hi)` (t_hi negative) never holds."
+ },
+ "helper|runtime.py:wrap_add|J943:POP_JUMP_IF_FALSE@420:fallthrough": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta <= 0 the total is v + delta in -0x8000..0xFFFF, so t_hi is 0 or 0xFFFF (-1) and `s16(0) < s16(t_hi)` (t_hi positive) never holds."
+ },
+ "helper|runtime.py:wrap_add|L932": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta > 0 the total is v + delta in 1..0x17FFE, so t_hi is 0 or 1 and `s16(0) > s16(t_hi)` (t_hi negative) never holds."
+ },
+ "helper|runtime.py:wrap_add|L944": {
+  "class": "unreachable-arithmetic",
+  "reason": "`t_hi` is the high word of `v + sign-extended delta` (v a word): for delta <= 0 the total is v + delta in -0x8000..0xFFFF, so t_hi is 0 or 0xFFFF (-1) and `s16(0) < s16(t_hi)` (t_hi positive) never holds."
+ },
+ "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+  "class": "unreachable-caller",
+  "reason": "`at if \":\" in at else f\"0791:{at}\"`: the only caller among the 24 is dos_msdos' `store` (menus.py), which passes `\"235C:\" + at`, always with a colon."
+ }
+}
