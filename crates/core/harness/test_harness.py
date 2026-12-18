@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import cases  # noqa: E402
 import compare  # noqa: E402
 import mutants  # noqa: E402
+import run_all  # noqa: E402
 
 
 def row(routines, equivalent=False, what='x'):
@@ -123,6 +124,19 @@ class Wave1(unittest.TestCase):
             zf = [list(map(int, l.split()[1:])) for l in cases.wave1_lines('214B:09A7', seed, 0x2000) if l.startswith('zf ')][0]
             self.assertTrue(any(zf[(n - 1) % len(zf)] == 0 for n in range(3, 60, 2)), (seed, zf))
 
+    def test_a_receipt_says_whether_it_is_partial(self):
+        self.assertEqual(run_all.receipt_meta(500, set()), {'cases_per_row': 500, 'partial': False, 'rows': 'all'})
+        self.assertEqual(run_all.receipt_meta(500, {'214B:09A7', '1771:30D9'}),
+                         {'cases_per_row': 500, 'partial': True, 'rows': ['1771:30D9', '214B:09A7']})
+
+    def test_news_key_wait_gets_its_three_flag_words_on_exactly_bp_plus_4_6_8(self):
+        # near entry: arg 0 is at SP + 2 = BP + 4 after the routine's own `push bp`; the routine tests bp+8, bp+6, bp+4
+        for seed in range(50):
+            sp = 0x2000
+            lines = cases.wave1_lines('000E:05F6', seed, sp)
+            at = sorted(int(l.split()[1], 16) for l in lines if l.startswith('mem '))
+            self.assertEqual(at, [cases.SS * 16 + sp + 2, cases.SS * 16 + sp + 4, cases.SS * 16 + sp + 6])
+
     def test_every_wave1_routine_has_an_entry_form_in_the_core_and_the_harness(self):
         rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
         for address, (name, far) in cases.WAVE1.items():
@@ -137,13 +151,15 @@ class Wave1(unittest.TestCase):
         # review of the first gate run: DS:A976 (the key byte) must be in filled memory, and the 30D9 record's byte +1 is aimed at 0x15
         lines = cases.wave1_lines('214B:09A7', 3, 0x2000)
         self.assertTrue(any(l.startswith(f'fill {cases.DS_LINEAR + 0xA000:#x} ') for l in lines), lines)
-        bytes_at_boundary = set()
+        steered = []
         for seed in range(400):
             for l in cases.wave1_lines('1771:30D9', seed, 0x2000):
-                t = l.split()
-                if t[0] == 'mem' and len(t[2]) == 2:
-                    bytes_at_boundary.add(int(t[2], 16))
-        self.assertTrue({0x14, 0x15, 0x16} <= bytes_at_boundary)
+                tok = l.split()
+                if tok[0] == 'mem' and len(tok[2]) == 2:
+                    steered.append(int(tok[2], 16))
+        near = sum(b in (0x14, 0x15, 0x16) for b in steered)
+        self.assertGreater(len(steered), 100)
+        self.assertGreater(near / len(steered), 0.5, (near, len(steered)))     # 4 of 5 by design; 1 in 85 by chance
 
 
 if __name__ == '__main__':

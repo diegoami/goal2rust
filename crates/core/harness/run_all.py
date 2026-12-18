@@ -40,6 +40,11 @@ CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF
 CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
 
 
+def receipt_meta(count, only):
+    """T36 review F12: what a receipt says about itself. A run restricted by ROWS is `partial` and names its rows."""
+    return {'cases_per_row': count, 'partial': bool(only), 'rows': sorted(only) if only else 'all'}
+
+
 def one(address, far, name, count, tmp, chain=False, variants=()):
     calls = collections.Counter()
     paths = set()
@@ -106,7 +111,7 @@ def main(count, out):
             report['chain'][address] = row
             failed |= bad
     # T36 review F12: a receipt says whether it is a whole run or a ROWS subset (the older receipts have no such key)
-    report['meta'] = {'cases_per_row': count, 'rows': sorted(only) if only else 'all'}
+    report['meta'] = receipt_meta(count, only)
     with open(out, 'x') as f:
         json.dump(report, f, indent=1, sort_keys=True)
     sys.exit(1 if failed else 0)
