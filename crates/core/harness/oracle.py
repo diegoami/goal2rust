@@ -100,8 +100,44 @@ def probes():
         x = yield call('0791:FFD0', ret_to='0791:FFD5', far=True)
         value = (x * 3 + a) & 0xFFFF
         return value ^ 0x5A5A if variant == 'probe-alt' else value
+    def probe_strings(mem, variant):
+        """T40: the oracle's own `_py_concat`, `_py_copy` and `str_of_long` on the Pascal strings at DS:A000 and DS:A100."""
+        from original_match.port.runtime import _py_concat, _py_copy, str_of_long
+        r = Regs(mem)
+        ax, bx, cx, dx = r.ax & 0xFFFF, r.bx & 0xFFFF, r.cx & 0xFFFF, r.dx & 0xFFFF
+
+        def pascal(off):
+            return bytes(mem.ds8(off + i) for i in range(mem.ds8(off) + 1))
+
+        def store(off, data):
+            for i, byte in enumerate(data[:0x100]):
+                mem.wds8(off + i, byte, '0791:FFF4')
+        a, b = pascal(0xA000), pascal(0xA100)
+        joined, part = _py_concat(a, b), _py_copy(a, ax, bx)
+        store(0xA200, joined)
+        store(0xA300, part)
+        text, _pad = str_of_long((dx << 16) | cx, ax, bx)
+        store(0xA400, text)
+        return (len(text) * 3 + len(joined) * 5 + len(part) * 7) & 0xFFFF     # the lengths past the 256 bytes stored are seen too
+
+    def probe_stores(mem, variant):
+        """T40: the oracle's own `positioning.push_word`, `w8`, `w16` and `Regs._put`."""
+        from original_match.port.positioning import push_word, w8, w16
+        r = Regs(mem)
+        ax, bx, cx = r.ax & 0xFFFF, r.bx & 0xFFFF, r.cx & 0xFFFF
+        push_word(mem, ax, 'FFF6')
+        base = mem.DS * 16 + 0xB000
+        w8(mem, base, cx & 0x3F, bx, 'FFF7')
+        w16(mem, base, 0x40 + (cx & 0x3F), ax, 'FFF8')
+        r._put(bx + cx, bytes([bx & 0xFF]))
+        r._put(ax + cx, (ax & 0xFFFF).to_bytes(2, 'little'))
+        mem.set_reg('sp', (mem.reg('sp') + 2) & 0xFFFF)
+        r.store()
+        return ax ^ bx ^ cx
     return {'0791:FFF0': Entry('0791:FFF0', 'retf 4', probe_long, 'probe_long', long=True),
-            '0791:FFF2': Entry('0791:FFF2', 'ret 4', probe_delta, 'probe_delta', return_stack_delta=2)}
+            '0791:FFF2': Entry('0791:FFF2', 'ret 4', probe_delta, 'probe_delta', return_stack_delta=2),
+            '0791:FFF4': Entry('0791:FFF4', 'ret', probe_strings, 'probe_strings'),
+            '0791:FFF6': Entry('0791:FFF6', 'ret', probe_stores, 'probe_stores')}
 
 
 def build(case, module_path='original_match.port'):

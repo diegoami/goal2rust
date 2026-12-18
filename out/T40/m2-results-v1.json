@@ -1,0 +1,38 @@
+{
+ "chain": {},
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:FFF4",
+   "0791:FFF6"
+  ]
+ },
+ "probes": {
+  "0791:FFF4": {
+   "case_digest": "914f0cf66bb2580adc9a704d770502586fadbe799e8e29205afe262ff53275b3",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "probe_strings",
+   "same": 500
+  },
+  "0791:FFF6": {
+   "case_digest": "9b7faa07849eb9a4a5125d47d115e166dd983f8ce92fda671a6b1d4fb2331581",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "probe_stores",
+   "same": 500
+  }
+ },
+ "routines": {}
+}

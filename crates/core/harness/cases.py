@@ -28,8 +28,9 @@ WAVE1 = {'23E4:025D': ('sys_move', True), '23E4:08BF': ('sys_set_compact', True)
          '1771:2FFB': ('player_hardness', True), '1771:2FAD': ('player_height', True), '1771:30D9': ('player_leadership', True),
          '1771:13D0': ('team_aggregate_memory', False)}
 ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
-PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta'}   # synthetic, labelled PROBE (oracle.probes)
-ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False})
+PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta', '0791:FFF4': 'probe_strings', '0791:FFF6': 'probe_stores'}   # synthetic, labelled PROBE (oracle.probes)
+ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False, '0791:FFF4': False, '0791:FFF6': False})
+IDIOM_PROBES = ('0791:FFF4', '0791:FFF6')   # T40: the library's helpers, run on the oracle's own
 SPECIAL_BYTES = [0, 1, 2, 0x7F, 0x80, 0x81, 0x88, 0x9F, 0xA0, 0xC0, 0xFE, 0xFF]
 SPECIAL_WORDS = [0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x0100, 0x00FF, 0xFF00, 0x4000]
 
@@ -93,6 +94,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(nested_lines(seed, sp))
     if routine in T34:
         lines.extend(t34_lines(routine, seed, sp))
+    if routine in IDIOM_PROBES:
+        lines.extend(idiom_probe_lines(routine, seed))
     if routine in WAVE1:
         lines.extend(wave1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
@@ -129,6 +132,34 @@ def nested_lines(seed, sp):
     return [f'mem {arg0:#x} {pointer.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 6:#x} {offset.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 8:#x} {segment.to_bytes(2, "little").hex()}']
+
+
+def idiom_probe_lines(routine, seed):
+    """T40: the inputs of the two idiom probes at the edges the helpers have (a length of 0 and of 255, an index at or below 0, a
+    negative count, a width or maximum with the sign bit, a negative long, a total over 255). Own random stream; later lines override."""
+    rng = random.Random(seed * 104729 + 40)
+    word = lambda: rng.choice([0, 1, 2, 3, 5, 9, 10, 0x7F, 0xFF, 0x100, 0x7FFF, 0x8000, 0x8001, 0xFFFE, 0xFFFF, rng.randrange(1 << 16), rng.randrange(1 << 16)])
+    out = []
+    if routine == '0791:FFF4':
+        first = 0
+        for off in (0xA000, 0xA100):
+            n = rng.choice([0, 1, 2, 5, 40, 100, 127, 128, 200, 254, 255, rng.randrange(256)])
+            first = first or n
+            body = bytes([n]) + bytes(rng.choice([0x20, 0x30, 0x41, 0x7A, rng.randrange(256)]) for _ in range(n))
+            out.append(f'mem {DS_LINEAR + off:#x} {body.hex()}')
+        ax, bx, cx, dx = word(), word(), word(), word()
+        if rng.random() < 0.4:
+            ax = rng.choice([0, 1, first, first + 1, 0xFFFF, 0x8000])      # the index of Copy at 0, at the last character, one past, below 0
+        if rng.random() < 0.3:
+            bx = rng.choice([0, 1, first, 0xFF, 0x7FFF, 0x8000, 0xFFFF])    # the count of Copy and the maximum of Str
+        if rng.random() < 0.4:
+            dx = rng.choice([0x8000, 0xFFFF, 0xFFFE, 0x8001])               # a negative long
+        for name, lo in (('eax', ax), ('ebx', bx), ('ecx', cx), ('edx', dx)):
+            out.append(f'reg {name} {rng.randrange(1 << 16) << 16 | lo & 0xFFFF:#x}')
+    else:
+        for name in ('eax', 'ebx', 'ecx'):
+            out.append(f'reg {name} {rng.randrange(1 << 16) << 16 | word():#x}')
+    return out
 
 
 def t34_lines(routine, seed, sp, far=True):

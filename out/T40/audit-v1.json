@@ -1,0 +1,487 @@
+{
+ "helpers": [
+  {
+   "disposition": "routine_wave",
+   "name": "port/contests:_5049_end",
+   "note": "an epilogue of routine 0791:5049, a generator only to be called with `yield from`",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/display:write_buffer_text",
+   "note": "the listing text call of `display`: `guest` with a fixed DI and a held-word SP shift",
+   "rust": null
+  },
+  {
+   "disposition": "routine_wave",
+   "name": "port/duels:_5b36_catch",
+   "note": "100 lines, the body of the keeper catch of 0791:5B36",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/frame:go",
+   "note": "a call through the `SITES` table of `frame`",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/news:_result_call",
+   "note": "a guest call that pops the callee words first; has the `result-draw-dropped` variant",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/positioning:guest",
+   "note": "`guest` with AX / DX preset and the result masked to 16 bits",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/positioning:near",
+   "note": "`positioning.guest` with far=False",
+   "rust": null
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/positioning:push_word",
+   "note": "a push kept live across the next guest call, straight to SS:SP",
+   "rust": "push_word"
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/positioning:same",
+   "note": "`positioning.guest` with far=True and the 0791 segment",
+   "rust": null
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/positioning:w16",
+   "note": "a store at the linear address `address + k`",
+   "rust": "w16_at"
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/positioning:w8",
+   "note": "a store at the linear address `address + k`",
+   "rust": "w8_at"
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/preplay:_callw",
+   "note": "a guest call that pops the callee words first, as `news._result_call`",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/quick:_call",
+   "note": "a guest call with its words popped first",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/route:at",
+   "note": "formats `000E:XXXX`",
+   "rust": null
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/runtime:_py_concat",
+   "note": "Pascal string concatenation saturating at 255",
+   "rust": "py_concat"
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/runtime:_py_copy",
+   "note": "Pascal `Copy(s, index, count)`",
+   "rust": "py_copy"
+  },
+  {
+   "disposition": "added_t40",
+   "name": "port/runtime:str_of_long",
+   "note": "Pascal `Str(value:width, s)` without the guest-memory shell",
+   "rust": "str_of_long"
+  },
+  {
+   "disposition": "routine_wave",
+   "name": "port/runtime:str_of_long_core",
+   "note": "23E4:12F6 itself: runs guest code and stores into guest memory",
+   "rust": null
+  },
+  {
+   "disposition": "routine_wave",
+   "name": "port/runtime:unpack_to_buffer",
+   "note": "214B:0329: runs the screen unpacker through `invoke`",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/setup:guest",
+   "note": "`guest` with a segment default for the target and the return address",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "port/setup:w8",
+   "note": "`mem.w8(mem.addr(r.es, r.di + k), value & 0xFF, at)` is `idiom::wb`",
+   "rust": "wb"
+  },
+  {
+   "disposition": "in_core",
+   "name": "port/setup:wd16",
+   "note": "`mem.wds16(off & M16, value & M16, at)`",
+   "rust": "wds16"
+  },
+  {
+   "disposition": "in_core",
+   "name": "port/setup:wd8",
+   "note": "`mem.wds8(off & M16, value & 0xFF, at)`",
+   "rust": "wds8"
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/silent:_at",
+   "note": "formats `SEG:XXXX`",
+   "rust": null
+  },
+  {
+   "disposition": "routine_wave",
+   "name": "port/stages:_stage_qualified",
+   "note": "134 lines, the body of a news stage",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "port/takers:guest",
+   "note": "`guest` that first takes the earlier argument words of the site from the `EARLIER_ARGS` table",
+   "rust": null
+  }
+ ],
+ "names": [
+  {
+   "disposition": "added_t40",
+   "name": "c:Regs._put",
+   "note": "`Regs::put8` / `put16`: a pending stack write at any SS offset",
+   "rust": "put16"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:Regs.arith",
+   "note": "`Regs::arith`",
+   "rust": "arith"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:Regs.std",
+   "note": "`Regs::std`",
+   "rust": "std"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:AssertionError",
+   "note": "`assert!` or an error value",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:abs",
+   "note": "`i32::abs` on a signed word",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:bytes",
+   "note": "a `Vec<u8>`",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:builtin:divmod",
+   "note": "`floor::floor_div` and `floor_mod`",
+   "rust": "floor_mod"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:enumerate",
+   "note": "`Iterator::enumerate`",
+   "rust": null
+  },
+  {
+   "disposition": "typed_accessor",
+   "name": "c:builtin:getattr",
+   "note": "owner decision 2026-12-18: the register is named at translation time and read with `Regs::get`",
+   "rust": "get"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:int",
+   "note": "integer conversion: a Rust cast",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:len",
+   "note": "`len()`",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:min",
+   "note": "`Ord::min`",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:ord",
+   "note": "`as u32` on a byte",
+   "rust": null
+  },
+  {
+   "disposition": "typed_accessor",
+   "name": "c:builtin:setattr",
+   "note": "owner decision 2026-12-18: the register is named at translation time and written with `Regs::set`",
+   "rust": "set"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:str",
+   "note": "a `String`",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:builtin:zip",
+   "note": "`Iterator::zip`",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:lib:.._display_finals._call",
+   "note": "a call helper local to `_display_finals`",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:mem.arg",
+   "note": "`idiom::arg16` / `arg8`, and `host::args`",
+   "rust": "arg16"
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:mem.ds_far",
+   "note": "a far pointer read at a DS offset: written with its module",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:mem.enter",
+   "note": "`Regs::enter` (push bp; mov bp, sp; sub sp, size)",
+   "rust": "enter"
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:mem.frame",
+   "note": "the frame of the running routine: the executor of the module",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:mem.keypressed",
+   "note": "a kit service (keyboard): written with the module that reads keys",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:mem.read_key",
+   "note": "a kit service (keyboard): written with the module that reads keys",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:mem.site",
+   "note": "names an instruction for a tap: the `at` argument of the stores (`idiom::code_at`)",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:mem.wds16",
+   "note": "`idiom::wds16`",
+   "rust": "wds16"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.add",
+   "note": "`Regs::arith`",
+   "rust": "arith"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:obj.append",
+   "note": "`Vec::push`",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.inc",
+   "note": "`Regs::arith`",
+   "rust": "arith"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.lin",
+   "note": "`mem::lin`",
+   "rust": "lin"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.pop",
+   "note": "`idiom::pop`",
+   "rust": "pop"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.push",
+   "note": "`Regs::push`",
+   "rust": "push"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:obj.shr",
+   "note": "`>>`",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.sub",
+   "note": "`Regs::arith`",
+   "rust": "arith"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.u16",
+   "note": "`Host::u16`",
+   "rust": "u16"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.u8",
+   "note": "`Host::u8`",
+   "rust": "u8"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.w16",
+   "note": "`Host::write` of two bytes, or `idiom::ww` / `wds16`",
+   "rust": "write"
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:obj.w8",
+   "note": "`Host::write` of one byte, or `idiom::wb` / `wds8`",
+   "rust": "write"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "c:unknown:PortError",
+   "note": "an error value (`H::Err`) from `port_error`",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:unknown:Rec",
+   "note": "a record class local to a module: written with its module",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "c:unknown:_result_call",
+   "note": "`news._result_call`, in the table of helpers above",
+   "rust": null
+  },
+  {
+   "disposition": "with_module",
+   "name": "c:unknown:member",
+   "note": "a module-local helper: written with its module",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "c:unknown:sub_flags",
+   "note": "`regs::sub_flags`",
+   "rust": "sub_flags"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "n:Continue",
+   "note": "`continue`",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "n:FloorDiv",
+   "note": "`floor::floor_div` (T36)",
+   "rust": "floor_div"
+  },
+  {
+   "disposition": "python_construct",
+   "name": "n:List",
+   "note": "a `Vec` or an array",
+   "rust": null
+  },
+  {
+   "disposition": "python_construct",
+   "name": "n:Or",
+   "note": "`||` (the operands are bools in the routines that use it)",
+   "rust": null
+  },
+  {
+   "disposition": "in_core",
+   "name": "sp:floordiv_data",
+   "note": "`floor::floor_div` and `floor_mod` (T36)",
+   "rust": "floor_div"
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "y:from:far",
+   "note": "a `yield from` of a far guest call: `idiom::guest` with far = true",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "y:from:near",
+   "note": "a `yield from` of a near guest call: `idiom::guest` with far = false",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "y:from:other",
+   "note": "a `yield from` of a module-local generator: its own async fn",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "y:from:same",
+   "note": "a `yield from` of `positioning.same`",
+   "rust": null
+  },
+  {
+   "disposition": "module_plumbing",
+   "name": "y:go",
+   "note": "a `yield from` of `frame.go`: a call through the `SITES` table of `frame`",
+   "rust": null
+  }
+ ],
+ "note": "dispositions are judgments, made from the oracle source and the core; the rust item is checked to exist by test_harness.T40Audit",
+ "oracle": "10fe5febf700516eeebfeec83484196112841aa9",
+ "schema": "t40-audit-v1",
+ "survey": "out/T38/survey-v1.json",
+ "tally": {
+  "added_t40": 7,
+  "in_core": 22,
+  "module_plumbing": 18,
+  "python_construct": 16,
+  "routine_wave": 5,
+  "typed_accessor": 2,
+  "with_module": 8
+ }
+}

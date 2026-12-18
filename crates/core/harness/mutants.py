@@ -117,6 +117,23 @@ MUTANTS = [
      ['0791:70F6', '0791:6FEE', '0791:71E8'], 'F3 nested: the far pointer segment read one word off (di + 8 -> di + 10)'),
     ('idiom.rs', 'let es = ss16(h, r, di + 8)?;\n    let off = ss16(h, r, di + 6)?;\n    r.set(Reg::Es, es);', 'let es = ss16(h, r, di + 8)?;\n    let off = ss16(h, r, di + 4)?;\n    r.set(Reg::Es, es);',
      ['0791:70F6', '0791:6FEE', '0791:71E8'], 'F3 nested: the far pointer offset read one word off (di + 6 -> di + 4)'),
+    # ---- T40: the idiom library (strings.rs, push_word / w8_at / w16_at, Regs::put8 / put16) ------------------------------
+    ('strings.rs', 'let mut out = vec![0xFF];', 'let mut out = vec![0xFE];', ['0791:FFF4'], 'T40 py_concat: the saturated length byte'),
+    ('strings.rs', 'between(b, 1, 1 + 0xFF - a[0] as usize)', 'between(b, 1, 2 + 0xFF - a[0] as usize)', ['0791:FFF4'], 'T40 py_concat: one character too many when saturated'),
+    ('strings.rs', 'if s16(cx as u32) <= 0 {', 'if s16(cx as u32) < 0 {', ['0791:FFF4'], 'T40 py_copy: an index of 0 is not raised to 1'),
+    ('strings.rs', 'if ax < cx {\n        return vec![0];', 'if ax <= cx {\n        return vec![0];', ['0791:FFF4'], 'T40 py_copy: the last character is lost (index equal to the length)'),
+    ('strings.rs', 'if s16(count as u32) < 0 {', 'if s16(count as u32) <= 0 {', ['0791:FFF4'], 'EQUIVALENT: T40 py_copy: a count of 0 set to 0 (the same)'),
+    ('strings.rs', 'value = value.wrapping_neg();', 'value = !value;', ['0791:FFF4'], 'T40 long_to_digits: the negation is a complement'),
+    ('strings.rs', 'if ax > dx {', 'if ax >= dx {', ['0791:FFF4'], 'EQUIVALENT: T40 str_of_long: the width clipped when equal to the maximum (an assignment of the same value)'),
+    ('strings.rs', 'if cx > dx {', 'if cx >= dx {', ['0791:FFF4'], 'EQUIVALENT: T40 str_of_long: the digits clipped when equal to the maximum (the same)'),
+    ('strings.rs', 'if ax < cx {\n        ax = cx;', 'if ax <= cx {\n        ax = cx;', ['0791:FFF4'], 'EQUIVALENT: T40 str_of_long: the width raised to the digit count when equal (the same)'),
+    ('strings.rs', 'let pad = ax - cx;', 'let pad = ax - cx + 1;', ['0791:FFF4'], 'T40 str_of_long: one pad byte too many'),
+    ('strings.rs', 'if end < 0 { (len + end).max(0) }', 'if end < 0 { 0 }', ['0791:FFF4'], 'T40 str_of_long: a negative maximum does not clip from the right'),
+    ('idiom.rs', 'let sp = h.reg(Reg::Sp)?.wrapping_sub(2) & M16;', 'let sp = h.reg(Reg::Sp)?.wrapping_sub(4) & M16;', ['0791:FFF6'], 'T40 push_word: the word lands two bytes too low'),
+    ('idiom.rs', 'h.write(address + k, &[(value & 0xFF) as u8], at)', 'h.write(address + k + 1, &[(value & 0xFF) as u8], at)', ['0791:FFF6'], 'T40 w8_at: one byte off'),
+    ('idiom.rs', 'h.write(address + k, &((value & 0xFFFF) as u16).to_le_bytes(), at)', 'h.write(address + k + 2, &((value & 0xFFFF) as u16).to_le_bytes(), at)', ['0791:FFF6'], 'T40 w16_at: one word off'),
+    ('regs.rs', 'addr: ss as u32 * 16 + (off & M16), len: 1,', 'addr: ss as u32 * 16 + off, len: 1,', ['0791:FFF6'], 'T40 Regs::put8: the offset is not wrapped in the segment'),
+    ('regs.rs', 'addr: ss as u32 * 16 + (off & M16), len: 2,', 'addr: ss as u32 * 16 + off, len: 2,', ['0791:FFF6'], 'T40 Regs::put16: the offset is not wrapped in the segment'),
 ]
 
 
