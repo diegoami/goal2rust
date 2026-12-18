@@ -256,3 +256,151 @@ the outcomes of the bytecode's conditional jumps of its body and of the helper f
 - `run_all.py 500` with steering on is 22,000 of 22,000 equal (`out/T37/m2-results-steered-v1.json`); the mutant receipts pass `mutants.py --check` (not re-run on the steered cases).
 - Limits: the oracle's Python only (no Rust coverage), a covered line is not a covered value, no minimum frequency; see `docs/tasks/T37.md`.
 
+## Third sample (T36, wave 1)
+
+[confirmed: measured 2026-12-17 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T36/`; task: [T36](tasks/T36.md).]
+Branch `claude/t36-wave1`, based on `claude/pr79-review-followup` (PR #81); no PR from this session. The extrapolation at the
+end is an estimate and is labelled so.
+
+### Routines
+
+Twelve, listed with their reasons in `docs/tasks/T36.md` before any was written: three key waits
+(`214B:09A7` wait_key_in_set, `214B:1560` menu_read_move, `000E:05F6` news_key_wait) and one menu chain without a key read
+(`0791:E2A0` substitution_instructions);
+the random draw and its caller (`214B:06D0` random_is_one with `draw_is_one`, `rng_0688` and the seed step, `0791:287C`
+skill_draw_passes); two block copies (`23E4:025D` sys_move, `23E4:08BF` sys_set_compact); and four attributes of segment 1771
+(`2FFB` player_hardness, `2FAD` player_height, `30D9` player_leadership, `13D0` team_aggregate_memory: up to 25 guest calls
+in an 11-iteration loop, two port variants). Python: the 12 bodies are 150 lines, with the helpers they own (copy, rand,
+rng, `Rec`, `idiv`, `squad_of` and the rest) about 270. Rust: `wave_rt.rs` 165, `wave_ui.rs` 161, `wave_attr.rs` 272 (the
+longest of the three: the attributes module has its own idiom), `floor.rs` 26 without its tests; about 620, 2.3 times the
+Python (T31 2.5, T34 2.1).
+
+### What the receipts show
+
+`out/T36/m2-results-v1.json` (sha256 in `out/T36/sha256.txt`): **31,000 of 31,000 cases equal**: the 36 routine rows (the 24 older
+and the 12 new) at 500 each (18,000), the two probes (1,000) and 24 chain rows (12,000: the restarts, `dos_msdos`, the
+probes and the six new routines that suspend, with a stop or a refused return at the K-th call; 3,061 stops and 3,034 refused
+returns in all). `13D0` reaches 199 distinct call sequences (0 to 25 calls: the omit variant, the squad's eleven slots with
+`3216` answering AL zero or not); `wait_key_in_set` loops 1 to 5 times (5 sequences). `out/T36/m2-results-v2.json`: three rows
+(`30D9`, `09A7` and the chain row of `09A7`, 500 cases each, 1,500 in all, all equal) re-run after the generator was steered at the
+two branches the mutant gate found uncovered (below); v2 supersedes those rows of v1. Its counts equal v1's, because the steering
+changes bytes that the counts do not see; `out/T36/steering-evidence-v1.json` shows that the cases did change (the case texts of
+seeds 0 to 499 differ from those of the generator before the fix in 434 cases of `30D9` and in all 500 of `09A7`, with the digests),
+and receipts written from now on carry a `case_digest` per row and a `meta` entry saying whether the run was whole or a `ROWS` subset.
+v1 and v2 predate both.
+
+`out/T36/m2-mutants-v1.json`: 29 mutants of the new code, 26 caught and 3 equivalent, each run on 120 cases;
+`mutants.py --check` passes on it (and on the T31, T34 receipts). Each new routine has at least one real mutant caught
+(for example `sys_move` BX and the byte count 120 of 120; `13D0`'s divisor 96, the signed compare 76, the omit variant 24 of
+120; `skill_draw_passes`' quotient 54 and result 120; `idiv`'s quotient masked to 15 bits 29). **The gate failed the first run, as it
+should**: it found four mutants caught in no case (its receipt file was removed before the re-run, because `mutants.py` creates receipts exclusively; the terminal output is
+transcribed in `out/T36/gate-first-run.txt`, and the run was re-created at the commit before the fixes as `out/T36/m2-mutants-v0.json`,
+which fails the gate with exactly these four violations and is therefore not in the CI list). Two were uncovered branches of the generator, which I steered
+(the key byte `DS:A976` was never in filled memory for `09A7`; the `p+1 >= 0x15` boundary of `30D9` was reached by chance
+1 in 256) and re-ran; two are equivalent by construction and are labelled so: `draw_is_one`'s `a == 1` read as `a <= 1`
+(the draw is `(new * n >> 16) + 1` with both below 0x10000, so 1 to 0xFFFF, never 0) and `skill_draw_passes`' `R.dx = skill % 0x20`
+(a dead write: `rng_0688` overwrites DX before the store). Of the three equivalent mutants of the final receipt, these two were found by that run; the third is `idiv`'s remainder written as Rust's
+`%` (both truncate).
+
+### Floor division and modulo
+
+Not needed by any routine of this wave, and said plainly: every `//` and `%` is on an unsigned word (a register, a byte, the
+`idiv` remainder, which the port masks to 16 bits before halving it), where Python's floor and Rust's truncation agree.
+`floor.rs` holds `idiv` (used by `30D9`; its quotient mask is mutated and caught by the harness) and `floor_div`/`floor_mod`
+(unit tests that fail without the floor correction: `-3 // 2` is -2, Rust's `/` gives -1; verified by mutating the helper);
+no routine uses the two yet, so their use stays deferred to the first routine that divides a negative number. The plan's
+count (51 `//` and 43 `%`, over all the vendored port modules) is of operators, not of negative operands; this wave found none
+of the second kind. `rand` (`pilot.rand`, copied for `06D0` and `287C`) takes a signed `n` as Python's does, because `0791:2B7B` calls
+the original with `0x21 - energy`, which can be negative; its test (negative counts, expected values from the Python expression)
+fails with the unsigned shift the first version had (PR #82 review F9).
+
+### What the harness could not express
+
+- **The kit's key service.** The three key waits are chains of guest calls; the call to `214B:08DD` is answered by the scripted
+  callee, not by `Match._on_readkey`. What a key *is* (DS:A976 as the kit writes it, the stop reasons) is not exercised.
+- **A callee that changes the flags.** `wait_key_in_set` loops until `23E4:08DF` leaves ZF clear; the harness's callee did not
+  touch the flags, so half the cases looped forever. The `zf` directive (the callee leaves ZF as the case's list says, in turn)
+  is the one harness extension this wave needed; a callee that computes a result from its arguments still cannot be scripted.
+- **Data with meaning.** The squad, the player records and the tables at `DS:0E46`/`0E54` are random bytes at steered
+  pointers; whether the aggregates of `13D0` are football-plausible is not tested, only that Rust and Python agree on them.
+- **Memory edges.** The block copies run at forward and backward overlaps, wraps of the offset and counts up to 300; a count of
+  0xFFFF (65,535 log lines per case) was not generated. An out-of-range source cannot reach the block-read path at all (it needs
+  both ranges inside one 64 KiB segment, so no address passes 0x10FFEF), so that path is unobservable; see the review rounds below.
+- **Still open from T31 and T34:** `Match.save`/`load` replay, kit-decided stops, the `Regs.store` order, branch coverage of the
+  oracle (T37 works on the measurement).
+
+### Hours, measured
+
+By the session container's clock (`out/T36/timing.log`).
+
+| Milestone | From → to (UTC) | Wall time | Of it, waiting for a run |
+| --- | --- | --- | --- |
+| M0 read, choose, `T36.md` | 13:51:50 → 13:53:06 | 0.02 h | none |
+| M1 twelve routines, helpers, `zf`, steering, 30 cases each equal | 13:53:06 → 14:01:09 | 0.13 h | a minute of builds |
+| M1b the 500-case receipt (31,000 cases) | 14:01:09 → 14:48:11 | 0.78 h | all of it (I wrote the mutants and notes meanwhile) |
+| M2 mutants (first run: gate failed), two steering fixes, two labels, 1,500-case re-run, second mutant run, checks | 14:48:27 → 15:16:10 | 0.46 h | about 0.4 h |
+| M3 this section, receipts, push | 15:16:10 → 15:17:13 (the commit) | 0.02 h | none; CI then took 7 minutes |
+| Follow-up 1 for the review of PR #82 (F1 to F14) | start not logged → 03:08:58 (2026-12-18) | not measured | the 60-case CI run only |
+| Follow-up 2 (F12 test, failing-without checks) | 03:08:58 → 03:16:39 | 0.13 h | the CI run |
+| Follow-up 3 (re-review: copy overlap, equivalent threshold, behavioural tests, v3 and v0 receipts) | 09:04:07 (runs started; the edits before are not logged) → 09:15:47 | not measured for the edits, 0.19 h from the runs | the v3 rows (6.5 min) and the copy mutants; the re-created first run (about 25 min, start not logged) ran in parallel |
+
+### Revised extrapolation (an estimate from three samples, not a measurement of the rest)
+
+| Sample | Python lines | Work without waiting | Lines per hour |
+| --- | --- | --- | --- |
+| T31 (20 routines, executor and harness built) | about 740 | about 1.1 h | about 670 |
+| T34 (4 routines, harness extended) | about 200 | about 0.2 h | about 1,000 |
+| T36 (12 routines, three idioms, harness extended) | about 270 | about 0.16 h of translation, about 0.4 h with the fixes the gate found and the notes | about 1,700 and about 650 |
+
+The bases differ: T31's and T36's hours include the harness work they needed; T34's 0.2 h excludes its mutants (its own section
+says about 0.5 h for the routines, the harness extensions and the mutants), T36's 0.4 h includes the fixes and notes but not the
+waiting for the receipts. The rates are therefore of one order, not comparable to better than a factor of two.
+
+- **By line pace** the 395 routines of tiers M and P (23,581 Python lines) are 14 to 36 hours of writing at 650 to 1,700 lines
+  an hour. **I keep the earlier planning range of 40 to 100 hours** (T31) as the upper figure and would not go below about
+  25 hours: the three samples are short routines (the longest 32 lines, against hundreds in `quick`, `rare` and `newgame_ui`),
+  each wave has found something the generator did not reach (the nested frame, the key byte, a boundary), and none has met a
+  kit hook or a negative floor division.
+- **The run time is now the larger cost.** 31,000 cases took 47 minutes (11 a second); a full mutant pass of the new code took
+  17 minutes (the first pass) and 10 (the re-run) at 120 cases. At that rate 395 routines at 500 cases are about 5 to 6 hours of runs per full pass, which parallel
+  sessions can split, but it is the schedule, not the typing.
+- **What would change it:** the gate and the generator's steering did the work of finding gaps (twice this wave); a generator
+  that derives its steering from the Python source (the branch constants it compares with) would remove most of the hand
+  steering. The translator question stays open: three samples say the idiom is regular and the cost is in the generator and the
+  runs, not in the Rust.
+
+### The review rounds of PR #82 and what they changed
+
+[confirmed: 2026-12-17 and 18; the comments are on PR #82.] Three rounds: the first review (14 findings, none of them against the
+code), the re-review of the follow-up (N1 to N6) and a second-pass review (F1 to F5). What they led to, beyond the wording fixes
+named in their own commits:
+
+- **The copy's overlap was thinly tested** (second-pass F1). The mutant that reads a block even when the ranges overlap was caught
+  in 7 of 120 cases for `23E4:025D` and 1 of 120 for `23E4:08BF`, because only a *forward* overlap (destination above the source)
+  makes a block read differ from the CPU's byte at a time. `cases.wave1_lines` now makes the copies in the `forward` and `backward`
+  modes long enough for that path (n above 8) and aims the destination from the effective source start (`08BF` adds `bh`):
+  126 of 500 cases of `025D` and 137 of 500 of `08BF` are forward overlaps of fast-path size (from 27 and 13). The same mutant is
+  now caught in **26 and 24 of 120** (`m3-copy-mutants-v1.json`, which passes the gate and is in the CI list).
+- **The `n > 8` threshold is equivalent by construction** (second-pass F2), and the reason is a better one than the one I had given
+  (an out-of-range source failing before any write): the block-read path needs `soff + n <= 0x10000` and `doff + n <= 0x10000`, so
+  both ranges lie in one 64 KiB segment and no address passes `0xFFFF0 + 0xFFFF < 0x110000`; for disjoint ranges it writes the same
+  bytes in the same order. The mutant (`n > 16`) is in the same receipt, labelled EQUIVALENT with this reason, and caught in 0 of 120
+  as labelled; the comment in `wave_rt.rs` says it.
+- **Receipts that show what they are** (re-review N1). `m2-results-v3.json` re-runs the five rows the generator or the steering
+  touched (`30D9`, `09A7` with its chain row, `025D`, `08BF`; 500 cases each, 2,500 in all, all equal) with the `case_digest` of
+  each row and `meta.partial: true`. The digests of `30D9` and `09A7` equal the "after" digests of `steering-evidence-v1.json`:
+  the evidence and the receipt agree on what was generated. v1 and v2 are untouched.
+- **The first gate run, re-created** (re-review N4, second-pass F4): `m2-mutants-v0.json` and `.log`. A scratch worktree at `7a8d608`
+  (the generator before the steering fixes, the mutants before the two labels) plus the one label tweak the first run had, built
+  and run as `mutants.py 120 OUT T36`: 29 mutants, 1 equivalent and **exactly the four violations** of `gate-first-run.txt`. It fails
+  the gate by design, so it is not in the CI list; a test checks the four.
+- **Tests of behaviour, not spelling** (re-review N2, N3; second-pass F5): the `zf` test runs cases through the oracle and the built
+  `case` binary (`zf 1 1 1 1 0` makes both sides loop twice, five calls; `zf 1 1 0` once, three calls); the entry-form test reads
+  each of the twelve entries' `far`, `pop`, `return_stack_delta` and `long` from the oracle's port decorators and compares them with
+  `case.rs`; the digest test recomputes a row's `case_digest`. Each fails when its behaviour is removed (checked: the index of
+  `zf` off by one on the Rust side and on the oracle side, a `pop` changed in `case.rs`, the digest not updated). They need the
+  oracle and the built core, so the CI step now sets `PYTHONPATH`; without them they fail rather than skip.
+- **Open, a question for the owner** (second-pass F3): the mutants gate checks receipts, never code. Re-running a small, fast
+  subset of the mutants in CI (the two copy mutants took under two minutes together) would catch a change that invalidates a caught
+  mutant; it is not done.
+

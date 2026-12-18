@@ -6,6 +6,9 @@ use goal2_core::mem::MEM_SIZE;
 use goal2_core::plain::{PlainHost, NAMES};
 use goal2_core::dos;
 use goal2_core::probe;
+use goal2_core::wave_attr;
+use goal2_core::wave_rt;
+use goal2_core::wave_ui;
 use goal2_core::real;
 use goal2_core::rtl;
 use goal2_core::restarts;
@@ -45,6 +48,8 @@ struct Case {
     stop: Option<usize>,
     /// T34: the K-th guest call returns with SP two bytes off (a deeper or a recursive reach, `returned` is false)
     badret: Option<usize>,
+    /// T36: ZF after each guest call, from this list in turn (`zf 1 1 0`): the scripted callee's flags
+    zf: Vec<u32>,
 }
 
 fn entry_of(address: &str) -> EntryInfo {
@@ -53,6 +58,17 @@ fn entry_of(address: &str) -> EntryInfo {
             EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false }
         }
         dos::DOS_MSDOS => EntryInfo { far: true, pop: 6, return_stack_delta: -2, long: false },
+        wave_rt::SYS_MOVE | wave_rt::SYS_SET_COMPACT => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
+        wave_rt::RANDOM_IS_ONE => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_rt::SKILL_DRAW_PASSES => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_ui::WAIT_KEY_IN_SET => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_ui::MENU_READ_MOVE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_ui::SUBSTITUTION_INSTRUCTIONS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_ui::NEWS_KEY_WAIT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_attr::PLAYER_HARDNESS | wave_attr::PLAYER_HEIGHT | wave_attr::PLAYER_LEADERSHIP => {
+            EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false }
+        }
+        wave_attr::TEAM_AGGREGATE_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         rtl::SYS_LONG_DIV => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: true },
@@ -76,6 +92,18 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         real::REAL_TO_LONG => Box::pin(async move { real::real_to_long(&mut *cx.h()) }),
         dos::DOS_MSDOS => Box::pin(dos::dos_msdos(cx)),
         probe::PROBE_LONG => Box::pin(probe::probe_long(cx)),
+        wave_rt::SYS_MOVE => Box::pin(async move { wave_rt::sys_move(&mut *cx.h()) }),
+        wave_rt::SYS_SET_COMPACT => Box::pin(async move { wave_rt::sys_set_compact(&mut *cx.h()) }),
+        wave_rt::RANDOM_IS_ONE => Box::pin(async move { wave_rt::random_is_one(&mut *cx.h()) }),
+        wave_rt::SKILL_DRAW_PASSES => Box::pin(wave_rt::skill_draw_passes(cx)),
+        wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
+        wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
+        wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),
+        wave_ui::NEWS_KEY_WAIT => Box::pin(wave_ui::news_key_wait(cx)),
+        wave_attr::PLAYER_HARDNESS => Box::pin(async move { wave_attr::player_hardness(&mut *cx.h()) }),
+        wave_attr::PLAYER_HEIGHT => Box::pin(async move { wave_attr::player_height(&mut *cx.h()) }),
+        wave_attr::PLAYER_LEADERSHIP => Box::pin(async move { wave_attr::player_leadership(&mut *cx.h()) }),
+        wave_attr::TEAM_AGGREGATE_MEMORY => Box::pin(wave_attr::team_aggregate_memory(cx, variant)),
         probe::PROBE_DELTA => Box::pin(probe::probe_delta(cx, variant)),
         rtl::SYS_LONG_DIV => Box::pin(async move { rtl::sys_long_div(&mut *cx.h()) }),
         rtl::WRAP_ADD_IN_RANGE => Box::pin(async move { rtl::wrap_add_in_range(&mut *cx.h(), variant) }),
@@ -102,7 +130,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![] };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -128,6 +156,7 @@ fn main() {
             "ss" => case.ss = num(t[1]) as u32,
             "variant" => case.variant = Some(t[1].to_string()),
             "stop" => case.stop = Some(num(t[1]) as usize),
+            "zf" => case.zf = t[1..].iter().map(|x| num(x) as u32).collect(),
             "badret" => case.badret = Some(num(t[1]) as usize),
             _ => {}
         }
@@ -199,6 +228,11 @@ fn main() {
                             h.regs[7] = (esp & 0xFFFF_0000) | sp;
                             h.regs[9] = h.seg(c.ret_to.0) as u32; // the callee's `ret` puts CS:IP back at the return
                             h.regs[13] = c.ret_to.1 as u32;
+                            if !case.zf.is_empty() {
+                                // T36: the callee leaves ZF as the case says (a loop that waits for a flag ends on it)
+                                let z = case.zf[(n - 1) % case.zf.len()];
+                                h.regs[8] = (h.regs[8] & !0x40) | if z != 0 { 0x40 } else { 0 };
+                            }
                         }
                         if !frame.returned()? {
                             cx.h().log.push("not-returned".to_string());

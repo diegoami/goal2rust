@@ -5,7 +5,9 @@ Per routine: cases run, cases equal, the distribution of guest calls per case (w
 cases that end in an error, and the first differences. Exits 1 if any case differs.
 """
 import collections
+import hashlib
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -27,11 +29,20 @@ ROUTINES = [
     # T34: four further routines of the oracle (return_stack_delta, `long`, variants, nested `invoke`, far pointers)
     ('235C:0000', True, 'dos_msdos'), ('23E4:0294', True, 'sys_long_div'), ('214B:1C86', True, 'wrap_add_in_range'),
     ('214B:1D6F', True, 'wrap_add_in_range_byte'),
+    # T36 wave 1: twelve more (cases.WAVE1)
+    *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
 ]
 # T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
 PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')]
 # T34: the generators, run again with a chain that stops or comes back wrong (cases.chain_lines)
 CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
+# T36: the wave-1 routines that suspend (the ones without guest calls have nothing to stop in)
+CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
+
+
+def receipt_meta(count, only):
+    """T36 review F12: what a receipt says about itself. A run restricted by ROWS is `partial` and names its rows."""
+    return {'cases_per_row': count, 'partial': bool(only), 'rows': sorted(only) if only else 'all'}
 
 
 def one(address, far, name, count, tmp, chain=False, variants=()):
@@ -41,6 +52,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
     diffs = []
     same = 0
     ends = collections.Counter()
+    digest = hashlib.sha256()                      # T36 review F1: the cases themselves, so a receipt shows what was generated
     for seed in range(count):
         path = Path(tmp) / 'c.case'
         extra = list(cases.chain_lines(seed)) if chain else []
@@ -48,6 +60,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
             extra.append(f'variant {variants[0]}')
         text = cases.case_text(address, far, seed, chain=extra)
         path.write_text(text)
+        digest.update(text.encode())
         expected = oracle.run(oracle.parse(text))
         log = expected.splitlines()
         calls[sum(1 for l in log if l.startswith('call '))] += 1
@@ -63,7 +76,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
         else:
             same += 1
     row = dict(name=name, cases=count, same=same, guest_calls_per_case=dict(sorted(calls.items())), distinct_call_sequences=len(paths),
-               errors=dict(errors), differences=diffs[:5])
+               errors=dict(errors), differences=diffs[:5], case_digest=digest.hexdigest())
     if chain:
         row['chain_ends'] = dict(ends)
     print(f'{address} {name:26s} {"chain " if chain else ""}{same}/{count} equal  sequences {len(paths):3d}  guest calls per case {dict(sorted(calls.items()))}'
@@ -72,24 +85,33 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
 
 
 def main(count, out):
+    only = set(os.environ.get('ROWS', '').split(',')) - {''}     # T36: ROWS=addr,addr runs only those rows (a re-run after a generator change)
     report = {'routines': {}, 'probes': {}, 'chain': {}}
     failed = False
     names = {a: n for a, _, n in ROUTINES + PROBES}
     with tempfile.TemporaryDirectory() as tmp:
         for address, far, name in ROUTINES:
+            if only and address not in only:
+                continue
             assert cases.ENTRIES.get(address, far) == far, address
             row, bad = one(address, far, name, count, tmp, variants=('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ())
             report['routines'][address] = row
             failed |= bad
         for address, far, name in PROBES:
+            if only and address not in only:
+                continue
             row, bad = one(address, far, name, count, tmp, variants=('probe-alt',) if address == '0791:FFF2' else ())
             report['probes'][address] = row
             failed |= bad
         for address in CHAIN:
+            if only and address not in only:
+                continue
             far = cases.ENTRIES[address]
             row, bad = one(address, far, names[address], count, tmp, chain=True)
             report['chain'][address] = row
             failed |= bad
+    # T36 review F12: a receipt says whether it is a whole run or a ROWS subset (the older receipts have no such key)
+    report['meta'] = receipt_meta(count, only)
     with open(out, 'x') as f:
         json.dump(report, f, indent=1, sort_keys=True)
     sys.exit(1 if failed else 0)

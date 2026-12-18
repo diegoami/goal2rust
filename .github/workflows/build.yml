@@ -72,7 +72,7 @@ jobs:
           test "$(cargo tree --locked | grep -ci pyo3)" = 0
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
-      - name: the twenty routines against the oracle (generated cases)
+      - name: the translated routines, the probes and the chain cases against the oracle (generated cases)
         env:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-oracle/goal2/engine
@@ -82,9 +82,12 @@ jobs:
       - name: coverage.py for the oracle-coverage tool (T37)
         run: python -m pip install -r requirements-coverage.txt
       - name: the harness's own tests, and the mutant receipts hold the gate (PR #79 review F2, F3, F4)
+        env:
+          PYTHONHASHSEED: "0"
+          PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: |
           python -m unittest discover -s crates/core/harness -p 'test_*.py'
-          python crates/core/harness/mutants.py --check out/T31/m2-mutants-v1.json out/T34/m2-mutants-v1.json out/PR79/m3-nested-mutants-frames-v1.json
+          python crates/core/harness/mutants.py --check out/T31/m2-mutants-v1.json out/T34/m2-mutants-v1.json out/T36/m2-mutants-v1.json out/T36/m3-copy-mutants-v1.json out/PR79/m3-nested-mutants-frames-v1.json
       - name: every oracle line, branch and jump the steered cases never reach is classified (T37)
         env:
           PYTHONHASHSEED: "0"
@@ -112,3 +115,30 @@ jobs:
         env:
           PYTHONHASHSEED: "0"
         run: python -m unittest discover -s out/T35/tests -v
+  t38:
+    # T38: the translator survey (tools/translator_survey.py, out/T38). Unit tests on synthetic snippets, then the survey on the
+    # pinned oracle must reproduce the committed receipt byte for byte. Analysis only; no private data.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/goal2
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
+          path: .cache/goal2-oracle
+          sparse-checkout: goal2/engine/original_match
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the oracle is the pinned file set
+        run: python tools/oracle.py verify
+      - name: unit tests of the survey
+        run: python -m unittest discover -s out/T38/tests -v
+      - name: the survey reproduces the committed receipt
+        env:
+          PYTHONHASHSEED: "0"
+        run: |
+          python tools/translator_survey.py --out "$RUNNER_TEMP/survey.json"
+          cmp "$RUNNER_TEMP/survey.json" out/T38/survey-v1.json
+          cmp "$RUNNER_TEMP/survey.json.sha256" <(sed 's/survey-v1.json/survey.json/' out/T38/survey-v1.json.sha256)

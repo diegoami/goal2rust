@@ -1,0 +1,33 @@
+wave_rt.rs   T36 sys_move: BX is not the entry SP                                   differing cases {'23E4:025D': 120}
+wave_rt.rs   T36 copy: a block read first even when the ranges overlap              differing cases {'23E4:025D': 7, '23E4:08BF': 1}
+wave_rt.rs   T36 sys_set_compact: the start byte (bh)                               differing cases {'23E4:08BF': 89}
+wave_rt.rs   T36 sys_move: one byte more                                            differing cases {'23E4:025D': 120}
+wave_rt.rs   T36 rand: the seed step                                                differing cases {'214B:06D0': 120, '0791:287C': 120}
+wave_rt.rs   T36 draw_is_one: AL when the draw is 1                                 differing cases {'214B:06D0': 0}
+wave_rt.rs   T36 skill_draw_passes: the remainder                                   differing cases {'0791:287C': 0}
+wave_rt.rs   T36 skill_draw_passes: the quotient                                    differing cases {'0791:287C': 54}
+wave_rt.rs   T36 skill_draw_passes: the inverted result                             differing cases {'0791:287C': 120}
+wave_ui.rs   T36 wait_key_in_set: the set size                                      differing cases {'214B:09A7': 120}
+wave_ui.rs   T36 wait_key_in_set: a return address                                  differing cases {'214B:09A7 (chain)': 64}
+wave_ui.rs   T36 wait_key_in_set: the key byte                                      differing cases {'214B:09A7': 0}
+wave_ui.rs   T36 menu_read_move: the copy size                                      differing cases {'214B:1560': 120}
+wave_ui.rs   T36 menu_read_move: the far pointer argument                           differing cases {'214B:1560': 73}
+wave_ui.rs   T36 substitution_instructions: the threshold                           differing cases {'0791:E2A0': 20}
+wave_ui.rs   T36 substitution_instructions: a template offset                       differing cases {'0791:E2A0': 54}
+wave_ui.rs   T36 news_key_wait: one flag argument not tested                        differing cases {'000E:05F6': 50}
+wave_ui.rs   T36 news_key_wait: the copy size                                       differing cases {'000E:05F6': 120}
+wave_attr.rs T36 player_hardness: the bit                                           differing cases {'1771:2FFB': 33}
+wave_attr.rs T36 player_height: the modulus                                         differing cases {'1771:2FAD': 63}
+wave_attr.rs T36 player_leadership: the threshold                                   differing cases {'1771:30D9': 0}
+wave_attr.rs T36 player_leadership: the modulus                                     differing cases {'1771:30D9': 16}
+floor.rs     T36 idiv: the quotient is masked to 15 bits (a negative one differs)   differing cases {'1771:30D9': 13}
+floor.rs     EQUIVALENT: T36 idiv's remainder as Rust % (both truncate toward zero, so a - q * b is a % b) differing cases {'1771:30D9': 0}
+wave_attr.rs T36 team_aggregate_memory: the divisor                                 differing cases {'1771:13D0': 96}
+wave_attr.rs T36 team_aggregate_memory: an instruction named                        differing cases {'1771:13D0': 88}
+wave_attr.rs T36 team_aggregate_memory: the signed compare                          differing cases {'1771:13D0': 76}
+wave_attr.rs T36 team_aggregate_memory: the omit variant is ignored                 differing cases {'1771:13D0': 24}
+wave_attr.rs T36 team_aggregate_memory: the floor of the first aggregate            differing cases {'1771:13D0': 3}
+VIOLATION wave_rt.rs: not labelled EQUIVALENT but caught in no case: T36 draw_is_one: AL when the draw is 1
+VIOLATION wave_rt.rs: not labelled EQUIVALENT but caught in no case: T36 skill_draw_passes: the remainder
+VIOLATION wave_ui.rs: not labelled EQUIVALENT but caught in no case: T36 wait_key_in_set: the key byte
+VIOLATION wave_attr.rs: not labelled EQUIVALENT but caught in no case: T36 player_leadership: the threshold

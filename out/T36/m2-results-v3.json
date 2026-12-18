@@ -1,0 +1,91 @@
+{
+ "chain": {
+  "214B:09A7": {
+   "case_digest": "ec03a9e663edfc5677aff03a11508a8dcb6ef0a588b06fa51a9c82eabc1422ee",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 166,
+    "stopped": 174
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 200,
+    "4": 17,
+    "5": 19,
+    "6": 5,
+    "7": 3
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "1771:30D9",
+   "214B:09A7",
+   "23E4:025D",
+   "23E4:08BF"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "1771:30D9": {
+   "case_digest": "ae4a22ce6db7ffbc9cec7aedec37360fb6358ccc36e8d3f04b24854b1183e87b",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "player_leadership",
+   "same": 500
+  },
+  "214B:09A7": {
+   "case_digest": "f5ad522fef982bd13b2c931ea5fdb7ad0727b567bbe1e59df1dc16afc2588183",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 382,
+    "5": 73,
+    "7": 39,
+    "9": 3,
+    "11": 3
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  },
+  "23E4:025D": {
+   "case_digest": "c0ed33316defe2012ab463637d11e3d516fdf350e03c8974194a01c841f56800",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "sys_move",
+   "same": 500
+  },
+  "23E4:08BF": {
+   "case_digest": "1e3bb25566c938acd71b885bfa2bfd6a1e38e80d9194c79681d17aef65d74eee",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "sys_set_compact",
+   "same": 500
+  }
+ }
+}
