@@ -95,6 +95,9 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(t34_lines(routine, seed, sp))
     if routine in WAVE1:
         lines.extend(wave1_lines(routine, seed, sp))
+    if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
+        import steering
+        lines.extend(steering.steer_lines(routine, seed, sp, far))
     lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
 
