@@ -134,6 +134,26 @@ MUTANTS = [
     ('idiom.rs', 'h.write(address + k, &((value & 0xFFFF) as u16).to_le_bytes(), at)', 'h.write(address + k + 2, &((value & 0xFFFF) as u16).to_le_bytes(), at)', ['0791:FFF6'], 'T40 w16_at: one word off'),
     ('regs.rs', 'addr: ss as u32 * 16 + (off & M16), len: 1,', 'addr: ss as u32 * 16 + off, len: 1,', ['0791:FFF6'], 'T40 Regs::put8: the offset is not wrapped in the segment'),
     ('regs.rs', 'addr: ss as u32 * 16 + (off & M16), len: 2,', 'addr: ss as u32 * 16 + off, len: 2,', ['0791:FFF6'], 'T40 Regs::put16: the offset is not wrapped in the segment'),
+    # ---- T41: the long-routine pilot (pilot_quick.rs, pilot_rare.rs) ---------------------------------------------------------
+    ('pilot_quick.rs', 'pc = if !z { 0xD5E6 } else { 0xD608 };', 'pc = if z { 0xD5E6 } else { 0xD608 };', ['0791:D5C1'], 'T41 D5C1: the loop over the two sides runs the wrong way (D606 jne)'),
+    ('pilot_quick.rs', 'pc = if unsigned < 0 { 0xD6A1 } else { 0xD69E };', 'pc = if unsigned <= 0 { 0xD6A1 } else { 0xD69E };', ['0791:D5C1'], 'T41 D5C1: jb taken on equal (D69C)'),
+    ('pilot_quick.rs', 'pc = if signed <= 0 { 0xD72D } else { 0xD705 };', 'pc = if signed < 0 { 0xD72D } else { 0xD705 };', ['0791:D5C1'], 'T41 D5C1: jle not taken on equal (D703)'),
+    ('pilot_quick.rs', 'let b = rd(h, &mut r, ds, di as i64 + 0xa90, 8)?;', 'let b = rd(h, &mut r, ds, di as i64 + 0xa91, 8)?;', ['0791:D5C1'], 'T41 D5C1: the table at DS:0A90 read one byte off (D5D7)'),
+    ('pilot_quick.rs', 'wr(h, &mut r, ss, bp as i64 - 9, 16, di, "0791:D65C")?;', 'wr(h, &mut r, ss, bp as i64 - 8, 16, di, "0791:D65C")?;', ['0791:D5C1'], 'T41 D5C1: the far pointer local stored one byte off (D65C)'),
+    ('pilot_quick.rs', 'wr(h, &mut r, ds, 0x830c, 8, ax & 255, "0791:D710")?;', 'wr(h, &mut r, ds, 0x830d, 8, ax & 255, "0791:D710")?;', ['0791:D5C1'], 'T41 D5C1: the byte stored at DS:830C one byte off (D710)'),
+    ('pilot_quick.rs', 'lcall(cx, r, "0791:278A", 3, "0791:D699", true)', 'lcall(cx, r, "0791:278A", 2, "0791:D699", true)', ['0791:D5C1'], 'T41 D5C1: the second 278A call pops two words (D696)'),
+    ('pilot_quick.rs', 'let v = rd(h, &mut r, ds, di as i64 - 0x7f0b, 16)?;', 'let v = rd(h, &mut r, ds, di as i64 - 0x7f0a, 16)?;', ['0791:D5C1'], 'T41 D5C1: the word pushed for 1771:2FFB read one byte off (D6DA)'),
+    ('pilot_quick.rs', 'lcall(cx, r, "214B:06D0", 1, "0791:D6BB", true)', 'lcall(cx, r, "214B:06D1", 1, "0791:D6BB", true)', ['0791:D5C1'], 'T41 D5C1: the random-chance call goes to the wrong routine (D6B6)'),
+    ('pilot_rare.rs', 'pc = if unsigned >= 0 { 0x7BEC } else { 0x7BE8 };', 'pc = if unsigned > 0 { 0x7BEC } else { 0x7BE8 };', ['0791:7B77'], 'T41 7B77: jae not taken on equal (7BE6)'),
+    ('pilot_rare.rs', 'pc = if z { 0x7C20 } else { 0x7C1C };', 'pc = if !z { 0x7C20 } else { 0x7C1C };', ['0791:7B77'], 'T41 7B77: the side chosen the wrong way (7C1A je)'),
+    ('pilot_rare.rs', 'pc = if !z { 0x7C0C } else { 0x7C62 };', 'pc = if z { 0x7C0C } else { 0x7C62 };', ['0791:7B77'], 'T41 7B77: the loop over the eleven records runs the wrong way (7C60 jne)'),
+    ('pilot_rare.rs', 'z = cmp(a, 11, 16).z;', 'z = cmp(a, 12, 16).z;', ['0791:7B77'], 'T41 7B77: the loop runs one record too many (7C5C cmp ..., 0xb)'),
+    ('pilot_rare.rs', 'mul_by(h, &mut r, 191)?;', 'mul_by(h, &mut r, 190)?;', ['0791:7B77'], 'T41 7B77: the record size of the table at DS:A917 (7C94 mov dx, 0xbf)'),
+    ('pilot_rare.rs', 'les_ds(h, &mut r, 0xa917)?;', 'les_ds(h, &mut r, 0xa915)?;', ['0791:7B77'], 'T41 7B77: the far pointer at DS:A917 read from the wrong place (7C99)'),
+    ('pilot_rare.rs', 'wr(h, &mut r, ds, 0x9b40, 8, 1, "0791:7CBA")', 'wr(h, &mut r, ds, 0x9b40, 8, 0, "0791:7CBA")', ['0791:7B77'], 'T41 7B77: the flag at DS:9B40 stored as 0 (7CBA)'),
+    ('pilot_rare.rs', 'set_push_ax(h, &mut r, 0xcfe)?;', 'set_push_ax(h, &mut r, 0xcff)?;', ['0791:7B77'], 'T41 7B77: the word pushed for 90C5 (7BAF mov ax, 0xcfe)'),
+    ('pilot_rare.rs', 'lcall(cx, r, "0791:90C5", 4, "0791:7BC0", true)', 'lcall(cx, r, "0791:90C5", 3, "0791:7BC0", true)', ['0791:7B77'], 'T41 7B77: the 90C5 call pops three words (7BBD)'),
+    ('pilot_rare.rs', 'al_push_ax(h, &mut r, 0x33)', 'al_push_ax(h, &mut r, 0x34)', ['0791:7B77'], 'T41 7B77: the byte pushed for 2AD4 (7BA9 mov al, 0x33)'),
 ]
 
 

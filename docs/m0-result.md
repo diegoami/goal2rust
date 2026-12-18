@@ -404,3 +404,83 @@ named in their own commits:
   subset of the mutants in CI (the two copy mutants took under two minutes together) would catch a change that invalidates a caught
   mutant; it is not done.
 
+## Fourth sample (T41, two long listing ports)
+
+[confirmed: measured 2026-12-18 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T41/` (hours in `hours-v1.json`, from `timing.log`);
+task: [T41](tasks/T41.md); the routines were chosen by the owner.] The decision this feeds is the translator's ([translator-question.md](translator-question.md)
+section 5); the numbers below are an input to it, not the decision.
+
+### What was translated
+
+`quick` `0791:D5C1` (`ret 2`, 444 Python lines, 13 guest-call sites, 23 basic blocks) and `rare` `0791:7B77` (`retf 4`, 424 lines, 14 sites, 17 blocks):
+listing-faithful ports, one Python statement per original instruction in a `pc` loop. Rust: `pilot_quick.rs` 351 lines, `pilot_rare.rs` 284 and
+the shared idioms `listing.rs` 287 (922 in all, 1.06 times the 868 Python lines; the short routines were 2.3 times). **Both are equal to the oracle on
+`run_all.py 500`**, main row and chain row (a stop or a refused return at the K-th guest call): 2,000 of 2,000 cases (`m2-results-v1.json`, a
+`case_digest` per row, `meta.partial` naming the rows). Both were equal on their first run against the oracle (40 and 60 cases); the later
+work was reach and the gate, not the translation.
+
+### Reach (the question T37 left open for long routines)
+
+`oracle_coverage.py` on the body of each routine, 500 cases, main and chain (`coverage-*-before-v1.json`, `coverage-*-after-v1.json`):
+
+| Routine | Lines | Arcs | Jump outcomes | Before steering | Left |
+| --- | --- | --- | --- | --- | --- |
+| `D5C1` | 289 of 290 | 45 of 46 | 65 of 66 | 274, 42, 57 | `raise AssertionError(pc)` |
+| `7B77` | 287 of 288 | 33 of 34 | 47 of 48 | 287, 33, 46 | `raise AssertionError(pc)` |
+
+The one item left in each is the `else` of the `pc` dispatch: every `pc` a block assigns is another block, so it is **unreachable by construction**
+(classified so). The generic cases of the harness reach 94% of `D5C1`'s lines and 99.7% of `7B77`'s already, because the scripted answers of the guest
+calls are random; what they do not reach is the deep path (`D5C1`: the answers that make the guards, the two compares and the random-chance call go on)
+and the data the routine tests at the end of its path (`7B77`: the record and table the pointers name are zeros in random memory, so the byte tested at
+`7CB8` is always zero). The steering is `cases.pilot_script` (the first answers of the script follow the routine's own call order) and
+`cases.pilot_lines` (an argument record and two tables placed in DS, and the tables the routines index).
+
+### The gate
+
+`m3-mutants-v1.json`: 19 mutants, 9 of `D5C1` and 10 of `7B77` (jump conditions, constants, arities, offsets and a stored value), **all caught**
+(in 6 to 120 of 120 cases); `mutants.py --check` passes and the receipt is in CI's list. **The gate failed its first run, as it should**
+(`gate-first-run.txt`: 17 of 19): the two mutants it missed were `7B77`'s `je` at `7C1A` (the two table bytes at `DS:0668` and `DS:0669` that the side selects were evidently equal in the generated cases, most likely both zero in
+random memory, so swapping the side showed nothing; I did not read them) and `jae` at `7BE6` (it differs only when the counter at `DS:8321` is exactly 5). Both were holes in the
+generator, not in the routine, and the steering was extended (a distinct pair of bytes, the counter near 5; in `D5C1` the table at `DS:0A90` and an equal
+compare of the last two answers, whose catches were 2 of 120) before the gate and the coverage were run again.
+
+### Hours, measured
+
+By the session's clock, from `timing.log` (phases and the waiting estimate are judgments, labelled so in `hours-v1.json`; the timestamps are the log):
+
+| Phase | Wall |
+| --- | --- |
+| `D5C1`: task file, reading, `listing.rs` and `pilot_quick.rs` written, registered, equal, first steering | 9.79 min (0.163 h) |
+| `7B77`: read, `pilot_rare.rs` and the extra idioms written, registered, equal | 2.4 min (0.04 h) |
+| Reach and gate, first round (coverage, data steering, 19 mutants, tests) | 12.38 min |
+| Reach and gate, second round (the two holes, reruns, the 500-case receipts) | 8.33 min |
+| **Total to the receipts** | **32.9 min (0.548 h)**, of which about 11 min waiting for a background run |
+
+Per 100 Python lines (868 lines, the break-even range of T38 is **0.04 to 0.14**, the earlier samples measured 0.178):
+
+| What is counted | Hours per 100 lines | Against the range |
+| --- | --- | --- |
+| Authoring to the first run equal (reading, writing, registering) | 0.0234 | below 0.04 |
+| Everything to the receipts, without the waiting | 0.0421 | at the low edge (0.04 to 0.14) |
+| Everything to the receipts, wall clock | 0.0632 | inside the range |
+
+### What this says, and what it does not
+
+- **Below the 0.14 that makes a translator pay back, on every way of counting.** At the two all-in paces, covering the 20,923 lines of option 2b saves
+  8.8 to 13.2 hours of hand work against a build estimated at 8 to 30: net -21 to +5 hours. It comes out ahead only if the build is near the low end of
+  its estimate (8 hours: +1 at the low pace, +5 at the high one). By the rule of translator-question.md section 5 this is the middle band, where the build estimate decides, and the estimate does not favour building.
+- **Authoring is the smaller part.** Of the 32.9 minutes, 12.2 (37%) were authoring to the first run equal; 20.7 (63%) were reach, the gate and the
+  receipts. A translator removes (some of) the first and none of the second: the steering, the mutants and the coverage are needed for generated
+  code as much as for hand-written code (more, because the translator's own bug repeats in every routine it emits).
+- **The second routine of a family is nearly free.** `7B77` took 2.4 minutes (0.009 hours per 100 lines) against 9.8 for `D5C1` (0.037), because
+  `listing.rs` held the idioms by then. What a translator would produce is, for this family, a library that exists after the first routine.
+  T38 describes the eleven routines of 300 lines or more as listing ports of straight-line register code, so this family is where the long lines are; it did not sample the other long shapes.
+
+Limits, in full. Two routines of one family (mechanical listing ports with a `pc` loop): the long routines of other shapes (generators that keep
+live state, closures, the 45 routines the survey leaves as not handled) are not sampled. The author is a model with the oracle's source in context and the
+harness as its check; the hours are this session's wall clock, not a person's, and the waiting is an estimate. The pace is from 868 lines, so its error is
+large; the all-in figures straddle the lower edge of the range (0.042 and 0.063). The coverage is of the oracle's Python bodies, not of values, and the helpers
+the routines enter (11 each) were not classified here. `listing.rs` is the helper layer of this family, not a general library.
+
+**Input for the owner's decision.** On these two routines the data point toward continuing by hand with the harness as the gate and building no
+translator now; the measurement that could change this is a long routine of another shape. That is a judgment from two samples, labelled so.

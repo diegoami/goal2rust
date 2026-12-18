@@ -31,6 +31,8 @@ ROUTINES = [
     ('214B:1D6F', True, 'wrap_add_in_range_byte'),
     # T36 wave 1: twelve more (cases.WAVE1)
     *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
+    # T41: the long-routine pilot (cases.PILOT)
+    *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
 ]
 # T34: synthetic routines, in the receipt under their own heading: not the game's code, only the executor's entry forms
 PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta'), ('0791:FFF4', False, 'probe_strings'), ('0791:FFF6', False, 'probe_stores')]   # T40: the last two
@@ -38,6 +40,8 @@ PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')
 CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
 # T36: the wave-1 routines that suspend (the ones without guest calls have nothing to stop in)
 CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
+# T41: the pilot routines, 13 and 14 guest calls
+CHAIN += list(cases.PILOT)
 
 
 def receipt_meta(count, only):

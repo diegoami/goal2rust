@@ -28,6 +28,9 @@ WAVE1 = {'23E4:025D': ('sys_move', True), '23E4:08BF': ('sys_set_compact', True)
          '1771:2FFB': ('player_hardness', True), '1771:2FAD': ('player_height', True), '1771:30D9': ('player_leadership', True),
          '1771:13D0': ('team_aggregate_memory', False)}
 ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
+# T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
+PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
+ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
 PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta', '0791:FFF4': 'probe_strings', '0791:FFF6': 'probe_stores'}   # synthetic, labelled PROBE (oracle.probes)
 ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False, '0791:FFF4': False, '0791:FFF6': False})
 IDIOM_PROBES = ('0791:FFF4', '0791:FFF6')   # T40: the library's helpers, run on the oracle's own
@@ -89,6 +92,7 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
     if script is None:
         script = [rng.randrange(1 << 16) if rng.random() < 0.3 else rng.choice([0, 0, 1, 1, 2, 5, 0x80, 0xFF, 0x100, 0x101])
                   for _ in range(32)]
+        script = pilot_script(routine, seed, script)      # T41: the generic script, unless the pilot's steering takes a path through the routine
     lines.append('script ' + ' '.join(str(x) for x in script))
     if (FRAMES if frames is None else frames) and routine in NESTED:
         lines.extend(nested_lines(seed, sp))
@@ -96,6 +100,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(t34_lines(routine, seed, sp))
     if routine in IDIOM_PROBES:
         lines.extend(idiom_probe_lines(routine, seed))
+    if routine in PILOT:
+        lines.extend(pilot_lines(routine, seed, sp))
     if routine in WAVE1:
         lines.extend(wave1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
@@ -132,6 +138,67 @@ def nested_lines(seed, sp):
     return [f'mem {arg0:#x} {pointer.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 6:#x} {offset.to_bytes(2, "little").hex()}',
             f'mem {SS * 16 + pointer + 8:#x} {segment.to_bytes(2, "little").hex()}']
+
+
+def pilot_lines(routine, seed, sp):
+    """T41: the data the pilot routines follow. `7B77` takes a far pointer to a record as its argument, reads a word of the record (an
+    index) and a byte, and reaches a table through a far pointer in DS: with random memory every pointer lands in zeros, so the
+    byte the routine tests at the end of its path is zero and one side of that jump is never taken. For about 6 cases in 10 the
+    argument, the record, and the two tables are placed in the filled part of DS, the index small and the bytes zero or not."""
+    rng = random.Random(seed * 3571 + 41)
+    if routine == '0791:D5C1':
+        # the table at DS:0A90 that the random index selects a byte of: distinct bytes, so a read one byte off shows
+        return [f'mem {DS_LINEAR + 0xA90:#x} {bytes(rng.randrange(256) for _ in range(16)).hex()}'] if rng.random() < 0.5 else []
+    if routine != '0791:7B77':
+        return []
+    if rng.random() >= 0.6:
+        return []
+    seg = DS_LINEAR >> 4
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    record, table, other = rng.randrange(0x4000, 0x6000), rng.randrange(0x6100, 0x7000), rng.randrange(0x7100, 0x8000)
+    index = rng.randrange(0, 11)
+    entry = table + 20 * index
+    lines = [f'mem {SS * 16 + ((sp + 4) & 0xFFFF):#x} {word(record)}{word(seg)}',            # the far pointer argument, at BP + 6
+             f'mem {DS_LINEAR + 0xA91B:#x} {word(table)}{word(seg)}',                        # the far pointer to the table of 20-byte entries
+             f'mem {DS_LINEAR + 0xA917:#x} {word(other)}{word(seg)}',                        # the far pointer to the table of 191-byte entries
+             f'mem {DS_LINEAR + record + 0xD:#x} {word(index)}',                             # the record's index
+             f'mem {DS_LINEAR + record + 6:#x} {rng.choice([0, 1, 2, 0x80, rng.randrange(256)]):02x}',
+             f'mem {DS_LINEAR + entry:#x} {rng.choice([0, 1, 5, 0xBE, rng.randrange(256)]):02x}',
+             f'mem {DS_LINEAR + entry + 6:#x} {rng.choice([0, 0, 1, 3, rng.randrange(256)]):02x}',
+             f'mem {DS_LINEAR + 0x668:#x} {rng.randrange(256):02x}{(rng.randrange(255) + 1):02x}',                  # the two bytes the side (al = 0 or 1) selects: not equal, so swapping the side shows
+             f'mem {DS_LINEAR + 0x8321:#x} {word(rng.choice([4, 5, 5, 6, rng.randrange(1 << 16)]))}']                # the counter the routine compares with 5 (jae)
+    return lines
+
+
+def pilot_script(routine, seed, generic):
+    """T41: the answers of the scripted callee for the pilot routines, in the order of the routine's own guest calls. For about half the
+    seeds the first calls are answered so that the routine goes on (the guard calls answer AL = 0, the compares go the way that
+    continues, with a chance of the way that stops); the rest of the script, and the other seeds, are the generic one. Own random
+    stream, so the generic part of every other case is unchanged."""
+    if routine not in PILOT:
+        return generic
+    rng = random.Random(seed * 2750159 + 41)
+    if rng.random() < 0.5:
+        return generic
+    nonzero = lambda: rng.choice([1, 2, 3, 0x7F, 0x80, 0xFF, 0x101, 0x1FF])
+    signed = lambda v: v - 0x10000 if v & 0x8000 else v
+    values = [0, 1, 5, 0x7FFF, 0x8000, 0xFFFF, rng.randrange(1 << 16)]
+    s = []
+    if routine == '0791:D5C1':
+        s.append(rng.choice([0, 1, 2, 5, 9, rng.randrange(1 << 16)]))                       # 214B:06B1(10): the index
+        s += [0 if rng.random() < 0.9 else nonzero() for _ in range(2)]                    # 0791:2956 twice: AL = 0 goes on
+        s.append(rng.choice([0, 1, 0, 1, nonzero()]))                                       # 214B:06FA: the side, [bp - 1]
+        first = rng.choice(values)                                                          # 0791:278A: the first result
+        second = rng.choice([first - 1 if first else 0, 0, first // 2, first, first + 1 & 0xFFFF, rng.choice(values)])
+        s += [first, second]                                                                # 0791:278A: jb wants second < first
+        if rng.random() < 0.4:
+            s += [0, rng.choice([0, nonzero()])]                                            # 0791:26D7 AL = 0, then 214B:06D0
+        else:
+            s.append(nonzero())                                                             # 0791:26D7 AL != 0
+        q1 = rng.choice(values)
+        q2 = rng.choice([v for v in values if signed(v) > signed(q1)] or [q1]) if rng.random() < 0.75 else rng.choice([q1, q1, rng.choice(values)])
+        s += [rng.randrange(1 << 16), q1, rng.randrange(1 << 16), q2]                       # 1771:2FFB, 214B:06B1, 1771:2FFB, 214B:06B1: jle wants q2 > q1
+    return (s + generic)[:32]
 
 
 def idiom_probe_lines(routine, seed):

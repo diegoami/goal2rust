@@ -290,6 +290,73 @@ class T40Audit(unittest.TestCase):
             self.assertGreaterEqual(count, 25, (edge, reached))
 
 
+class T41Pilot(unittest.TestCase):
+    """T41: the long-routine pilot (`quick` D5C1 and `rare` 7B77): where they are registered, what the steering puts in the cases, and the receipts."""
+    ROOT = Path(__file__).resolve().parents[3]
+    ADDRESSES = ('0791:D5C1', '0791:7B77')
+
+    def test_both_routines_are_registered_everywhere(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        for address, const in zip(self.ADDRESSES, ('pilot_quick::LISTING_D5C1', 'pilot_rare::LISTING_7B77')):
+            self.assertIn(address, cases.PILOT)
+            self.assertIs(cases.ENTRIES[address], cases.PILOT[address][1])
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertEqual(case_rs.count(const), 2, const)                    # the entry form and the dispatch
+        # the entry forms are the listing's own: ret 2 (near) and retf 4 (far)
+        self.assertEqual((cases.PILOT['0791:D5C1'][1], cases.PILOT['0791:7B77'][1]), (False, True))
+
+    def test_the_steered_script_of_d5c1_takes_the_long_path_in_a_good_share_of_the_cases(self):
+        deep = 0
+        for seed in range(500):
+            line = [l for l in cases.case_text('0791:D5C1', False, seed).splitlines() if l.startswith('script ')][0]
+            script = [int(x) for x in line.split()[1:]]
+            # 2956 twice answered AL = 0 (the guards), then 06FA, then 278A twice with the second below the first
+            if script[1] & 255 == 0 and script[2] & 255 == 0 and script[5] < script[4]:
+                deep += 1
+        self.assertGreaterEqual(deep, 100)       # about half the seeds are steered, 81% of those with both guards at AL = 0, most with the second result lower
+
+    def test_the_data_steering_of_7b77_places_the_record_and_both_sides_of_the_last_jump(self):
+        placed = zero = nonzero = 0
+        for seed in range(500):
+            lines = cases.pilot_lines('0791:7B77', seed, 0x2000)
+            if not lines:
+                continue
+            placed += 1
+            memory = {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines}
+            table = int.from_bytes(memory[cases.DS_LINEAR + 0xA91B][:2], 'little')
+            record = int.from_bytes(memory[cases.SS * 16 + 0x2004][:2], 'little')
+            index = int.from_bytes(memory[cases.DS_LINEAR + record + 0xD], 'little')
+            byte = memory[cases.DS_LINEAR + table + 20 * index + 6][0]
+            zero += byte == 0
+            nonzero += byte != 0
+        self.assertGreaterEqual(placed, 250)
+        self.assertGreaterEqual(zero, 60)
+        self.assertGreaterEqual(nonzero, 60)
+        self.assertTrue(all(l.startswith(f'mem {cases.DS_LINEAR + 0xA90:#x} ') for l in cases.pilot_lines('0791:D5C1', 3, 0x2000)))   # D5C1: only its table
+        self.assertEqual(cases.pilot_lines('0791:FFF4', 3, 0x2000), [])
+
+    def test_the_pilot_receipt_names_its_generator_and_the_index_lists_every_file(self):
+        out = self.ROOT / 'out' / 'T41'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.ADDRESSES)})
+        for kind, chain in (('routines', False), ('chain', True)):
+            self.assertEqual(sorted(receipt[kind]), sorted(self.ADDRESSES))
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.PILOT[address][1], row['cases'], chain, ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 

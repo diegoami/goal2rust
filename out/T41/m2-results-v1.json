@@ -1,0 +1,96 @@
+{
+ "chain": {
+  "0791:7B77": {
+   "case_digest": "a97b843edbb9d355c6b215b3d968babe78f0d96fb73f4035adce2d34e3fc87dd",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 217,
+    "stopped": 232
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 184,
+    "3": 49,
+    "4": 43,
+    "6": 50,
+    "9": 51
+   },
+   "name": "rare_7b77",
+   "same": 500
+  },
+  "0791:D5C1": {
+   "case_digest": "983639d2d5af981a495cf09a7a737d63206e79d59fbb6334d74fdd8fb0ed7a8c",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 163,
+    "stopped": 183
+   },
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 253,
+    "3": 47,
+    "4": 22,
+    "6": 38,
+    "8": 4,
+    "9": 13
+   },
+   "name": "quick_d5c1",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:7B77",
+   "0791:D5C1"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:7B77": {
+   "case_digest": "3ccc17606e3730fbc29766c7d8032363a04e2e73dd8e5c33f35ecb59f065ace7",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 224,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 102,
+    "32": 25,
+    "33": 73,
+    "34": 133,
+    "35": 80,
+    "36": 48,
+    "37": 30,
+    "38": 8,
+    "39": 1
+   },
+   "name": "rare_7b77",
+   "same": 500
+  },
+  "0791:D5C1": {
+   "case_digest": "2bde4d05d0ba7e079edc12fa27ad1f05d37be25c9d6fbd2f39034acffe5f3c2e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 227,
+    "3": 65,
+    "6": 90,
+    "8": 21,
+    "11": 20,
+    "12": 65,
+    "13": 12
+   },
+   "name": "quick_d5c1",
+   "same": 500
+  }
+ }
+}
