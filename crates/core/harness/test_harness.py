@@ -10,6 +10,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -178,6 +179,26 @@ class ReceiptsNameTheirGenerator(unittest.TestCase):
         self.assertEqual(v3['meta'], {'cases_per_row': 500, 'partial': False, 'rows': 'all'})
         far = {a: f for a, f, _ in run_all.ROUTINES + run_all.PROBES}
         kinds = {'routines': (False, ()), 'probes': (False, ()), 'chain': (True, None)}
+        # v3 was run on the generator before T37's steering: GOAL2_HARNESS_STEER=0 is that generator
+        with mock.patch.dict(os.environ, {'GOAL2_HARNESS_STEER': '0'}):
+            rows = self.check_v3_rows(v2, v3, far, kinds)
+        self.assertEqual(sum(len(v2[k]) for k in ('routines', 'probes', 'chain')), 44)
+        self.assertGreaterEqual(rows, 44)
+
+    def test_the_steering_of_t37_changes_exactly_the_five_real_arithmetic_rows_of_v3(self):
+        v3 = json.loads((self.PR79 / 'm2-results-frames-v3.json').read_text())
+        changed = set()
+        with mock.patch.dict(os.environ, {'GOAL2_HARNESS_STEER': '1'}):
+            for address, row in v3['routines'].items():
+                digest = hashlib.sha256()
+                far = {a: f for a, f, _ in run_all.ROUTINES}[address]
+                for text in run_all.case_texts(address, far, row['cases'], False, run_all.row_variants(address)):
+                    digest.update(text.encode())
+                if digest.hexdigest() != row['case_digest']:
+                    changed.add(address)
+        self.assertEqual(changed, {'23E4:0C93', '23E4:0CA5', '23E4:0CAB', '23E4:0CB9', '23E4:0CC5'})
+
+    def check_v3_rows(self, v2, v3, far, kinds):
         rows = 0
         for kind in ('routines', 'probes', 'chain'):
             for address, row in v3[kind].items():
@@ -190,8 +211,7 @@ class ReceiptsNameTheirGenerator(unittest.TestCase):
                 rows += 1
                 if address in v2.get(kind, {}):          # the 44 rows of the v2 receipt: the same counts, only the digest is new
                     self.assertEqual({k: v for k, v in row.items() if k != 'case_digest'}, v2[kind][address], (kind, address))
-        self.assertEqual(sum(len(v2[k]) for k in ('routines', 'probes', 'chain')), 44)
-        self.assertGreaterEqual(rows, 44)
+        return rows
 
 
 class Wave1(unittest.TestCase):
