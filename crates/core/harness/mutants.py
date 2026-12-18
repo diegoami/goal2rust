@@ -8,6 +8,7 @@ after every mutant (and at the end), never by git.
 The gate (PR #79 review F2): every mutant not labelled EQUIVALENT must differ in at least one case, and a mutant
 labelled EQUIVALENT must differ in none. A violation exits 1 (after the receipt is written).
 """
+import hashlib
 import json
 import shutil
 import subprocess
@@ -147,6 +148,14 @@ def check(paths):
     return 1 if bad else 0
 
 
+def mutant_case_texts(routine, far, mode, count):
+    """The cases a mutant of `routine` runs, in seed order. The receipt's `case_digests` is the sha256 of their concatenation
+    (PR #81 review F1: a receipt names the generator it ran with; a test recomputes the digests)."""
+    for seed in range(count):
+        extra = cases.chain_lines(seed) if mode == 'chain' else [f'variant {mode[8:]}'] if mode and mode.startswith('variant:') and seed % 2 else []
+        yield cases.case_text(routine, far, seed, chain=extra)
+
+
 def main(count, out, select=None):
     report = []
     saved = {}
@@ -161,20 +170,24 @@ def main(count, out, select=None):
             path.write_text(text.replace(old, new))
             build()
             detected = {}
+            digests = {}
             with tempfile.TemporaryDirectory() as tmp:
                 for spec in routines:
                     routine, mode = (spec, None) if isinstance(spec, str) else spec
                     far = cases.ENTRIES.get(routine, True)
                     bad = 0
-                    for seed in range(count):
+                    digest = hashlib.sha256()
+                    for text in mutant_case_texts(routine, far, mode, count):
                         p = Path(tmp) / 'c.case'
-                        extra = cases.chain_lines(seed) if mode == 'chain' else [f'variant {mode[8:]}'] if mode and mode.startswith('variant:') and seed % 2 else []
-                        p.write_text(cases.case_text(routine, far, seed, chain=extra))
+                        p.write_text(text)
+                        digest.update(text.encode())
                         bad += compare.compare(p) is not None
-                    detected[routine + (f' ({mode})' if mode else '')] = bad
+                    key = routine + (f' ({mode})' if mode else '')
+                    detected[key] = bad
+                    digests[key] = digest.hexdigest()
             path.write_text(saved[name])
             report.append(dict(file=name, what=what, routines=detected, cases=count,
-                               equivalent=what.startswith('EQUIVALENT:')))
+                               equivalent=what.startswith('EQUIVALENT:'), case_digests=digests))
             print(f'{name:12s} {what:70s} differing cases {detected}', flush=True)
     finally:
         for name, text in saved.items():

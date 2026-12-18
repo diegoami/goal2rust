@@ -29,8 +29,8 @@ impl Reg {
     pub fn name(self) -> &'static str {
         REGS_NAMES[self as usize]
     }
-    /// Regs._NAMES order: the nine registers of the Python `Regs`, the ones a store writes back. (The cache of a Rust `Regs` has a slot
-    /// for every `Reg`; see the notes on `Regs::get` and `Regs::set`.)
+    /// Regs._NAMES order: the nine 16-bit registers of the Python `Regs`. A store writes back the ones that were set, and SP and BP only with `stack=true`.
+    /// (The cache of a Rust `Regs` has a slot for every `Reg`; see the notes on `Regs::get` and `Regs::set`.)
     pub const SIXTEEN: [Reg; 9] = [Reg::Ax, Reg::Bx, Reg::Cx, Reg::Dx, Reg::Si, Reg::Di, Reg::Es, Reg::Sp, Reg::Bp];
 }
 
