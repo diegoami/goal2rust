@@ -1,0 +1,2118 @@
+{
+ "cases": 500,
+ "routines": {
+  "0791:4E28": {
+   "name": "contests_holder_action_choice",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 24,
+      "branches_hit": 24,
+      "file": "contests.py",
+      "first": 142,
+      "function": "holder_action_choice",
+      "jumps": {
+       "jumps": 13,
+       "missing": [],
+       "outcomes": 26,
+       "outcomes_hit": 26
+      },
+      "last": 248,
+      "lines": 95,
+      "lines_hit": 95,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "contests.py:byte_abs": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 93,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 99,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:guest": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 28,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 32,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:nested": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 51,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "55:FOR_ITER@92:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "55->56"
+       ],
+       "missing_lines": [
+        56
+       ],
+       "source": {
+        "55": "for _ in range(levels - 1):",
+        "56": "r.di = ss16(mem, r, r.di + 4)"
+       }
+      },
+      "contests.py:player_record": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 84,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 90,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:pop": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 45,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 48,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rb": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 69,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 73,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 35,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 37,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cbw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 54,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 55,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:imul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 71,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:mul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 62,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 65,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:sx8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 49,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 51,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ah": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 102,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 104,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.al": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 94,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 96,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 11,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 18
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 24,
+       "missing_branches": [
+        "167->174"
+       ],
+       "missing_lines": [
+        174
+       ],
+       "source": {
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "134->135"
+       ],
+       "missing_lines": [
+        135
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "135": "self.bp = self._bps.pop()"
+       }
+      },
+      "runtime.py:Regs.local16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 144,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 145,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@88:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:fallthrough"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 6,
+       "missing_branches": [
+        "204->205"
+       ],
+       "missing_lines": [
+        205,
+        206,
+        207,
+        208
+       ],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:",
+        "205": "f = self._mem.reg(\"eflags\")",
+        "206": "self._mem.set_reg(\"eflags\", (f & ~self._flags_off) | self._flags_on)",
+        "207": "object.__setattr__(self, \"_flags_on\", 0)",
+        "208": "object.__setattr__(self, \"_flags_off\", 0)"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [],
+        "outcomes": 6,
+        "outcomes_hit": 6
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      }
+     }
+    },
+    "main+chain": {
+     "body": {
+      "branches": 24,
+      "branches_hit": 24,
+      "file": "contests.py",
+      "first": 142,
+      "function": "holder_action_choice",
+      "jumps": {
+       "jumps": 13,
+       "missing": [],
+       "outcomes": 26,
+       "outcomes_hit": 26
+      },
+      "last": 248,
+      "lines": 95,
+      "lines_hit": 95,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "contests.py:byte_abs": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 93,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 99,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:guest": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 28,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 32,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:nested": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 51,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "55:FOR_ITER@92:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "55->56"
+       ],
+       "missing_lines": [
+        56
+       ],
+       "source": {
+        "55": "for _ in range(levels - 1):",
+        "56": "r.di = ss16(mem, r, r.di + 4)"
+       }
+      },
+      "contests.py:player_record": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 84,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 90,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:pop": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 45,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 48,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rb": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 69,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 73,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 35,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 37,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cbw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 54,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 55,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:imul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 71,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:mul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 62,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 65,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:sx8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 49,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 51,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ah": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 102,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 104,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.al": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 94,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 96,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 11,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 18
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 24,
+       "missing_branches": [
+        "167->174"
+       ],
+       "missing_lines": [
+        174
+       ],
+       "source": {
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "134->135"
+       ],
+       "missing_lines": [
+        135
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "135": "self.bp = self._bps.pop()"
+       }
+      },
+      "runtime.py:Regs.local16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 144,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 145,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@88:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:fallthrough"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 6,
+       "missing_branches": [
+        "204->205"
+       ],
+       "missing_lines": [
+        205,
+        206,
+        207,
+        208
+       ],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:",
+        "205": "f = self._mem.reg(\"eflags\")",
+        "206": "self._mem.set_reg(\"eflags\", (f & ~self._flags_off) | self._flags_on)",
+        "207": "object.__setattr__(self, \"_flags_on\", 0)",
+        "208": "object.__setattr__(self, \"_flags_off\", 0)"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [],
+        "outcomes": 6,
+        "outcomes_hit": 6
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      }
+     }
+    }
+   }
+  },
+  "0791:5049": {
+   "name": "contests_energy_chance_branch",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 44,
+      "branches_hit": 44,
+      "file": "contests.py",
+      "first": 275,
+      "function": "energy_chance_branch",
+      "jumps": {
+       "jumps": 23,
+       "missing": [],
+       "outcomes": 46,
+       "outcomes_hit": 46
+      },
+      "last": 439,
+      "lines": 157,
+      "lines_hit": 157,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "contests.py:_5049_end": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 442,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 448,
+       "lines": 4,
+       "lines_hit": 4,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:byte_abs": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 93,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 99,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:guest": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 28,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 32,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:nested": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 51,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "55:FOR_ITER@92:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "55->56"
+       ],
+       "missing_lines": [
+        56
+       ],
+       "source": {
+        "55": "for _ in range(levels - 1):",
+        "56": "r.di = ss16(mem, r, r.di + 4)"
+       }
+      },
+      "contests.py:player_record": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 84,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 90,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:pop": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 45,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 48,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rb": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 69,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 73,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 35,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 37,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 40,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 42,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cbw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 54,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 55,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cwd": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 58,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 59,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:imul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 71,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:mul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 62,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 65,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:sx8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 49,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 51,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ah": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 102,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 104,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.al": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 94,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 96,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 3,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "154:POP_JUMP_IF_FALSE@124:jump",
+         "158:FOR_ITER@8:jump",
+         "158:FOR_ITER@8:fallthrough",
+         "159:FOR_ITER@8:jump",
+         "159:FOR_ITER@8:fallthrough",
+         "162:FOR_ITER@374:jump",
+         "162:FOR_ITER@374:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@528:fallthrough",
+         "166:POP_JUMP_IF_FALSE@718:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "167:POP_JUMP_IF_FALSE@538:fallthrough",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@552:fallthrough",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@562:fallthrough",
+         "169:POP_JUMP_IF_FALSE@582:jump",
+         "169:POP_JUMP_IF_FALSE@582:fallthrough",
+         "169:POP_JUMP_IF_FALSE@592:jump",
+         "169:POP_JUMP_IF_FALSE@592:fallthrough"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 3
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 9,
+       "missing_branches": [
+        "154->158",
+        "162->163",
+        "162->165",
+        "166->167",
+        "166->175",
+        "167->168",
+        "167->174",
+        "169->170",
+        "169->171"
+       ],
+       "missing_lines": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        174
+       ],
+       "source": {
+        "154": "if len(pend) == 1:",
+        "158": "lo = min(a for a, _ in pend)",
+        "159": "hi = max(a + len(d) for a, d in pend)",
+        "160": "buf = bytearray(hi - lo)",
+        "161": "seen = bytearray(hi - lo)",
+        "162": "for a, d in pend:",
+        "163": "buf[a - lo:a - lo + len(d)] = d",
+        "164": "seen[a - lo:a - lo + len(d)] = b\"\\x01\" * len(d)",
+        "165": "i, n = 0, hi - lo",
+        "166": "while i < n:",
+        "167": "if seen[i]:",
+        "168": "j = i",
+        "169": "while j < n and seen[j]:",
+        "170": "j += 1",
+        "171": "mem._write(lo + i, j - i, int.from_bytes(buf[i:j], \"little\"), at)",
+        "172": "i = j",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "134->135"
+       ],
+       "missing_lines": [
+        135
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "135": "self.bp = self._bps.pop()"
+       }
+      },
+      "runtime.py:Regs.local8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 141,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 142,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "109:POP_JUMP_IF_NOT_NONE@28:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [
+        "109->112"
+       ],
+       "missing_lines": [],
+       "source": {
+        "109": "if v is None:"
+       }
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:fallthrough"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 10
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 6,
+       "missing_branches": [
+        "204->205"
+       ],
+       "missing_lines": [
+        205,
+        206,
+        207,
+        208
+       ],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:",
+        "205": "f = self._mem.reg(\"eflags\")",
+        "206": "self._mem.set_reg(\"eflags\", (f & ~self._flags_off) | self._flags_on)",
+        "207": "object.__setattr__(self, \"_flags_on\", 0)",
+        "208": "object.__setattr__(self, \"_flags_off\", 0)"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [],
+        "outcomes": 6,
+        "outcomes_hit": 6
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      }
+     }
+    },
+    "main+chain": {
+     "body": {
+      "branches": 44,
+      "branches_hit": 44,
+      "file": "contests.py",
+      "first": 275,
+      "function": "energy_chance_branch",
+      "jumps": {
+       "jumps": 23,
+       "missing": [],
+       "outcomes": 46,
+       "outcomes_hit": 46
+      },
+      "last": 439,
+      "lines": 157,
+      "lines_hit": 157,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "contests.py:_5049_end": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 442,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 448,
+       "lines": 4,
+       "lines_hit": 4,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:byte_abs": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 93,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 99,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:guest": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 28,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 32,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:nested": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 51,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "55:FOR_ITER@92:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "55->56"
+       ],
+       "missing_lines": [
+        56
+       ],
+       "source": {
+        "55": "for _ in range(levels - 1):",
+        "56": "r.di = ss16(mem, r, r.di + 4)"
+       }
+      },
+      "contests.py:player_record": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 84,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 90,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:pop": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 45,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 48,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rb": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 69,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:rw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 73,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 35,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 37,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "contests.py:ss8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 40,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 42,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cbw": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 54,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 55,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:cwd": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 58,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 59,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:imul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 68,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 71,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:mul": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 62,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 65,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "geometry.py:sx8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 49,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 51,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ah": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 102,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 104,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.al": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 94,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 96,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 3,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "154:POP_JUMP_IF_FALSE@124:jump",
+         "158:FOR_ITER@8:jump",
+         "158:FOR_ITER@8:fallthrough",
+         "159:FOR_ITER@8:jump",
+         "159:FOR_ITER@8:fallthrough",
+         "162:FOR_ITER@374:jump",
+         "162:FOR_ITER@374:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@528:fallthrough",
+         "166:POP_JUMP_IF_FALSE@718:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "167:POP_JUMP_IF_FALSE@538:fallthrough",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@552:fallthrough",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@562:fallthrough",
+         "169:POP_JUMP_IF_FALSE@582:jump",
+         "169:POP_JUMP_IF_FALSE@582:fallthrough",
+         "169:POP_JUMP_IF_FALSE@592:jump",
+         "169:POP_JUMP_IF_FALSE@592:fallthrough"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 3
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 9,
+       "missing_branches": [
+        "154->158",
+        "162->163",
+        "162->165",
+        "166->167",
+        "166->175",
+        "167->168",
+        "167->174",
+        "169->170",
+        "169->171"
+       ],
+       "missing_lines": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        174
+       ],
+       "source": {
+        "154": "if len(pend) == 1:",
+        "158": "lo = min(a for a, _ in pend)",
+        "159": "hi = max(a + len(d) for a, d in pend)",
+        "160": "buf = bytearray(hi - lo)",
+        "161": "seen = bytearray(hi - lo)",
+        "162": "for a, d in pend:",
+        "163": "buf[a - lo:a - lo + len(d)] = d",
+        "164": "seen[a - lo:a - lo + len(d)] = b\"\\x01\" * len(d)",
+        "165": "i, n = 0, hi - lo",
+        "166": "while i < n:",
+        "167": "if seen[i]:",
+        "168": "j = i",
+        "169": "while j < n and seen[j]:",
+        "170": "j += 1",
+        "171": "mem._write(lo + i, j - i, int.from_bytes(buf[i:j], \"little\"), at)",
+        "172": "i = j",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:fallthrough"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 5,
+       "missing_branches": [
+        "134->135"
+       ],
+       "missing_lines": [
+        135
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "135": "self.bp = self._bps.pop()"
+       }
+      },
+      "runtime.py:Regs.local8": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 141,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 142,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "109:POP_JUMP_IF_NOT_NONE@28:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [
+        "109->112"
+       ],
+       "missing_lines": [],
+       "source": {
+        "109": "if v is None:"
+       }
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:fallthrough"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 10
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 6,
+       "missing_branches": [
+        "204->205"
+       ],
+       "missing_lines": [
+        205,
+        206,
+        207,
+        208
+       ],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:",
+        "205": "f = self._mem.reg(\"eflags\")",
+        "206": "self._mem.set_reg(\"eflags\", (f & ~self._flags_off) | self._flags_on)",
+        "207": "object.__setattr__(self, \"_flags_on\", 0)",
+        "208": "object.__setattr__(self, \"_flags_off\", 0)"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [],
+        "outcomes": 6,
+        "outcomes_hit": 6
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "steering": true
+}

@@ -357,6 +357,82 @@ class T41Pilot(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T42SecondShape(unittest.TestCase):
+    """T42: the second-shape pilot (`contests` 4E28 and 5049): where they are registered, what the steering puts in the cases, and the receipts."""
+    ROOT = Path(__file__).resolve().parents[3]
+    ADDRESSES = ('0791:4E28', '0791:5049')
+
+    def record_bytes(self, routine, seed):
+        """The bytes of the holder's record (the far pointer at [parent + 6] names it) as the case's `mem` lines place them."""
+        lines = cases.shape2_lines(routine, seed, 0x2000)
+        memory = {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines}
+        parent = int.from_bytes(memory[cases.SS * 16 + 0x2002], 'little')
+        record = int.from_bytes(memory[cases.SS * 16 + parent + 6][:2], 'little')
+        return memory, {k: memory[cases.DS_LINEAR + record + k][0] for k in (0, 1, 6, 8, 0xD, 0xE)}
+
+    def test_both_routines_are_registered_everywhere(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        for address, const in zip(self.ADDRESSES, ('HOLDER_ACTION_CHOICE', 'ENERGY_CHANCE_BRANCH')):
+            self.assertIn(address, cases.SHAPE2)
+            self.assertIs(cases.ENTRIES[address], False)                      # both are `ret 2`, near
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertEqual(case_rs.count('holder::' + const), 2, const)      # the entry form (together with the other) and the dispatch
+
+    def test_the_paths_are_shared_by_the_data_and_the_answers_and_the_switch_turns_them_off(self):
+        shares = {'0791:4E28': {}, '0791:5049': {}}
+        for routine in self.ADDRESSES:
+            for seed in range(500):
+                shares[routine][cases.shape2_path(routine, seed)] = shares[routine].get(cases.shape2_path(routine, seed), 0) + 1
+        self.assertGreaterEqual(shares['0791:4E28'].get('dispatch', 0), 150)
+        self.assertGreaterEqual(shares['0791:4E28'].get('shot', 0), 80)
+        for path in ('far_back', 'choose', 'template1', 'template0', 'point', 'keeper'):
+            self.assertGreaterEqual(shares['0791:5049'].get(path, 0), 40, path)
+        for routine in self.ADDRESSES:
+            self.assertGreaterEqual(shares[routine]['generic'], 50)
+        # the flag the data sets is the one the answers' path assumes
+        for seed in range(300):
+            path = cases.shape2_path('0791:5049', seed)
+            if path in ('template1', 'template0'):
+                memory, _ = self.record_bytes('0791:5049', seed)
+                self.assertEqual(memory[cases.DS_LINEAR + 0x8303][0], 1 if path == 'template1' else 0, (seed, path))
+        os.environ['GOAL2_HARNESS_SHAPE2'] = '0'
+        try:
+            self.assertEqual({cases.shape2_path(r, s) for r in self.ADDRESSES for s in range(50)}, {'generic'})
+            self.assertEqual(cases.shape2_lines('0791:4E28', 3, 0x2000), [])
+        finally:
+            del os.environ['GOAL2_HARNESS_SHAPE2']
+
+    def test_the_boundary_values_the_gate_needed_are_in_the_cases(self):
+        # the first gate run missed the mutants that move a threshold by one: they differ only on the exact boundary
+        count = lambda routine, path, byte, value: sum(1 for s in range(500) if cases.shape2_path(routine, s) == path and self.record_bytes(routine, s)[1][byte] == value)
+        self.assertGreaterEqual(count('0791:4E28', 'dispatch', 1, 0xF8), 15)     # the product -8 of the pass test (4EB8)
+        self.assertGreaterEqual(count('0791:5049', 'far_back', 1, 0xEC), 10)     # the product -20 of the far-back test (52B0)
+        self.assertGreaterEqual(count('0791:5049', 'keeper', 1, 0x1A), 10)       # the keeper byte, and the bytes next to it (the else side tests byte 8)
+        self.assertGreaterEqual(count('0791:5049', 'keeper', 1, 0x1B) + count('0791:5049', 'keeper', 1, 0x19), 25)
+        self.assertGreaterEqual(count('0791:4E28', 'shot', 0, 3) + count('0791:4E28', 'shot', 0, 4), 15)   # the distance limit 3 of the shot (4E85)
+
+    def test_the_receipt_names_its_generator_and_the_index_lists_every_file(self):
+        out = self.ROOT / 'out' / 'T42'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.ADDRESSES)})
+        for kind, chain in (('routines', False), ('chain', True)):
+            self.assertEqual(sorted(receipt[kind]), sorted(self.ADDRESSES))
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, False, row['cases'], chain, ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 

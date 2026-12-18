@@ -31,6 +31,9 @@ ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
+# T42: the second-shape pilot, hand-written structured routines of `contests` with closures (address: (name, far))
+SHAPE2 = {'0791:4E28': ('contests_holder_action_choice', False), '0791:5049': ('contests_energy_chance_branch', False)}
+ENTRIES.update({a: far for a, (_, far) in SHAPE2.items()})
 PROBES = {'0791:FFF0': 'probe_long', '0791:FFF2': 'probe_delta', '0791:FFF4': 'probe_strings', '0791:FFF6': 'probe_stores'}   # synthetic, labelled PROBE (oracle.probes)
 ENTRIES.update({'0791:FFF0': True, '0791:FFF2': False, '0791:FFF4': False, '0791:FFF6': False})
 IDIOM_PROBES = ('0791:FFF4', '0791:FFF6')   # T40: the library's helpers, run on the oracle's own
@@ -93,6 +96,7 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         script = [rng.randrange(1 << 16) if rng.random() < 0.3 else rng.choice([0, 0, 1, 1, 2, 5, 0x80, 0xFF, 0x100, 0x101])
                   for _ in range(32)]
         script = pilot_script(routine, seed, script)      # T41: the generic script, unless the pilot's steering takes a path through the routine
+        script = shape2_script(routine, seed, script)     # T42: likewise for the holder's decisions
     lines.append('script ' + ' '.join(str(x) for x in script))
     if (FRAMES if frames is None else frames) and routine in NESTED:
         lines.extend(nested_lines(seed, sp))
@@ -102,6 +106,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(idiom_probe_lines(routine, seed))
     if routine in PILOT:
         lines.extend(pilot_lines(routine, seed, sp))
+    if routine in SHAPE2:
+        lines.extend(shape2_lines(routine, seed, sp))
     if routine in WAVE1:
         lines.extend(wave1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
@@ -167,6 +173,102 @@ def pilot_lines(routine, seed, sp):
              f'mem {DS_LINEAR + entry + 6:#x} {rng.choice([0, 0, 1, 3, rng.randrange(256)]):02x}',
              f'mem {DS_LINEAR + 0x668:#x} {rng.randrange(256):02x}{(rng.randrange(255) + 1):02x}',                  # the two bytes the side (al = 0 or 1) selects: not equal, so swapping the side shows
              f'mem {DS_LINEAR + 0x8321:#x} {word(rng.choice([4, 5, 5, 6, rng.randrange(1 << 16)]))}']                # the counter the routine compares with 5 (jae)
+    return lines
+
+
+def shape2_path(routine, seed):
+    """T42: which path of the holder's decisions a seed is steered along, one choice for the data (`shape2_lines`) and for the answers
+    (`shape2_script`) so that they agree. The first gate run found what coverage alone does not: every line, arc and outcome was reached, but
+    a threshold mutant (`< -8` for `< -7`) differs only on the exact boundary product, the idiv divisor only on a non-zero table byte, and the
+    deep branches were reached on seeds beyond the first 120 that the gate runs. So each path is chosen on its own share of the seeds, with
+    the boundary values of its tests."""
+    if os.environ.get('GOAL2_HARNESS_SHAPE2', '1') != '1' or routine not in SHAPE2:
+        return 'generic'
+    rng = random.Random(seed * 104729 + 4242)
+    if routine == '0791:4E28':
+        return rng.choice(['dispatch', 'dispatch', 'dispatch', 'dispatch', 'shot', 'shot', 'generic', 'generic'])
+    return rng.choice(['far_back', 'far_back', 'choose', 'choose', 'template1', 'template1', 'template0', 'template0', 'point', 'point', 'point', 'keeper', 'keeper', 'keeper', 'generic', 'generic', 'generic'])
+
+
+def shape2_script(routine, seed, generic):
+    """T42: the answers of the scripted callee for the holder's decisions. The generic answers are mostly 0, 1, 2 and 5, so the decisions that
+    test AL of a callee's answer (zero or not) at a deep call are reached on few cases. The answers of a steered seed (`shape2_path`) start
+    with the ones that carry the routine along its path, then come from an alphabet where AL is zero half the time. Own random stream."""
+    path = shape2_path(routine, seed)
+    rng = random.Random(seed * 8191 + 42)
+    alphabet = [0, 0, 0, 0x100, 0x100, 1, 0x101, 2, 5, 0xFF]
+    zero, nonzero = (lambda: rng.choice([0, 0x100])), (lambda: rng.choice([1, 0x101, 2, 5]))
+    prefix = None
+    if path == 'dispatch':
+        # 4E28 past the shot and the pass to the dispatch on the position: 261A any, 2BE5 twice (the answers 0 or -1, then 0 or 1: the product of the record's
+        # byte 1 and the second is a boundary of the pass test), 261A not 1
+        prefix = [rng.choice([0, 5]), rng.choice([0, 0xFF, 0xFE]), rng.choice([1, 1, 0]), rng.choice([0, 2, 3])]
+    elif path == 'far_back':
+        # 5049: 2C29 AL != 0, 474D any, 045D AL = 0 (the keeper does not hold the ball), 4354 any, 40BC AL = 0, 2F28 AL = 0 (not near the goal), 2BE5 = 1
+        # (the record's byte 1 near -20 makes the product a boundary of the far-back test), then 06D0(4): AL = 0 calls 4E28, AL != 0 calls 3EF8
+        prefix = [nonzero(), 0x55, zero(), 7, zero(), zero(), 1, rng.choice([0, 0x100, 1, 0x101])]
+    elif path == 'choose':
+        # not far back (the product is above the boundary), 26D7 either way, 06FA AL = 0, then the idiv of the table byte at +0xE and 06D0 with its quotient
+        prefix = [nonzero(), 0x55, zero(), 7, zero(), zero(), 1, rng.choice([0, 0x100, 1, 0x101]), zero(), rng.choice([0, 0x100, 1])]
+    elif path == 'template1':
+        # near the goal (2F28 AL != 0) with the flag at DS:8303 set: 2EF0 answers either way (AL != 0: 3EDF; AL = 0: 06D0 either way, AL != 0 selects the
+        # template 0x12 of 3EC5)
+        prefix = [nonzero(), 0x55, zero(), 7, zero(), nonzero(), rng.choice([zero(), nonzero()]), rng.choice([zero(), nonzero()]), 0x55]
+    elif path == 'template0':
+        # near the goal with the flag clear: 500C either way (AL = 0: the record's table byte and 06D0 decide near_goal again), then 3EC5 with the template 0x11
+        prefix = [nonzero(), 0x55, zero(), 7, zero(), nonzero(), rng.choice([zero(), nonzero()]), rng.choice([zero(), nonzero()]), 0x55]
+    elif path == 'point':
+        # 40BC AL != 0: the branch that reads the point word at DS:0646 for 2C86; 500C AL = 0 (no attempt yet), so the distance test (the record's byte 0 at
+        # its boundary) decides whether 261A and the 2BE5 product follow
+        prefix = [nonzero(), 0x55, zero(), 7, nonzero(), 0x55, zero(), 0x55, rng.choice([1, 2, 0xFF])]
+    elif path == 'keeper':
+        # 045D AL != 0: the keeper holds the ball; the record's bytes 1 and 8 near 0x1A decide which call follows (3BEE, or 2BE5 and the stores)
+        prefix = [nonzero(), 0x55, nonzero(), 0x55, rng.choice([1, 2, 0xFF]), 0x55]
+    elif path == 'shot':
+        # 4E28: 261A = 0 and 2BE5 = 1 make the product (the record's byte 1, 26) above the floor, so the shot is considered: byte 0 at its boundary
+        prefix = [0, 1]
+    if prefix is None:
+        return generic
+    return (prefix + [rng.choice(alphabet) for _ in range(32)])[:40]
+
+
+def shape2_lines(routine, seed, sp):
+    """T42: the data the holder's decisions follow. Both routines are `ret 2` nested routines: the argument at SP + 2 is the parent's BP,
+    the far pointer at [parent + 6] names the holder's record, and the record's bytes decide (0 and 1: the distance and side, 6: the
+    position, 8: the other player, 0xD: the index of the pitch record, 0xE its signed high byte). With random memory the parent is
+    a pointer into zeros and every case takes the same path. A steered seed (`shape2_path`) gets the chain placed in the filled part,
+    with the bytes the branches of its path test, boundary values among them. The position the dispatch tests is the byte 6 of the
+    pitch table's entry that `player_record` leaves in ES:DI (saved at [bp - 4]), and the idiv of `5049` divides its byte 0xE."""
+    path = shape2_path(routine, seed)
+    if path == 'generic':
+        return []
+    rng = random.Random(seed * 6700417 + 42)
+    seg = DS_LINEAR >> 4
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    parent = rng.randrange(0x6000, 0x7000)
+    record = rng.randrange(0x4000, 0x6000)
+    byte = lambda *special: rng.choice(list(special) + [rng.randrange(256)])
+    position = rng.choice([3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, rng.randrange(256)])
+    byte1 = {'dispatch': byte(0xF8, 0xF7, 0xF9, 0x1A, 1, 0x7F), 'far_back': rng.choice([0xE6, 0xEC, 0xEC, 0xEC, 0xED]),
+             'choose': byte(1, 2, 0x7F, 0x1A), 'template1': byte(1, 0x1A), 'template0': byte(1, 0x1A), 'point': byte(1, 0x1A, 0x7F),
+             'keeper': rng.choice([0x1A, 0x1B, 0x19, 0x1B, 0x19, 0xE6]), 'shot': 0x1A}[path]
+    byte0 = {'shot': rng.choice([3, 4, 0xFD, 0xFC, 2, 0xFE]), 'point': rng.choice([1, 2, 0xFE, 0xFF, 3])}.get(path, byte(0, 1, 2, 3, 0x80, 0xFF))
+    byte8 = rng.choice([0x1A, 0x1B, 0x1A, 0x1B, 0xE6, 0x19]) if path == 'keeper' else byte(0x1A, 0x1A, 0, 1)
+    fields = {0: byte0, 1: byte1, 6: byte(0, 1, 2), 8: byte8, 0xD: byte(0, 1, 2, 5, 9), 0xE: 0}
+    flag = {'template1': 1, 'template0': 0}.get(path, rng.choice([0, 1]))
+    lines = [f'mem {SS * 16 + ((sp + 2) & 0xFFFF):#x} {word(parent)}',                      # the argument: the parent's BP
+             f'mem {SS * 16 + parent + 6:#x} {word(record)}{word(seg)}']                  # the far pointer at [parent + 6]
+    for offset, value in fields.items():
+        lines.append(f'mem {DS_LINEAR + record + offset:#x} {value:02x}')
+    table = rng.randrange(0x6100, 0x7000)
+    entry = table + 0x14 * fields[0xD]
+    lines.append(f'mem {DS_LINEAR + 0xA91B:#x} {word(table)}{word(seg)}')
+    lines.append(f'mem {DS_LINEAR + entry + 6:#x} {position:02x}')
+    lines.append(f'mem {DS_LINEAR + entry:#x} {rng.randrange(256):02x}')
+    lines.append(f'mem {DS_LINEAR + entry + 0xE:#x} {byte(2, 3, 0x7F, 0x80, 0xFD, 0xFF):02x}')   # the byte 5049 divides by 2 (signed)
+    lines.append(f'mem {DS_LINEAR + 0x8303:#x} {flag:02x}')                                      # the flag 5049 tests and clears
+    lines.append(f'mem {DS_LINEAR + 0x646:#x} {word(rng.randrange(1, 1 << 16))}')               # the point word 5049 passes to 2C86
+    lines.append(f'mem {DS_LINEAR + 0x7E4:#x} {bytes(rng.choice([0, 1, 2, rng.randrange(256)]) for _ in range(4)).hex()}')   # the tables indexed by the side
     return lines
 
 

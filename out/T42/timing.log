@@ -1,2 +1,13 @@
 2026-12-18T22:06:22Z T42 start: second-shape pilot chosen (contests holder_action_choice 4E28 and energy_chance_branch 5049), reading the sources
 2026-12-18T22:06:54Z T42.md and the translator-question status note written; reading the two sources (4E28 closures, 5049 tree) and the helper signatures done; next: player_record and cwd, then contests_pilot.rs
+2026-12-18T22:08:41Z T42: holder.rs written (player_record, cwd, both routines, the closures as async fns) and registered; compiling
+2026-12-18T22:10:34Z T42: both routines equal on the first run (100/100 main and chain); data steering (shape2_lines) added after the first row showed one path for 4E28; coverage before (steering off) and after started in the background (waiting)
+2026-12-18T22:17:33Z T42: coverage with shape2_lines only: 4E28 61/95 lines (the position dispatch and both closures never reached), 5049 156/157; script steering (shape2_script) added, equal 200/200 again; coverage rerun started (waiting)
+2026-12-18T22:18:47Z T42: the position byte of 4E28 comes from the pitch-table entry player_record leaves in ES:DI, not from the nested record: shape2_lines now places the table (DS:A91B) and the entry; equal 200/200; coverage rerun started (waiting)
+2026-12-18T22:35:01Z T42: coverage complete after the directed prefixes (4E28 95/95 24/24 26/26; 5049 157/157 44/44 46/46); mutant gate (22 mutants) started (waiting)
+2026-12-18T22:41:17Z T42: first gate run 17/22 caught (5 uncaught: the thresholds -8 and -0x14 need the exact boundary product, the idiv divisor needs a non-zero table byte at +0xE, the template 0x12 and DS:0646 need deep paths the 120-case run does not reach); adding shape2_path: boundary values and directed script prefixes per path
+2026-12-18T22:54:30Z T42: gate 22/22 caught after shape2_path (boundary values and directed paths, with the shot and keeper paths); final coverage run and the 500-case receipt started (waiting)
+2026-12-18T23:08:54Z T42: final: 500/500 equal on all four rows, coverage complete on both bodies, gate 22/22 after the template split; receipts in place; writing the tests, README, hours table and the report
+2026-12-18T23:11:19Z T42: the thinnest gate catch was 1 of 120 (the far-back threshold): boundary bytes weighted up for far_back and keeper; regenerating the receipts (500 cases, gate, coverage) on the final generator
+2026-12-18T23:19:45Z T42: receipts regenerated on the final generator: 500/500 equal on four rows, gate 22/22 (caught in 4 to 120 of 120), coverage complete; next: tests run, report numbers, README, PR
+2026-12-18T23:24:46Z T42: CI-equivalent checks green (49 harness tests, gate on nine receipts, run_all 60 4320/4320, cargo test, -D warnings); committing and opening the PR

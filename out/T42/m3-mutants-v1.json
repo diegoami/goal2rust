@@ -1,0 +1,266 @@
+[
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the far-forward distance limit (4E85-4E88)",
+  "routines": {
+   "0791:4E28": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the pass threshold (4EB8 cmp ax, 0xfff8)",
+  "routines": {
+   "0791:4E28": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the 261A answer that passes (4EC0)",
+  "routines": {
+   "0791:4E28": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the position set 3, 4 (4EDC)",
+  "routines": {
+   "0791:4E28": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the position set 7, 8 (4F26)",
+  "routines": {
+   "0791:4E28": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the position set 10, 11 (4F7D)",
+  "routines": {
+   "0791:4E28": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the position 0xC test (4FAA)",
+  "routines": {
+   "0791:4E28": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the table at DS:07E4 (4FBD)",
+  "routines": {
+   "0791:4E28": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the pointer words of the shot call swapped (4E8A)",
+  "routines": {
+   "0791:4E28": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the words of the dribble call in the wrong order (dribble)",
+  "routines": {
+   "0791:4E28": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 4E28: the offset local stored two bytes off (4E44)",
+  "routines": {
+   "0791:4E28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "7d9a91795ed45bf2540bd1a3d8da137ae9abd306a241f7a3983c7be48c429a66"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the keeper byte (509B)",
+  "routines": {
+   "0791:5049": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the second keeper byte (50C1)",
+  "routines": {
+   "0791:5049": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the distance below which no attempt is made (514A)",
+  "routines": {
+   "0791:5049": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the far-back threshold (52B0)",
+  "routines": {
+   "0791:5049": 8
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the idiv divisor (531A)",
+  "routines": {
+   "0791:5049": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the multiplier of the keeper distribution (50D3)",
+  "routines": {
+   "0791:5049": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the template byte 0x12 (5261)",
+  "routines": {
+   "0791:5049": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the point word read from DS:0646 (5115)",
+  "routines": {
+   "0791:5049": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the flag at DS:8303 set, not cleared (51A6)",
+  "routines": {
+   "0791:5049": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the return site of the 500C call (5135)",
+  "routines": {
+   "0791:5049": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T42 5049: the random offset of the second byte (50ED)",
+  "routines": {
+   "0791:5049": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "2a4302706a5436189488d1375587192ab616b32120c497840ec3d936a8460e3c"
+  }
+ }
+]

@@ -251,3 +251,12 @@ against the break-even range of section 5 (0.04 to 0.14): below the 0.14 at whic
 range on the all-in ones. 63% of the time was reach and the gate, which a translator does not remove. The data point toward continuing by hand and building no translator
 now, from two routines of one family; the report and its limits are in [m0-result.md](m0-result.md), "Fourth sample (T41)". **The decision stays open**: [T42](tasks/T42.md)
 measures a second shape (hand-written structured routines with closures). Nothing is built meanwhile.
+
+## Status after T42 (2026-12-18)
+
+[designed: goal2rust session.] [T42](tasks/T42.md) translated two hand-written structured routines of `contests` with closures (`4E28`, `5049`, 270 Python lines). **The authoring pace was the
+same as T41's, 0.023 hours per 100 lines, to two digits; the all-in pace was not: 0.17 without the waiting and 0.44 on the wall clock against 0.042 and 0.063**, because the verification (steering the cases to the
+data the routines follow, and the boundary values the gate needs) cost 95% of the time here against 63% there. Read literally, the all-in pace is above the 0.14 of section 5 for this shape; but a translator
+removes the authoring and not the verification, and at the authoring pace (0.023) the 20,923 lines of option 2b save about 4.8 hours against a build estimated at 8 to 30, in both shapes. The report is in
+[m0-result.md](m0-result.md), "Fifth sample (T42)". **The decision is the owner's and is still open.** Nothing is built.
+
