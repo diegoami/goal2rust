@@ -28,11 +28,14 @@ _kit_engine_getattr = getattr(_kit_engine, '__getattr__', None)
 
 
 class BridgeRunner:
-    def __init__(self, entry, variant, mem, calls):
-        self.entry, self.variant, self.mem, self.calls = entry, variant, mem, calls
+    def __init__(self, entry, variant, mem, calls, address=None):
+        # address: the routine address the caller expects this entry to carry (issue #76, limit 4, PR #77 F1).
+        # Given, a relabelled entry is never taken for another root's native body; omitted, the entry's own
+        # address is used, which a relabelled entry still satisfies.
+        self.entry, self.variant, self.mem, self.calls, self.address = entry, variant, mem, calls, address
 
     def __call__(self, machine, done=None):
-        return machine._core.start(machine, self.entry, self.variant, self.mem, self.calls, done)
+        return machine._core.start(machine, self.entry, self.variant, self.mem, self.calls, done, self.address)
 
 
 class _FrameView:
