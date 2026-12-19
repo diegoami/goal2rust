@@ -67,21 +67,38 @@ def word(rng):
 FRAMES = os.environ.get('GOAL2_HARNESS_FRAMES', '1') == '1'
 
 
-CORPUS_DIR = Path(__file__).resolve().parents[3] / 'out' / 'T43'
+CORPUS_ROOT = Path(__file__).resolve().parents[3] / 'out'
+CORPUS_DIR = None            # a test may point this at a directory; by default the corpora are looked up in every `out/*/` (T43's are in out/T43, T44's in out/T44, T45's in out/T45)
 _CORPORA = {}
+
+
+def corpus_path(routine, version):
+    """The file `corpus-ADDRESS-vN.json` of a routine: in CORPUS_DIR when a test sets it, else in whichever `out/*/` holds it (one file is expected; two is an error)."""
+    name = f"corpus-{routine.replace(':', '_')}-v{version}.json"
+    if CORPUS_DIR is not None:
+        path = Path(CORPUS_DIR) / name
+        return path if path.exists() else None
+    found = sorted(CORPUS_ROOT.glob(f'*/{name}'))
+    if len(found) > 1:
+        raise RuntimeError(f'{name} exists in more than one directory: {found}')
+    return found[0] if found else None
 
 
 def corpus_entry(routine, seed):
     """T43: the corpus entry that makes the case `seed` of `routine`, in corpus mode and when a corpus of the routine exists: entry `seed % len`. GOAL2_HARNESS_CORPUS=N
-    replays the corpora of version N (`out/T43/corpus-ADDRESS-vN.json`: 1 the answers only, 2 data placement and the guided search); 0 or unset is the generator as before.
+    replays the corpora of version N (`out/*/corpus-ADDRESS-vN.json`: 1 the answers only, 2 data placement and the guided search, 4 T44's, 5 T45's); 0 or unset is the generator as before.
+    **A routine without a corpus is an error when GOAL2_HARNESS_CORPUS_STRICT=1** (what every evaluation sets): T44 and T45's first run measured the default generator because the lookup
+    was hard-coded to out/T43 and the missing corpus was silently the default generator.
     A corpus is the output of `search.py`; the case is still a pure function of (routine, seed), the entry holds the base seed of the generic part and what the search chose."""
     version = os.environ.get('GOAL2_HARNESS_CORPUS', '0')
     if version == '0':
         return None
     key = (routine, version)
     if key not in _CORPORA:
-        path = CORPUS_DIR / f"corpus-{routine.replace(':', '_')}-v{version}.json"
-        _CORPORA[key] = json.loads(path.read_text())['entries'] if path.exists() else None
+        path = corpus_path(routine, version)
+        if path is None and os.environ.get('GOAL2_HARNESS_CORPUS_STRICT', '0') == '1':
+            raise FileNotFoundError(f'corpus mode {version} but no corpus of {routine}')
+        _CORPORA[key] = json.loads(path.read_text())['entries'] if path else None
     entries = _CORPORA[key]
     return entries[seed % len(entries)] if entries else None
 

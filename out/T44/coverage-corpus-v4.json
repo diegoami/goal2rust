@@ -2496,43 +2496,36 @@
       },
       "restarts.py:_taker_wait": {
        "branches": 4,
-       "branches_hit": 3,
+       "branches_hit": 2,
        "first": 671,
        "jumps": {
         "jumps": 2,
         "missing": [
+         "676:POP_JUMP_IF_FALSE@64:fallthrough",
          "684:POP_JUMP_IF_FALSE@364:jump"
         ],
         "outcomes": 4,
-        "outcomes_hit": 3
+        "outcomes_hit": 2
        },
        "last": 686,
        "lines": 13,
-       "lines_hit": 13,
+       "lines_hit": 10,
        "missing_branches": [
+        "676->677",
         "684->686"
        ],
-       "missing_lines": [],
+       "missing_lines": [
+        677,
+        678,
+        679
+       ],
        "source": {
+        "676": "if v > 0:                                                    # cmp byte ptr es:[di + 0x10], 0; jbe",
+        "677": "nested(mem, r)",
+        "678": "wb(mem, r, 0x10, v - 1, at[\"dec\"])",
+        "679": "return r",
         "684": "if at.get(\"26C2\"):"
        }
-      },
-      "restarts.py:wb": {
-       "branches": 0,
-       "branches_hit": 0,
-       "first": 82,
-       "jumps": {
-        "jumps": 0,
-        "missing": [],
-        "outcomes": 0,
-        "outcomes_hit": 0
-       },
-       "last": 84,
-       "lines": 1,
-       "lines_hit": 1,
-       "missing_branches": [],
-       "missing_lines": [],
-       "source": {}
       },
       "runtime.py:Regs.__init__": {
        "branches": 0,
@@ -2742,11 +2735,12 @@
        "jumps": {
         "jumps": 6,
         "missing": [
+         "201:POP_JUMP_IF_TRUE@88:jump",
          "204:POP_JUMP_IF_TRUE@252:jump",
          "204:POP_JUMP_IF_FALSE@276:fallthrough"
         ],
         "outcomes": 12,
-        "outcomes_hit": 10
+        "outcomes_hit": 9
        },
        "last": 208,
        "lines": 10,
@@ -2918,43 +2912,36 @@
       },
       "restarts.py:_taker_wait": {
        "branches": 4,
-       "branches_hit": 3,
+       "branches_hit": 2,
        "first": 671,
        "jumps": {
         "jumps": 2,
         "missing": [
+         "676:POP_JUMP_IF_FALSE@64:fallthrough",
          "684:POP_JUMP_IF_FALSE@364:jump"
         ],
         "outcomes": 4,
-        "outcomes_hit": 3
+        "outcomes_hit": 2
        },
        "last": 686,
        "lines": 13,
-       "lines_hit": 13,
+       "lines_hit": 10,
        "missing_branches": [
+        "676->677",
         "684->686"
        ],
-       "missing_lines": [],
+       "missing_lines": [
+        677,
+        678,
+        679
+       ],
        "source": {
+        "676": "if v > 0:                                                    # cmp byte ptr es:[di + 0x10], 0; jbe",
+        "677": "nested(mem, r)",
+        "678": "wb(mem, r, 0x10, v - 1, at[\"dec\"])",
+        "679": "return r",
         "684": "if at.get(\"26C2\"):"
        }
-      },
-      "restarts.py:wb": {
-       "branches": 0,
-       "branches_hit": 0,
-       "first": 82,
-       "jumps": {
-        "jumps": 0,
-        "missing": [],
-        "outcomes": 0,
-        "outcomes_hit": 0
-       },
-       "last": 84,
-       "lines": 1,
-       "lines_hit": 1,
-       "missing_branches": [],
-       "missing_lines": [],
-       "source": {}
       },
       "runtime.py:Regs.__init__": {
        "branches": 0,
@@ -3164,11 +3151,12 @@
        "jumps": {
         "jumps": 6,
         "missing": [
+         "201:POP_JUMP_IF_TRUE@88:jump",
          "204:POP_JUMP_IF_TRUE@252:jump",
          "204:POP_JUMP_IF_FALSE@276:fallthrough"
         ],
         "outcomes": 12,
-        "outcomes_hit": 10
+        "outcomes_hit": 9
        },
        "last": 208,
        "lines": 10,
@@ -4234,22 +4222,31 @@
     "main": {
      "body": {
       "branches": 12,
-      "branches_hit": 12,
+      "branches_hit": 11,
       "file": "display.py",
       "first": 2020,
       "function": "team_aggregate_memory",
       "jumps": {
        "jumps": 9,
-       "missing": [],
+       "missing": [
+        "2023:POP_JUMP_IF_FALSE@14:fallthrough",
+        "2048:POP_JUMP_IF_FALSE@2384:fallthrough",
+        "2048:POP_JUMP_IF_FALSE@2394:jump",
+        "2048:POP_JUMP_IF_FALSE@2394:fallthrough"
+       ],
        "outcomes": 18,
-       "outcomes_hit": 18
+       "outcomes_hit": 14
       },
       "last": 2052,
       "lines": 30,
       "lines_hit": 30,
-      "missing_branches": [],
+      "missing_branches": [
+       "2023->-2020"
+      ],
       "missing_lines": [],
-      "source": {}
+      "source": {
+       "2023": "if variant == 'omit-1771-13d0': return"
+      }
      },
      "helpers": {
       "contests.py:ss16": {
@@ -4685,22 +4682,31 @@
     "main+chain": {
      "body": {
       "branches": 12,
-      "branches_hit": 12,
+      "branches_hit": 11,
       "file": "display.py",
       "first": 2020,
       "function": "team_aggregate_memory",
       "jumps": {
        "jumps": 9,
-       "missing": [],
+       "missing": [
+        "2023:POP_JUMP_IF_FALSE@14:fallthrough",
+        "2048:POP_JUMP_IF_FALSE@2384:fallthrough",
+        "2048:POP_JUMP_IF_FALSE@2394:jump",
+        "2048:POP_JUMP_IF_FALSE@2394:fallthrough"
+       ],
        "outcomes": 18,
-       "outcomes_hit": 18
+       "outcomes_hit": 14
       },
       "last": 2052,
       "lines": 30,
       "lines_hit": 30,
-      "missing_branches": [],
+      "missing_branches": [
+       "2023->-2020"
+      ],
       "missing_lines": [],
-      "source": {}
+      "source": {
+       "2023": "if variant == 'omit-1771-13d0': return"
+      }
      },
      "helpers": {
       "contests.py:ss16": {

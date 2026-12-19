@@ -636,45 +636,35 @@ find. It does not yet replace the gate's last five. The next measurement that ma
 task ran it, **frozen** (`search.py` at sha256 `e6b16ad6…`, unchanged), once per routine, on eleven translated routines of the pure-Rust core it was never made on, which have 43 mutants written
 before it existed (T31, T34, T36, T39); the criteria below were fixed in the task file, and merged, before the first run. It is an input to the owner's choice of what to do next.
 
+> **Erratum (2026-12-19, found during T45).** The first version of this section, merged as PR #94, reported that the search matched the hand steering exactly (reach 8 of 8, mutants 27 of 28, the same miss). **That was a measurement of the hand
+> steering, not of the search.** `cases.CORPUS_DIR` was hard-coded to `out/T43`, so corpus mode never found T44's corpora (`out/T44/`) and silently fell back to the default generator; the numbers equalled the hand steering's because they were
+> the hand steering's. The corpora themselves were valid. The lookup now finds a corpus in the directory of its task, and strict mode (`GOAL2_HARNESS_CORPUS_STRICT=1`, set by every evaluation) makes a missing corpus an error. The three
+> receipts that were wrong are kept under `out/T44/void/`, labelled; the evaluation was redone on the same corpora and **everything below is the redone one**. T43's receipts are not affected (its corpora are in `out/T43`, and its results
+> differ from the hand steering's, as they should). My own tests had passed because they recomputed the digests through the same broken lookup: a test of a measurement must fail when the thing measured is absent.
+
 ### What happened
 
 - **Corpora for 8 of the 11 routines.** On the other three (`214B:1D6F` wrap_add_in_range_byte, `235C:0000` dos_msdos, `23E4:025D` sys_move) **the search crashed**, identically and deterministically (`crashes-v1.json`):
   they are straight-line routines with **no conditional jump at all**, so no candidate ever reaches a new outcome, nothing is kept, and the breadth step then draws a parent from an empty list
-  (`rng.randrange(0)`). A bug of the tool at a boundary it was not tried at (every pilot routine had branches), not of the method; a fallback of a few lines. It was not fixed, because the task freezes the
-  file: it goes to T45. **For the criteria a routine without a corpus counts as no result.**
-- Where it ran, with the hand steering off (the base is the bare generator, `GOAL2_HARNESS_HAND=0`, which the corpora are replayed on): **the Rust core equals the oracle on all 15 rows** of the corpus cases
-  (the main row of each of the 8 routines and the chain row of 7: 7,500 cases, 500 each), **the reach equals the hand steering's on all 8** (lines, arcs and jump outcomes of the body, the official tool), and the
-  corpora catch **27 of the 28** mutant pairs in the first 120 cases, **the same as the hand steering on the same 8 routines (27 of 28)**, with the same miss.
-
-| Routine | Outcomes (search's count) | Oracle runs | Reach, corpus vs hand | Mutants caught (corpus / hand) |
-| --- | --- | --- | --- | --- |
-| `0791:287C` skill_draw_passes | 1 | 9,040 | equal | see `mutants-*` |
-| `0791:6FB6` foul_restart | 2 | 9,040 | equal | see `mutants-*` |
-| `0791:6FEE` throw_in_taker | 4 | 9,040 | equal | see `mutants-*` |
-| `0791:70F6` corner_taker | 4 | 9,040 | equal | see `mutants-*` |
-| `0791:71E8` goal_kick_taker | 8 | 9,040 | equal | see `mutants-*` |
-| `1771:13D0` team_aggregate_memory | 16 | 9,549 | equal | see `mutants-*` |
-| `1771:30D9` player_leadership | 2 | 9,594 | equal | see `mutants-*` |
-| `214B:09A7` wait_key_in_set | 2 | 9,040 | equal | see `mutants-*` |
-| `214B:1D6F`, `235C:0000`, `23E4:025D` | 0 (no branch) | crashed | no corpus | 0 of 15 / 15 of 15 |
-
-(The per-routine mutant counts are in the receipts; over all eight routines 27 of 28 for both.) `1771:13D0` is the largest (18 jump outcomes in the official count, 25 guest calls in a loop): the search
-reached all of them (it reports 14 of 16 because two of its line-based outcomes are loop edges that coincide).
+  (`rng.randrange(0)`). A bug of the tool at a boundary no pilot routine had, not of the method; a few lines. It was not fixed, because the task freezes the file: it is T45's fallback.
+  **For the criteria a routine without a corpus counts as no result.**
+- Where it ran, with the hand steering off (the bare base, `GOAL2_HARNESS_HAND=0`, which the corpora are replayed on): **the Rust core equals the oracle on all 15 rows** of the corpus cases (the main row of each of the 8 routines and the chain row
+  of 7: 7,500 cases, 500 each); **the reach equals the hand steering's on 7 of the 8**; the corpora catch **26 of the 28** mutant pairs in the first 120 cases, against **27 of 28** for the hand steering on the same routines.
+- **The two differences from the hand steering, both on `1771:13D0` (team_aggregate_memory, the largest: 18 jump outcomes, a loop of up to 25 guest calls):** the corpus reaches 14 of its 18 jump outcomes (the hand steering 18 of 18; 11 of 12 arcs against 12 of 12), and does not
+  catch the mutant "the omit variant is ignored" (the hand steering catches it in 24 of 120 cases). The other miss, `frame.rs` `caller_pops ignored`, is shared: only the synthetic `probe_long` catches it, and for these routines it is equivalent.
 
 ### The verdict, by the rule fixed before the run
 
-On the eleven routines and 43 mutants: reach equal to the hand steering on **8 of 11** (the rule: at least 9 to hold) and **27 of 43** mutants caught (at least 35 to hold); the "does not hold" rule needs
-reach below 7 and mutants below 26, which is not the case. **The verdict is therefore partly** (`test_harness.T44Receipts` computes it from the receipts). Both numbers are capped by the crashes: with a corpus for
-every routine the best possible was 11 of 11 and 43 of 43; with eight, 8 and 28.
+On the eleven routines and 43 mutants: reach equal to the hand steering on **7 of 11** (hold needs at least 9) and **26 of 43** mutants caught (hold needs at least 35); "does not hold" needs reach below 7 *and* mutants below 26: both
+numbers sit exactly on that boundary. **The verdict is therefore partly** (`test_harness.T44Receipts` computes it from the receipts). Both numbers are capped by the crashes: with a corpus for every routine and no other miss the best possible was 11 and 43.
 
 ### What it shows, and what it does not
 
-- **It generalises where it runs.** On eight routines it was never made on, with no hand steering at all, the search matched the hand steering in reach on every one and in mutants exactly (27 of 28), and the Rust equals the
-  oracle on all its cases. That answers T43's main limit for routines of this size and kind (restarts, key waits, the attribute loops). It does not for the routines the pilots were: these eight are small (2 to 18 jump outcomes, against 26 to 66 for the
-  pilot bodies), and for most of them random cases already reach everything, so the hand steering was not a high bar here.
-- **The failure is real and cheap.** A tool that crashes on a branchless routine is not usable unattended on the next waves as it stands; the fix is small, found, reproduced, and deferred by the freeze to T45.
-- **A correction to my own task file:** it said the hand-steered generator catches all 43 mutants. Measured with the current generator it catches **42 of 43**; the one it misses (and the corpus too) is `frame.rs` `caller_pops ignored`, which only the
-  synthetic `probe_long` catches: no real routine sets `caller_pops`, so for these routines it is equivalent. The thresholds were not changed.
+- **It reaches parity on seven of the eight routines it ran on**, with no hand steering at all, and the Rust equals the oracle on every corpus case. The gap is on the one routine that has the structure the pilots had (many guest calls in a loop, a variant): where the hand
+  steering took rounds of work (T36), the search did not find the last four outcomes in one shot. That is consistent with T43's finding (value conditions at the edge of what coverage guidance sees), and it is the one measured weakness here besides the crash.
+- **The crash is real and cheap**: a tool that stops on a branchless routine cannot run unattended on the next waves; the fix is found, reproduced and deferred by the freeze to T45.
+- **A correction to my own task file:** it said the hand-steered generator catches all 43 mutants. Measured it catches **42 of 43**; the one it misses (and the corpus too) is the `caller_pops` mutant. The thresholds were not changed.
+- **A lesson about the harness**, not the search: a silent fallback hid a defect for two tasks. Corpus mode is strict now, and a test checks each corpus is found in its task's directory and that a case in corpus mode is the corpus entry, not the default generator.
 
 ### Cost
 
@@ -683,9 +673,9 @@ machine time, unattended. The whole task, from the first log line to the receipt
 
 ### Limits, in full
 
-Eleven routines of one engine, small ones; the mutants are mine, written earlier; the criteria are mine (the owner may set them otherwise: the receipts allow it). The three crashed routines mean the pre-registered numbers are lower than
-the tool's performance where it runs, and I report both. One shot per routine, as fixed: no salt or budget was tried, so the variance of the search on these routines is not known (T43 showed five streams of `4E28` all reaching
-everything).
+Eleven routines of one engine, small ones (2 to 18 jump outcomes against 26 to 66 for the pilot bodies; for most, random cases already reach everything); the mutants are mine, written earlier; the criteria are mine (the owner may set them
+otherwise: the receipts allow it). The three crashed routines mean the pre-registered numbers are lower than the tool's performance where it runs, and I report both. One shot per routine, as fixed: no salt or budget was tried, so the variance of the search on
+these routines is not known (T43 showed five streams of `4E28` all reaching everything). The first report of this section was wrong, as the erratum says; the numbers above are the redone ones, from receipts a test checks.
 
-**Input for the owner.** The search holds up on routines it was not made on, and has one bug that makes it fail unattended on branchless routines. The next step is T45: the fallback for a routine with nothing to keep, and the
-two planned improvements (an operand-class objective at arithmetic sites, a class for each member of an `in` test), measured against the same receipts, with T44's eleven routines as the held-out set that was not used to build them.
+**Input for the owner.** The search is close to the hand steering on routines it was not made on, and has two measured weaknesses: it crashes on a branchless routine, and it fell short on the largest routine (reach 14 of 18, one variant mutant). The next step is T45
+(the fallback, the operand classes, the member classes), measured on these eleven routines as the held-out set, strictly.

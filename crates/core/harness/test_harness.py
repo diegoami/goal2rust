@@ -763,7 +763,7 @@ class T44Receipts(unittest.TestCase):
     def test_the_equality_receipt_holds_and_its_digests_are_those_of_the_corpus_cases(self):
         receipt = json.loads((self.OUT / 'm2-results-corpus-v4.json').read_text())
         self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.CORPORA)})
-        env = {'GOAL2_HARNESS_CORPUS': '4', 'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0'}
+        env = {'GOAL2_HARNESS_CORPUS': '4', 'GOAL2_HARNESS_CORPUS_STRICT': '1', 'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0'}
         far = {a: f for a, f, _ in run_all.ROUTINES}
         rows = 0
         with mock.patch.dict(os.environ, env):
@@ -788,11 +788,11 @@ class T44Receipts(unittest.TestCase):
         hand = oracle_coverage.summary(json.loads((self.OUT / 'coverage-hand-v1.json').read_text()))
         shape = lambda s: (s['lines'], s['arcs'], s['jumps'])
         reach_equal = sum(1 for a in corpus if shape(corpus[a]) == shape(hand[a]))
-        self.assertEqual((len(corpus), len(hand), reach_equal), (8, 11, 8))
+        self.assertEqual((len(corpus), len(hand), reach_equal), (8, 11, 7))        # corrected: 13D0 reaches 14 of 18 outcomes (T44's first numbers were of the default generator)
         pairs = lambda name: {(r['what'], k): v for r in json.loads((self.OUT / name).read_text()) if not r['what'].startswith('EQUIVALENT:') for k, v in r['routines'].items()}
         corpus_pairs, hand_pairs = pairs('mutants-corpus-v4.json'), pairs('mutants-hand-v1.json')
         caught = lambda d: sum(1 for v in d.values() if v > 0)
-        self.assertEqual((caught(corpus_pairs), len(corpus_pairs)), (27, 28))
+        self.assertEqual((caught(corpus_pairs), len(corpus_pairs)), (26, 28))
         self.assertEqual((caught(hand_pairs), len(hand_pairs)), (42, 43))
         same_routines = {k: v for k, v in hand_pairs.items() if any(k[1].startswith(a) for a in self.CORPORA)}
         self.assertEqual((caught(same_routines), len(same_routines)), (27, 28))
@@ -810,6 +810,46 @@ class T44Receipts(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
         for name, digest in listed.items():
             self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
+
+
+class CorpusLookup(unittest.TestCase):
+    """The corpora of T43, T44 and T45 are in out/T43, out/T44, out/T45: corpus mode finds them where they are, and a missing corpus is an error in strict mode
+    (T44's first evaluation measured the default generator because the lookup was hard-coded to out/T43 and a missing corpus was silently the default)."""
+
+    def setUp(self):
+        self.saved = {k: os.environ.get(k) for k in ('GOAL2_HARNESS_CORPUS', 'GOAL2_HARNESS_CORPUS_STRICT')}
+        cases._CORPORA.clear()
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        cases._CORPORA.clear()
+
+    def test_each_corpus_is_found_in_the_directory_of_its_task(self):
+        for address, version, task in (('0791:4E28', '3', 'T43'), ('0791:70F6', '4', 'T44'), ('1771:13D0', '4', 'T44')):
+            path = cases.corpus_path(address, version)
+            self.assertEqual(path.parent.name, task, address)
+        self.assertIsNone(cases.corpus_path('0791:70F6', '99'))
+
+    def test_a_case_in_corpus_mode_is_the_corpus_entry_and_not_the_default_generator(self):
+        os.environ['GOAL2_HARNESS_CORPUS'] = '0'
+        default = cases.case_text('0791:70F6', False, 3)
+        os.environ['GOAL2_HARNESS_CORPUS'] = '4'
+        replay = cases.case_text('0791:70F6', False, 3)
+        self.assertNotEqual(default, replay)
+        entry = json.loads(cases.corpus_path('0791:70F6', '4').read_text())['entries'][3]
+        self.assertIn('script ' + ' '.join(str(x) for x in entry['script']), replay)
+
+    def test_strict_mode_makes_a_routine_without_a_corpus_an_error(self):
+        os.environ['GOAL2_HARNESS_CORPUS'] = '4'
+        cases.case_text('235C:0000', False, 3)                                  # not strict: the default generator, silently (what the evaluations must not rely on)
+        cases._CORPORA.clear()
+        os.environ['GOAL2_HARNESS_CORPUS_STRICT'] = '1'
+        with self.assertRaises(FileNotFoundError):
+            cases.case_text('235C:0000', False, 3)
 
 
 class Wave1(unittest.TestCase):
