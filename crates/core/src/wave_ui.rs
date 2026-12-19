@@ -21,7 +21,7 @@ pub(crate) async fn gcall<H: Machine>(cx: &Cx<H>, mut r: Regs, target: &str, arg
 }
 
 /// `setup.farg(mem, r, k)`: `les di, ptr [bp + k]`: `r.es, r.di = ss16(bp + k + 2), ss16(bp + k)`.
-fn farg<H: Machine>(h: &mut H, r: &mut Regs, k: u32) -> Res<(u32, u32), H> {
+pub(crate) fn farg<H: Machine>(h: &mut H, r: &mut Regs, k: u32) -> Res<(u32, u32), H> {
     let bp = get(h, r, Reg::Bp)?;
     let es = ss16(h, r, bp + k + 2)?;
     let bp = get(h, r, Reg::Bp)?;
@@ -124,7 +124,7 @@ pub async fn substitution_instructions<H: Machine>(cx: &Cx<H>) -> Res<Value, H> 
 }
 
 /// `silent._ds_far(mem, r, off)`: `r.di, r.es = ds16(off), ds16(off + 2)`; returns (es, di).
-fn ds_far<H: Machine>(h: &mut H, r: &mut Regs, off: u32) -> Res<(u32, u32), H> {
+pub(crate) fn ds_far<H: Machine>(h: &mut H, r: &mut Regs, off: u32) -> Res<(u32, u32), H> {
     let (di, es) = (ds16(h, off)?, ds16(h, off + 2)?);
     r.set(Reg::Di, di);
     r.set(Reg::Es, es);

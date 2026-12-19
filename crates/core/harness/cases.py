@@ -29,6 +29,14 @@ WAVE1 = {'23E4:025D': ('sys_move', True), '23E4:08BF': ('sys_set_compact', True)
          '1771:2FFB': ('player_hardness', True), '1771:2FAD': ('player_height', True), '1771:30D9': ('player_leadership', True),
          '1771:13D0': ('team_aggregate_memory', False)}
 ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
+# T46: the news roots, first batch (address: (name, far)); all near entries of segment 000E
+NEWS1 = {'000E:03C4': ('center_text', False), '000E:0868': ('manager_quote', False), '000E:08F9': ('player_name', False),
+         '000E:094A': ('sent_off_name', False), '000E:09DB': ('opponent_outclassed', False), '000E:0A53': ('own_side_competitive', False),
+         '000E:0ACB': ('manager_name', False), '000E:0B0A': ('opponent_name', False), '000E:0B4D': ('own_name', False),
+         '000E:0B77': ('manager_sack_score', False), '000E:0C3A': ('red_card_headline', False), '000E:1F4D': ('own_stats_ahead', False),
+         '000E:2E1F': ('result_headings', False), '000E:3A5E': ('fan_quote', False), '000E:4045': ('manager_quote_at_parent_row', False),
+         '000E:47E6': ('board_quote', False), '000E:4865': ('excessive_fouls', False)}
+ENTRIES.update({a: far for a, (_, far) in NEWS1.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -155,6 +163,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
     if routine in WAVE1:
         wave = wave1_lines(routine, seed, sp)
         lines.extend(wave if hand else [l for l in wave if l.startswith('zf ')])      # the `zf` directive is what lets a key-wait loop end, not steering: it stays
+    if routine in NEWS1 and hand:
+        lines.extend(news1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -503,6 +513,21 @@ def wave1_lines(routine, seed, sp):
         out.append(f'mem {arg(0):#x} {word(country)}')
         out.append(f'fill {base:#x} 0x16 {seed * 2 + 11} small')   # eleven small player indexes, so the records stay in the data
         out.append(rng.choice(['variant aggregate-divisor-ten', 'variant omit-1771-13d0', '#', '#', '#']))
+    return out
+
+
+def news1_lines(routine, seed, sp):
+    """T46: extra case lines for the news routines, in a stream of their own: the text length and width of `center_text` (a string
+    producer that grows the text is `bump`), nothing else so far."""
+    rng = random.Random(seed * 7919 + 46)
+    out = []
+    if routine == '000E:03C4':
+        bp = (sp - 2) & 0xFFFF                                   # a near entry: `enter` pushes BP at sp - 2 and BP is that SP
+        text0 = rng.choice([0, 1, 2, 5, 0x20, 0x4E, 0x4F, 0x50, 0x51, rng.randrange(256)])
+        width = (text0 + rng.choice([0, 0, 1, 2, 3, 5, 9, 20, 0x50, 0x51, 0xFFFF - text0 if rng.random() < 0.05 else 4])) & 0xFFFF
+        out.append(f'mem {SS * 16 + ((bp - 0x51) & 0xFFFF):#x} {text0:02x}')
+        out.append(f'mem {SS * 16 + ((bp + 4) & 0xFFFF):#x} {width & 0xFF:02x}{width >> 8:02x}')
+        out.append(f'bump {SS * 16 + ((bp - 0x51) & 0xFFFF):#x}')
     return out
 
 
