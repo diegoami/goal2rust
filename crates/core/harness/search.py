@@ -108,6 +108,27 @@ def _cmp(site, op, a, b):
     return result
 
 
+ARITH = {'Div': lambda a, b: a / b, 'FloorDiv': lambda a, b: a // b, 'Mult': lambda a, b: a * b, 'Mod': lambda a, b: a % b, 'LShift': lambda a, b: a << b,
+         'RShift': lambda a, b: a >> b, 'Add': lambda a, b: a + b, 'Sub': lambda a, b: a - b, 'BitAnd': lambda a, b: a & b, 'BitOr': lambda a, b: a | b, 'BitXor': lambda a, b: a ^ b}
+
+
+class ArithLog:
+    """The arithmetic of one run of an instrumented routine: (site, operand a, operand b), integers only."""
+    log = []
+
+
+def _arith(site, op, a, b):
+    result = ARITH[op](a, b)
+    if isinstance(a, int) and isinstance(b, int):
+        ArithLog.log.append((site, int(a), int(b)))
+    return result
+
+
+def operand_class(v):
+    """The class of an operand at an arithmetic site: what a divisor, a factor or a shift count being zero, one, small, a high word or negative changes."""
+    return 'zero' if v == 0 else 'one' if v == 1 else 'neg' if v < 0 else 'pos' if v < 0x8000 else 'high'
+
+
 def distance(op, a, b, want):
     """How far the comparison `a op b` is from the result `want` (0 when it is already that result), in the units of the operands."""
     if op in ('In', 'NotIn'):
@@ -134,6 +155,8 @@ def class_distance(op, a, b, cls):
     """How far a comparison's operands are from a boundary class: the difference `a - b` from -1, 0 or +1 (for `in`, the distance to the nearest member from 0 or 1)."""
     if op in ('In', 'NotIn'):
         m = min(abs(a - x) for x in b)
+        if cls.startswith('member'):
+            return abs(a - int(cls[6:]))                  # the distance to that member
         return {'in': m, 'next': abs(m - 1)}.get(cls, 1 << 30)
     return abs((a - b) - {'-1': -1, '0': 0, '+1': 1}.get(cls, 1 << 30)) if cls in ('-1', '0', '+1') else 1 << 30
 
@@ -141,12 +164,20 @@ def class_distance(op, a, b, cls):
 NEAR = {'in': ('in', 'next'), 'out': ('in', 'next')}
 
 
-def instrument(fn):
-    """The routine's function recompiled with every single comparison routed through `_cmp`, so a run records the operands. Same file, same line numbers; the sites carry
-    whether one side is a constant (the comparisons whose boundary a threshold mutant moves)."""
+def classes_of(op, b):
+    """The boundary classes a comparison with a constant can be steered to: a difference of -1, 0, +1; for `in`, a member, next to one, and each member."""
+    if op in ('In', 'NotIn'):
+        return ('in', 'next') + tuple(f'member{k}' for k in b)
+    return ('-1', '0', '+1')
+
+
+def instrument_all(fn):
+    """The routine's function recompiled with every single comparison routed through `_cmp` and every integer arithmetic operation through `_arith`, so a run records the operands.
+    Same file, same line numbers. Returns (function, comparison sites, arithmetic sites); the comparison sites carry whether one side is a constant (the comparisons whose
+    boundary a threshold mutant moves)."""
     source = textwrap.dedent(inspect.getsource(fn))
     tree = ast.parse(source)
-    sites = []
+    sites, arith_sites = [], []
 
     class Rewrite(ast.NodeTransformer):
         def visit_Compare(self, node):
@@ -157,14 +188,30 @@ def instrument(fn):
             sites.append(dict(line=node.lineno, op=name, const=any(isinstance(n, (ast.Constant, ast.Tuple, ast.UnaryOp)) for n in (node.left, node.comparators[0]))))
             call = ast.Call(func=ast.Name('__cmp__', ast.Load()), args=[ast.Constant(len(sites) - 1), ast.Constant(name), node.left, node.comparators[0]], keywords=[])
             return ast.copy_location(call, node)
+
+        def visit_BinOp(self, node):
+            self.generic_visit(node)
+            name = type(node.op).__name__
+            if name not in ARITH or (isinstance(node.left, ast.Constant) and isinstance(node.right, ast.Constant)):
+                return node
+            arith_sites.append(dict(line=node.lineno, op=name))
+            call = ast.Call(func=ast.Name('__arith__', ast.Load()), args=[ast.Constant(len(arith_sites) - 1), ast.Constant(name), node.left, node.right], keywords=[])
+            return ast.copy_location(call, node)
     Rewrite().visit(tree)
     tree.body[0].decorator_list = []
     ast.increment_lineno(tree, inspect.getsourcelines(fn)[1] - 1)
     ast.fix_missing_locations(tree)
     ns = dict(fn.__globals__)
     ns['__cmp__'] = _cmp
+    ns['__arith__'] = _arith
     exec(compile(tree, inspect.getsourcefile(fn), 'exec'), ns)
-    return ns[fn.__name__], sites
+    return ns[fn.__name__], sites, arith_sites
+
+
+def instrument(fn):
+    """`instrument_all` without the arithmetic sites (what T43 and T44 used)."""
+    function, sites, _ = instrument_all(fn)
+    return function, sites
 
 
 def lines_of_code(code):
@@ -255,7 +302,7 @@ class Target:
         self.constants = harvest(ast.parse(textwrap.dedent(inspect.getsource(self.fn))))
         self.entry = entry
         self.original = entry.fn
-        self.instrumented, self.sites = instrument(self.fn)
+        self.instrumented, self.sites, self.arith_sites = instrument_all(self.fn)
         self.outcomes = branch_universe(self.instrumented.__code__, self.qualname)
 
     def reached(self, seen):
@@ -364,6 +411,7 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
     started = time.time()
     corpus, covered, evals, history = [], set(), 0, []
     classes, results, best, best_cls = set(), {}, {}, {}
+    opclasses, state = set(), dict(arith=[])
     guided_classes = guided == 'classes' or guided is True
     const_sites = {i for i, s in enumerate(target.sites) if s['const']}
     trace = Trace()
@@ -375,6 +423,7 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                 evals += 1
                 trace.reset()
                 Compares.log = []
+                ArithLog.log = []
                 trace.on = True
                 probe.seen.clear()
                 text = case_of(target, seed, script, cells)
@@ -383,19 +432,27 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                 except Exception:
                     pass                                    # a case that ends in an error is a case
                 trace.on = False
+                state['arith'] = list(ArithLog.log)
                 return target.reached(probe.seen), trace.cells(), list(Compares.log)
 
             def judge(reached, log):
                 """What a run adds: new branch outcomes, new boundary classes at comparisons with a constant, a missing result of a comparison brought closer."""
-                gain = dict(outcomes=reached - covered, classes=set(), closer=0)
+                gain = dict(outcomes=reached - covered, classes=set(), closer=0, opclasses=set())
                 if not guided:
                     return gain
+                for site, a_, b_ in state['arith']:
+                    for side, v in (('L', a_), ('R', b_)):
+                        c = (site, side, operand_class(v))
+                        if c not in opclasses:
+                            gain['opclasses'].add(c)
                 for site, op, a, b, result in log:
                     if site in const_sites:
                         c = (site, boundary_class(op, a, b))
                         if c not in classes:
                             gain['classes'].add(c)
-                        for cls in (('in', 'next') if op in ('In', 'NotIn') else ('-1', '0', '+1')):
+                        if op in ('In', 'NotIn') and a in b and (site, f'member{a}') not in classes:
+                            gain['classes'].add((site, f'member{a}'))                 # each member of an `in` test, not only one of them
+                        for cls in classes_of(op, b):
                             if (site, cls) not in classes and guided_classes:
                                 d = class_distance(op, a, b, cls)
                                 if d < best_cls.get((site, cls), 1 << 40) * 0.9:
@@ -410,7 +467,7 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
             def absorb(log):
                 for site, op, a, b, result in log:
                     if site in const_sites and guided_classes:
-                        for cls in (('in', 'next') if op in ('In', 'NotIn') else ('-1', '0', '+1')):
+                        for cls in classes_of(op, b):
                             if (site, cls) not in classes:
                                 best_cls[(site, cls)] = min(best_cls.get((site, cls), 1 << 40), class_distance(op, a, b, cls))
                     results.setdefault(site, set()).add(result)
@@ -419,10 +476,11 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                             best[(site, want)] = min(best.get((site, want), 1 << 40), distance(op, a, b, want))
 
             def keep(seed, script, cells, gain, cellist, log):
-                weight = 3 * len(gain['outcomes']) + 3 * len(gain['classes']) + (1 if gain['closer'] else 0)      # a stepping stone (closer only) comes after what reached something new
+                weight = 3 * len(gain['outcomes']) + 3 * len(gain['classes']) + 2 * len(gain['opclasses']) + (1 if gain['closer'] else 0)      # a stepping stone (closer only) comes after what reached something new
                 corpus.append(dict(seed=seed, script=script, cells=cells, trace=cellist, new=len(gain['outcomes']), weight=weight))
                 covered.update(gain['outcomes'])
                 classes.update(gain['classes'])
+                opclasses.update(gain['opclasses'])
                 absorb(log)
                 history.append((evals, len(covered), len(classes)))
             # generic start: the scripts the generator draws, over a few base seeds
@@ -430,8 +488,8 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                 script = [int(x) for x in [l for l in case_of(target, seed, None).splitlines() if l.startswith('script ')][0].split()[1:]]
                 reached, cellist, log = evaluate(seed, script, {})
                 gain = judge(reached, log)
-                absorb(log) if not (gain['outcomes'] or gain['classes'] or gain['closer']) else None
-                if gain['outcomes'] or gain['classes'] or gain['closer']:
+                absorb(log) if not (gain['outcomes'] or gain['classes'] or gain['opclasses'] or gain['closer']) else None
+                if gain['outcomes'] or gain['classes'] or gain['opclasses'] or gain['closer']:
                     keep(seed, script, {}, gain, cellist, log)
             stale = 0
             while evals < budget and stale < stale_limit and len(corpus) < 420:
@@ -447,11 +505,15 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                     script = mutate(rng, base, pool)
                 reached, cellist, log = evaluate(seed, script, cells)
                 gain = judge(reached, log)
-                if gain['outcomes'] or gain['classes'] or gain['closer']:
+                if gain['outcomes'] or gain['classes'] or gain['opclasses'] or gain['closer']:
                     keep(seed, script, cells, gain, cellist, log)
                     stale = 0
                 else:
                     stale += 1
+            if not corpus:                       # T45: a routine with nothing to keep (no branch) still gets a corpus: the generic cases of the base seeds
+                for seed in range(40):
+                    script = [int(x) for x in [l for l in case_of(target, seed, None).splitlines() if l.startswith('script ')][0].split()[1:]]
+                    corpus.append(dict(seed=seed, script=script, cells={}, trace=[], new=0, weight=0))
             found = len(corpus)
             corpus.sort(key=lambda e: -e['weight'])             # the entries that added most first: the gate runs the first 120 cases
             # breadth: variants of the kept entries (a value at a cell or a position, another base seed) so the corpus has CORPUS_SIZE cases
@@ -468,10 +530,10 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
         target.entry.fn = target.original
     entries = [dict(seed=e['seed'], script=e['script'], lines=lines_of(e['cells'])) for e in corpus[:CORPUS_SIZE]]
     return dict(
-        schema='t43-corpus-v4' if guided_classes else ('t43-corpus-v3' if guided else 't43-corpus-v2'), routine=address, entries=entries,
+        schema='t45-corpus-v5' if guided_classes else ('t43-corpus-v3' if guided else 't43-corpus-v2'), routine=address, entries=entries,
         stats=dict(outcomes_total=len(target.outcomes), outcomes_reached=len(covered), kept_by_coverage=found, oracle_runs=evals,
                    seconds=round(time.time() - started, 1), constants=len(target.constants), compare_sites=len(target.sites), const_sites=len(const_sites),
-                   boundary_classes=len(classes), history=history, data_placement=place, guided=guided,
+                   boundary_classes=len(classes), operand_classes=len(opclasses), arith_sites=len(target.arith_sites), fallback=(len(covered) == 0 and len(classes) == 0), history=history, data_placement=place, guided=guided,
                    unreached=sorted(f'{q}:{s}->{d}' for (q, s, d) in target.outcomes - covered)),
         generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
