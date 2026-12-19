@@ -557,7 +557,7 @@ class T43Receipts(unittest.TestCase):
         return sum(1 for r in report if sum(r['routines'].values()) > 0), len(report)
 
     def test_a_corpus_names_its_entries_and_its_generator_and_reaches_what_is_reachable(self):
-        search_sha = hashlib.sha256((self.ROOT / 'crates' / 'core' / 'harness' / 'search.py').read_bytes()).hexdigest()
+        search_sha = 'e6b16ad602c3018880fa850cbf0f14dcebcd3e4ea86999ac12466fb47b69617a'          # the search.py of T43's last commit (the same file T44 froze); T45 changed it afterwards
         for address in self.ROUTINES:
             for version in (1, 2, 3):
                 self.assertEqual(len(self.corpus(address, version)['entries']), 500, (address, version))
@@ -737,7 +737,7 @@ class T44Receipts(unittest.TestCase):
 
     def test_the_search_is_still_the_frozen_one_and_every_corpus_names_it(self):
         frozen = self.routines()['search_sha256']
-        self.assertEqual(hashlib.sha256((self.ROOT / 'crates' / 'core' / 'harness' / 'search.py').read_bytes()).hexdigest(), frozen)
+        self.assertEqual(frozen, 'e6b16ad602c3018880fa850cbf0f14dcebcd3e4ea86999ac12466fb47b69617a')      # search.py at commit cdc5da0; T45 changed the file afterwards, as T44 said it would go to a later task
         self.assertIn(f'`{frozen}`', (self.ROOT / 'docs' / 'tasks' / 'T44.md').read_text())
         for address in self.CORPORA:
             corpus = json.loads((self.OUT / f'corpus-{address.replace(":", "_")}-v4.json').read_text())
