@@ -1,0 +1,50 @@
+[
+ {
+  "what": "T41 7B77: the record size of the table at DS:A917 (7C94 mov dx, 0xbf)",
+  "routines": {
+   "0791:7B77": 0
+  },
+  "cases": 500,
+  "caught": 0
+ },
+ {
+  "what": "T42 4E28: the position set 3, 4 (4EDC)",
+  "routines": {
+   "0791:4E28": 2
+  },
+  "cases": 500,
+  "caught": 2
+ },
+ {
+  "what": "T42 4E28: the table at DS:07E4 (4FBD)",
+  "routines": {
+   "0791:4E28": 1
+  },
+  "cases": 500,
+  "caught": 1
+ },
+ {
+  "what": "T42 5049: the far-back threshold (52B0)",
+  "routines": {
+   "0791:5049": 0
+  },
+  "cases": 500,
+  "caught": 0
+ },
+ {
+  "what": "T42 5049: the idiv divisor (531A)",
+  "routines": {
+   "0791:5049": 0
+  },
+  "cases": 500,
+  "caught": 0
+ },
+ {
+  "what": "T43 held-out 5049 52FB: the table byte divided read one byte off",
+  "routines": {
+   "0791:5049": 0
+  },
+  "cases": 500,
+  "caught": 0
+ }
+]

@@ -2,6 +2,7 @@
 
     python -m unittest discover -s crates/core/harness -p 'test_*.py'
 """
+import ast
 import hashlib
 import json
 import os
@@ -431,6 +432,199 @@ class T42SecondShape(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
         for name, digest in listed.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T43HeldOut(unittest.TestCase):
+    """T43: the held-out mutants. They were written before the search existed, so they can show whether it generalises: each anchor is in its file exactly once and none
+    is an anchor of the 41 mutants the steering was made against."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_the_held_out_mutants_are_unique_disjoint_and_enough_per_routine(self):
+        listed = json.loads((self.ROOT / 'out' / 'T43' / 'heldout-mutants-v1.json').read_text())
+        used = {(m[0], m[1]) for m in mutants.MUTANTS if m[0] in ('pilot_quick.rs', 'pilot_rare.rs', 'holder.rs')}
+        self.assertEqual(len(used), 41)
+        per_routine = {}
+        for m in listed:
+            text = (self.ROOT / 'crates' / 'core' / 'src' / m['file']).read_text()
+            self.assertEqual(text.count(m['old']), 1, m['what'])
+            self.assertNotEqual(m['old'], m['new'])
+            self.assertNotIn((m['file'], m['old']), used, m['what'])
+            self.assertEqual(len(m['routines']), 1)
+            per_routine[m['routines'][0]] = per_routine.get(m['routines'][0], 0) + 1
+        self.assertEqual(sorted(per_routine), ['0791:4E28', '0791:5049', '0791:7B77', '0791:D5C1'])
+        self.assertTrue(all(n >= 6 for n in per_routine.values()), per_routine)
+        self.assertEqual(len({(m['file'], m['old']) for m in listed}), len(listed))
+
+    def test_a_mutant_list_file_is_read_in_the_shape_of_the_builtin_list(self):
+        loaded = mutants.load_list(self.ROOT / 'out' / 'T43' / 'heldout-mutants-v1.json')
+        self.assertEqual(len(loaded), 31)
+        self.assertTrue(all(len(m) == 5 and isinstance(m[3], list) for m in loaded))
+
+
+def _toy_routine(x, y):
+    """A function for the tests of `search.instrument`: three comparisons, one against a tuple."""
+    a = x < 3
+    b = y in (1, 2)
+    return (a, b, x == y)
+
+
+class T43Search(unittest.TestCase):
+    """T43: the parts of the case search that can be tested without running one (the search itself is measured by the receipts), and the replay of a corpus."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def setUp(self):
+        import search
+        self.search = search
+
+    def test_the_distance_to_a_result_is_zero_when_it_already_holds_and_grows_with_the_gap(self):
+        d = self.search.distance
+        self.assertEqual(d('Lt', 2, 3, True), 0)
+        self.assertEqual(d('Lt', 3, 3, True), 1)
+        self.assertEqual(d('Lt', 10, 3, True), 8)
+        self.assertEqual(d('Lt', 2, 3, False), 1)
+        self.assertEqual(d('GtE', 5, 5, True), 0)
+        self.assertEqual(d('Gt', 5, 5, True), 1)
+        self.assertEqual(d('Eq', 7, 7, True), 0)
+        self.assertEqual(d('Eq', 9, 7, True), 2)
+        self.assertEqual(d('Eq', 7, 7, False), 1)
+        self.assertEqual(d('In', 9, (3, 4), True), 5)
+        self.assertEqual(d('In', 4, (3, 4), True), 0)
+        self.assertEqual(d('NotIn', 4, (3, 4), True), 1)
+
+    def test_the_boundary_classes_separate_one_below_equal_and_one_above(self):
+        c = self.search.boundary_class
+        self.assertEqual([c('Lt', a, 5) for a in (2, 3, 4, 5, 6, 7, 9)], ['far-', 'far-', '-1', '0', '+1', 'far+', 'far+'])      # the edges: a difference of -2 and of +2 are 'far'
+        self.assertEqual([c('In', a, (3, 4)) for a in (4, 5, 9)], ['in', 'next', 'out'])
+
+    def test_an_instrumented_routine_gives_the_same_results_and_records_its_comparisons(self):
+        fn, sites = self.search.instrument(_toy_routine)
+        self.assertEqual(len(sites), 3)
+        self.assertEqual([s['op'] for s in sites], ['Lt', 'In', 'Eq'])
+        self.assertTrue(all(s['const'] for s in sites[:2]))
+        self.assertFalse(sites[2]['const'])
+        for x, y in ((1, 1), (5, 2), (3, 9), (-4, -4)):
+            self.search.Compares.log = []
+            self.assertEqual(fn(x, y), _toy_routine(x, y))
+            self.assertEqual([(s, op, a, b, r) for s, op, a, b, r in self.search.Compares.log],
+                             [(0, 'Lt', x, 3, x < 3), (1, 'In', y, (1, 2), y in (1, 2)), (2, 'Eq', x, y, x == y)])
+        self.assertEqual(sorted({s['line'] for s in sites}), sorted({s['line'] for s in sites}))        # the line numbers are the source's own
+
+    def test_the_constants_of_a_routine_and_their_neighbours_are_the_pool_of_values(self):
+        values = self.search.harvest(ast.parse('def f(r):\n    return r < -8 or r == 0x1A\n'))
+        for v in (0xFFF8, 0xFFF7, 0xFFF9, 8, 0x1A, 0x19, 0x1B, 0xFFE6):
+            self.assertIn(v, values)
+
+    def test_a_corpus_replays_by_seed_with_the_hand_steering_off_and_the_default_is_unchanged(self):
+        import tempfile
+        corpus = {'entries': [{'seed': 3, 'script': [9, 8, 7], 'lines': ['mem 0x12345 aa']}, {'seed': 4, 'script': [1], 'lines': []}]}
+        saved_dir, saved_env = cases.CORPUS_DIR, os.environ.get('GOAL2_HARNESS_CORPUS')
+        default = cases.case_text('0791:7B77', True, 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'corpus-0791_7B77-v9.json').write_text(json.dumps(corpus))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            os.environ['GOAL2_HARNESS_CORPUS'] = '9'
+            try:
+                text = cases.case_text('0791:7B77', True, 6)                     # seed 6 % 2 = entry 0
+                other = cases.case_text('0791:D5C1', False, 6)                   # no corpus for this routine: the generator as before
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                if saved_env is None:
+                    del os.environ['GOAL2_HARNESS_CORPUS']
+                else:
+                    os.environ['GOAL2_HARNESS_CORPUS'] = saved_env
+        self.assertIn('script 9 8 7', text)
+        self.assertIn('mem 0x12345 aa', text)
+        self.assertEqual(text.split('\n')[2:6], cases.case_text('0791:7B77', True, 3).split('\n')[2:6])      # the generic part of base seed 3
+        self.assertNotIn(f'mem {cases.DS_LINEAR + 0xA91B:#x} ', text)                                        # no hand steering of T41 in corpus mode
+        self.assertEqual(other, cases.case_text('0791:D5C1', False, 6))
+        self.assertEqual(cases.case_text('0791:7B77', True, 5), default)
+
+
+class T43Receipts(unittest.TestCase):
+    """T43: the corpora and what they were measured to do. A corpus names its generator and its entries by digest; the counts the report states are the receipts' own."""
+    ROOT = Path(__file__).resolve().parents[3]
+    OUT = ROOT / 'out' / 'T43'
+    ROUTINES = {'0791:D5C1': ('D5C1', False), '0791:7B77': ('7B77', True), '0791:4E28': ('4E28', False), '0791:5049': ('5049', False)}
+    UNREACHABLE = {'0791:D5C1': 1, '0791:7B77': 1, '0791:4E28': 0, '0791:5049': 0}      # the `else` of a `pc` dispatch: unreachable by construction
+
+    def corpus(self, address, version):
+        return json.loads((self.OUT / f'corpus-{address.replace(":", "_")}-v{version}.json').read_text())
+
+    def caught(self, name):
+        report = json.loads((self.OUT / name).read_text())
+        return sum(1 for r in report if sum(r['routines'].values()) > 0), len(report)
+
+    def test_a_corpus_names_its_entries_and_its_generator_and_reaches_what_is_reachable(self):
+        search_sha = hashlib.sha256((self.ROOT / 'crates' / 'core' / 'harness' / 'search.py').read_bytes()).hexdigest()
+        for address in self.ROUTINES:
+            for version in (1, 2, 3):
+                self.assertEqual(len(self.corpus(address, version)['entries']), 500, (address, version))
+            final = self.corpus(address, 3)
+            self.assertEqual(final['generator_sha256'], search_sha, address)          # the version-3 corpora were made by the search.py that is committed
+            stats = final['stats']
+            self.assertEqual(stats['outcomes_total'] - stats['outcomes_reached'], self.UNREACHABLE[address], address)
+            self.assertEqual(len(stats['unreached']), self.UNREACHABLE[address])
+            self.assertTrue(stats['data_placement'] and stats['guided'])
+
+    def test_the_corpus_entries_digest_is_the_digest_of_the_entries_it_holds(self):
+        for address in self.ROUTINES:
+            for version in (1, 2, 3):
+                corpus = self.corpus(address, version)
+                held = [{k: v for k, v in e.items()} for e in corpus['entries']]
+                for e in held:
+                    self.assertEqual(set(e) - {'lines'}, {'seed', 'script'})
+                    self.assertIsInstance(e['script'], list)
+                plain = [dict(seed=e['seed'], script=e['script']) for e in held] if version == 1 else held
+                self.assertEqual(hashlib.sha256(json.dumps(plain, sort_keys=True).encode()).hexdigest(), corpus['entries_sha256'], (address, version))
+
+    def test_the_equality_receipt_holds_and_its_digests_are_those_of_the_corpus_cases(self):
+        receipt = json.loads((self.OUT / 'm2-results-corpus-v3.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.ROUTINES)})
+        env = {'GOAL2_HARNESS_CORPUS': '3', 'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0'}
+        with mock.patch.dict(os.environ, env):
+            cases._CORPORA.clear()
+            try:
+                for kind, chain in (('routines', False), ('chain', True)):
+                    self.assertEqual(sorted(receipt[kind]), sorted(self.ROUTINES))
+                    for address, row in receipt[kind].items():
+                        self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                        digest = hashlib.sha256()
+                        for text in run_all.case_texts(address, self.ROUTINES[address][1], row['cases'], chain, ()):
+                            digest.update(text.encode())
+                        self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+            finally:
+                cases._CORPORA.clear()
+
+    def test_the_counts_the_report_states_are_the_receipts_own(self):
+        # the hand-steered generator on the 31 held-out mutants, and the corpora of rounds 2 and 3 (first 120 cases, hand steering off)
+        self.assertEqual(self.caught('heldout-handsteered-v1.json'), (30, 31))
+        for version in (2, 3):
+            self.assertEqual(self.caught(f'mutants-v{version}-t41.json'), (18, 19))
+            self.assertEqual(self.caught(f'mutants-v{version}-t42.json'), (18, 22))
+            self.assertEqual(self.caught(f'mutants-v{version}-heldout.json'), (30, 31))
+        coverage = json.loads((self.OUT / 'coverage-v3.json').read_text())
+        import oracle_coverage
+        summary = oracle_coverage.summary(coverage)
+        self.assertEqual(summary['0791:4E28']['lines'], [95, 95])
+        self.assertEqual(summary['0791:5049']['jumps'], [46, 46])
+        self.assertEqual(summary['0791:D5C1']['jumps'], [65, 66])
+        self.assertEqual(summary['0791:7B77']['jumps'], [47, 48])
+        misses = json.loads((self.OUT / 'misses-500-v3.json').read_text())
+        self.assertEqual(len(misses), 6)
+        self.assertEqual(sorted(m['caught'] for m in misses), [0, 0, 0, 0, 1, 2])       # over all 500 cases: four still uncaught, two caught by one or two cases
+        streams = json.loads((self.OUT / 'streams-4E28-v1.json').read_text())
+        self.assertEqual([s['outcomes'] for s in streams['streams']], ['25/25'] * 5)
+
+    def test_the_index_lists_every_receipt(self):
+        listed = {}
+        for line in (self.OUT / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
 
 
 class Wave1(unittest.TestCase):

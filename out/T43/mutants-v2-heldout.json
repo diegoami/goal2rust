@@ -1,0 +1,374 @@
+[
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D5EF: the table at DS:0668 read one byte off",
+  "routines": {
+   "0791:D5C1": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D727: the byte stored at DS:830B one byte off",
+  "routines": {
+   "0791:D5C1": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D65F: the segment of the far pointer local stored one byte off",
+  "routines": {
+   "0791:D5C1": 78
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D634: the second 2956 call pops one word",
+  "routines": {
+   "0791:D5C1": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D6F3: the second attribute call goes to the wrong routine",
+  "routines": {
+   "0791:D5C1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D6C3 je: the side chosen the wrong way",
+  "routines": {
+   "0791:D5C1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D6EF: the word pushed from es:[di + 0xd] read one byte off",
+  "routines": {
+   "0791:D5C1": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T43 held-out D5C1 D5DD: the first side stored one byte off",
+  "routines": {
+   "0791:D5C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "d44245cf203ed197086457512f56fc17fbfdb2258a2dc1b5409caf852a61862f"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7C2E: the record size of the table at DS:80E8",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7C35: the table base DS:80E8",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7C39: the far pointer local stored one byte off",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7C83: the far call goes to the wrong routine",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7CAB: the C48D call pops two words",
+  "routines": {
+   "0791:7B77": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7C05: the loop counter starts at 2",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7CB8 jne: the side chosen the wrong way",
+  "routines": {
+   "0791:7B77": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T43 held-out 7B77 7BF5: the word pushed for 7CC5",
+  "routines": {
+   "0791:7B77": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "db6cbf3cb74f06f63f4db99ccd4347d25acd56c8bb3e99d2c2d6b042c2ffc3af"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4EC5: the pass call goes to the wrong routine",
+  "routines": {
+   "0791:4E28": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4EEE: the first word of the 26D7 call",
+  "routines": {
+   "0791:4E28": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4F46: the chance of the 06D0 call",
+  "routines": {
+   "0791:4E28": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4F4C: the dribble decision inverted",
+  "routines": {
+   "0791:4E28": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4F7D: the return site of the dribble call",
+  "routines": {
+   "0791:4E28": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 4E28 4E4D: the floor added to the 261A answer",
+  "routines": {
+   "0791:4E28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4E28": "5fc21aa63b9300016498d50a87be960718a9e9ec8fa6bf4aa6656efb2bd4a092"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 5059: the first call goes to the wrong routine",
+  "routines": {
+   "0791:5049": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 5063: the flag local stored as 0",
+  "routines": {
+   "0791:5049": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 5080: the 045D call made far",
+  "routines": {
+   "0791:5049": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 5152: the floor added to the 261A answer",
+  "routines": {
+   "0791:5049": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 51AE: the near-goal call goes to the wrong routine",
+  "routines": {
+   "0791:5049": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 5215: the words of the 2EF0 call in the wrong order",
+  "routines": {
+   "0791:5049": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 512D: the word stored one byte off",
+  "routines": {
+   "0791:5049": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 50F7: the byte stored one byte off",
+  "routines": {
+   "0791:5049": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ },
+ {
+  "file": "holder.rs",
+  "what": "T43 held-out 5049 52FB: the table byte divided read one byte off",
+  "routines": {
+   "0791:5049": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5049": "be62c1906f8fcf6906655531de7ab86ede7427b50b97f749f95548a20d0a80f2"
+  }
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "schema": "t43-streams-v1",
+ "routine": "0791:4E28",
+ "note": "five random streams of the final search.py, run in parallel on one machine with three other searches (the seconds are wall time under that load); the corpus of stream a is out/T43/corpus-0791_4E28-v2.json",
+ "streams": [
+  {
+   "salt": "a",
+   "outcomes": "25/25",
+   "oracle_runs": 14678,
+   "seconds_under_load": 1801.4,
+   "kept": 24,
+   "entries_sha256": "e4e1d8f28b5cc3c19682d646759769d1b633674e6a8accb6a138c208c1652429",
+   "generator_sha256": "eea8e927489e29e1ae4054445cfdf9d1e19102539f614f904571989d003cde8e"
+  },
+  {
+   "salt": "b",
+   "outcomes": "25/25",
+   "oracle_runs": 14306,
+   "seconds_under_load": 1756.5,
+   "kept": 24,
+   "entries_sha256": "9bc840087175e89cde19ff7b750ab3d40995cf71b64d94cb46620cd2d6a18bac",
+   "generator_sha256": "eea8e927489e29e1ae4054445cfdf9d1e19102539f614f904571989d003cde8e"
+  },
+  {
+   "salt": "c",
+   "outcomes": "25/25",
+   "oracle_runs": 17367,
+   "seconds_under_load": 2019.0,
+   "kept": 27,
+   "entries_sha256": "da4b5a17eb2e68af28774f9f3650235a99d60c6bf8393e590bcf523b945c4bc9",
+   "generator_sha256": "eea8e927489e29e1ae4054445cfdf9d1e19102539f614f904571989d003cde8e"
+  },
+  {
+   "salt": "d",
+   "outcomes": "25/25",
+   "oracle_runs": 14123,
+   "seconds_under_load": 1732.9,
+   "kept": 23,
+   "entries_sha256": "2bbf3d2c7f039a3c19d6e66d6a4fc59167600b0b2f5d9283d5ef485cc5480463",
+   "generator_sha256": "eea8e927489e29e1ae4054445cfdf9d1e19102539f614f904571989d003cde8e"
+  },
+  {
+   "salt": "e",
+   "outcomes": "25/25",
+   "oracle_runs": 16448,
+   "seconds_under_load": 1959.0,
+   "kept": 24,
+   "entries_sha256": "80446698d133071c5cedf3a187dd12be233ccc5df16a3d8d7af6cb2fdfa532c6",
+   "generator_sha256": "eea8e927489e29e1ae4054445cfdf9d1e19102539f614f904571989d003cde8e"
+  }
+ ]
+}

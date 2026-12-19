@@ -562,3 +562,70 @@ The reading of the sources is not in the totals. The closures were the easy part
 
 **Input for the owner's decision.** Across the two samples: authoring is cheap and equal in both shapes (0.023 hours per 100 lines); the cost that varies is the verification, which a translator does not
 remove. Read that way the data point against building a restricted translator; read literally by T38's rule they split by shape. The decision stays the owner's.
+
+## Sixth sample (T43, the case search)
+
+[confirmed: measured 2026-12-19 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T43/` (README there); task: [T43](tasks/T43.md).] T41 and T42 found that the Rust was
+cheap to write (0.023 hours per 100 lines) and the verification was not (reach, then the boundary values the mutant gate needs: 63% to 95% of the time). This task asks whether a program
+can find that steering. It is an input to the owner's choice of what to do next, not a decision.
+
+### What was built
+
+`crates/core/harness/search.py`: an offline search that uses **the oracle only** (never the Rust, so the cases cannot be biased toward what the Rust does) and writes a **corpus** per routine:
+500 entries, each a base seed (the generic part of the case), the answers of the scripted callee, and the `mem` lines of the cells it sets. The generator replays it
+(`GOAL2_HARNESS_CORPUS=N`; off by default, so every other routine and receipt is as before), so a case is still a pure function of `(routine, seed)` and a receipt carries the digest of
+the cases it ran. Its mechanisms, each added in its own round and measured:
+
+1. **Round 1, answers.** The integer constants of the routine's source and their neighbours are a pool of values; the answers are mutated; a candidate is kept when it reaches a branch outcome
+   the corpus has not (sys.monitoring `BRANCH` events, as T37).
+2. **Round 2, data placement and comparison feedback.** A trace of the memory cells the oracle reads (a cell the routine wrote is not an input) tells the search which words to set: pointer pairs into the
+   filled part of DS or of the stack, values from the pool. The routine's comparisons are rewritten to record their operands, so a candidate also counts when it reaches a new **boundary class** at a
+   comparison with a constant (the operands' difference at -1, 0, +1) or brings a missing result of a comparison closer (branch distance).
+3. **Round 3, directed boundaries.** The distance toward each missing boundary class, and nudge operators (plus or minus 1, 2, 16 on a placed value or an answer).
+
+**The held-out mutants** (`heldout-mutants-v1.json`, 31, at least six per routine) were written and committed before any search code, at instructions the 41 mutants of T41 and T42 do not touch, so that
+the result can show generalisation. The hand-steered generator catches **30 of the 31** (it misses the `DS:0668` table of `D5C1`: a gap of the hand steering, as the first gate run of T42 found for `7B77`).
+
+### Results (hand steering switched off; the first 120 cases, which is what the mutant gate runs)
+
+| | Hand steering (T41, T42) | Round 1: answers | Round 2 | Round 3 |
+| --- | --- | --- | --- | --- |
+| Reach of the four bodies (official tool): lines, arcs, outcomes | all four complete | `D5C1` complete; `7B77` 46 of 48, `5049` 40 of 46, `4E28` 10 of 26 outcomes | **all four complete** | **all four complete** |
+| Rust equal to the oracle on the corpus cases (main and chain rows, 2,000 cases) | n/a | not run | **2,000 of 2,000** | **2,000 of 2,000** |
+| The 41 mutants the steering was made against | 41 of 41 | 21 of 41 | **36 of 41** | **36 of 41** |
+| The 31 held-out mutants | 30 of 31 | 24 of 31 | **30 of 31** | **30 of 31** |
+
+"Complete" means every line, arc and jump outcome of the body except the `else` of a `pc` dispatch in the two generated listings, which is unreachable by construction (the same as T41 and T42 reached by hand).
+`4E28`, the hardest (a chain of pointers and three value conditions at once), was reached by **all five random streams** of the search (14,000 to 17,000 oracle runs each; `streams-4E28-v1.json`).
+
+### What it does not do
+
+The five mutants of the 41 that the corpora do not catch in 120 cases, and the one held-out mutant, are **not caught in any of the 500 cases either** for four of the six distinct misses of round 3
+(the other two by one or two cases; `misses-500-v3.json`). They are not an ordering effect: the corpora lack the case. They are of two kinds, which the report keeps apart.
+**Operand values at an arithmetic site**: the divisor of an `idiv` (`/ 2` for `/ 3`) differs only when the byte divided is non-zero, the record size `0xbf` of a table only when the record byte is non-zero,
+a table read one byte off only where the two bytes differ. Coverage and the boundary classes of comparisons cannot tell a zero operand from a non-zero one at a site that is not a comparison with a
+constant. **Comparisons with a constant that the classes did not pin down**: the class of an `in` test (`position in (3, 4)`) asks for a member and not for each member, so the corpus can hold only the 3 and
+the mutant that moves the 4 survives; and the exact product of `-20` at the far-back threshold of `5049` was not reached by the distance guidance in 30,000 runs. Round 3 moved which of the T42 mutants are missed but
+not how many (36 of 41 and 30 of 31 in both rounds). Two plans, not measured: an operand-class objective at arithmetic sites (zero, non-zero, sign, the byte or word extremes) and a class for each member of an `in` test.
+
+### Cost, measured
+
+Search (the final corpora, round 3; four searches in parallel on one machine, so the seconds are wall time under that load): `D5C1` 25,550 oracle runs in 2826 s, `7B77` 16,183
+in 2014 s, `4E28` 17,443 in 2044 s, `5049` 14,324 in 1733 s: 73,500 runs, about 2.4 hours of machine time, unattended;
+about 14 runs a second unloaded. The work of building the tool, by the session's clock (`timing.log`): about 3.2 hours from the first held-out mutant to the round 3 corpora, most of it waiting for searches and
+for the mutant runs (each full evaluation of 72 mutants takes about 40 minutes); the writing of `search.py` in its three rounds and of its tests is my estimate of one hour to an hour and a half. The hand steering of
+the same four routines took 88 minutes of wall clock (T41: 20.7 minutes of reach and gate, T42: 66.8; about 22 per routine). If the search carried over to a routine it was not made on, it would break even
+on the tool after about eight to ten routines, and what it leaves undone (the five misses) would still be found by the gate, as in T42, and fixed in the generator.
+
+### Limits, in full
+
+**The search was developed looking at these four routines**, and the held-out mutants test the mutants, not the routines: that it works on a routine it has not seen is not shown, and it is the limit that
+matters most. Four routines of two modules. The mutants are written by me. The five streams of `4E28` were run by the code of round 2, not round 3. The seconds are under load. The hours of the
+work are this session's clock and the split between waiting and writing is an estimate.
+
+**Done-when, honestly:** (1) met: complete reach of the four bodies with the hand steering off. (2) **not met**: 36 of the 41 existing mutants in the first 120 cases, against 41 of 41 by hand. (3) met as a
+measurement, not as a pass: the corpora catch 30 of the 31 held-out mutants, the same count as the hand steering, with a different miss. (4) met: 2,000 of 2,000 equal in rounds 2 and 3. (5) met: the search is opt-in
+and the older receipts are untouched. (6) met. (7) met (each test shown to fail against a mutation).
+
+**Input for the owner.** The search replaces hand steering for reach and for most of the mutants, at machine time that costs nothing attended, and it finds what the hand steering needed about eight rounds of attended work to
+find. It does not yet replace the gate's last five. The next measurement that matters is on routines it was not made on.
