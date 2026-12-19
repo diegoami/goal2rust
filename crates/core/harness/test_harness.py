@@ -852,6 +852,46 @@ class CorpusLookup(unittest.TestCase):
             cases.case_text('235C:0000', False, 3)
 
 
+def _toy_arith(x, y):
+    """A function for the tests of `search.instrument_all`: a division, a multiplication of constants (not rewritten) and a sum."""
+    q = x // y if y else 0
+    return (q, 2 * 3, x + y, (x, y)[0] / 2)
+
+
+class T45Changes(unittest.TestCase):
+    """T45: the three changes of the case search, each tested on its own."""
+
+    def setUp(self):
+        import search
+        self.search = search
+
+    def test_arithmetic_is_rewritten_to_record_its_operands_and_the_results_are_unchanged(self):
+        fn, sites, arith = self.search.instrument_all(_toy_arith)
+        self.assertEqual([a['op'] for a in arith], ['FloorDiv', 'Add', 'Div'])          # `2 * 3` (two constants) is left alone
+        for x, y in ((7, 2), (0, 5), (9, 0), (-3, 4)):
+            self.assertEqual(fn(x, y), _toy_arith(x, y))
+        self.search.ArithLog.log = []
+        fn(8, 4)
+        self.assertEqual(self.search.ArithLog.log, [(0, 8, 4), (1, 8, 4), (2, 8, 2)])
+
+    def test_the_operand_classes_tell_a_zero_divisor_from_a_non_zero_one(self):
+        c = self.search.operand_class
+        self.assertEqual([c(v) for v in (0, 1, 2, 0x7FFF, 0x8000, 0xFFFF, -3)], ['zero', 'one', 'pos', 'pos', 'high', 'high', 'neg'])
+
+    def test_an_in_test_has_a_class_for_each_member_and_a_distance_to_the_one_not_yet_seen(self):
+        self.assertEqual(self.search.classes_of('In', (3, 4)), ('in', 'next', 'member3', 'member4'))
+        self.assertEqual(self.search.classes_of('Lt', 5), ('-1', '0', '+1'))
+        self.assertEqual(self.search.class_distance('In', 3, (3, 4), 'member4'), 1)
+        self.assertEqual(self.search.class_distance('In', 3, (3, 4), 'member3'), 0)
+
+    def test_a_routine_without_a_branch_gets_a_corpus_of_the_generic_cases_instead_of_a_crash(self):
+        result = self.search.search('235C:0000', budget=60, stale_limit=20)
+        self.assertEqual(len(result['entries']), 500)
+        self.assertTrue(result['stats']['fallback'])
+        self.assertEqual(result['stats']['outcomes_total'], 0)
+        self.assertEqual(result['schema'], 't45-corpus-v5')
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
