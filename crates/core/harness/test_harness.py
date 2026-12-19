@@ -493,7 +493,7 @@ class T43Search(unittest.TestCase):
 
     def test_the_boundary_classes_separate_one_below_equal_and_one_above(self):
         c = self.search.boundary_class
-        self.assertEqual([c('Lt', a, 5) for a in (2, 4, 5, 6, 9)], ['far-', '-1', '0', '+1', 'far+'])
+        self.assertEqual([c('Lt', a, 5) for a in (2, 3, 4, 5, 6, 7, 9)], ['far-', 'far-', '-1', '0', '+1', 'far+', 'far+'])      # the edges: a difference of -2 and of +2 are 'far'
         self.assertEqual([c('In', a, (3, 4)) for a in (4, 5, 9)], ['in', 'next', 'out'])
 
     def test_an_instrumented_routine_gives_the_same_results_and_records_its_comparisons(self):
@@ -540,6 +540,91 @@ class T43Search(unittest.TestCase):
         self.assertNotIn(f'mem {cases.DS_LINEAR + 0xA91B:#x} ', text)                                        # no hand steering of T41 in corpus mode
         self.assertEqual(other, cases.case_text('0791:D5C1', False, 6))
         self.assertEqual(cases.case_text('0791:7B77', True, 5), default)
+
+
+class T43Receipts(unittest.TestCase):
+    """T43: the corpora and what they were measured to do. A corpus names its generator and its entries by digest; the counts the report states are the receipts' own."""
+    ROOT = Path(__file__).resolve().parents[3]
+    OUT = ROOT / 'out' / 'T43'
+    ROUTINES = {'0791:D5C1': ('D5C1', False), '0791:7B77': ('7B77', True), '0791:4E28': ('4E28', False), '0791:5049': ('5049', False)}
+    UNREACHABLE = {'0791:D5C1': 1, '0791:7B77': 1, '0791:4E28': 0, '0791:5049': 0}      # the `else` of a `pc` dispatch: unreachable by construction
+
+    def corpus(self, address, version):
+        return json.loads((self.OUT / f'corpus-{address.replace(":", "_")}-v{version}.json').read_text())
+
+    def caught(self, name):
+        report = json.loads((self.OUT / name).read_text())
+        return sum(1 for r in report if sum(r['routines'].values()) > 0), len(report)
+
+    def test_a_corpus_names_its_entries_and_its_generator_and_reaches_what_is_reachable(self):
+        search_sha = hashlib.sha256((self.ROOT / 'crates' / 'core' / 'harness' / 'search.py').read_bytes()).hexdigest()
+        for address in self.ROUTINES:
+            for version in (1, 2, 3):
+                self.assertEqual(len(self.corpus(address, version)['entries']), 500, (address, version))
+            final = self.corpus(address, 3)
+            self.assertEqual(final['generator_sha256'], search_sha, address)          # the version-3 corpora were made by the search.py that is committed
+            stats = final['stats']
+            self.assertEqual(stats['outcomes_total'] - stats['outcomes_reached'], self.UNREACHABLE[address], address)
+            self.assertEqual(len(stats['unreached']), self.UNREACHABLE[address])
+            self.assertTrue(stats['data_placement'] and stats['guided'])
+
+    def test_the_corpus_entries_digest_is_the_digest_of_the_entries_it_holds(self):
+        for address in self.ROUTINES:
+            for version in (1, 2, 3):
+                corpus = self.corpus(address, version)
+                held = [{k: v for k, v in e.items()} for e in corpus['entries']]
+                for e in held:
+                    self.assertEqual(set(e) - {'lines'}, {'seed', 'script'})
+                    self.assertIsInstance(e['script'], list)
+                plain = [dict(seed=e['seed'], script=e['script']) for e in held] if version == 1 else held
+                self.assertEqual(hashlib.sha256(json.dumps(plain, sort_keys=True).encode()).hexdigest(), corpus['entries_sha256'], (address, version))
+
+    def test_the_equality_receipt_holds_and_its_digests_are_those_of_the_corpus_cases(self):
+        receipt = json.loads((self.OUT / 'm2-results-corpus-v3.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.ROUTINES)})
+        env = {'GOAL2_HARNESS_CORPUS': '3', 'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0'}
+        with mock.patch.dict(os.environ, env):
+            cases._CORPORA.clear()
+            try:
+                for kind, chain in (('routines', False), ('chain', True)):
+                    self.assertEqual(sorted(receipt[kind]), sorted(self.ROUTINES))
+                    for address, row in receipt[kind].items():
+                        self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                        digest = hashlib.sha256()
+                        for text in run_all.case_texts(address, self.ROUTINES[address][1], row['cases'], chain, ()):
+                            digest.update(text.encode())
+                        self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+            finally:
+                cases._CORPORA.clear()
+
+    def test_the_counts_the_report_states_are_the_receipts_own(self):
+        # the hand-steered generator on the 31 held-out mutants, and the corpora of rounds 2 and 3 (first 120 cases, hand steering off)
+        self.assertEqual(self.caught('heldout-handsteered-v1.json'), (30, 31))
+        for version in (2, 3):
+            self.assertEqual(self.caught(f'mutants-v{version}-t41.json'), (18, 19))
+            self.assertEqual(self.caught(f'mutants-v{version}-t42.json'), (18, 22))
+            self.assertEqual(self.caught(f'mutants-v{version}-heldout.json'), (30, 31))
+        coverage = json.loads((self.OUT / 'coverage-v3.json').read_text())
+        import oracle_coverage
+        summary = oracle_coverage.summary(coverage)
+        self.assertEqual(summary['0791:4E28']['lines'], [95, 95])
+        self.assertEqual(summary['0791:5049']['jumps'], [46, 46])
+        self.assertEqual(summary['0791:D5C1']['jumps'], [65, 66])
+        self.assertEqual(summary['0791:7B77']['jumps'], [47, 48])
+        misses = json.loads((self.OUT / 'misses-500-v3.json').read_text())
+        self.assertEqual(len(misses), 6)
+        self.assertEqual(sorted(m['caught'] for m in misses), [0, 0, 0, 0, 1, 2])       # over all 500 cases: four still uncaught, two caught by one or two cases
+        streams = json.loads((self.OUT / 'streams-4E28-v1.json').read_text())
+        self.assertEqual([s['outcomes'] for s in streams['streams']], ['25/25'] * 5)
+
+    def test_the_index_lists_every_receipt(self):
+        listed = {}
+        for line in (self.OUT / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
 
 
 class Wave1(unittest.TestCase):

@@ -1,0 +1,181 @@
+{
+ "chain": {
+  "0791:4E28": {
+   "case_digest": "2f3b9476fd32bf3efd72f27b8de15c77ca4dcf0a2bf3068064de2b0e14e2a63b",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 189,
+    "stopped": 190
+   },
+   "differences": [],
+   "distinct_call_sequences": 15,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 67,
+    "4": 59,
+    "5": 91,
+    "6": 19,
+    "7": 8
+   },
+   "name": "contests_holder_action_choice",
+   "same": 500
+  },
+  "0791:5049": {
+   "case_digest": "603a93fd33bf574c541770c14c30274071b811d92c524d9a5a23bf137440fa2c",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 202,
+    "stopped": 225
+   },
+   "differences": [],
+   "distinct_call_sequences": 21,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 134,
+    "2": 126,
+    "3": 62,
+    "4": 56,
+    "5": 40,
+    "6": 39,
+    "7": 2,
+    "8": 15,
+    "9": 26
+   },
+   "name": "contests_energy_chance_branch",
+   "same": 500
+  },
+  "0791:7B77": {
+   "case_digest": "607e5d3baab2a2872707dba940dcc5c2785534794031ebcc34b4f5bdeffd762a",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 229,
+    "stopped": 252
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 152,
+    "3": 58,
+    "4": 48,
+    "6": 59,
+    "9": 60
+   },
+   "name": "rare_7b77",
+   "same": 500
+  },
+  "0791:D5C1": {
+   "case_digest": "84df4ef1c89014632b0a70939c40e0e5c459e58c6f181f001dbf61e13c57666e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 186,
+    "stopped": 205
+   },
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 208,
+    "3": 50,
+    "4": 30,
+    "6": 59,
+    "8": 4,
+    "9": 26
+   },
+   "name": "quick_d5c1",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:4E28",
+   "0791:5049",
+   "0791:7B77",
+   "0791:D5C1"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:4E28": {
+   "case_digest": "f55f2f02243891a42b2d6f7079253c049c4b25164fb316bfe025fa0e5d43d22b",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 17,
+    "4": 24,
+    "5": 333,
+    "6": 90,
+    "7": 36
+   },
+   "name": "contests_holder_action_choice",
+   "same": 500
+  },
+  "0791:5049": {
+   "case_digest": "3a809051fd642c81a2db2d32cc6e6659e7e62f7315c178fb3a6ca108984f6ea0",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 20,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 13,
+    "3": 7,
+    "4": 5,
+    "5": 125,
+    "7": 24,
+    "8": 116,
+    "9": 140,
+    "10": 49,
+    "11": 14,
+    "12": 7
+   },
+   "name": "contests_energy_chance_branch",
+   "same": 500
+  },
+  "0791:7B77": {
+   "case_digest": "44d5d391da0bc010570d8f00b8b0383d2cfa0d4f33b122de9e336b02e47708c3",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 29,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 40,
+    "33": 35,
+    "34": 93,
+    "35": 4,
+    "36": 1,
+    "37": 1,
+    "38": 131,
+    "39": 194,
+    "40": 1
+   },
+   "name": "rare_7b77",
+   "same": 500
+  },
+  "0791:D5C1": {
+   "case_digest": "a24354624db09a4c039cbc3e00bfa4057283c63334609e49013052602c8abd20",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 160,
+    "3": 25,
+    "6": 112,
+    "8": 12,
+    "11": 6,
+    "12": 178,
+    "13": 7
+   },
+   "name": "quick_d5c1",
+   "same": 500
+  }
+ }
+}
