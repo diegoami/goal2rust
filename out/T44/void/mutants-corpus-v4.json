@@ -1,0 +1,302 @@
+[
+ {
+  "file": "restarts.rs",
+  "what": "a return address (corner_taker)",
+  "routines": {
+   "0791:70F6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "a table base (holder_record)",
+  "routines": {
+   "0791:6FB6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6FB6": "cd6067422611581d3ad38b8170f33a4cacfe846a5a94f3446186b396ce45836e"
+  }
+ },
+ {
+  "file": "frame.rs",
+  "what": "the stack pointer after a near return",
+  "routines": {
+   "0791:6FB6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6FB6": "cd6067422611581d3ad38b8170f33a4cacfe846a5a94f3446186b396ce45836e"
+  }
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 caller_pops ignored (was EQUIVALENT in T31, where no routine sets it: caught through the synthetic probe_long)",
+  "routines": {
+   "0791:6FB6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6FB6": "cd6067422611581d3ad38b8170f33a4cacfe846a5a94f3446186b396ce45836e"
+  }
+ },
+ {
+  "file": "frame.rs",
+  "what": "T34 `returned` accepts a return with SP off (the badret chain cases)",
+  "routines": {
+   "0791:6FB6 (chain)": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6FB6 (chain)": "8bc6b6285d57a4654e1fdcffa011b4058ccb725bfb84f14edc6496381d95e10f"
+  }
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 rand: the seed step",
+  "routines": {
+   "0791:287C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:287C": "3860fdc1f65d2066d47a195d7302dd344d471ef17e3676d03470123e6b6088b6"
+  }
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "EQUIVALENT: T36 skill_draw_passes `R.dx = skill % 0x20` is a dead write, DX is overwritten by rng_0688 before the store",
+  "routines": {
+   "0791:287C": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:287C": "3860fdc1f65d2066d47a195d7302dd344d471ef17e3676d03470123e6b6088b6"
+  }
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 skill_draw_passes: the quotient",
+  "routines": {
+   "0791:287C": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:287C": "3860fdc1f65d2066d47a195d7302dd344d471ef17e3676d03470123e6b6088b6"
+  }
+ },
+ {
+  "file": "wave_rt.rs",
+  "what": "T36 skill_draw_passes: the inverted result",
+  "routines": {
+   "0791:287C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:287C": "3860fdc1f65d2066d47a195d7302dd344d471ef17e3676d03470123e6b6088b6"
+  }
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: the set size",
+  "routines": {
+   "214B:09A7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09A7": "35b8700fc9378bac3ac78ef10cdd18d696cb7cd75fb6a497961fc3649e6e1888"
+  }
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: a return address",
+  "routines": {
+   "214B:09A7 (chain)": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09A7 (chain)": "d625171ce919011e99362c014904e21c189177d21f79b224a40c9e7b025f5fcb"
+  }
+ },
+ {
+  "file": "wave_ui.rs",
+  "what": "T36 wait_key_in_set: the key byte",
+  "routines": {
+   "214B:09A7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09A7": "35b8700fc9378bac3ac78ef10cdd18d696cb7cd75fb6a497961fc3649e6e1888"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_leadership: the threshold",
+  "routines": {
+   "1771:30D9": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:30D9": "651531b233f5167890f4741ed14b6e46bdf991189e3f7e6154d07d166a37ff35"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 player_leadership: the modulus",
+  "routines": {
+   "1771:30D9": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:30D9": "651531b233f5167890f4741ed14b6e46bdf991189e3f7e6154d07d166a37ff35"
+  }
+ },
+ {
+  "file": "floor.rs",
+  "what": "T36 idiv: the quotient is masked to 15 bits (a negative one differs)",
+  "routines": {
+   "1771:30D9": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:30D9": "651531b233f5167890f4741ed14b6e46bdf991189e3f7e6154d07d166a37ff35"
+  }
+ },
+ {
+  "file": "floor.rs",
+  "what": "EQUIVALENT: T36 idiv's remainder as Rust % (both truncate toward zero, so a - q * b is a % b)",
+  "routines": {
+   "1771:30D9": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "1771:30D9": "651531b233f5167890f4741ed14b6e46bdf991189e3f7e6154d07d166a37ff35"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the divisor",
+  "routines": {
+   "1771:13D0": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:13D0": "e5941091814b195e2808756612607c9f47564d32bc127e20dadeb187cb79b0fd"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: an instruction named",
+  "routines": {
+   "1771:13D0": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:13D0": "e5941091814b195e2808756612607c9f47564d32bc127e20dadeb187cb79b0fd"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the signed compare",
+  "routines": {
+   "1771:13D0": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:13D0": "e5941091814b195e2808756612607c9f47564d32bc127e20dadeb187cb79b0fd"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the omit variant is ignored",
+  "routines": {
+   "1771:13D0": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:13D0": "e5941091814b195e2808756612607c9f47564d32bc127e20dadeb187cb79b0fd"
+  }
+ },
+ {
+  "file": "wave_attr.rs",
+  "what": "T36 team_aggregate_memory: the floor of the first aggregate",
+  "routines": {
+   "1771:13D0": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:13D0": "e5941091814b195e2808756612607c9f47564d32bc127e20dadeb187cb79b0fd"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the frame pointer read one word off (bp + 4 -> bp + 6)",
+  "routines": {
+   "0791:70F6": 64,
+   "0791:6FEE": 64,
+   "0791:71E8": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer segment read one word off (di + 8 -> di + 10)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ },
+ {
+  "file": "idiom.rs",
+  "what": "F3 nested: the far pointer offset read one word off (di + 6 -> di + 4)",
+  "routines": {
+   "0791:70F6": 62,
+   "0791:6FEE": 62,
+   "0791:71E8": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:70F6": "ab416236165442ced9ec1dc53ac4205549801d8d51cab43bcf42ee805405c450",
+   "0791:6FEE": "22694170f5eb214e4dac718191b604bc346cd6fa89db56b2cdf618c8ab3adbc6",
+   "0791:71E8": "4fc0b42d7a44894c2fc578297954101b4ae596ec96fcf3964288e2d88783e89a"
+  }
+ }
+]
