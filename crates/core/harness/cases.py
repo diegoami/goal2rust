@@ -121,24 +121,28 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         script = pilot_script(routine, seed, script)      # T41: the generic script, unless the pilot's steering takes a path through the routine
         script = shape2_script(routine, seed, script)     # T42: likewise for the holder's decisions
     lines.append('script ' + ' '.join(str(x) for x in script))
-    if (FRAMES if frames is None else frames) and routine in NESTED:
+    # T44: the hand steering is every routine-specific line the generator adds (T31's nested frames, T34's, T36's, T37's); corpus mode drops all of it, and so does
+    # GOAL2_HARNESS_HAND=0, which gives the same base case without a corpus: the base a search runs on is the base its corpus is replayed on.
+    hand = not entry and os.environ.get('GOAL2_HARNESS_HAND', '1') == '1'
+    if (FRAMES if frames is None else frames) and routine in NESTED and hand:
         lines.extend(nested_lines(seed, sp))
-    if routine in T34:
+    if routine in T34 and hand:
         lines.extend(t34_lines(routine, seed, sp))
     if routine in IDIOM_PROBES:
         lines.extend(idiom_probe_lines(routine, seed))
-    if entry:
-        lines.extend(entry.get('lines', []))                      # T43 M2: the data placed by the search
-    else:
+    if not entry:
         if routine in PILOT:
             lines.extend(pilot_lines(routine, seed, sp))
         if routine in SHAPE2:
             lines.extend(shape2_lines(routine, seed, sp))
     if routine in WAVE1:
-        lines.extend(wave1_lines(routine, seed, sp))
-    if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
+        wave = wave1_lines(routine, seed, sp)
+        lines.extend(wave if hand else [l for l in wave if l.startswith('zf ')])      # the `zf` directive is what lets a key-wait loop end, not steering: it stays
+    if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
+    if entry:
+        lines.extend(entry.get('lines', []))                      # T43 M2: the data placed by the search; last, where the search appends it (T44)
     lines.extend(chain or [])
     return '\n'.join(lines) + '\n'
 

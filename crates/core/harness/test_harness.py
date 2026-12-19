@@ -627,6 +627,88 @@ class T43Receipts(unittest.TestCase):
             self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T44CorpusMode(unittest.TestCase):
+    """T44 M0: corpus mode skips every routine-specific hand steering (and keeps the `zf` directive the key-wait loops need), and the default generator did not change."""
+
+    DEFAULT_DIGEST = '9020a344a58e9731a104e4ec655abb3af8ca10b636002ac5cc1ab722a799fb06'     # of the 15,600 case texts below, made before the change
+
+    def test_the_default_generator_is_what_it_was_for_every_routine(self):
+        digest = hashlib.sha256()
+        count = 0
+        for address, far in sorted(cases.ENTRIES.items()):
+            for seed in range(200):
+                for chain in ([], list(cases.chain_lines(seed))):
+                    digest.update(cases.case_text(address, far, seed, chain=chain).encode())
+                    count += 1
+        self.assertEqual(count, 15600)
+        self.assertEqual(digest.hexdigest(), self.DEFAULT_DIGEST)
+
+    def test_corpus_mode_drops_the_hand_steering_of_every_family_and_keeps_zf(self):
+        import tempfile
+        families = {                      # the lines each family's hand steering adds, as the generator would (the case's own stack pointer)
+            '235C:0000': lambda a, seed, sp: cases.t34_lines(a, seed, sp),
+            '0791:70F6': lambda a, seed, sp: cases.nested_lines(seed, sp),
+            '23E4:025D': lambda a, seed, sp: [l for l in cases.wave1_lines(a, seed, sp) if not l.startswith('zf ')],
+            '214B:09A7': lambda a, seed, sp: [l for l in cases.wave1_lines(a, seed, sp) if not l.startswith('zf ')],
+        }
+        saved_dir, saved_env = cases.CORPUS_DIR, os.environ.get('GOAL2_HARNESS_CORPUS')
+        with tempfile.TemporaryDirectory() as tmp:
+            for a in families:
+                (Path(tmp) / f'corpus-{a.replace(":", "_")}-v9.json').write_text(json.dumps({'entries': [{'seed': 5, 'script': [1, 2, 3], 'lines': []}]}))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            try:
+                os.environ['GOAL2_HARNESS_CORPUS'] = '0'
+                default = {a: cases.case_text(a, cases.ENTRIES[a], 5).splitlines() for a in families}
+                os.environ['GOAL2_HARNESS_CORPUS'] = '9'
+                corpus = {a: cases.case_text(a, cases.ENTRIES[a], 0).splitlines() for a in families}      # entry 0: base seed 5, the same stack pointer
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                if saved_env is None:
+                    os.environ.pop('GOAL2_HARNESS_CORPUS', None)
+                else:
+                    os.environ['GOAL2_HARNESS_CORPUS'] = saved_env
+        for a, steering in families.items():
+            sp = int([l for l in default[a] if l.startswith('entry ')][0].split()[2], 0)
+            added = steering(a, 5, sp)
+            self.assertTrue(added, a)
+            self.assertTrue(all(l in default[a] for l in added), (a, 'the default case has the hand steering'))
+            self.assertFalse(any(l in corpus[a] for l in added), (a, 'the corpus case has none of it'))
+        self.assertTrue(any(l.startswith('zf ') for l in corpus['214B:09A7']))               # the directive the key wait needs is kept
+        self.assertFalse(any(l.startswith('zf ') for l in corpus['0791:70F6']))
+
+
+class T44BareBase(unittest.TestCase):
+    """T44: the base a search runs on (the generator with GOAL2_HARNESS_HAND=0) is the base its corpus is replayed on."""
+
+    def test_the_bare_generator_with_a_script_is_the_case_of_a_corpus_entry_with_that_script(self):
+        import tempfile
+        addresses = ('235C:0000', '0791:70F6', '23E4:025D', '214B:09A7', '1771:13D0', '0791:6FB6')
+        saved_dir, saved = cases.CORPUS_DIR, {k: os.environ.get(k) for k in ('GOAL2_HARNESS_CORPUS', 'GOAL2_HARNESS_HAND', 'GOAL2_HARNESS_PILOT', 'GOAL2_HARNESS_SHAPE2')}
+        with tempfile.TemporaryDirectory() as tmp:
+            for a in addresses:
+                (Path(tmp) / f'corpus-{a.replace(":", "_")}-v9.json').write_text(json.dumps({'entries': [{'seed': 7, 'script': [3, 1, 4, 1, 5], 'lines': ['mem 0x12345 aa']}]}))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            try:
+                os.environ.update({'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0', 'GOAL2_HARNESS_CORPUS': '0', 'GOAL2_HARNESS_HAND': '0'})
+                bare = {a: cases.case_text(a, cases.ENTRIES[a], 7, script=[3, 1, 4, 1, 5]) + 'mem 0x12345 aa\n' for a in addresses}
+                os.environ.update({'GOAL2_HARNESS_CORPUS': '9', 'GOAL2_HARNESS_HAND': '1'})
+                replay = {a: cases.case_text(a, cases.ENTRIES[a], 0) for a in addresses}
+                os.environ['GOAL2_HARNESS_HAND'] = '1'
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                for k, v in saved.items():
+                    if v is None:
+                        os.environ.pop(k, None)
+                    else:
+                        os.environ[k] = v
+        for a in addresses:
+            self.assertEqual(bare[a], replay[a], a)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
