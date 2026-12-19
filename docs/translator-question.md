@@ -260,3 +260,12 @@ data the routines follow, and the boundary values the gate needs) cost 95% of th
 removes the authoring and not the verification, and at the authoring pace (0.023) the 20,923 lines of option 2b save about 4.8 hours against a build estimated at 8 to 30, in both shapes. The report is in
 [m0-result.md](m0-result.md), "Fifth sample (T42)". **The decision is the owner's and is still open.** Nothing is built.
 
+
+## Decision (owner, 2026-12-19): no translator now
+
+[owner, 2026-12-19, on the advice of the goal2rust session after T41 and T42.] **No translator is built.** Hand translation with the harness as the gate continues. The reasons, from the
+two pilots: the authoring pace was the same in both shapes (0.023 hours per 100 Python lines), so what a translator can save is about 4.8 hours over the 20,923 lines of option 2b against a
+build estimated at 8 to 30; the cost that varies (the reach and the gate, 63% to 95% of the time) is not removed by a translator, which needs the same steering and the same mutants for generated code; and
+the rerunnability that favours one is largely provided by the harness, in which a changed oracle shows as differences in the hand-written Rust.
+**Reopen if** a long routine of a third shape (closures over live suspended state, `dict`s, generator expressions) shows an authoring pace above about 0.1 hours per 100 lines, or the oracle starts to change often.
+The cost that dominates is the verification: [T43](tasks/T43.md) asks whether the steering can be found by a program.
