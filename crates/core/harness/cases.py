@@ -72,14 +72,17 @@ _CORPORA = {}
 
 
 def corpus_entry(routine, seed):
-    """T43: the corpus entry that makes the case `seed` of `routine`, in corpus mode (GOAL2_HARNESS_CORPUS=1) and when a corpus of the routine exists: entry `seed % len`.
+    """T43: the corpus entry that makes the case `seed` of `routine`, in corpus mode and when a corpus of the routine exists: entry `seed % len`. GOAL2_HARNESS_CORPUS=N
+    replays the corpora of version N (`out/T43/corpus-ADDRESS-vN.json`: 1 the answers only, 2 data placement and the guided search); 0 or unset is the generator as before.
     A corpus is the output of `search.py`; the case is still a pure function of (routine, seed), the entry holds the base seed of the generic part and what the search chose."""
-    if os.environ.get('GOAL2_HARNESS_CORPUS', '0') != '1':
+    version = os.environ.get('GOAL2_HARNESS_CORPUS', '0')
+    if version == '0':
         return None
-    if routine not in _CORPORA:
-        path = CORPUS_DIR / f"corpus-{routine.replace(':', '_')}-v1.json"
-        _CORPORA[routine] = json.loads(path.read_text())['entries'] if path.exists() else None
-    entries = _CORPORA[routine]
+    key = (routine, version)
+    if key not in _CORPORA:
+        path = CORPUS_DIR / f"corpus-{routine.replace(':', '_')}-v{version}.json"
+        _CORPORA[key] = json.loads(path.read_text())['entries'] if path.exists() else None
+    entries = _CORPORA[key]
     return entries[seed % len(entries)] if entries else None
 
 

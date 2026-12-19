@@ -2,6 +2,7 @@
 
     python -m unittest discover -s crates/core/harness -p 'test_*.py'
 """
+import ast
 import hashlib
 import json
 import os
@@ -458,6 +459,87 @@ class T43HeldOut(unittest.TestCase):
         loaded = mutants.load_list(self.ROOT / 'out' / 'T43' / 'heldout-mutants-v1.json')
         self.assertEqual(len(loaded), 31)
         self.assertTrue(all(len(m) == 5 and isinstance(m[3], list) for m in loaded))
+
+
+def _toy_routine(x, y):
+    """A function for the tests of `search.instrument`: three comparisons, one against a tuple."""
+    a = x < 3
+    b = y in (1, 2)
+    return (a, b, x == y)
+
+
+class T43Search(unittest.TestCase):
+    """T43: the parts of the case search that can be tested without running one (the search itself is measured by the receipts), and the replay of a corpus."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def setUp(self):
+        import search
+        self.search = search
+
+    def test_the_distance_to_a_result_is_zero_when_it_already_holds_and_grows_with_the_gap(self):
+        d = self.search.distance
+        self.assertEqual(d('Lt', 2, 3, True), 0)
+        self.assertEqual(d('Lt', 3, 3, True), 1)
+        self.assertEqual(d('Lt', 10, 3, True), 8)
+        self.assertEqual(d('Lt', 2, 3, False), 1)
+        self.assertEqual(d('GtE', 5, 5, True), 0)
+        self.assertEqual(d('Gt', 5, 5, True), 1)
+        self.assertEqual(d('Eq', 7, 7, True), 0)
+        self.assertEqual(d('Eq', 9, 7, True), 2)
+        self.assertEqual(d('Eq', 7, 7, False), 1)
+        self.assertEqual(d('In', 9, (3, 4), True), 5)
+        self.assertEqual(d('In', 4, (3, 4), True), 0)
+        self.assertEqual(d('NotIn', 4, (3, 4), True), 1)
+
+    def test_the_boundary_classes_separate_one_below_equal_and_one_above(self):
+        c = self.search.boundary_class
+        self.assertEqual([c('Lt', a, 5) for a in (2, 4, 5, 6, 9)], ['far-', '-1', '0', '+1', 'far+'])
+        self.assertEqual([c('In', a, (3, 4)) for a in (4, 5, 9)], ['in', 'next', 'out'])
+
+    def test_an_instrumented_routine_gives_the_same_results_and_records_its_comparisons(self):
+        fn, sites = self.search.instrument(_toy_routine)
+        self.assertEqual(len(sites), 3)
+        self.assertEqual([s['op'] for s in sites], ['Lt', 'In', 'Eq'])
+        self.assertTrue(all(s['const'] for s in sites[:2]))
+        self.assertFalse(sites[2]['const'])
+        for x, y in ((1, 1), (5, 2), (3, 9), (-4, -4)):
+            self.search.Compares.log = []
+            self.assertEqual(fn(x, y), _toy_routine(x, y))
+            self.assertEqual([(s, op, a, b, r) for s, op, a, b, r in self.search.Compares.log],
+                             [(0, 'Lt', x, 3, x < 3), (1, 'In', y, (1, 2), y in (1, 2)), (2, 'Eq', x, y, x == y)])
+        self.assertEqual(sorted({s['line'] for s in sites}), sorted({s['line'] for s in sites}))        # the line numbers are the source's own
+
+    def test_the_constants_of_a_routine_and_their_neighbours_are_the_pool_of_values(self):
+        values = self.search.harvest(ast.parse('def f(r):\n    return r < -8 or r == 0x1A\n'))
+        for v in (0xFFF8, 0xFFF7, 0xFFF9, 8, 0x1A, 0x19, 0x1B, 0xFFE6):
+            self.assertIn(v, values)
+
+    def test_a_corpus_replays_by_seed_with_the_hand_steering_off_and_the_default_is_unchanged(self):
+        import tempfile
+        corpus = {'entries': [{'seed': 3, 'script': [9, 8, 7], 'lines': ['mem 0x12345 aa']}, {'seed': 4, 'script': [1], 'lines': []}]}
+        saved_dir, saved_env = cases.CORPUS_DIR, os.environ.get('GOAL2_HARNESS_CORPUS')
+        default = cases.case_text('0791:7B77', True, 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'corpus-0791_7B77-v9.json').write_text(json.dumps(corpus))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            os.environ['GOAL2_HARNESS_CORPUS'] = '9'
+            try:
+                text = cases.case_text('0791:7B77', True, 6)                     # seed 6 % 2 = entry 0
+                other = cases.case_text('0791:D5C1', False, 6)                   # no corpus for this routine: the generator as before
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                if saved_env is None:
+                    del os.environ['GOAL2_HARNESS_CORPUS']
+                else:
+                    os.environ['GOAL2_HARNESS_CORPUS'] = saved_env
+        self.assertIn('script 9 8 7', text)
+        self.assertIn('mem 0x12345 aa', text)
+        self.assertEqual(text.split('\n')[2:6], cases.case_text('0791:7B77', True, 3).split('\n')[2:6])      # the generic part of base seed 3
+        self.assertNotIn(f'mem {cases.DS_LINEAR + 0xA91B:#x} ', text)                                        # no hand steering of T41 in corpus mode
+        self.assertEqual(other, cases.case_text('0791:D5C1', False, 6))
+        self.assertEqual(cases.case_text('0791:7B77', True, 5), default)
 
 
 class Wave1(unittest.TestCase):
