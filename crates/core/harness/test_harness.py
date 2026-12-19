@@ -627,6 +627,191 @@ class T43Receipts(unittest.TestCase):
             self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T44CorpusMode(unittest.TestCase):
+    """T44 M0: corpus mode skips every routine-specific hand steering (and keeps the `zf` directive the key-wait loops need), and the default generator did not change."""
+
+    DEFAULT_DIGEST = '9020a344a58e9731a104e4ec655abb3af8ca10b636002ac5cc1ab722a799fb06'     # of the 15,600 case texts below, made before the change
+
+    def test_the_default_generator_is_what_it_was_for_every_routine(self):
+        digest = hashlib.sha256()
+        count = 0
+        for address, far in sorted(cases.ENTRIES.items()):
+            for seed in range(200):
+                for chain in ([], list(cases.chain_lines(seed))):
+                    digest.update(cases.case_text(address, far, seed, chain=chain).encode())
+                    count += 1
+        self.assertEqual(count, 15600)
+        self.assertEqual(digest.hexdigest(), self.DEFAULT_DIGEST)
+
+    def test_corpus_mode_drops_the_hand_steering_of_every_family_and_keeps_zf(self):
+        import tempfile
+        families = {                      # the lines each family's hand steering adds, as the generator would (the case's own stack pointer)
+            '235C:0000': lambda a, seed, sp: cases.t34_lines(a, seed, sp),
+            '0791:70F6': lambda a, seed, sp: cases.nested_lines(seed, sp),
+            '23E4:025D': lambda a, seed, sp: [l for l in cases.wave1_lines(a, seed, sp) if not l.startswith('zf ')],
+            '214B:09A7': lambda a, seed, sp: [l for l in cases.wave1_lines(a, seed, sp) if not l.startswith('zf ')],
+        }
+        saved_dir, saved_env = cases.CORPUS_DIR, os.environ.get('GOAL2_HARNESS_CORPUS')
+        with tempfile.TemporaryDirectory() as tmp:
+            for a in families:
+                (Path(tmp) / f'corpus-{a.replace(":", "_")}-v9.json').write_text(json.dumps({'entries': [{'seed': 5, 'script': [1, 2, 3], 'lines': []}]}))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            try:
+                os.environ['GOAL2_HARNESS_CORPUS'] = '0'
+                default = {a: cases.case_text(a, cases.ENTRIES[a], 5).splitlines() for a in families}
+                os.environ['GOAL2_HARNESS_CORPUS'] = '9'
+                corpus = {a: cases.case_text(a, cases.ENTRIES[a], 0).splitlines() for a in families}      # entry 0: base seed 5, the same stack pointer
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                if saved_env is None:
+                    os.environ.pop('GOAL2_HARNESS_CORPUS', None)
+                else:
+                    os.environ['GOAL2_HARNESS_CORPUS'] = saved_env
+        for a, steering in families.items():
+            sp = int([l for l in default[a] if l.startswith('entry ')][0].split()[2], 0)
+            added = steering(a, 5, sp)
+            self.assertTrue(added, a)
+            self.assertTrue(all(l in default[a] for l in added), (a, 'the default case has the hand steering'))
+            self.assertFalse(any(l in corpus[a] for l in added), (a, 'the corpus case has none of it'))
+        self.assertTrue(any(l.startswith('zf ') for l in corpus['214B:09A7']))               # the directive the key wait needs is kept
+        self.assertFalse(any(l.startswith('zf ') for l in corpus['0791:70F6']))
+
+
+class T44BareBase(unittest.TestCase):
+    """T44: the base a search runs on (the generator with GOAL2_HARNESS_HAND=0) is the base its corpus is replayed on."""
+
+    def test_the_bare_generator_with_a_script_is_the_case_of_a_corpus_entry_with_that_script(self):
+        import tempfile
+        addresses = ('235C:0000', '0791:70F6', '23E4:025D', '214B:09A7', '1771:13D0', '0791:6FB6')
+        saved_dir, saved = cases.CORPUS_DIR, {k: os.environ.get(k) for k in ('GOAL2_HARNESS_CORPUS', 'GOAL2_HARNESS_HAND', 'GOAL2_HARNESS_PILOT', 'GOAL2_HARNESS_SHAPE2')}
+        with tempfile.TemporaryDirectory() as tmp:
+            for a in addresses:
+                (Path(tmp) / f'corpus-{a.replace(":", "_")}-v9.json').write_text(json.dumps({'entries': [{'seed': 7, 'script': [3, 1, 4, 1, 5], 'lines': ['mem 0x12345 aa']}]}))
+            cases.CORPUS_DIR = Path(tmp)
+            cases._CORPORA.clear()
+            try:
+                os.environ.update({'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0', 'GOAL2_HARNESS_CORPUS': '0', 'GOAL2_HARNESS_HAND': '0'})
+                bare = {a: cases.case_text(a, cases.ENTRIES[a], 7, script=[3, 1, 4, 1, 5]) + 'mem 0x12345 aa\n' for a in addresses}
+                os.environ.update({'GOAL2_HARNESS_CORPUS': '9', 'GOAL2_HARNESS_HAND': '1'})
+                replay = {a: cases.case_text(a, cases.ENTRIES[a], 0) for a in addresses}
+                os.environ['GOAL2_HARNESS_HAND'] = '1'
+            finally:
+                cases.CORPUS_DIR = saved_dir
+                cases._CORPORA.clear()
+                for k, v in saved.items():
+                    if v is None:
+                        os.environ.pop(k, None)
+                    else:
+                        os.environ[k] = v
+        for a in addresses:
+            self.assertEqual(bare[a], replay[a], a)
+
+
+class T44MutantRestriction(unittest.TestCase):
+    """T44: `mutants.restrict` keeps only the listed routines of each mutant; the 43 mutants of the blind-test routines are what the receipts of T31, T34, T36 and T39 name."""
+
+    def test_a_mutant_keeps_only_the_listed_routines_and_one_with_none_is_left_out(self):
+        listed = [('a.rs', 'x', 'y', ['A', ('B', 'chain')], 'one'), ('b.rs', 'x', 'y', ['C'], 'two'), ('c.rs', 'x', 'y', ['A', 'C'], 'three')]
+        self.assertEqual(mutants.restrict(listed, ['B', 'C']), [('a.rs', 'x', 'y', [('B', 'chain')], 'one'), ('b.rs', 'x', 'y', ['C'], 'two'), ('c.rs', 'x', 'y', ['C'], 'three')])
+        self.assertEqual(mutants.restrict(listed, ['Z']), [])
+
+    def test_the_blind_test_routines_have_the_43_mutants_the_task_names(self):
+        routines = json.loads((Path(__file__).resolve().parents[3] / 'out' / 'T44' / 'routines-v1.json').read_text())
+        addresses = [r['address'] for r in routines['routines']]
+        pairs = sum(len(m[3]) for m in mutants.restrict(mutants.MUTANTS, addresses) if not m[4].startswith('EQUIVALENT:'))
+        self.assertEqual(pairs, routines['mutants_total'])
+        self.assertEqual(pairs, 43)
+
+
+class T44Receipts(unittest.TestCase):
+    """T44: the blind test. The search is frozen at the hash the task file names; the receipts are the measurement; the verdict is the pre-registered rule applied to them."""
+    ROOT = Path(__file__).resolve().parents[3]
+    OUT = ROOT / 'out' / 'T44'
+    CORPORA = ('0791:287C', '0791:6FB6', '0791:6FEE', '0791:70F6', '0791:71E8', '1771:13D0', '1771:30D9', '214B:09A7')
+    CRASHED = ('214B:1D6F', '235C:0000', '23E4:025D')
+
+    def routines(self):
+        return json.loads((self.OUT / 'routines-v1.json').read_text())
+
+    def test_the_search_is_still_the_frozen_one_and_every_corpus_names_it(self):
+        frozen = self.routines()['search_sha256']
+        self.assertEqual(hashlib.sha256((self.ROOT / 'crates' / 'core' / 'harness' / 'search.py').read_bytes()).hexdigest(), frozen)
+        self.assertIn(f'`{frozen}`', (self.ROOT / 'docs' / 'tasks' / 'T44.md').read_text())
+        for address in self.CORPORA:
+            corpus = json.loads((self.OUT / f'corpus-{address.replace(":", "_")}-v4.json').read_text())
+            self.assertEqual(corpus['generator_sha256'], frozen, address)
+            self.assertEqual(len(corpus['entries']), 500, address)
+            self.assertEqual(hashlib.sha256(json.dumps(corpus['entries'], sort_keys=True).encode()).hexdigest(), corpus['entries_sha256'], address)
+            self.assertEqual(corpus['stats']['salt'], 'a')                       # one shot, T43's settings
+            self.assertEqual((corpus['stats']['stale_limit'], corpus['schema']), (9000, 't43-corpus-v4'))
+
+    def test_the_eleven_routines_are_the_ones_the_task_names_and_three_of_them_have_no_branch(self):
+        routines = self.routines()
+        self.assertEqual(sorted(r['address'] for r in routines['routines']), sorted(self.CORPORA + self.CRASHED))
+        self.assertEqual(routines['mutants_total'], 43)
+        crashes = json.loads((self.OUT / 'crashes-v1.json').read_text())
+        self.assertEqual(sorted(r['address'] for r in crashes['routines']), sorted(self.CRASHED))
+        self.assertTrue(all(r['branch_outcomes'] == 0 and 'crashed' in r['tiny_budget_run'] for r in crashes['routines']))
+        import search
+        for address in self.CRASHED:                                            # live: a straight-line routine, which the search cannot keep an entry for
+            self.assertEqual(len(search.Target(address, cases.ENTRIES[address]).outcomes), 0, address)
+        for address in self.CORPORA:
+            self.assertGreater(len(search.Target(address, cases.ENTRIES[address]).outcomes), 0, address)
+
+    def test_the_equality_receipt_holds_and_its_digests_are_those_of_the_corpus_cases(self):
+        receipt = json.loads((self.OUT / 'm2-results-corpus-v4.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': sorted(self.CORPORA)})
+        env = {'GOAL2_HARNESS_CORPUS': '4', 'GOAL2_HARNESS_PILOT': '0', 'GOAL2_HARNESS_SHAPE2': '0'}
+        far = {a: f for a, f, _ in run_all.ROUTINES}
+        rows = 0
+        with mock.patch.dict(os.environ, env):
+            cases._CORPORA.clear()
+            try:
+                for kind, chain in (('routines', False), ('chain', True)):
+                    for address, row in receipt[kind].items():
+                        self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                        digest = hashlib.sha256()
+                        for text in run_all.case_texts(address, far[address], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                            digest.update(text.encode())
+                        self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+                        rows += 1
+            finally:
+                cases._CORPORA.clear()
+        self.assertEqual(sorted(receipt['routines']), sorted(self.CORPORA))
+        self.assertEqual(rows, 15)
+
+    def test_the_counts_and_the_verdict_are_the_pre_registered_rule_applied_to_the_receipts(self):
+        import oracle_coverage
+        corpus = oracle_coverage.summary(json.loads((self.OUT / 'coverage-corpus-v4.json').read_text()))
+        hand = oracle_coverage.summary(json.loads((self.OUT / 'coverage-hand-v1.json').read_text()))
+        shape = lambda s: (s['lines'], s['arcs'], s['jumps'])
+        reach_equal = sum(1 for a in corpus if shape(corpus[a]) == shape(hand[a]))
+        self.assertEqual((len(corpus), len(hand), reach_equal), (8, 11, 8))
+        pairs = lambda name: {(r['what'], k): v for r in json.loads((self.OUT / name).read_text()) if not r['what'].startswith('EQUIVALENT:') for k, v in r['routines'].items()}
+        corpus_pairs, hand_pairs = pairs('mutants-corpus-v4.json'), pairs('mutants-hand-v1.json')
+        caught = lambda d: sum(1 for v in d.values() if v > 0)
+        self.assertEqual((caught(corpus_pairs), len(corpus_pairs)), (27, 28))
+        self.assertEqual((caught(hand_pairs), len(hand_pairs)), (42, 43))
+        same_routines = {k: v for k, v in hand_pairs.items() if any(k[1].startswith(a) for a in self.CORPORA)}
+        self.assertEqual((caught(same_routines), len(same_routines)), (27, 28))
+        # the pre-registered rule of docs/tasks/T44.md, on the eleven routines and the 43 mutants (a routine without a corpus counts as no result)
+        reach_holds, mutants_holds = reach_equal >= 9, caught(corpus_pairs) >= 35
+        verdict = 'holds' if reach_holds and mutants_holds else 'partly' if reach_holds or mutants_holds else 'does not hold' if reach_equal < 7 and caught(corpus_pairs) < 26 else 'partly'
+        self.assertEqual(verdict, 'partly')
+        self.assertIn('**The verdict is therefore partly**', (self.ROOT / 'docs' / 'm0-result.md').read_text())
+
+    def test_the_index_lists_every_receipt(self):
+        listed = {}
+        for line in (self.OUT / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
