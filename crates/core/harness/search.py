@@ -130,6 +130,17 @@ def boundary_class(op, a, b):
     return 'far-' if d < -1 else '-1' if d == -1 else '0' if d == 0 else '+1' if d == 1 else 'far+'
 
 
+def class_distance(op, a, b, cls):
+    """How far a comparison's operands are from a boundary class: the difference `a - b` from -1, 0 or +1 (for `in`, the distance to the nearest member from 0 or 1)."""
+    if op in ('In', 'NotIn'):
+        m = min(abs(a - x) for x in b)
+        return {'in': m, 'next': abs(m - 1)}.get(cls, 1 << 30)
+    return abs((a - b) - {'-1': -1, '0': 0, '+1': 1}.get(cls, 1 << 30)) if cls in ('-1', '0', '+1') else 1 << 30
+
+
+NEAR = {'in': ('in', 'next'), 'out': ('in', 'next')}
+
+
 def instrument(fn):
     """The routine's function recompiled with every single comparison routed through `_cmp`, so a run records the operands. Same file, same line numbers; the sites carry
     whether one side is a constant (the comparisons whose boundary a threshold mutant moves)."""
@@ -279,7 +290,10 @@ def mutate(rng, script, pool):
     """One change of a script: a value from the pool at a position, a run of AL-zero or AL-nonzero answers, or a flip of AL."""
     s = list(script)
     kind = rng.random()
-    if kind < 0.45:
+    if kind < 0.12:
+        i = rng.randrange(len(s))
+        s[i] = (s[i] + rng.choice([-16, -2, -1, 1, 2, 16])) & 0xFFFF            # walk an answer to a boundary
+    elif kind < 0.5:
         s[rng.randrange(len(s))] = rng.choice(pool)
     elif kind < 0.7:
         start, length = rng.randrange(len(s)), rng.randrange(1, 6)
@@ -300,6 +314,11 @@ def mutate_cells(rng, cells, trace, pool, sp):
     the segment after it), a value from the pool, or the value of another cell."""
     cells = dict(cells)
     if not trace:
+        return cells
+    if cells and rng.random() < 0.25:
+        key = rng.choice(sorted(cells))                                         # walk a placed value to a boundary
+        n, v = cells[key]
+        cells[key] = (n, (v + rng.choice([-16, -2, -1, 1, 2, 16])) & (0xFF if n == 1 else 0xFFFF))
         return cells
     linear, n = rng.choice(trace)
     kind = rng.random()
@@ -344,7 +363,8 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
     pool = sorted(set(target.constants) | set(GENERIC_ANSWERS) | {0x7FFF, 0x8000, 0xFFFF, 0xFFFE})
     started = time.time()
     corpus, covered, evals, history = [], set(), 0, []
-    classes, results, best = set(), {}, {}
+    classes, results, best, best_cls = set(), {}, {}, {}
+    guided_classes = guided == 'classes' or guided is True
     const_sites = {i for i, s in enumerate(target.sites) if s['const']}
     trace = Trace()
     target.entry.fn = target.instrumented               # the search runs the instrumented routine; the corpus is replayed on the oracle as it is
@@ -375,6 +395,11 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
                         c = (site, boundary_class(op, a, b))
                         if c not in classes:
                             gain['classes'].add(c)
+                        for cls in (('in', 'next') if op in ('In', 'NotIn') else ('-1', '0', '+1')):
+                            if (site, cls) not in classes and guided_classes:
+                                d = class_distance(op, a, b, cls)
+                                if d < best_cls.get((site, cls), 1 << 40) * 0.9:
+                                    gain['closer'] += 1
                     for want in (True, False):
                         if want not in results.get(site, set()) and want != result:
                             d = distance(op, a, b, want)
@@ -384,13 +409,17 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
 
             def absorb(log):
                 for site, op, a, b, result in log:
+                    if site in const_sites and guided_classes:
+                        for cls in (('in', 'next') if op in ('In', 'NotIn') else ('-1', '0', '+1')):
+                            if (site, cls) not in classes:
+                                best_cls[(site, cls)] = min(best_cls.get((site, cls), 1 << 40), class_distance(op, a, b, cls))
                     results.setdefault(site, set()).add(result)
                     for want in (True, False):
                         if want != result and want not in results[site]:
                             best[(site, want)] = min(best.get((site, want), 1 << 40), distance(op, a, b, want))
 
             def keep(seed, script, cells, gain, cellist, log):
-                weight = 3 * len(gain['outcomes']) + len(gain['classes']) + (1 if gain['closer'] else 0)
+                weight = 3 * len(gain['outcomes']) + 3 * len(gain['classes']) + (1 if gain['closer'] else 0)      # a stepping stone (closer only) comes after what reached something new
                 corpus.append(dict(seed=seed, script=script, cells=cells, trace=cellist, new=len(gain['outcomes']), weight=weight))
                 covered.update(gain['outcomes'])
                 classes.update(gain['classes'])
@@ -439,7 +468,7 @@ def _search(address, budget, quiet, place, guided, stale_limit, salt):
         target.entry.fn = target.original
     entries = [dict(seed=e['seed'], script=e['script'], lines=lines_of(e['cells'])) for e in corpus[:CORPUS_SIZE]]
     return dict(
-        schema='t43-corpus-v3' if guided else 't43-corpus-v2', routine=address, entries=entries,
+        schema='t43-corpus-v4' if guided_classes else ('t43-corpus-v3' if guided else 't43-corpus-v2'), routine=address, entries=entries,
         stats=dict(outcomes_total=len(target.outcomes), outcomes_reached=len(covered), kept_by_coverage=found, oracle_runs=evals,
                    seconds=round(time.time() - started, 1), constants=len(target.constants), compare_sites=len(target.sites), const_sites=len(const_sites),
                    boundary_classes=len(classes), history=history, data_placement=place, guided=guided,
