@@ -1,2 +1,6 @@
 2026-12-19T12:06:47Z T44 start: T43 merged (819870c), 50 merged remote branches and 36 local ones deleted; T44.md written with the frozen search hash, the eleven routines and the criteria fixed before any run
 2026-12-19T12:23:59Z T44 M0 start: guarding every routine-specific steering in corpus mode
+2026-12-19T12:26:13Z T44 M0 done (cases.py: bare base, default digest unchanged, tests with mutation checks; committed bae5947; search.py hash still the frozen one). M1: the eleven searches started, one shot each, GOAL2_HARNESS_HAND=0 (waiting)
+2026-12-19T13:00:06Z T44 M1 done: corpora for 8 of the 11 routines; the frozen search crashed on 214B:1D6F, 235C:0000, 23E4:025D (no branch outcomes: nothing is ever kept, the breadth step draws from an empty list; reproduced with a tiny budget); M2 started on the 8 corpora, hand-steered baseline on all 11 (waiting)
+2026-12-19T13:39:38Z T44 M2 done: equality 15 rows 500/500 on the 8 corpora; reach equal to the hand steering on 8 of 8; mutants 27/28 (hand steering on the same 8: 27/28; on all 11: 42/43); the three crashes recorded (no branch outcomes); writing the tests, README and the report
+2026-12-19T13:45:24Z T44 M3: tests with mutation checks, README, report (verdict: partly), task result written; CI-equivalent checks green (71 harness tests, run_all 60 4320/4320); committing and opening the PR

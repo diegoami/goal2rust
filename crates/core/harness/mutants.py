@@ -221,6 +221,17 @@ def load_list(path):
     return [(m['file'], m['old'], m['new'], m['routines'], m['what']) for m in json.loads(Path(path).read_text())]
 
 
+def restrict(mutants, routines):
+    """T44: the mutants of a list restricted to some routines: each keeps only the listed routines it names (a routine named as `(address, mode)` counts by its address); a mutant that names none is left out."""
+    wanted = set(routines)
+    out = []
+    for name, old, new, rows, what in mutants:
+        kept = [r for r in rows if (r if isinstance(r, str) else r[0]) in wanted]
+        if kept:
+            out.append((name, old, new, kept, what))
+    return out
+
+
 def main(count, out, select=None, mutants=None):
     report = []
     saved = {}
@@ -279,5 +290,9 @@ if __name__ == '__main__':
     if '--list' in argv:                       # T43: run the mutants of a JSON file (the held-out ones) instead of the built-in list
         i = argv.index('--list')
         extra = load_list(argv[i + 1])
+        del argv[i:i + 2]
+    if '--routines' in argv:                   # T44: only the mutants of these routines (comma-separated), each restricted to them
+        i = argv.index('--routines')
+        extra = restrict(extra if extra is not None else MUTANTS, argv[i + 1].split(','))
         del argv[i:i + 2]
     sys.exit(main(int(argv[0]), argv[1], argv[2] if len(argv) > 2 else None, extra))

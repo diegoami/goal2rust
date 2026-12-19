@@ -1,0 +1,28 @@
+{
+ "schema": "t44-crashes-v1",
+ "cause": "the routine has no conditional jump, so no candidate reaches a new outcome, a class or a closer result; nothing is kept, and the breadth step draws its parent from an empty list (search.py line 459, rng.randrange(found) with found = 0)",
+ "search_sha256": "e6b16ad602c3018880fa850cbf0f14dcebcd3e4ea86999ac12466fb47b69617a",
+ "routines": [
+  {
+   "address": "214B:1D6F",
+   "name": "wrap_add_in_range_byte",
+   "branch_outcomes": 0,
+   "compare_sites": 0,
+   "tiny_budget_run": "crashed: empty range for randrange()"
+  },
+  {
+   "address": "235C:0000",
+   "name": "dos_msdos",
+   "branch_outcomes": 0,
+   "compare_sites": 0,
+   "tiny_budget_run": "crashed: empty range for randrange()"
+  },
+  {
+   "address": "23E4:025D",
+   "name": "sys_move",
+   "branch_outcomes": 0,
+   "compare_sites": 0,
+   "tiny_budget_run": "crashed: empty range for randrange()"
+  }
+ ]
+}
