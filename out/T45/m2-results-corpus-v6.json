@@ -1,0 +1,319 @@
+{
+ "chain": {
+  "0791:287C": {
+   "case_digest": "cf0d73f4c5c2cb9b08f32564ff64333d7151e7009311641f331b2c12d140efc8",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 67,
+    "stopped": 56
+   },
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "skill_draw_passes",
+   "same": 500
+  },
+  "0791:6FB6": {
+   "case_digest": "4c6737986e13a26b794b935cde1f6862ee0f9f74b4cfc9d66f067741c93ad105",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 158,
+    "stopped": 160
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 244
+   },
+   "name": "foul_restart",
+   "same": 500
+  },
+  "0791:6FEE": {
+   "case_digest": "def4666f01990a2fe1972a5bc8595573875af90dd2158fc3639c755ba5440f2a",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 158,
+    "stopped": 159
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 192,
+    "2": 106,
+    "3": 90,
+    "4": 112
+   },
+   "name": "throw_in_taker",
+   "same": 500
+  },
+  "0791:70F6": {
+   "case_digest": "e64b9158df0772f1776c064df533fa3190d4366646597a04a9aad454bef3416c",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 119,
+    "stopped": 107
+   },
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 304,
+    "2": 60,
+    "3": 136
+   },
+   "name": "corner_taker",
+   "same": 500
+  },
+  "0791:71E8": {
+   "case_digest": "d4ae32dfa35cf02ebd3538d26bf8620a170a4700e4aedfb44301e5a4603037c2",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 95,
+    "stopped": 88
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 388,
+    "2": 66,
+    "3": 28,
+    "4": 18
+   },
+   "name": "goal_kick_taker",
+   "same": 500
+  },
+  "1771:13D0": {
+   "case_digest": "f4568b92432b08248ba8e8548c1a2c47f55725b9b9d024c734bce2ee1b8debbc",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 21,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "team_aggregate_memory",
+   "same": 500
+  },
+  "214B:09A7": {
+   "case_digest": "12f192184855126c9baed4927ddb78337078099dcb44c1b367ad171a800e31b3",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 176,
+    "stopped": 183
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 110,
+    "4": 39,
+    "5": 91,
+    "6": 2,
+    "7": 2
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  },
+  "235C:0000": {
+   "case_digest": "f3c2814f329e345f6c7b87bd677ff1085754080d018f2ae7ba7817d73246484d",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 67,
+    "stopped": 56
+   },
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "dos_msdos",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:287C",
+   "0791:6FB6",
+   "0791:6FEE",
+   "0791:70F6",
+   "0791:71E8",
+   "1771:13D0",
+   "1771:30D9",
+   "214B:09A7",
+   "214B:1D6F",
+   "235C:0000",
+   "23E4:025D"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:287C": {
+   "case_digest": "84312835088dc07c12455610b5ffbcc5dc1e65a111993db038e96f21ecd9d060",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "skill_draw_passes",
+   "same": 500
+  },
+  "0791:6FB6": {
+   "case_digest": "e1183dd9e00a143500aa109002edcc8d10cbee27b9a7b379c3e5c6d7805f3ed0",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 500
+   },
+   "name": "foul_restart",
+   "same": 500
+  },
+  "0791:6FEE": {
+   "case_digest": "820ceeefd3d16a0700a3be04c590313bc58f4c1f69c6e362fdbfd4e510d4d31e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 88,
+    "3": 109,
+    "4": 303
+   },
+   "name": "throw_in_taker",
+   "same": 500
+  },
+  "0791:70F6": {
+   "case_digest": "3b57e422dd5048b985adc2e89ff261dea6dfbd575429a07d07f3b57dc5ac8891",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 247,
+    "3": 253
+   },
+   "name": "corner_taker",
+   "same": 500
+  },
+  "0791:71E8": {
+   "case_digest": "0f12fc64d19f5705f6f10fbb53bf2173a96ddc25342a625533874eca075f0a65",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 357,
+    "2": 54,
+    "3": 35,
+    "4": 54
+   },
+   "name": "goal_kick_taker",
+   "same": 500
+  },
+  "1771:13D0": {
+   "case_digest": "5005e0c1fb06843ef8fd134b61d1a972ac528349c7cba7e3f31b560287b1aeaa",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 24,
+   "errors": {},
+   "guest_calls_per_case": {
+    "11": 1,
+    "13": 58,
+    "15": 396,
+    "17": 41,
+    "19": 2,
+    "21": 2
+   },
+   "name": "team_aggregate_memory",
+   "same": 500
+  },
+  "1771:30D9": {
+   "case_digest": "653163cae9c01a6ef0a58ca485a35cadafc6ceb302c08557a69143d36b09ef61",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "player_leadership",
+   "same": 500
+  },
+  "214B:09A7": {
+   "case_digest": "caffef43b1cf340eb1e9ab42dbc134450bf3f3a02810b16cb04aea8218ad7c31",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 105,
+    "5": 382,
+    "7": 10,
+    "9": 3
+   },
+   "name": "wait_key_in_set",
+   "same": 500
+  },
+  "214B:1D6F": {
+   "case_digest": "67cb758d9985125d57d0839b580da6fc5445c1ed390470411e89044b78b65cf7",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "wrap_add_in_range_byte",
+   "same": 500
+  },
+  "235C:0000": {
+   "case_digest": "46f8f7c40df1b57312278e83426ae75062180451ffac34965729f7048ff7b004",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "dos_msdos",
+   "same": 500
+  },
+  "23E4:025D": {
+   "case_digest": "f43309fb6b07e4fa284dad0b83f4544bba359c845c8bd598885664404a79548c",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "sys_move",
+   "same": 500
+  }
+ }
+}

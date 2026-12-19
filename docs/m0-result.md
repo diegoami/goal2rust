@@ -679,3 +679,47 @@ these routines is not known (T43 showed five streams of `4E28` all reaching ever
 
 **Input for the owner.** The search is close to the hand steering on routines it was not made on, and has two measured weaknesses: it crashes on a branchless routine, and it fell short on the largest routine (reach 14 of 18, one variant mutant). The next step is T45
 (the fallback, the operand classes, the member classes), measured on these eleven routines as the held-out set, strictly.
+
+
+## Eighth sample (T45, the fallback and the two improvements, measured on a held-out set)
+
+[confirmed: measured 2026-12-19 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T45/` (README there); task: [T45](tasks/T45.md).] T43's search missed 5 of the 41 steering-era mutants on the four pilots, and T44 showed it
+crashing on a routine with no conditional jump and falling short on the largest of eleven. T45 made three changes (a fallback corpus when nothing is kept; operand classes at arithmetic sites; a class for each member of an `in` test), measured them on a
+**development set** (the four pilots, which motivated them), **froze** `search.py` (sha256 `6bc0c448…`, `out/T45/frozen-v1.json`, checked by `T45Frozen`), and ran it **once** on the eleven routines of T44 (the **held-out set**: not used to
+design or tune any change). The criteria were merged before the first run. Every evaluation ran in strict corpus mode (a missing corpus is an error), after the lookup defect of T44's erratum.
+
+### Results
+
+| | Criterion | T43 / T44 | T45 |
+| --- | --- | --- | --- |
+| Dev: reach of the four pilots | complete | complete | complete (only the `else` of the `pc` dispatch, unreachable by construction) |
+| Dev: Rust = oracle on corpus cases | all | 2,000/2,000 | 2,000/2,000 |
+| Dev: the 41 steering-era mutants | at least 39 | 36 | **39** (T41: 19 of 19, T42: 20 of 22) |
+| Dev: the 31 T43 held-out mutants | at least 30 | 30 | **31** of 31 |
+| Held-out: corpora | 11 of 11 | 8 | **11 of 11** (the three that crashed now use the fallback) |
+| Held-out: reach equal to the hand steering | at least 10 of 11 | 7 of 8 | **10 of 11** (`1771:13D0`: 14 of 18 jump outcomes against 18 of 18, as in T44) |
+| Held-out: mutant pairs caught (first 120 cases) | at least 38 of 43 | 26 of 28 | **38 of 43** (the hand steering: 42 of 43) |
+| Held-out: Rust = oracle on corpus cases | all | 15 rows | **19 rows, 500 of 500 each** (9,500 cases) |
+
+**The verdict is therefore holds**, by the rule fixed in the task file (`test_harness.T45Receipts` computes it from the receipts). **Both mutant numbers sit exactly on their thresholds** (39 of 41; 38 of 43): one miss more on either set would have made it "partly".
+
+### What it shows, and what it does not
+
+- **The fallback works as a fix**: the three routines the frozen search crashed on now give a corpus (40 entries kept by coverage, no branch outcomes to reach) and the Rust equals the oracle on all of its cases.
+- **The five held-out mutant misses** (all five were uncaught by T44's corpora too, or on routines T44 had no result for): `frame.rs caller_pops ignored` on `6FB6` (shared with the hand steering: only the synthetic `probe_long` catches it), the port variant on `214B:1D6F`, the vector
+  number times four on `235C:0000`, the overlapping block copy on `23E4:025D`, and the omit variant on `13D0`. **Four of them are on the three branchless routines or the largest one, and the hand steering catches them**: for a routine with no branch the fallback is a generic
+  corpus, and the mutants there need a specific input (a variant of the row, a vector number, overlapping ranges) the hand steering writes in. That is the measured limit of "no routine-specific steering": 12 of 15 pairs on those three routines.
+- **`1771:13D0` is unchanged from T44**: the same 14 of 18 jump outcomes and the same omit-variant miss. The three changes did not help the one large routine with a loop of up to 25 guest calls and a variant.
+- Reach and equality hold everywhere; the cost of the search did not change (17 oracle runs per second on `4E28`; the held-out searches took 1,309 to 1,996 seconds each under an 11-way load).
+
+### Limits, in full
+
+- **The held-out set is held out from the three changes, not blind.** The fallback exists because of T44's crash on exactly these three routines, and T44's misses on `13D0` were known when T45 was written. What the set tests is whether the changes, made on the pilots, generalise to
+  the other eleven; it cannot show that they would on a routine nobody has looked at.
+- **Both mutant counts are on their thresholds**, so the verdict is as fragile as one mutant; the pre-registered rule was kept as written and is not tuned.
+- One shot per routine and one stream (salt `a`): the variance of the search on these routines is not known (T43 showed five streams of `4E28` all reaching everything). The mutants are mine, written before the search; the criteria are mine.
+- The dev set was used to design the changes, so its numbers are not independent; its one useful role is that the three changes did not break the pilots. A first dev run in this task was void (it ran through the T44 lookup defect, found and fixed in #96); the corpora were valid and the
+  evaluation was redone strictly on the same corpora, which are the ones in `out/T45`.
+
+**Input for the owner.** The search now runs unattended on any routine of this shape and matches the hand steering in reach on 10 of 11 routines and in mutants on 38 of 43, with no routine-specific steering. Its measured gap is the branchless routines (generic corpus) and the
+one large loop routine. Whether to close that gap in the search, or to keep hand steering for those shapes and use the search for the rest, is the owner's.

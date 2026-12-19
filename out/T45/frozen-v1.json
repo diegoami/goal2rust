@@ -1,0 +1,7 @@
+{
+ "schema": "t45-frozen-v1",
+ "search_sha256": "6bc0c448b818d32cead25354be6785e2e28d2c67879f2ff04ec672d66ee1095b",
+ "frozen_after": "development evaluation passed on the first strict run (dev corpora v5): reach complete, Rust = oracle 2000/2000, mutants 39 of 41 and 31 of 31",
+ "held_out_routines": "out/T44/routines-v1.json",
+ "settings": "--budget 30000 --stale 9000 --salt a, GOAL2_HARNESS_HAND=0, GOAL2_HARNESS_CORPUS_STRICT=1, corpus version 6 (corpus-ADDR-v6.json), one shot per routine"
+}
