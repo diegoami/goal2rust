@@ -1,2 +1,3 @@
 2026-12-19T13:53:25Z T45 start: T44 merged (e0de996); T45.md written (three changes, dev and held-out sets, criteria fixed before any code)
 2026-12-19T14:00:59Z T45 M1: the three changes written (fallback, operand classes at arithmetic sites, per-member classes for in tests) with tests; the search is not slower (17 runs/s on 4E28); T45.md merged (ec69b1f)
+2026-12-19T19:25:03Z T45 M2 done: dev evaluation (strict) passed: reach complete (only the pc-dispatch else missed), Rust=oracle 2000/2000, mutants 39/41 + 31/31. search.py FROZEN at 6bc0c448 (frozen-v1.json, T45Frozen test). M3: the eleven held-out searches started, one shot each

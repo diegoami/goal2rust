@@ -1008,5 +1008,19 @@ class WithOracleAndCore(unittest.TestCase):
         self.assertEqual(chain_row['case_digest'], want)
 
 
+class T45Frozen(unittest.TestCase):
+    """T45: the held-out run uses the search frozen after the development set; the record names the hash, and `search.py` is that file (nothing is tuned after the freeze)."""
+    ROOT = Path(__file__).resolve().parents[3]
+    OUT = ROOT / 'out' / 'T45'
+
+    def test_search_py_is_the_frozen_one_and_the_corpora_name_it(self):
+        import hashlib
+        frozen = json.loads((self.OUT / 'frozen-v1.json').read_text())['search_sha256']
+        self.assertEqual(hashlib.sha256((Path(__file__).resolve().parent / 'search.py').read_bytes()).hexdigest(), frozen)
+        self.assertIn(frozen, (self.ROOT / 'docs' / 'tasks' / 'T45.md').read_text() + (self.OUT / 'frozen-v1.json').read_text())
+        for path in sorted(self.OUT.glob('corpus-*-v[56].json')):
+            self.assertEqual(json.loads(path.read_text())['generator_sha256'], frozen, path.name)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,230 @@
+[
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the loop over the two sides runs the wrong way (D606 jne)",
+  "routines": {
+   "0791:D5C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: jb taken on equal (D69C)",
+  "routines": {
+   "0791:D5C1": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: jle not taken on equal (D703)",
+  "routines": {
+   "0791:D5C1": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the table at DS:0A90 read one byte off (D5D7)",
+  "routines": {
+   "0791:D5C1": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the far pointer local stored one byte off (D65C)",
+  "routines": {
+   "0791:D5C1": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the byte stored at DS:830C one byte off (D710)",
+  "routines": {
+   "0791:D5C1": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the second 278A call pops two words (D696)",
+  "routines": {
+   "0791:D5C1": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the word pushed for 1771:2FFB read one byte off (D6DA)",
+  "routines": {
+   "0791:D5C1": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_quick.rs",
+  "what": "T41 D5C1: the random-chance call goes to the wrong routine (D6B6)",
+  "routines": {
+   "0791:D5C1": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D5C1": "e1447f634f774f22593ef99c9dcfdd9651574137d79e29c14e5f4c1851ebda67"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: jae not taken on equal (7BE6)",
+  "routines": {
+   "0791:7B77": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the side chosen the wrong way (7C1A je)",
+  "routines": {
+   "0791:7B77": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the loop over the eleven records runs the wrong way (7C60 jne)",
+  "routines": {
+   "0791:7B77": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the loop runs one record too many (7C5C cmp ..., 0xb)",
+  "routines": {
+   "0791:7B77": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the record size of the table at DS:A917 (7C94 mov dx, 0xbf)",
+  "routines": {
+   "0791:7B77": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the far pointer at DS:A917 read from the wrong place (7C99)",
+  "routines": {
+   "0791:7B77": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the flag at DS:9B40 stored as 0 (7CBA)",
+  "routines": {
+   "0791:7B77": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the word pushed for 90C5 (7BAF mov ax, 0xcfe)",
+  "routines": {
+   "0791:7B77": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the 90C5 call pops three words (7BBD)",
+  "routines": {
+   "0791:7B77": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ },
+ {
+  "file": "pilot_rare.rs",
+  "what": "T41 7B77: the byte pushed for 2AD4 (7BA9 mov al, 0x33)",
+  "routines": {
+   "0791:7B77": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:7B77": "46531eb8bf63363b4bef5c57d16e128f73541ee14446b1844c87c7193a0cbce7"
+  }
+ }
+]
