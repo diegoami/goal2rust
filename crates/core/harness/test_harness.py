@@ -1022,5 +1022,85 @@ class T45Frozen(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())['generator_sha256'], frozen, path.name)
 
 
+class T45Receipts(unittest.TestCase):
+    """T45: the development evaluation and the held-out evaluation are the receipts; the verdict is the pre-registered rule applied to them."""
+    ROOT = Path(__file__).resolve().parents[3]
+    OUT = ROOT / 'out' / 'T45'
+    DEV = ('0791:4E28', '0791:5049', '0791:7B77', '0791:D5C1')
+    HELD = ('0791:287C', '0791:6FB6', '0791:6FEE', '0791:70F6', '0791:71E8', '1771:13D0', '1771:30D9', '214B:09A7', '214B:1D6F', '235C:0000', '23E4:025D')
+
+    def load(self, name):
+        return json.loads((self.OUT / name).read_text())
+
+    def pairs(self, name):
+        return {(r['what'], k): v for r in self.load(name) if not r['what'].startswith('EQUIVALENT:') for k, v in r['routines'].items()}
+
+    def test_every_corpus_exists_names_the_frozen_search_and_has_500_entries(self):
+        frozen = self.load('frozen-v1.json')['search_sha256']
+        for addresses, version in ((self.DEV, 5), (self.HELD, 6)):
+            for address in addresses:
+                corpus = self.load(f'corpus-{address.replace(":", "_")}-v{version}.json')
+                self.assertEqual((corpus['generator_sha256'], len(corpus['entries'])), (frozen, 500), address)
+
+    def test_the_three_routines_that_crashed_in_t44_now_have_a_corpus_by_the_fallback(self):
+        for address in ('214B:1D6F', '235C:0000', '23E4:025D'):
+            stats = self.load(f'corpus-{address.replace(":", "_")}-v6.json')['stats']
+            self.assertEqual((stats['fallback'], stats['outcomes_total'], stats['kept_by_coverage']), (True, 0, 40), address)
+
+    def test_equality_on_every_corpus_case(self):
+        for name, rows, routines in (('m2-results-corpus-v5.json', 8, self.DEV), ('m2-results-corpus-v6.json', 19, self.HELD)):
+            receipt = self.load(name)
+            self.assertEqual(sorted(receipt['routines']), sorted(routines))
+            got = 0
+            for kind in ('routines', 'chain'):
+                for address, row in receipt[kind].items():
+                    self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                    got += 1
+            self.assertEqual(got, rows)
+
+    def test_the_development_numbers(self):
+        import oracle_coverage
+        cov = oracle_coverage.summary(self.load('coverage-v5.json'))
+        # complete = every line, arc and jump outcome but the unreachable `else` of a pc dispatch (one of each in the two generated listings D5C1 and 7B77)
+        for address, missing in (('0791:4E28', 0), ('0791:5049', 0), ('0791:D5C1', 1), ('0791:7B77', 1)):
+            for key in ('lines', 'arcs', 'jumps'):
+                have, total = cov[address][key]
+                self.assertEqual(total - have, missing, (address, key))
+        t41, t42, held = (self.pairs(n) for n in ('mutants-v5-t41.json', 'mutants-v5-t42.json', 'mutants-v5-heldout.json'))
+        caught = lambda d: sum(1 for v in d.values() if v > 0)
+        self.assertEqual((caught({**t41, **t42}), len({**t41, **t42})), (39, 41))
+        self.assertEqual((caught(held), len(held)), (31, 31))
+
+    def test_the_held_out_numbers_and_the_verdict_are_the_pre_registered_rule_applied_to_the_receipts(self):
+        import oracle_coverage
+        corpus = oracle_coverage.summary(self.load('coverage-corpus-v6.json'))
+        hand = oracle_coverage.summary(self.load('coverage-hand-v1.json'))
+        shape = lambda s: (s['lines'], s['arcs'], s['jumps'])
+        reach_equal = sum(1 for a in self.HELD if shape(corpus[a]) == shape(hand[a]))
+        self.assertEqual((len(corpus), len(hand), reach_equal), (11, 11, 10))
+        self.assertNotEqual(shape(corpus['1771:13D0']), shape(hand['1771:13D0']))
+        corpus_pairs, hand_pairs = self.pairs('mutants-corpus-v6.json'), self.pairs('mutants-hand-v1.json')
+        caught = lambda d: sum(1 for v in d.values() if v > 0)
+        self.assertEqual((caught(corpus_pairs), len(corpus_pairs)), (38, 43))
+        self.assertEqual((caught(hand_pairs), len(hand_pairs)), (42, 43))
+        self.assertEqual(sorted(k[1] for k, v in corpus_pairs.items() if v == 0), ['0791:6FB6', '1771:13D0', '214B:1D6F', '235C:0000', '23E4:025D'])
+        # the rule of docs/tasks/T45.md, items 2 and 3
+        dev = self.pairs('mutants-v5-t41.json') | self.pairs('mutants-v5-t42.json')
+        dev_holds = caught(dev) >= 39 and caught(self.pairs('mutants-v5-heldout.json')) >= 30
+        held_holds = reach_equal >= 10 and caught(corpus_pairs) >= 38
+        verdict = 'holds' if dev_holds and held_holds else 'partly' if dev_holds or held_holds else 'does not hold'
+        self.assertEqual(verdict, 'holds')
+        self.assertIn('**The verdict is therefore holds**', (self.ROOT / 'docs' / 'm0-result.md').read_text())
+
+    def test_the_index_lists_every_receipt(self):
+        listed = {}
+        for line in (self.OUT / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
+
+
 if __name__ == '__main__':
     unittest.main()
