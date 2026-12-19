@@ -1,0 +1,34 @@
+# T42 first run of the mutant gate (before the boundary values and directed paths of the steering): 17 of 22 mutants caught
+# command: python crates/core/harness/mutants.py 120 out/T42/m3-mutants-v1.json T42  (exit status 1: the gate failed)
+holder.rs    T42 4E28: the far-forward distance limit (4E85-4E88)                   differing cases {'0791:4E28': 3}
+holder.rs    T42 4E28: the pass threshold (4EB8 cmp ax, 0xfff8)                     differing cases {'0791:4E28': 0}
+holder.rs    T42 4E28: the 261A answer that passes (4EC0)                           differing cases {'0791:4E28': 26}
+holder.rs    T42 4E28: the position set 3, 4 (4EDC)                                 differing cases {'0791:4E28': 4}
+holder.rs    T42 4E28: the position set 7, 8 (4F26)                                 differing cases {'0791:4E28': 5}
+holder.rs    T42 4E28: the position set 10, 11 (4F7D)                               differing cases {'0791:4E28': 3}
+holder.rs    T42 4E28: the position 0xC test (4FAA)                                 differing cases {'0791:4E28': 2}
+holder.rs    T42 4E28: the table at DS:07E4 (4FBD)                                  differing cases {'0791:4E28': 2}
+holder.rs    T42 4E28: the pointer words of the shot call swapped (4E8A)            differing cases {'0791:4E28': 3}
+holder.rs    T42 4E28: the words of the dribble call in the wrong order (dribble)   differing cases {'0791:4E28': 8}
+holder.rs    T42 4E28: the offset local stored two bytes off (4E44)                 differing cases {'0791:4E28': 120}
+holder.rs    T42 5049: the keeper byte (509B)                                       differing cases {'0791:5049': 18}
+holder.rs    T42 5049: the second keeper byte (50C1)                                differing cases {'0791:5049': 7}
+holder.rs    T42 5049: the distance below which no attempt is made (514A)           differing cases {'0791:5049': 2}
+holder.rs    T42 5049: the far-back threshold (52B0)                                differing cases {'0791:5049': 0}
+holder.rs    T42 5049: the idiv divisor (531A)                                      differing cases {'0791:5049': 0}
+holder.rs    T42 5049: the multiplier of the keeper distribution (50D3)             differing cases {'0791:5049': 15}
+holder.rs    T42 5049: the template byte 0x12 (5261)                                differing cases {'0791:5049': 0}
+holder.rs    T42 5049: the point word read from DS:0646 (5115)                      differing cases {'0791:5049': 0}
+holder.rs    T42 5049: the flag at DS:8303 set, not cleared (51A6)                  differing cases {'0791:5049': 7}
+holder.rs    T42 5049: the return site of the 500C call (5135)                      differing cases {'0791:5049': 14}
+holder.rs    T42 5049: the random offset of the second byte (50ED)                  differing cases {'0791:5049': 15}
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 4E28: the pass threshold (4EB8 cmp ax, 0xfff8)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the far-back threshold (52B0)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the idiv divisor (531A)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the template byte 0x12 (5261)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the point word read from DS:0646 (5115)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 4E28: the pass threshold (4EB8 cmp ax, 0xfff8)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the far-back threshold (52B0)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the idiv divisor (531A)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the template byte 0x12 (5261)
+VIOLATION holder.rs: not labelled EQUIVALENT but caught in no case: T42 5049: the point word read from DS:0646 (5115)

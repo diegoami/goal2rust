@@ -484,3 +484,81 @@ the routines enter (11 each) were not classified here. `listing.rs` is the helpe
 
 **Input for the owner's decision.** On these two routines the data point toward continuing by hand with the harness as the gate and building no
 translator now; the measurement that could change this is a long routine of another shape. That is a judgment from two samples, labelled so.
+
+## Fifth sample (T42, two structured routines with closures)
+
+[confirmed: measured 2026-12-18 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T42/` (hours in `hours-v1.json`, from `timing.log`); task:
+[T42](tasks/T42.md); the shape was chosen by the owner, the routines by me.] Like T41 this is an input to the translator decision, not the decision.
+
+### What was translated
+
+`contests` `0791:4E28` `holder_action_choice` (`ret 2`, 106 Python lines, 20 guest-call sites) and `0791:5049` `energy_chance_branch` (`ret 2`, 164 lines, 35 sites):
+hand-written structured routines, not generated listings. `4E28` has two nested closures (`dribble`, `pass_`) that rebind the enclosing `r` through `nonlocal` and are run
+with `yield from`; they are two async functions in Rust that take the registers by value and give them back, which cost nothing extra to write. `5049` has a signed division
+toward zero, a `return (yield from helper)` tail and a call to `4E28`. Rust: `holder.rs` 504 lines for 270 Python lines (1.9 times; the short routines were 2.3 times and T41's listing ports 1.06), with `player_record` and `cwd`, the two helpers
+that had no twin. **Both are equal to the oracle on `run_all.py 500`**, main row and chain row: 2,000 of 2,000 cases (`m2-results-v1.json`). **Both were equal on their first run
+against the oracle, with no fix**: translating the closures was not the difficulty.
+
+### Reach: the harness did not reach these routines until it was told where the data is
+
+The generic cases reach `4E28` at 56 of 95 lines (arcs 10 of 24, jump outcomes 10 of 26) and `5049` at 147 of 157 (35 of 44, 37 of 46); the whole position dispatch and both closures of
+`4E28` were never run. The cause is data, not luck: both routines are nested (`ret 2`): the argument is the parent's frame pointer, a far pointer in the parent names the holder's
+record, and a pitch table entry that `player_record` leaves in ES:DI holds the position byte. With random memory the chain is zeros and every case takes one path (`sequences 1`). It took
+about eight rounds of steering (`cases.shape2_lines`, `shape2_script`, `shape2_path`; `coverage-before-v1.json`, `coverage-after-v1.json`), and one of them was a misreading of mine: I first placed
+the position byte in the nested record, and the coverage showed the dispatch still unreached; the byte comes from the table entry (`4E44` saves ES:DI that `player_record` set). **After steering both
+bodies are reached completely**: `4E28` 95 of 95 lines, 24 of 24 arcs, 26 of 26 jump outcomes; `5049` 157 of 157, 44 of 44, 46 of 46 (neither has an unreachable `else`, unlike the `pc` loops of T41).
+
+### The gate: coverage is not boundary coverage
+
+`m3-mutants-v1.json`: 22 mutants (11 per routine: thresholds, constants, the position sets, offsets, argument orders, a stored flag), **all caught** (in 4 to 120 of 120 cases). **The first run
+caught 17** (`gate-first-run.txt`), at a time when every line, arc and outcome of both bodies was already reached. The five it missed show why coverage is not enough: two thresholds (`< -8` moved to
+`< -7` in `4EB8`, `< -0x14` to `< -0x13` in `52B0`) differ only when the product is exactly the boundary; the divisor of the idiv (`/ 2` to `/ 3`) only when the table byte it divides is non-zero; and the template
+byte (`0x12`) and the word at `DS:0646` only on deep paths that the 120 cases of the gate (seeds 0 to 119) do not reach although the 500 cases of the coverage run do. Further rounds of the gate and the coverage found
+the paths that each fix had starved (`4E28`'s shot, `5049`'s keeper, the near-goal branch with the flag clear). The cure each time was in the generator: boundary values and directed script prefixes,
+chosen per path from one function of the seed (`shape2_path`) so that the data and the answers agree.
+
+### Hours, measured
+
+By the session's clock from `timing.log` (phases and the waiting estimate are judgments; the reading of the two sources happened before the first log line, while choosing the routines, about two to three
+minutes, and is not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| Authoring: `holder.rs` written, then compiled clean and equal on the first run | 3.7 min |
+| Reach, first rounds (coverage, data steering, script prefixes) | 24.45 min |
+| Gate, first rounds (22 mutants, five holes, `shape2_path`) | 19.48 min |
+| Gate and reach, last round (the template split, reruns, the 500-case receipts) | 14.4 min |
+| Regeneration (the thinnest catch, 1 of 120, led to heavier boundary bytes; receipts, gate and coverage again) | 8.43 min |
+| **Total to the receipts** | **70.95 min (1.183 h)**, of which about 43 min waiting for a background run (estimate) |
+
+Per 100 Python lines (270 lines; T41's figures beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T42 | T41 |
+| --- | --- | --- |
+| Authoring to the first run equal | 0.0226 | 0.0234 |
+| Everything to the receipts, without the waiting | 0.1725 | 0.0421 |
+| Everything to the receipts, wall clock | 0.438 | 0.0632 |
+
+### What this says, and what it does not
+
+- **Authoring is the same in both shapes: 0.023 hours per 100 lines.** Listing ports and structured routines with closures were written, compiled and equal on the first run at the same
+  pace (0.0234 and 0.0226), to two digits. If the pace of writing Rust is what a translator would save, it saves at most that: 20,923 lines at 0.023 are **about 4.8 hours**, against a build
+  estimated at 8 to 30. On the authoring pace alone a translator does not pay back, in either shape.
+- **The all-in pace is not the same.** 0.042 (T41) against 0.1725 (T42) without the waiting: the verification (reach, the gate) cost
+  95% of the time here against 63% there. It depends on the branches and on the data the routine follows,
+  not on the length: a structured routine with 20 to 35 decisions over nested pointers needs steering to its data structures, and a gate needs its boundary values; the straight-line listings needed little.
+  At this pace the 0.14 of T38's rule is exceeded, which read literally says to build. **I read the rule differently, and say so**: it compares the whole hand cost per line with a saving, but a
+  translator removes the authoring, not the reach or the gate (generated code needs the same steering and the same mutants, and its own bug would repeat in every routine it emits). Applied to the part a
+  translator removes, both shapes give the same answer, which is no.
+- **What would argue for building.** A translator is rerunnable (the oracle is a mixture of per-file pins that goal2 can re-vendor; regenerating and diffing is a cheaper response to a changed oracle than
+  rereading hand-written Rust), and it would make the 395 routines uniform. Neither is measured here.
+- **What the verification cost is, concretely.** Knowing where the data is: the parent frame, the far pointers, the table whose entry holds the byte the dispatch tests, the flag the routine clears. That is
+  read from the routine and from the oracle's coverage, a judgment per routine, which a model did in about eight rounds here (the reach and gate phases of the table).
+
+Limits, in full. Two routines of one module (`contests`, the holder's decisions), 270 lines: a small sample of the shape, which is the bulk of tiers M and P by routine count (the median routine is 32 lines).
+The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock, not a person's, and about 43 of the 70.95 minutes are my estimate of waiting.
+The reading of the sources is not in the totals. The closures were the easy part here: `nonlocal` rebinding of `r` is a pattern, and routines with closures over live suspended state, the
+`dict`s and generator expressions of the other blocked routines, are not sampled. The coverage is of the oracle's Python bodies, not of values; the helpers entered (23 and 26) were not classified here.
+
+**Input for the owner's decision.** Across the two samples: authoring is cheap and equal in both shapes (0.023 hours per 100 lines); the cost that varies is the verification, which a translator does not
+remove. Read that way the data point against building a restricted translator; read literally by T38's rule they split by shape. The decision stays the owner's.

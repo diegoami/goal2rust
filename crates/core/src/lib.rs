@@ -56,3 +56,4 @@ pub mod strings;
 pub mod listing;
 pub mod pilot_quick;
 pub mod pilot_rare;
+pub mod holder;

@@ -1,0 +1,106 @@
+{
+ "break_even": {
+  "earlier_samples": 0.178,
+  "high": 0.14,
+  "low": 0.04,
+  "source": "docs/translator-question.md section 5"
+ },
+ "by_routine_to_equal": {
+  "0791:4E28": {
+   "hours": 0.0,
+   "hours_per_100_lines": 0.0,
+   "python_lines": 106,
+   "wall_minutes_to_equal": 0
+  },
+  "0791:5049": {
+   "hours": 0.0,
+   "hours_per_100_lines": 0.0,
+   "python_lines": 164,
+   "wall_minutes_to_equal": 0
+  }
+ },
+ "note": "phase kinds and the waiting estimates are judgments; the timestamps are the log",
+ "phases": [
+  {
+   "from_utc": "2026-12-18T22:06:22Z",
+   "kind": "setup",
+   "label": "the task file (scope and Done-when) and the status note of translator-question.md",
+   "routine": "both",
+   "to_utc": "2026-12-18T22:06:54Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 0.53
+  },
+  {
+   "from_utc": "2026-12-18T22:06:54Z",
+   "kind": "writing",
+   "label": "holder.rs: player_record, cwd, the closures dribble and pass_ as async fns, and both routines, registered",
+   "routine": "both",
+   "to_utc": "2026-12-18T22:08:41Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 1.78
+  },
+  {
+   "from_utc": "2026-12-18T22:08:41Z",
+   "kind": "getting equal",
+   "label": "compiled clean (-D warnings); equal on the first run, 100 cases of the main and the chain row of each",
+   "routine": "both",
+   "to_utc": "2026-12-18T22:10:34Z",
+   "waiting_minutes_estimated": 0.0,
+   "wall_minutes": 1.88
+  },
+  {
+   "from_utc": "2026-12-18T22:10:34Z",
+   "kind": "reach, first rounds",
+   "label": "coverage with and without the steering; the data steering (the record, the table, the position byte found to come from the pitch table); the script prefixes",
+   "routine": "both",
+   "to_utc": "2026-12-18T22:35:01Z",
+   "waiting_minutes_estimated": 14.0,
+   "wall_minutes": 24.45
+  },
+  {
+   "from_utc": "2026-12-18T22:35:01Z",
+   "kind": "gate, first rounds",
+   "label": "the 22 mutants written and run: 17 caught; five holes traced to boundary values and to deep paths the 120-case run does not reach; shape2_path, the shot and keeper paths",
+   "routine": "both",
+   "to_utc": "2026-12-18T22:54:30Z",
+   "waiting_minutes_estimated": 13.0,
+   "wall_minutes": 19.48
+  },
+  {
+   "from_utc": "2026-12-18T22:54:30Z",
+   "kind": "gate and reach, last round",
+   "label": "the template path split by the flag at DS:8303, equal, coverage and gate rerun, the 500-case receipts",
+   "routine": "both",
+   "to_utc": "2026-12-18T23:08:54Z",
+   "waiting_minutes_estimated": 8.0,
+   "wall_minutes": 14.4
+  },
+  {
+   "from_utc": "2026-12-18T23:11:19Z",
+   "kind": "gate and reach, regeneration",
+   "label": "the thinnest catch (1 of 120) traced to the weight of the boundary bytes; reweighted; the 500-case receipt, the gate and the coverage run again",
+   "routine": "both",
+   "to_utc": "2026-12-18T23:19:45Z",
+   "waiting_minutes_estimated": 8.0,
+   "wall_minutes": 8.43
+  }
+ ],
+ "python_lines": {
+  "0791:4E28": 106,
+  "0791:5049": 164
+ },
+ "schema": "t42-hours-v1",
+ "source": "out/T42/timing.log",
+ "totals": {
+  "hours_per_100_python_lines": {
+   "all_in_wall": 0.438,
+   "all_in_without_waiting": 0.1725,
+   "to_first_equal": 0.0226
+  },
+  "to_equal_minutes": 3.66,
+  "waiting_minutes_estimated": 43.0,
+  "wall_hours": 1.183,
+  "wall_minutes": 70.95,
+  "without_waiting_hours": 0.466
+ }
+}
