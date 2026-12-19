@@ -433,6 +433,33 @@ class T42SecondShape(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T43HeldOut(unittest.TestCase):
+    """T43: the held-out mutants. They were written before the search existed, so they can show whether it generalises: each anchor is in its file exactly once and none
+    is an anchor of the 41 mutants the steering was made against."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_the_held_out_mutants_are_unique_disjoint_and_enough_per_routine(self):
+        listed = json.loads((self.ROOT / 'out' / 'T43' / 'heldout-mutants-v1.json').read_text())
+        used = {(m[0], m[1]) for m in mutants.MUTANTS if m[0] in ('pilot_quick.rs', 'pilot_rare.rs', 'holder.rs')}
+        self.assertEqual(len(used), 41)
+        per_routine = {}
+        for m in listed:
+            text = (self.ROOT / 'crates' / 'core' / 'src' / m['file']).read_text()
+            self.assertEqual(text.count(m['old']), 1, m['what'])
+            self.assertNotEqual(m['old'], m['new'])
+            self.assertNotIn((m['file'], m['old']), used, m['what'])
+            self.assertEqual(len(m['routines']), 1)
+            per_routine[m['routines'][0]] = per_routine.get(m['routines'][0], 0) + 1
+        self.assertEqual(sorted(per_routine), ['0791:4E28', '0791:5049', '0791:7B77', '0791:D5C1'])
+        self.assertTrue(all(n >= 6 for n in per_routine.values()), per_routine)
+        self.assertEqual(len({(m['file'], m['old']) for m in listed}), len(listed))
+
+    def test_a_mutant_list_file_is_read_in_the_shape_of_the_builtin_list(self):
+        loaded = mutants.load_list(self.ROOT / 'out' / 'T43' / 'heldout-mutants-v1.json')
+        self.assertEqual(len(loaded), 31)
+        self.assertTrue(all(len(m) == 5 and isinstance(m[3], list) for m in loaded))
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 

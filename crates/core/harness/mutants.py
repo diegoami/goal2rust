@@ -216,11 +216,16 @@ def mutant_case_texts(routine, far, mode, count):
         yield cases.case_text(routine, far, seed, chain=extra)
 
 
-def main(count, out, select=None):
+def load_list(path):
+    """T43: a list of mutants from a JSON file (`file`, `old`, `new`, `routines`, `what` each), in the shape of MUTANTS: the held-out ones are not in this file's code."""
+    return [(m['file'], m['old'], m['new'], m['routines'], m['what']) for m in json.loads(Path(path).read_text())]
+
+
+def main(count, out, select=None, mutants=None):
     report = []
     saved = {}
     try:
-        for name, old, new, routines, what in MUTANTS:
+        for name, old, new, routines, what in (MUTANTS if mutants is None else mutants):
             if select and select not in what and select not in old:
                 continue
             path = CRATE / 'src' / name
@@ -269,4 +274,10 @@ def finish(report, out):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    sys.exit(main(int(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None))
+    argv = sys.argv[1:]
+    extra = None
+    if '--list' in argv:                       # T43: run the mutants of a JSON file (the held-out ones) instead of the built-in list
+        i = argv.index('--list')
+        extra = load_list(argv[i + 1])
+        del argv[i:i + 2]
+    sys.exit(main(int(argv[0]), argv[1], argv[2] if len(argv) > 2 else None, extra))

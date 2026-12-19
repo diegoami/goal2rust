@@ -1,0 +1,281 @@
+[
+ {
+  "file": "pilot_quick.rs",
+  "old": "let b = rd(h, &mut r, ds, di as i64 + 0x668, 8)?;",
+  "new": "let b = rd(h, &mut r, ds, di as i64 + 0x669, 8)?;",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D5EF: the table at DS:0668 read one byte off"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "wr(h, &mut r, ds, 0x830b, 8, ax & 255, \"0791:D727\")",
+  "new": "wr(h, &mut r, ds, 0x830a, 8, ax & 255, \"0791:D727\")",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D727: the byte stored at DS:830B one byte off"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "wr(h, &mut r, ss, bp as i64 - 7, 16, ds, \"0791:D65F\")?;",
+  "new": "wr(h, &mut r, ss, bp as i64 - 6, 16, ds, \"0791:D65F\")?;",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D65F: the segment of the far pointer local stored one byte off"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "lcall(cx, r, \"0791:2956\", 2, \"0791:D637\", true)",
+  "new": "lcall(cx, r, \"0791:2956\", 1, \"0791:D637\", true)",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D634: the second 2956 call pops one word"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "lcall(cx, r, \"1771:2FFB\", 1, \"0791:D6F8\", true)",
+  "new": "lcall(cx, r, \"1771:2FFC\", 1, \"0791:D6F8\", true)",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D6F3: the second attribute call goes to the wrong routine"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "pc = if z { 0xD6C9 } else { 0xD6C5 };",
+  "new": "pc = if !z { 0xD6C9 } else { 0xD6C5 };",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D6C3 je: the side chosen the wrong way"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "let v = rd(h, &mut r, es, di as i64 + 0xd, 16)?;",
+  "new": "let v = rd(h, &mut r, es, di as i64 + 0xe, 16)?;",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D6EF: the word pushed from es:[di + 0xd] read one byte off"
+ },
+ {
+  "file": "pilot_quick.rs",
+  "old": "wr(h, &mut r, ss, bp as i64 - 5, 16, ax, \"0791:D5DD\")?;",
+  "new": "wr(h, &mut r, ss, bp as i64 - 4, 16, ax, \"0791:D5DD\")?;",
+  "routines": [
+   "0791:D5C1"
+  ],
+  "what": "T43 held-out D5C1 D5DD: the first side stored one byte off"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "mul_by(h, &mut r, 22)?;",
+  "new": "mul_by(h, &mut r, 23)?;",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7C2E: the record size of the table at DS:80E8"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "z = add_di(h, &mut r, 33000)?;",
+  "new": "z = add_di(h, &mut r, 32999)?;",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7C35: the table base DS:80E8"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "mov_local_reg(h, &mut r, -10, Reg::Di, \"0791:7C39\")?;",
+  "new": "mov_local_reg(h, &mut r, -9, Reg::Di, \"0791:7C39\")?;",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7C39: the far pointer local stored one byte off"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "lcall(cx, r, \"1771:0B77\", 1, \"0791:7C88\", true)",
+  "new": "lcall(cx, r, \"1771:0B78\", 1, \"0791:7C88\", true)",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7C83: the far call goes to the wrong routine"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "lcall(cx, r, \"0791:C48D\", 3, \"0791:7CAE\", false)",
+  "new": "lcall(cx, r, \"0791:C48D\", 2, \"0791:7CAE\", false)",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7CAB: the C48D call pops two words"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "store_local(h, &mut r, -2, 16, 1, \"0791:7C05\")",
+  "new": "store_local(h, &mut r, -2, 16, 2, \"0791:7C05\")",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7C05: the loop counter starts at 2"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "pc = if !z { 0x7CBF } else { 0x7CBA };",
+  "new": "pc = if z { 0x7CBF } else { 0x7CBA };",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7CB8 jne: the side chosen the wrong way"
+ },
+ {
+  "file": "pilot_rare.rs",
+  "old": "set_push_ax(h, &mut r, 0xfffe)?;",
+  "new": "set_push_ax(h, &mut r, 0xfffd)?;",
+  "routines": [
+   "0791:7B77"
+  ],
+  "what": "T43 held-out 7B77 7BF5: the word pushed for 7CC5"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"3323\", &[seg, off], \"4ED2\", true).await?;",
+  "new": "r = guest(cx, r, \"3324\", &[seg, off], \"4ED2\", true).await?;",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4EC5: the pass call goes to the wrong routine"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"26D7\", &[1, seg, off], \"4EF5\", true).await?;",
+  "new": "r = guest(cx, r, \"26D7\", &[2, seg, off], \"4EF5\", true).await?;",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4EEE: the first word of the 26D7 call"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"214B:06D0\", &[3], \"4F4C\", true).await?;",
+  "new": "r = guest(cx, r, \"214B:06D0\", &[4], \"4F4C\", true).await?;",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4F46: the chance of the 06D0 call"
+ },
+ {
+  "file": "holder.rs",
+  "old": "drib = cx.with(|h| al(h, &mut r))? == 0;",
+  "new": "drib = cx.with(|h| al(h, &mut r))? != 0;",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4F4C: the dribble decision inverted"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = dribble(cx, r, \"4FA0\").await?;",
+  "new": "r = dribble(cx, r, \"4FA1\").await?;",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4F7D: the return site of the dribble call"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r.set(Reg::Ax, ax + 0x18);",
+  "new": "r.set(Reg::Ax, ax + 0x19);",
+  "routines": [
+   "0791:4E28"
+  ],
+  "what": "T43 held-out 4E28 4E4D: the floor added to the 261A answer"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"2C29\", &[seg, off], \"505C\", true).await?;",
+  "new": "r = guest(cx, r, \"2C2A\", &[seg, off], \"505C\", true).await?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 5059: the first call goes to the wrong routine"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r.local8(h, -1, 1)?;",
+  "new": "r.local8(h, -1, 0)?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 5063: the flag local stored as 0"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"045D\", &[ax], \"5085\", false).await?;",
+  "new": "r = guest(cx, r, \"045D\", &[ax], \"5085\", true).await?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 5080: the 045D call made far"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r.set(Reg::Ax, ax + 0x14);",
+  "new": "r.set(Reg::Ax, ax + 0x15);",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 5152: the floor added to the 261A answer"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"2F28\", &[seg, off], \"51BB\", true).await?;",
+  "new": "r = guest(cx, r, \"2F29\", &[seg, off], \"51BB\", true).await?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 51AE: the near-goal call goes to the wrong routine"
+ },
+ {
+  "file": "holder.rs",
+  "old": "r = guest(cx, r, \"2EF0\", &[point, seg, off], \"5220\", true).await?;",
+  "new": "r = guest(cx, r, \"2EF0\", &[seg, point, off], \"5220\", true).await?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 5215: the words of the 2EF0 call in the wrong order"
+ },
+ {
+  "file": "holder.rs",
+  "old": "ww(h, &mut r, 7, ax, \"0791:512D\")?;",
+  "new": "ww(h, &mut r, 8, ax, \"0791:512D\")?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 512D: the word stored one byte off"
+ },
+ {
+  "file": "holder.rs",
+  "old": "wb(h, &mut r, 7, al_, \"0791:50F7\")",
+  "new": "wb(h, &mut r, 6, al_, \"0791:50F7\")",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 50F7: the byte stored one byte off"
+ },
+ {
+  "file": "holder.rs",
+  "old": "let v = rb(h, &mut r, 0xE)?;",
+  "new": "let v = rb(h, &mut r, 0xF)?;",
+  "routines": [
+   "0791:5049"
+  ],
+  "what": "T43 held-out 5049 52FB: the table byte divided read one byte off"
+ }
+]
