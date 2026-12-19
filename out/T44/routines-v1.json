@@ -1,0 +1,73 @@
+{
+ "schema": "t44-routines-v1",
+ "search_sha256": "e6b16ad602c3018880fa850cbf0f14dcebcd3e4ea86999ac12466fb47b69617a",
+ "routines": [
+  {
+   "address": "235C:0000",
+   "name": "dos_msdos",
+   "far": true,
+   "mutants": 7
+  },
+  {
+   "address": "214B:1D6F",
+   "name": "wrap_add_in_range_byte",
+   "far": true,
+   "mutants": 5
+  },
+  {
+   "address": "1771:13D0",
+   "name": "team_aggregate_memory",
+   "far": false,
+   "mutants": 5
+  },
+  {
+   "address": "0791:70F6",
+   "name": "corner_taker",
+   "far": false,
+   "mutants": 4
+  },
+  {
+   "address": "0791:6FB6",
+   "name": "foul_restart",
+   "far": false,
+   "mutants": 4
+  },
+  {
+   "address": "23E4:025D",
+   "name": "sys_move",
+   "far": true,
+   "mutants": 3
+  },
+  {
+   "address": "214B:09A7",
+   "name": "wait_key_in_set",
+   "far": true,
+   "mutants": 3
+  },
+  {
+   "address": "1771:30D9",
+   "name": "player_leadership",
+   "far": true,
+   "mutants": 3
+  },
+  {
+   "address": "0791:71E8",
+   "name": "goal_kick_taker",
+   "far": false,
+   "mutants": 3
+  },
+  {
+   "address": "0791:6FEE",
+   "name": "throw_in_taker",
+   "far": false,
+   "mutants": 3
+  },
+  {
+   "address": "0791:287C",
+   "name": "skill_draw_passes",
+   "far": true,
+   "mutants": 3
+  }
+ ],
+ "mutants_total": 43
+}
