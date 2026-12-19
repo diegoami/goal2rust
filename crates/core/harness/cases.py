@@ -4,6 +4,7 @@
 Prints one line per failing case and a summary; the exit status is 1 if any case differs. Cases are text files in a
 temporary directory; `--keep DIR` keeps them. Run with PYTHONPATH holding `original_match`, PYTHONHASHSEED=0.
 """
+import json
 import os
 import random
 import sys
@@ -66,7 +67,26 @@ def word(rng):
 FRAMES = os.environ.get('GOAL2_HARNESS_FRAMES', '1') == '1'
 
 
+CORPUS_DIR = Path(__file__).resolve().parents[3] / 'out' / 'T43'
+_CORPORA = {}
+
+
+def corpus_entry(routine, seed):
+    """T43: the corpus entry that makes the case `seed` of `routine`, in corpus mode (GOAL2_HARNESS_CORPUS=1) and when a corpus of the routine exists: entry `seed % len`.
+    A corpus is the output of `search.py`; the case is still a pure function of (routine, seed), the entry holds the base seed of the generic part and what the search chose."""
+    if os.environ.get('GOAL2_HARNESS_CORPUS', '0') != '1':
+        return None
+    if routine not in _CORPORA:
+        path = CORPUS_DIR / f"corpus-{routine.replace(':', '_')}-v1.json"
+        _CORPORA[routine] = json.loads(path.read_text())['entries'] if path.exists() else None
+    entries = _CORPORA[routine]
+    return entries[seed % len(entries)] if entries else None
+
+
 def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None, frames=None):
+    entry = corpus_entry(routine, seed) if script is None else None
+    if entry:
+        seed, script = entry['seed'], entry['script']          # T43: the entry's base seed (the generic part) and the answers the search chose
     rng = random.Random(seed)
     lines = [f'routine {routine}', 'load 0x823']
     sp = rng.choice([0x100, 0x2000, 0xFFF0, 0xFFFC, 0xFFFE, rng.randrange(0x40, 0xFF00) & ~1])
@@ -104,10 +124,13 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(t34_lines(routine, seed, sp))
     if routine in IDIOM_PROBES:
         lines.extend(idiom_probe_lines(routine, seed))
-    if routine in PILOT:
-        lines.extend(pilot_lines(routine, seed, sp))
-    if routine in SHAPE2:
-        lines.extend(shape2_lines(routine, seed, sp))
+    if entry:
+        lines.extend(entry.get('lines', []))                      # T43 M2: the data placed by the search
+    else:
+        if routine in PILOT:
+            lines.extend(pilot_lines(routine, seed, sp))
+        if routine in SHAPE2:
+            lines.extend(shape2_lines(routine, seed, sp))
     if routine in WAVE1:
         lines.extend(wave1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1':     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
@@ -151,6 +174,8 @@ def pilot_lines(routine, seed, sp):
     index) and a byte, and reaches a table through a far pointer in DS: with random memory every pointer lands in zeros, so the
     byte the routine tests at the end of its path is zero and one side of that jump is never taken. For about 6 cases in 10 the
     argument, the record, and the two tables are placed in the filled part of DS, the index small and the bytes zero or not."""
+    if os.environ.get('GOAL2_HARNESS_PILOT', '1') != '1':
+        return []
     rng = random.Random(seed * 3571 + 41)
     if routine == '0791:D5C1':
         # the table at DS:0A90 that the random index selects a byte of: distinct bytes, so a read one byte off shows
@@ -277,7 +302,7 @@ def pilot_script(routine, seed, generic):
     seeds the first calls are answered so that the routine goes on (the guard calls answer AL = 0, the compares go the way that
     continues, with a chance of the way that stops); the rest of the script, and the other seeds, are the generic one. Own random
     stream, so the generic part of every other case is unchanged."""
-    if routine not in PILOT:
+    if routine not in PILOT or os.environ.get('GOAL2_HARNESS_PILOT', '1') != '1':      # T43: GOAL2_HARNESS_PILOT=0 reproduces the cases without T41's steering
         return generic
     rng = random.Random(seed * 2750159 + 41)
     if rng.random() < 0.5:

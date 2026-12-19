@@ -1,2 +1,5 @@
 2026-12-19T00:17:11Z T43 start: the translator decision recorded (owner, 2026-12-19: no translator now); writing the task file
 2026-12-19T00:32:08Z T43 M1 start: writing the held-out mutants first (before any search code), and a --list option for mutants.py
+2026-12-19T00:32:35Z T43 M1: the 31 held-out mutants committed (before any search code); baseline run of the hand-steered generator against them started in the background (waiting); next: search.py
+2026-12-19T00:35:20Z T43 M1: search.py written (constants from the AST, answers mutated, kept when a new branch outcome is reached; oracle only), corpus mode in cases.py; trial on D5C1: 65/66 outcomes in 502 runs, 43 s; the four searches started (waiting)
+2026-12-19T00:45:52Z T43 M1: searches done (D5C1 65/66, 7B77 46/48, 5049 40/46, 4E28 10/26 outcomes; official tool agrees); baseline of the hand-steered generator on the held-out mutants: 30 of 31 caught (misses D5C1 D5EF: DS:0668 not steered for D5C1); running the 72 mutants (41 + 31) against the M1 corpora with the hand steering off (waiting)
