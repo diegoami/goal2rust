@@ -1,0 +1,141 @@
+{
+ "cases": 500,
+ "coverage": "out/T49/coverage-v1.json",
+ "items": {
+  "helper|contests.py:guest|J31:POP_JUMP_IF_FALSE@58:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`contests.guest`: `target if \":\" in target else f\"0791:{target}\"`: the short form of the target; the only caller here (`defending_keeper_in_state13`) passes it short, so the colon branch is not taken.",
+   "source": "T49"
+  },
+  "helper|frame.py:go|A128->129": {
+   "class": "unreachable-caller",
+   "reason": "`frame.go` raises a PortError when the number of words differs from the table: every call of `fulltime_sweeps` passes the table's number.",
+   "source": "T49"
+  },
+  "helper|frame.py:go|J128:POP_JUMP_IF_FALSE@56:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`frame.go` raises a PortError when the number of words differs from the table: every call of `fulltime_sweeps` passes the table's number.",
+   "source": "T49"
+  },
+  "helper|frame.py:go|L129": {
+   "class": "unreachable-caller",
+   "reason": "`frame.go` raises a PortError when the number of words differs from the table: every call of `fulltime_sweeps` passes the table's number.",
+   "source": "T49"
+  },
+  "helper|motion.py:regs|A92->-90": {
+   "class": "unreachable-caller",
+   "reason": "`motion.regs(mem, ax, dx=None)`: the call without DX; `reset_offside_line` always passes both.",
+   "source": "T49"
+  },
+  "helper|motion.py:regs|J92:POP_JUMP_IF_NONE@46:jump": {
+   "class": "unreachable-caller",
+   "reason": "`motion.regs(mem, ax, dx=None)`: the call without DX; `reset_offside_line` always passes both.",
+   "source": "T49"
+  },
+  "helper|positioning.py:guest|A93->95": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(..., ax=None, dx=None)`: the calls without AX or DX set; `swap_squad_slots` always sets AX and never DX, and the branch where AX is None belongs to its other callers.",
+   "source": "T49"
+  },
+  "helper|positioning.py:guest|A95->96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(..., ax=None, dx=None)`: the calls without AX or DX set; `swap_squad_slots` always sets AX and never DX, and the branch where AX is None belongs to its other callers.",
+   "source": "T49"
+  },
+  "helper|positioning.py:guest|J93:POP_JUMP_IF_NONE@8:jump": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(..., ax=None, dx=None)`: the calls without AX or DX set; `swap_squad_slots` always sets AX and never DX, and the branch where AX is None belongs to its other callers.",
+   "source": "T49"
+  },
+  "helper|positioning.py:guest|J95:POP_JUMP_IF_NONE@54:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(..., ax=None, dx=None)`: the calls without AX or DX set; `swap_squad_slots` always sets AX and never DX, and the branch where AX is None belongs to its other callers.",
+   "source": "T49"
+  },
+  "helper|positioning.py:guest|L96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(..., ax=None, dx=None)`: the calls without AX or DX set; `swap_squad_slots` always sets AX and never DX, and the branch where AX is None belongs to its other callers.",
+   "source": "T49"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`_end(r, value=True)` returns AX: none of the 19 routines returns a value.",
+   "source": "T47 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|A167->174": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@718:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J167:POP_JUMP_IF_FALSE@538:jump": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@592:jump": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|L174": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "`target if \":\" in target else f\"0791:{target}\"` and the same for `ret`: the form without a segment. Every guest call of the 17 routines goes through `route.near` / `route.far` or `news.copy_string`, which pass `000E:xxxx` or a full `SSSS:OOOO`, so the colon is always there.",
+   "source": "T46 (the same helper item, same reason)"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else ...` with a colon: every `w16` here names its instruction without a segment (0791).",
+   "source": "T48 (the same helper item, same reason)"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else ...`: the form of the instruction with a segment; the only `w8` caller here names it without one.",
+   "source": "T49"
+  },
+  "helper|takers.py:guest|J29:FOR_ITER@98:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`takers.guest` drops the `EARLIER_ARGS` words of its return address: the three returns `wait_or_key` uses are not in the table, so the loop over earlier words is never entered.",
+   "source": "T49"
+  }
+ }
+}

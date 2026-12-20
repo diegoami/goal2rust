@@ -937,3 +937,76 @@ records the cases lay out are synthetic and small. A first gate run with no hole
 
 **Input for the owner.** T46 to T48 added 60 routines to the core (17, 19 and 24); 125 of the 149 routines that were eligible at the start of T48 remain (others become eligible as their callees are translated), and the eleven hidden-helper families are unscheduled. Whether to keep taking batches by true size, or to take on the larger routines (the `frame` sweeps, the
 string routines of `runtime`, the 300-line listings) is the owner's.
+
+
+## Twelfth sample (T49, the second batch of short routines: 22 routines in three idioms, 14 of them calling the guest)
+
+[confirmed: measured 2026-12-20 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T49/` (README there); task: [T49](tasks/T49.md).] The fourth batch, chosen by true size among the 130 routines with no open callee. Unlike T46 to T48 it is **not one idiom**: 13 routines use the `Regs` idiom, six that of `attributes.py`
+(`mem.enter`, `Rec`, `gcall(mem, ax, dx, ...)`, the one of T36's `wave_attr.rs`) and three the bare `yield call(...)` forms of `positioning`, `motion` and `frame` (a loop of calls that ends on the callee's answer, a parent frame read through `mem.frame`). 14 of the 22 call the guest.
+
+### The size measure was wrong in two ways, and was extended
+
+Reading the sources for this batch showed the true-size measure of T46 to T48 (the same-module helpers a port **calls by name**) misses two kinds of helper: one **passed as an argument** (`invoke(mem, R, cs, ip, core)` hands `core` over, so the routine's real work is not a call), and one **imported from a sibling module**. `tools/t46_hidden_helpers.py` now has
+`--refs` and `--imports` (T46's default mode and receipt are unchanged and still tested) and a new receipt, `out/T49/hidden-helpers-v2.json`. Measured with it (own plus helper lines), `unpack_screen_796a_to_back` is 87 lines, not 20, `unpack_screen_row_record` 94, not 31, `second_slot_in_side` 54, not 25, and `commentary_for_record` 61, not 23: all four were left out of this batch (the screen unpacker is a family of its own).
+**What the new measure does to the first three batches**, checked against their routine lists: it raises almost every routine's total, because it counts the shared basic helpers (57 functions of 230 lines, each used by 15 or more ports: `farg`, `rb`, `ss16`, `mul`, the guest wrappers...) for each port that uses them. With those excluded, the routine-specific helper lines of every routine of T46 to T49 are at most 28
+(medians 15, 0, 0 and 4 lines for T46 to T49), so **none of the 60 routines of T46 to T48 hid a family and their results stand**. The sizes in this section keep T46's measure (same-module helpers called by name) so the four batches stay comparable.
+
+### What was translated
+
+`crates/core/src/wave_more.rs`: 857 Rust lines for 518 Python lines (365 in the routines, 153 in the distinct same-module helpers they call, the measure of T46 to T48; 555 with the imported helpers): **1.65 Rust per Python line**, the lowest so far (T47 1.94, T48 2.82, T46 3.46). Eight routines are leaves, and the `mem.enter` idiom writes its locals directly (`fw16`, `fw8`) without the
+register-cache reads the `Regs` idiom needs.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **18,000 of 18,000**: 22 main rows and 14 chain rows, every tap, write, call, final register, flag and changed byte; no error case |
+| Equal at the first run | 22 of 22 routines and 14 of 14 chain rows (60 cases each, before any gate), in all three idioms |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | **every line, arc and jump outcome of all 22 bodies**; 27 helper items not reached, all classified (`uncovered-classification-v1.json`: 14 as in T37 to T48, 13 new) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **63 of 64 mutants caught** (5 to 120 of 120) and **1 labelled EQUIVALENT**; at least one per routine, at least three for `003C`, `04C9` and `76B1`; six on the port variants (each routed through its variant lines) |
+| The first gate run (`gate-first-run.txt`, kept) | 62 of 64 caught; two uncaught (below) |
+
+### What the gate and the tools taught
+
+- **Two holes in the first run.** `country_colour`'s colour table at DS:6905 lies below the generic fill, so every table read was 0 and a mutant on its offset could not show: steered (the case sets the table), the same lesson as T46 and T47 (a pointer or a table the generic fill leaves at zero). And `add_manager_delta`'s upper clamp `> 127` as `> 126` is **equivalent**: at a value of exactly 127 the
+  clamp only stores 127 again over the same local, and `Regs.flush` coalesces the two pending writes of one address into one identical write; labelled with that reason.
+- **Two thin catches were strengthened** (2 and 3 of 120; the thinnest now is 5): the sums of `add_manager_delta` and `adjust_player_confidence` are aimed at the exact clamps (-128 to -126, 125 to 129; 0 to 3, 30 to 34), `in_penalty_strip` gets more of the boundary pairs, and `player_name_colour` gets a script that leaves AL zero so the table path is taken. The gate was run a third time on the final generator.
+- **The coverage tool had a second copy of the case generator.** `oracle_coverage.row_texts` made its own variant choice and ran only the first variant of a row, so `run_stage`'s `four-builds-three` was never run when reach was measured (T47's fix covered `variants_of`, not this). It now calls `run_all.case_texts`, the single source, and a test checks they agree for 30 rows.
+  A row with two variants now runs both (`variants[(seed // 2) % len]`; with one variant the choice is the same as before, so earlier receipts are unchanged).
+- No new harness directive; no routine's logic differed from the oracle at any run.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-20 10:53 to 12:38; written while working; the reading of the 22 sources and the extension of the size measure, about 45 minutes, and the writing of `wave_more.rs`, which was stamped only once it compiled, are before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, wiring (`case.rs`, `cases.py`, `run_all.py`), the steering, first equal run | 4.3 min |
+| The 64 mutants written | 0.2 min |
+| Gate, first run (reach at 200 cases ran beside it) | 25.8 min (waiting, with the analysis of its two misses) |
+| Gate, second run | 26.6 min (waiting, with the analysis of its two thin catches) |
+| Gate, third run, on the final generator (coverage at 500 cases ran beside it) | 27.3 min (waiting) |
+| The 500-case receipt | 20.5 min (waiting) |
+| **Total to the receipts** | **105.3 min (1.755 h)**, of which about 94 min waiting for a background run (estimate), about 11 min working |
+
+Per 100 Python lines (518 lines; T48, T47 and T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T49 | T48 | T47 | T46 |
+| --- | --- | --- | --- | --- |
+| Everything to the receipts, without the waiting | 0.035 | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.339 | 0.51 | 0.495 | 0.84 |
+
+(The file written is not in the log for this batch, so that row is left out.) Per routine (22): 0.008 h of working time, 0.080 h wall. **Three gate runs instead of one**: the wall clock rose from T48's 1.50 h for 24 routines to 1.755 h for 22, and the waiting is now three gate runs of about 27 minutes, because two things were found in the first (a table below the fill, an
+equivalent) and two in the second (thin catches).
+
+### What this says, and what it does not
+
+- **The cost without the waiting kept falling** (0.178, 0.073, 0.049, 0.035 hours per 100 lines) while the routines got longer (10.6 own lines on average in T48, 16.6 in T49) and less uniform (three idioms): what the process learned (the steering for pointers below the fill, boundary sums, variants routed, zero-AL scripts) is reused. It is the same claim as T48's, stated with the same limit: the author, the steering and the mutants are one.
+- **The tools needed fixing twice in a batch that touched new code**: the size measure and the coverage tool's second case generator. Both were found because a batch used something the earlier ones did not (an argument-passed helper, a two-variant row). The lesson for the next batch is the same: run the receipts' own tests on a case that uses the new form before trusting a tool.
+- **The wall clock is almost all waiting** (94 of 105 minutes). The three gate runs cannot share the case binary with another run; the coverage and the receipt can run beside each other.
+
+Limits, in full. Twenty-two routines of 14 modules, the longest of 34 lines of their own (`move_bytes`) and 16.6 on average; the sample is still the smallest routines, and the three idioms are the ones of the modules these routines happen to be in. The author is a model with the oracle's source in context and the harness as its check; the hours
+are this session's wall clock and the waiting is my estimate from the phases. The records the cases lay out are synthetic and small; the mutants are mine and written from the same reading as the steering; one was relabelled, none dropped. The imported-helper measure counts the shared basic helpers (`farg`, `rb`, `ss16`, `mul`) for every port that uses them.
+
+**Input for the owner.** T46 to T49 put 82 routines in the core (17, 19, 24, 22). About 108 of the routines eligible at the start of T49 remain, with the eleven hidden-helper families unscheduled; by the new measure some of the remaining smallest ones (the screen unpackers, the `geometry` invoke-based helpers) are several times their listed size, so the batches from here are heavier than the last four. Whether
+to continue by true size, to take the screen unpacker family and the listings, or to stop and review the four batches is the owner's.

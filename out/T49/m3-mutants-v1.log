@@ -1,0 +1,64 @@
+wave_more.rs T49 fill_pitch_state: the instruction named by the store (2946)        differing cases {'0791:2929': 120}
+wave_more.rs T49 fill_pitch_state: one record short (22 of them)                    differing cases {'0791:2929': 120}
+wave_more.rs T49 on_pitch_wide: the low-byte bound 9 (2E10)                         differing cases {'0791:2E00': 17}
+wave_more.rs T49 on_pitch_wide: the high-byte bound 0x27 (2E1F)                     differing cases {'0791:2E00': 13}
+wave_more.rs T49 in_penalty_strip: the high-byte bound 0x19 (2E92)                  differing cases {'0791:2E82': 20}
+wave_more.rs T49 in_penalty_strip: the low-byte bound 5 (2EA1)                      differing cases {'0791:2E82': 10}
+wave_more.rs T49 in_penalty_strip: the port variant is ignored                      differing cases {'0791:2E82 (variant:penalty-strip-4)': 11}
+wave_more.rs T49 init_ball_record: the constant at +4 (0xF07)                       differing cases {'0791:A375': 120}
+wave_more.rs T49 init_ball_record: the byte at +0xD (cleared)                       differing cases {'0791:A375': 120}
+wave_more.rs T49 defending_keeper_in_state13: the table at DS:0668                  differing cases {'0791:500C': 90}
+wave_more.rs T49 defending_keeper_in_state13: the state tested (0xD)                differing cases {'0791:500C': 61}
+wave_more.rs T49 defending_keeper_in_state13: the answer of 2996 inverted (5017)    differing cases {'0791:500C': 91}
+wave_more.rs T49 run_stage: the return address of the stage 2 and 5 builder (76C7)  differing cases {'1771:76B1': 18}
+wave_more.rs T49 run_stage: the stage 4 builder address                             differing cases {'1771:76B1': 13}
+wave_more.rs T49 run_stage: the stage byte (+0x3C of the game record)               differing cases {'1771:76B1': 114}
+wave_more.rs T49 run_stage: the three-builds-four variant is ignored                differing cases {'1771:76B1 (variant:three-builds-four)': 7}
+wave_more.rs T49 run_stage: the four-builds-three variant is ignored                differing cases {'1771:76B1 (variant:four-builds-three)': 5}
+wave_more.rs T49 move_bytes: the direction test is inclusive (0059 ja)              differing cases {'214B:003C': 10}
+wave_more.rs T49 move_bytes: the instruction named by the odd backward byte (0067)  differing cases {'214B:003C': 30}
+wave_more.rs T49 move_bytes: the instruction named by the word stores (0072)        differing cases {'214B:003C': 101}
+wave_more.rs T49 move_bytes: the word count rounds up                               differing cases {'214B:003C': 57}
+wave_more.rs T49 move_bytes: DI after the copy (0074)                               differing cases {'214B:003C': 120}
+wave_more.rs T49 line_strength_bars_memory: the instruction named by the first store (1209) differing cases {'1771:11E1': 120}
+wave_more.rs T49 line_strength_bars_memory: the upper clamp 256 (124A)              differing cases {'1771:11E1': 11}
+wave_more.rs T49 line_strength_bars_memory: the bar width multiplier (25)           differing cases {'1771:11E1': 120}
+wave_more.rs T49 line_strength_bars_memory: the omit variant is ignored             differing cases {'1771:11E1 (variant:omit-1771-11e1)': 60}
+wave_more.rs T49 adjust_player_confidence: the upper clamp 32                       differing cases {'0791:B364': 8}
+wave_more.rs T49 adjust_player_confidence: the lower clamp 1                        differing cases {'0791:B364': 10}
+wave_more.rs T49 adjust_player_confidence: the variant is ignored                   differing cases {'0791:B364 (variant:confidence-plus-one)': 60}
+wave_more.rs T49 add_manager_delta: the lower clamp -127 (B6F6)                     differing cases {'0791:B6CC': 6}
+wave_more.rs EQUIVALENT: T49 add_manager_delta: the upper clamp 127 as 126: at a value of exactly 127 the clamp only stores 127 again over the same local, and Regs.flush coalesces the two pending writes of one address into one identical write differing cases {'0791:B6CC': 0}
+wave_more.rs T49 add_manager_delta: the instruction named by the store (B712)       differing cases {'0791:B6CC': 120}
+wave_more.rs T49 kind_title: the string of kinds 2 and 5                            differing cases {'1771:580B': 14}
+wave_more.rs T49 kind_title: the return address of kind 0xFC                        differing cases {'1771:580B': 8}
+wave_more.rs T49 kind_title: the string of any other kind                           differing cases {'1771:580B': 8}
+wave_more.rs T49 defending_keeper_in_state13: the slot is one more than the side byte (5027) differing cases {'0791:500C': 120}
+wave_more.rs T49 digit_segments_memory: the glyph base 0xDF (0526)                  differing cases {'0791:04C9': 33}
+wave_more.rs T49 digit_segments_memory: the segment table at DS:0644                differing cases {'0791:04C9': 60}
+wave_more.rs T49 digit_segments_memory: the first four segments take the far form   differing cases {'0791:04C9': 10}
+wave_more.rs T49 digit_segments_memory: the omit variant is ignored                 differing cases {'0791:04C9 (variant:omit-0791-04c9)': 60}
+wave_more.rs T49 wait_or_key: the return address of the delay call (CC65)           differing cases {'0791:CC2E': 21}
+wave_more.rs T49 wait_or_key: the loop ends one trip early (CC66 cmp)               differing cases {'0791:CC2E': 10}
+wave_more.rs T49 squad_slot_of_player: the squad word of a slot is at 2 slot - 2    differing cases {'1771:3A82': 16}
+wave_more.rs T49 squad_slot_of_player: one slot short (20)                          differing cases {'1771:3A82': 104}
+wave_more.rs T49 fixture_kind_in_result_set: the kind byte is at +2                 differing cases {'1771:5A03': 105}
+wave_more.rs T49 fixture_kind_in_result_set: the set offset (0F3E)                  differing cases {'1771:5A03': 120}
+wave_more.rs T49 force_tactic4_off: the byte of the first call (+0xF)               differing cases {'1771:33CD': 120}
+wave_more.rs T49 force_tactic4_off: the element of the second call (4)              differing cases {'1771:33CD': 120}
+wave_more.rs T49 country_colour: the table at DS:6905                               differing cases {'1771:0E24': 22}
+wave_more.rs T49 country_colour: the colour stored for the answer (0x0F)            differing cases {'1771:0E24': 91}
+wave_more.rs T49 player_name_colour: the byte tested for the early colour (+0xE)    differing cases {'1771:2E20': 67}
+wave_more.rs T49 player_name_colour: the second bit tested (6)                      differing cases {'1771:2E20': 71}
+wave_more.rs T49 player_name_colour: the table at DS:699A                           differing cases {'1771:2E20': 41}
+wave_more.rs T49 player_name: the offset of the string passed to 06B7 (2E91)        differing cases {'1771:2E93': 120}
+wave_more.rs T49 player_name: the surname record size (11)                          differing cases {'1771:2E93': 101}
+wave_more.rs T49 player_name: the words dropped before 0644 (two)                   differing cases {'1771:2E93': 120}
+wave_more.rs T49 swap_squad_slots: the country word of a side is at 0x9B34 + 2 side differing cases {'0791:2218': 59}
+wave_more.rs T49 swap_squad_slots: AX of the second exchange (1)                    differing cases {'0791:2218': 120}
+wave_more.rs T49 reset_offside_line: the line table at DS:82E2                      differing cases {'0791:8C67': 120}
+wave_more.rs T49 reset_offside_line: the shift of the answer (3)                    differing cases {'0791:8C67': 105}
+wave_more.rs T49 reset_offside_line: the pitch record base (80E8)                   differing cases {'0791:8C67': 120}
+wave_more.rs T49 fulltime_sweeps: the return address of the 28B2 call (997F)        differing cases {'0791:9955': 78}
+wave_more.rs T49 fulltime_sweeps: the byte cleared at 996A (8302)                   differing cases {'0791:9955': 120}
+wave_more.rs T49 fulltime_sweeps: the loop ends on a zero answer (997F)             differing cases {'0791:9955': 78}

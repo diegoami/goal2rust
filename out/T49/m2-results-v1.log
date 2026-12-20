@@ -1,0 +1,36 @@
+0791:2929 fill_pitch_state           500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:2E00 on_pitch_wide              500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:2E82 in_penalty_strip           500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:A375 init_ball_record           500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:500C defending_keeper_in_state13 500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:76B1 run_stage                  500/500 equal  sequences   7  guest calls per case {0: 184, 1: 316}
+214B:003C move_bytes                 500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:11E1 line_strength_bars_memory  500/500 equal  sequences   2  guest calls per case {0: 250, 4: 250}
+0791:B364 adjust_player_confidence   500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:B6CC add_manager_delta          500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:580B kind_title                 500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:04C9 digit_segments_memory      500/500 equal  sequences  15  guest calls per case {0: 418, 1: 31, 2: 30, 3: 10, 4: 6, 5: 3, 6: 2}
+0791:CC2E wait_or_key                500/500 equal  sequences   8  guest calls per case {1: 76, 2: 324, 3: 18, 4: 60, 5: 3, 6: 14, 7: 1, 8: 4}
+1771:3A82 squad_slot_of_player       500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:5A03 fixture_kind_in_result_set 500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:33CD force_tactic4_off          500/500 equal  sequences   1  guest calls per case {2: 500}
+1771:0E24 country_colour             500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:2E20 player_name_colour         500/500 equal  sequences   3  guest calls per case {0: 163, 1: 78, 2: 259}
+1771:2E93 player_name                500/500 equal  sequences   1  guest calls per case {4: 500}
+0791:2218 swap_squad_slots           500/500 equal  sequences   1  guest calls per case {3: 500}
+0791:8C67 reset_offside_line         500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:9955 fulltime_sweeps            500/500 equal  sequences   6  guest calls per case {1: 192, 4: 224, 6: 67, 8: 13, 10: 2, 12: 2}
+0791:500C defending_keeper_in_state13 chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:76B1 run_stage                  chain 500/500 equal  sequences   7  guest calls per case {0: 184, 1: 316}  ends {'not-returned': 43, 'stopped': 37}
+1771:11E1 line_strength_bars_memory  chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+1771:580B kind_title                 chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:04C9 digit_segments_memory      chain 500/500 equal  sequences  12  guest calls per case {0: 330, 1: 98, 2: 59, 3: 10, 4: 2, 6: 1}  ends {'not-returned': 36, 'stopped': 44}
+0791:CC2E wait_or_key                chain 500/500 equal  sequences   6  guest calls per case {1: 186, 2: 268, 3: 18, 4: 23, 6: 4, 8: 1}  ends {'not-returned': 123, 'stopped': 125}
+1771:5A03 fixture_kind_in_result_set chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:33CD force_tactic4_off          chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+1771:0E24 country_colour             chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:2E20 player_name_colour         chain 500/500 equal  sequences   3  guest calls per case {0: 163, 1: 136, 2: 201}  ends {'not-returned': 71, 'stopped': 83}
+1771:2E93 player_name                chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+0791:2218 swap_squad_slots           chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 133, 3: 244}  ends {'not-returned': 158, 'stopped': 160}
+0791:8C67 reset_offside_line         chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:9955 fulltime_sweeps            chain 500/500 equal  sequences  10  guest calls per case {1: 270, 2: 77, 3: 43, 4: 86, 6: 20, 8: 3, 9: 1}  ends {'not-returned': 142, 'stopped': 144}

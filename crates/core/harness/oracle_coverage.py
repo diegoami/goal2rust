@@ -230,12 +230,10 @@ def measure(texts, entry_fn, files=None, run=None):
 
 
 def row_texts(address, far, count, chain=False, variants=()):
-    """The case texts run_all's `one` generates for a row (the same seeds, the same chain and variant lines)."""
-    for seed in range(count):
-        extra = list(cases.chain_lines(seed)) if chain else []
-        if variants and seed % 2:
-            extra.append(f'variant {variants[0]}')
-        yield cases.case_text(address, far, seed, chain=extra)
+    """The case texts run_all's `one` generates for a row (the same seeds, the same chain and variant lines): `run_all.case_texts`, the one place that makes them
+    (T49: this had its own copy of the variant choice, which ran only the first of a row's variants)."""
+    import run_all
+    yield from run_all.case_texts(address, far, count, chain, variants)
 
 
 def variants_of(address):
