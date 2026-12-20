@@ -17,7 +17,7 @@ pub const WRAP_ADD_IN_RANGE_BYTE: &str = "214B:1D6F";
 pub type Variant<'a> = Option<&'a str>;
 
 /// `or_flags(value, eflags)`: the 16-bit flags word after `or r, r` of the word `value`.
-fn or_flags(value: u32, eflags: u32) -> u32 {
+pub(crate) fn or_flags(value: u32, eflags: u32) -> u32 {
     let mut f = (eflags & 0xFFFF & !ARITH) | 0x0002;
     if (value & 0xFF).count_ones() % 2 == 0 {
         f |= PF;

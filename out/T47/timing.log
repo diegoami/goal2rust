@@ -1,0 +1,9 @@
+2026-12-20T02:46:49Z T47 start: 154 eligible routines listed by true size (own + same-module helper lines, from out/T46/hidden-helpers-v1.json); the 19 smallest leaves chosen; sources read; spec written
+2026-12-20T02:49:38Z wave_small.rs written (19 routines, compiled clean first time) and wired in case.rs
+2026-12-20T02:53:20Z harness (SMALL table, small_lines steering, run_all rows and variants) added; all 19 equal 60/60 at the first run; coverage (200 cases) started
+2026-12-20T02:59:31Z coverage at 200 cases: 17 of 19 bodies complete except the omit variants of 00DB and 1E09 and the clamp variant (oracle_coverage.variants_of lacked them: now run_all.row_variants) and one constant-count loop; 42 mutants written; first gate run started
+2026-12-20T03:22:16Z first gate run: 41 of 42 caught (kept: gate-first-run.txt); the miss (TEST 0 flags of 0831) is a dead write, relabelled EQUIVALENT with its reason; three thin catches (swap_bytes count 0: 1 of 120; _clamp limits: 2 to 4) strengthened by steering; second gate run started
+2026-12-20T03:46:33Z second gate run: 41 of 42 caught, 1 equivalent (labelled), 0 violations, thinnest catch 3 of 120; the 500-case receipt (19 main rows) started
+2026-12-20T04:03:47Z 500-case receipt: 19 rows, 9,500 of 9,500 equal; coverage at 500 cases on the final generator (with the variants) started
+2026-12-20T04:15:47Z coverage 500 complete (all lines and arcs; two constant-count loop outcomes unreached; 30 items classified); docs written; running the full harness tests
+2026-12-20T04:17:00Z tests: 105 OK; mutation checks of four new tests (one found weak and strengthened); committing M3/M4

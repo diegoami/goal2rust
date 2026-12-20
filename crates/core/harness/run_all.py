@@ -33,6 +33,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
     # T46: the news roots, first batch (cases.NEWS1)
     *[(a, far, name) for a, (name, far) in cases.NEWS1.items()],
+    # T47: the small leaves and the bit-set operations (cases.SMALL)
+    *[(a, far, name) for a, (name, far) in cases.SMALL.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -59,7 +61,7 @@ def receipt_meta(count, only):
 
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ()
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ()
 
 
 def case_texts(address, far, count, chain=False, variants=()):

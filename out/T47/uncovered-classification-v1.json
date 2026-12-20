@@ -1,0 +1,156 @@
+{
+ "cases": 500,
+ "coverage": "out/T47/coverage-v1.json",
+ "items": {
+  "body|display.py:attribute_cells|J907:POP_JUMP_IF_FALSE@402:jump": {
+   "class": "unreachable-structure",
+   "reason": "`while r.cx:` is entered with CX = the count, which the `if s16(count) > 0` just tested: the loop is never skipped.",
+   "source": "T47"
+  },
+  "body|entrypoints.py:union_sets|J189:POP_JUMP_IF_FALSE@546:jump": {
+   "class": "unreachable-structure",
+   "reason": "`while R.cx:` starts with CX = 16 (a constant): the loop is never skipped.",
+   "source": "T47"
+  },
+  "helper|entrypoints.py:test_flags|J15:POP_JUMP_IF_FALSE@50:jump": {
+   "class": "unreachable-caller",
+   "reason": "`test_flags` is called once, with 0 (`expand_small_set`, 0845): only the zero-value outcomes (PF, ZF set, SF clear) are reached; the others belong to a caller with another value.",
+   "source": "T47"
+  },
+  "helper|entrypoints.py:test_flags|J15:POP_JUMP_IF_FALSE@96:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`test_flags` is called once, with 0 (`expand_small_set`, 0845): only the zero-value outcomes (PF, ZF set, SF clear) are reached; the others belong to a caller with another value.",
+   "source": "T47"
+  },
+  "helper|entrypoints.py:test_flags|J15:POP_JUMP_IF_TRUE@68:jump": {
+   "class": "unreachable-caller",
+   "reason": "`test_flags` is called once, with 0 (`expand_small_set`, 0845): only the zero-value outcomes (PF, ZF set, SF clear) are reached; the others belong to a caller with another value.",
+   "source": "T47"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`_end(r, value=True)` returns AX: none of the 19 routines returns a value.",
+   "source": "T47"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.leave|A134->137": {
+   "class": "unreachable-caller",
+   "reason": "the path after a guest call (the frame was written to memory, so BP is read back): none of the 19 calls the guest, so `_bps` is never empty at a `leave`.",
+   "source": "T47"
+  },
+  "helper|runtime.py:Regs.leave|J134:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "the path after a guest call (the frame was written to memory, so BP is read back): none of the 19 calls the guest, so `_bps` is never empty at a `leave`.",
+   "source": "T47"
+  },
+  "helper|runtime.py:Regs.leave|L137": {
+   "class": "unreachable-caller",
+   "reason": "the path after a guest call (the frame was written to memory, so BP is read back): none of the 19 calls the guest, so `_bps` is never empty at a `leave`.",
+   "source": "T47"
+  },
+  "helper|runtime.py:Regs.leave|L138": {
+   "class": "unreachable-caller",
+   "reason": "the path after a guest call (the frame was written to memory, so BP is read back): none of the 19 calls the guest, so `_bps` is never empty at a `leave`.",
+   "source": "T47"
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@66:jump": {
+   "class": "unreachable-caller",
+   "reason": "`store(stack=True)` (SP and BP stored before a guest call): none of the 19 calls the guest.",
+   "source": "T47"
+  },
+  "helper|runtime.py:_register_property|J218:POP_JUMP_IF_FALSE@94:jump": {
+   "class": "unreachable-caller",
+   "reason": "the read of SP of a frame that is not fresh (`resumed=True`, after a guest call): none of the 19 calls the guest.",
+   "source": "T47"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`args` reads at `sp + (4 if far else 2)`; its callers among the 24 (wrap_add_in_range, wrap_add_in_range_byte, both `retf`) are far entries, so the near arm is not taken.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:invoke|A242->244": {
+   "class": "unreachable-caller",
+   "reason": "`if cs_paragraph is not None` is false for a near `invoke` (no segment pushed); the only caller among the 24, wrap_add_byte, passes 0x214B (a far call).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:invoke|J242:POP_JUMP_IF_NONE@76:jump": {
+   "class": "unreachable-caller",
+   "reason": "`if cs_paragraph is not None` is false for a near `invoke` (no segment pushed); the only caller among the 24, wrap_add_byte, passes 0x214B (a far call).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:or_flags|A299->301": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|A301->302": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|A303->304": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|J299:POP_JUMP_IF_FALSE@102:jump": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|J301:POP_JUMP_IF_FALSE@144:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|J303:POP_JUMP_IF_FALSE@172:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|L302": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|runtime.py:or_flags|L304": {
+   "class": "unreachable-caller",
+   "reason": "`or_flags` is called once, with AL = 3 and flags 0 (`speaker_on_memory`, 1E85): only the parity outcome is reached (3 has two bits set, is not zero, has no bit 15).",
+   "source": "T47"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the only caller among the 24 is dos_msdos' `store` (menus.py), which passes `\"235C:\" + at`, always with a colon.",
+   "source": "T37 (the same helper item, same reason)"
+  }
+ }
+}

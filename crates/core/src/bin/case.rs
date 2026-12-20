@@ -11,6 +11,7 @@ use goal2_core::pilot_rare;
 use goal2_core::probe;
 use goal2_core::wave_attr;
 use goal2_core::wave_news;
+use goal2_core::wave_small;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -89,6 +90,25 @@ fn entry_of(address: &str) -> EntryInfo {
         | wave_news::RED_CARD_HEADLINE | wave_news::OWN_STATS_AHEAD | wave_news::EXCESSIVE_FOULS => {
             EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false }
         }
+        wave_small::UNION_SETS => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_small::EXPAND_SMALL_SET => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::SET_INCLUDE_BIT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::SET_EXCLUDE_BIT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::SET_ASSIGN_BIT => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_small::SET_TOGGLE_BIT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::SWAP_BYTES => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
+        wave_small::SYS_CHAR_TO_STR => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_small::MOVE_BYTE_CLAMP => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::MOVE_WORD_CLAMP => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::CLAMP_INT => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_small::ATTRIBUTE_CELLS => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_small::DELAY_FRAME_MEMORY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_small::SPEAKER_ON_MEMORY => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_small::SET_LIST_PAIR => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_small::INCREMENT_STREAK => EntryInfo { far: false, pop: 8, return_stack_delta: 0, long: false },
+        wave_small::CLEAR_STREAK => EntryInfo { far: false, pop: 8, return_stack_delta: 0, long: false },
+        wave_small::COUNT_ON_TARGET => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_small::POOL_SELECTION_INDEX => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -141,6 +161,25 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_news::MANAGER_QUOTE_AT_PARENT_ROW => Box::pin(wave_news::manager_quote_at_parent_row(cx)),
         wave_news::BOARD_QUOTE => Box::pin(wave_news::board_quote(cx)),
         wave_news::EXCESSIVE_FOULS => Box::pin(async move { wave_news::excessive_fouls(&mut *cx.h()) }),
+        wave_small::UNION_SETS => Box::pin(async move { wave_small::union_sets(&mut *cx.h()) }),
+        wave_small::EXPAND_SMALL_SET => Box::pin(async move { wave_small::expand_small_set(&mut *cx.h()) }),
+        wave_small::SET_INCLUDE_BIT => Box::pin(async move { wave_small::set_include_bit(&mut *cx.h()) }),
+        wave_small::SET_EXCLUDE_BIT => Box::pin(async move { wave_small::set_exclude_bit(&mut *cx.h()) }),
+        wave_small::SET_ASSIGN_BIT => Box::pin(async move { wave_small::set_assign_bit(&mut *cx.h()) }),
+        wave_small::SET_TOGGLE_BIT => Box::pin(async move { wave_small::set_toggle_bit(&mut *cx.h()) }),
+        wave_small::SWAP_BYTES => Box::pin(async move { wave_small::swap_bytes(&mut *cx.h()) }),
+        wave_small::SYS_CHAR_TO_STR => Box::pin(async move { wave_small::sys_char_to_str(&mut *cx.h()) }),
+        wave_small::MOVE_BYTE_CLAMP => Box::pin(async move { wave_small::move_byte_clamp(&mut *cx.h()) }),
+        wave_small::MOVE_WORD_CLAMP => Box::pin(async move { wave_small::move_word_clamp(&mut *cx.h()) }),
+        wave_small::SET_LIST_PAIR => Box::pin(async move { wave_small::set_list_pair(&mut *cx.h()) }),
+        wave_small::INCREMENT_STREAK => Box::pin(async move { wave_small::increment_streak(&mut *cx.h()) }),
+        wave_small::CLEAR_STREAK => Box::pin(async move { wave_small::clear_streak(&mut *cx.h()) }),
+        wave_small::COUNT_ON_TARGET => Box::pin(async move { wave_small::count_on_target(&mut *cx.h()) }),
+        wave_small::POOL_SELECTION_INDEX => Box::pin(async move { wave_small::pool_selection_index(&mut *cx.h()) }),
+        wave_small::SPEAKER_ON_MEMORY => Box::pin(async move { wave_small::speaker_on_memory(&mut *cx.h()) }),
+        wave_small::CLAMP_INT => Box::pin(async move { wave_small::clamp_int(&mut *cx.h(), variant) }),
+        wave_small::ATTRIBUTE_CELLS => Box::pin(async move { wave_small::attribute_cells(&mut *cx.h(), variant) }),
+        wave_small::DELAY_FRAME_MEMORY => Box::pin(async move { wave_small::delay_frame_memory(&mut *cx.h(), variant) }),
         wave_attr::PLAYER_HARDNESS => Box::pin(async move { wave_attr::player_hardness(&mut *cx.h()) }),
         wave_attr::PLAYER_HEIGHT => Box::pin(async move { wave_attr::player_height(&mut *cx.h()) }),
         wave_attr::PLAYER_LEADERSHIP => Box::pin(async move { wave_attr::player_leadership(&mut *cx.h()) }),
