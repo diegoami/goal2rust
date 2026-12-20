@@ -1,0 +1,522 @@
+[
+ {
+  "file": "wave_small.rs",
+  "what": "T47 union_sets: one word short (0908 cx = 16)",
+  "routines": {
+   "23E4:0900": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0900": "4b37288c849013b8fc7a19b26cfe7575293aae5ae9ba2986a9453dc2cef37ccc"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 union_sets: xor for or (090E)",
+  "routines": {
+   "23E4:0900": 83
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0900": "4b37288c849013b8fc7a19b26cfe7575293aae5ae9ba2986a9453dc2cef37ccc"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 union_sets: the instruction named by the word store (0914)",
+  "routines": {
+   "23E4:0900": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0900": "4b37288c849013b8fc7a19b26cfe7575293aae5ae9ba2986a9453dc2cef37ccc"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 expand_small_set: leading and length exchanged",
+  "routines": {
+   "23E4:0831": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0831": "41908f160e2fd75ecfc6c32216b4deeec44042b18561dbebda9ad496ce1c7c00"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 expand_small_set: the tail count masked to 7 bits (084F)",
+  "routines": {
+   "23E4:0831": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0831": "41908f160e2fd75ecfc6c32216b4deeec44042b18561dbebda9ad496ce1c7c00"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 expand_small_set: the flags of the tail compare",
+  "routines": {
+   "23E4:0831": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0831": "41908f160e2fd75ecfc6c32216b4deeec44042b18561dbebda9ad496ce1c7c00"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "EQUIVALENT: T47 expand_small_set: the flags of TEST 0 (0845) are a dead write: the unconditional R.arith(sub_flags(...)) at 084F replaces all six arithmetic flags before the store",
+  "routines": {
+   "23E4:0831": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "23E4:0831": "41908f160e2fd75ecfc6c32216b4deeec44042b18561dbebda9ad496ce1c7c00"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 expand_small_set: the instruction named by the copy store",
+  "routines": {
+   "23E4:0831": 104
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:0831": "41908f160e2fd75ecfc6c32216b4deeec44042b18561dbebda9ad496ce1c7c00"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 mask_of: the shift count masked to 4 bits, not 5 (0C85)",
+  "routines": {
+   "214B:0C79": 52,
+   "214B:0CA1": 52,
+   "214B:0CCB": 48,
+   "214B:0CF4": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0C79": "ecee6239bcbfe61fbfd39dda30ff1aa4ada85f311cdd305b183baf647343df70",
+   "214B:0CA1": "99a757bd3453d2819e16bea2a7970af5c6896b08dec27ac1e2ba936e319938e2",
+   "214B:0CCB": "f8669fcb8dc55c656bf98034eb141ce459b5560f35f1cbd506a170724d3c45ce",
+   "214B:0CF4": "5a91d03e1215f8650763e958b6d5c72a0707bd9a1807859cc2cdaf45a44890da"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_include: the bit set is the one below",
+  "routines": {
+   "214B:0C79": 50
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0C79": "ecee6239bcbfe61fbfd39dda30ff1aa4ada85f311cdd305b183baf647343df70"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_exclude: the bit cleared is the one below",
+  "routines": {
+   "214B:0CA1": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0CA1": "99a757bd3453d2819e16bea2a7970af5c6896b08dec27ac1e2ba936e319938e2"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_assign_bit: the flag is a word, not a byte (0CCE)",
+  "routines": {
+   "214B:0CCB": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0CCB": "f8669fcb8dc55c656bf98034eb141ce459b5560f35f1cbd506a170724d3c45ce"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_assign_bit: the pushed words in the wrong order",
+  "routines": {
+   "214B:0CCB": 77
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0CCB": "f8669fcb8dc55c656bf98034eb141ce459b5560f35f1cbd506a170724d3c45ce"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_assign_bit: the return address of the Exclude call (0CEE)",
+  "routines": {
+   "214B:0CCB": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0CCB": "f8669fcb8dc55c656bf98034eb141ce459b5560f35f1cbd506a170724d3c45ce"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_toggle_bit: or for xor (0D09)",
+  "routines": {
+   "214B:0CF4": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0CF4": "5a91d03e1215f8650763e958b6d5c72a0707bd9a1807859cc2cdaf45a44890da"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 swap_bytes: a count of 0 is 65,535 (008C loop)",
+  "routines": {
+   "214B:007B": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:007B": "33c6f1d716b687183d281ad44a962d214e852309a32ee9f2b5ec62333cfcf07b"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 swap_bytes: the instruction named by the first store",
+  "routines": {
+   "214B:007B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:007B": "33c6f1d716b687183d281ad44a962d214e852309a32ee9f2b5ec62333cfcf07b"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 sys_char_to_str: the character offset not wrapped in its segment (0769)",
+  "routines": {
+   "23E4:075A": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:075A": "3185e8326cb9757abf0e8c0f0e4fe6a947d20ca55db917d9c37943b5d957bc9b"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 sys_char_to_str: DI after the store",
+  "routines": {
+   "23E4:075A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:075A": "3185e8326cb9757abf0e8c0f0e4fe6a947d20ca55db917d9c37943b5d957bc9b"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 _clamp: the byte and word store sites exchanged",
+  "routines": {
+   "214B:13F6": 90,
+   "214B:14AC": 83
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13F6": "4eb30452037ee8c302b32c3dd61982adec6bdfd46fcd2bcd60f096509f4b6f2e",
+   "214B:14AC": "014e08689b4eb7da5e5b17d408c5cecdb97de28c2e95a008c7bf90d7af351888"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 _clamp: the key 0xAB is not the first form",
+  "routines": {
+   "214B:13F6": 12,
+   "214B:14AC": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13F6": "4eb30452037ee8c302b32c3dd61982adec6bdfd46fcd2bcd60f096509f4b6f2e",
+   "214B:14AC": "014e08689b4eb7da5e5b17d408c5cecdb97de28c2e95a008c7bf90d7af351888"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 _clamp: the lower limit of the decrement (1)",
+  "routines": {
+   "214B:13F6": 10,
+   "214B:14AC": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13F6": "4eb30452037ee8c302b32c3dd61982adec6bdfd46fcd2bcd60f096509f4b6f2e",
+   "214B:14AC": "014e08689b4eb7da5e5b17d408c5cecdb97de28c2e95a008c7bf90d7af351888"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 _clamp: the upper limit is inclusive",
+  "routines": {
+   "214B:13F6": 9,
+   "214B:14AC": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13F6": "4eb30452037ee8c302b32c3dd61982adec6bdfd46fcd2bcd60f096509f4b6f2e",
+   "214B:14AC": "014e08689b4eb7da5e5b17d408c5cecdb97de28c2e95a008c7bf90d7af351888"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 _clamp: the increment",
+  "routines": {
+   "214B:13F6": 14,
+   "214B:14AC": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13F6": "4eb30452037ee8c302b32c3dd61982adec6bdfd46fcd2bcd60f096509f4b6f2e",
+   "214B:14AC": "014e08689b4eb7da5e5b17d408c5cecdb97de28c2e95a008c7bf90d7af351888"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 set_list_pair: the second far pointer at +12, not +10",
+  "routines": {
+   "214B:158E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:158E": "7aa3c5de205290cf5094c4c7bc7f6de7e59055a54652cbdd68c8f649afd9940e"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 clamp_int: the lower bound compared unsigned (2009)",
+  "routines": {
+   "214B:2000": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:2000": "ea892206b07823b55800e007087f0cd0ca8facf21cb8f454208712e6f8cc772c"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 clamp_int: the upper bound inclusive (201D)",
+  "routines": {
+   "214B:2000": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:2000": "ea892206b07823b55800e007087f0cd0ca8facf21cb8f454208712e6f8cc772c"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 clamp_int: the port variant is ignored",
+  "routines": {
+   "214B:2000 (variant:clamp-high-uses-lo)": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:2000 (variant:clamp-high-uses-lo)": "83aba4e7ae0b5a1c713519c558f091b39dd48256ca10f7cf22b990a5b64d84cb"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 increment_streak: the instruction named by the second store (D028)",
+  "routines": {
+   "0791:D016": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D016": "85392ea30c10a353d33aafa3211f01257ba0225f26ee7278f298c87561cb42fe"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 clear_streak: the instruction named by the second store (D045)",
+  "routines": {
+   "0791:D032": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D032": "e9f000738965b9a092306027d9a7ca9781b84fcc1ccb02cdc80b2a396d3c43b5"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 count_on_target: the statistic offset (7B82)",
+  "routines": {
+   "0791:3C20": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C20": "16cdbe301289998bfef7b5c48eca64c50605e93c8674b4b09e423cdb632c6819"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 count_on_target: the 8326 mode test (3C24)",
+  "routines": {
+   "0791:3C20": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C20": "16cdbe301289998bfef7b5c48eca64c50605e93c8674b4b09e423cdb632c6819"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 pool_selection_index: the table at DS:6D18",
+  "routines": {
+   "0791:DDCB": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DDCB": "8f446b33fda93eeb4d62617cf5a752f5f499243ed8234f609483a576ac92d199"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 pool_selection_index: the word at +0x5E",
+  "routines": {
+   "0791:DDCB": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DDCB": "8f446b33fda93eeb4d62617cf5a752f5f499243ed8234f609483a576ac92d199"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 pool_selection_index: the flags of cmp ax, 2",
+  "routines": {
+   "0791:DDCB": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DDCB": "8f446b33fda93eeb4d62617cf5a752f5f499243ed8234f609483a576ac92d199"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 attribute_cells: a count of 0 enters the loop (00E4)",
+  "routines": {
+   "214B:00DB": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:00DB": "f64219e450241ea8cdb5ab70a8aad05e432e4b31809db23bbe2336dd83547e62"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 attribute_cells: the instruction named by the byte store",
+  "routines": {
+   "214B:00DB": 79
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:00DB": "f64219e450241ea8cdb5ab70a8aad05e432e4b31809db23bbe2336dd83547e62"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 attribute_cells: the omit variant is ignored",
+  "routines": {
+   "214B:00DB (variant:omit-214b-00db)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:00DB (variant:omit-214b-00db)": "70a18bf7b82af563b9278ae1123dd10e6b6002bdecb25b4abcc3653ddfdbf2b0"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 delay_frame_memory: the AX word stored at -8, not -6",
+  "routines": {
+   "214B:1E09": 91
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E09": "9d73bd573ad8d324ff73f949d0aabb632986f6419c56b00b39889f0f34b7bb33"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 delay_frame_memory: the omit variant is ignored",
+  "routines": {
+   "214B:1E09 (variant:omit-214b-1e09)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E09 (variant:omit-214b-1e09)": "010a8ea2e20a30db123127481d370340635fd7d12a84ca37afcebb104ea85df2"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 speaker_on_memory: the parity flag of OR AL, 3 is lost (1E85)",
+  "routines": {
+   "214B:1E75": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E75": "4604107b0ccdda9bd6b86b3a9c6d04544d83020b25049865294bbc2df54fcb80"
+  }
+ },
+ {
+  "file": "wave_small.rs",
+  "what": "T47 speaker_on_memory: the flags of cmp [A9FC], 0 (1E78)",
+  "routines": {
+   "214B:1E75": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E75": "4604107b0ccdda9bd6b86b3a9c6d04544d83020b25049865294bbc2df54fcb80"
+  }
+ }
+]

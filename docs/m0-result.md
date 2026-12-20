@@ -800,3 +800,74 @@ phases (the log's stamps for the early phases are reconstructed). The data are s
 The coverage is of the oracle's Python bodies, not of values. The hidden-helper measure follows names inside one module only.
 
 **Input for the owner.** Nothing here changes the translator decision. The plan's size estimate should be revisited with the 5,699 lines of the eleven families in mind, and the question whether to translate those eleven by hand, one family at a time, or to leave the `news` result families to the last waves is yours.
+
+
+## Tenth sample (T47, the small leaves and the bit-set operations: 19 routines)
+
+[confirmed: measured 2026-12-20 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T47/` (README there); task: [T47](tasks/T47.md).] The second batch after the news roots, chosen **by true size** (own lines plus the helper functions a port reaches, from T46's receipt `hidden-helpers-v1.json`) among the 154
+routines with no open callee, smallest first: 19 leaves of `entrypoints`, `runtime`, `menus`, `postmatch`, `ball`, `selection` and `display`, none of which calls the guest. They add forms the news batch lacked: arithmetic flags (`Regs.arith`, `sub_flags`, `or_flags`), `invoke`
+with pushed words, DS switched and restored, three port variants (two that return before the frame, one that changes a value), and the byte and word forms of one body (`_clamp`).
+
+### What was translated
+
+`crates/core/src/wave_small.rs`: 575 Rust lines for 296 Python lines (222 in the routines, 74 in the distinct helpers they reach): **1.94 Rust per Python line**, against 3.46 in T46. These routines have no guest call, so they are plain functions and none of the `cx.with(|h| ...)` ceremony between awaits
+that made T46's file large; the ratio is about the shape of the routine, not about the idiom.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **9,500 of 9,500**: 19 main rows (no chain rows: nothing suspends), every tap, write, final register, flag and changed byte; no error case |
+| Equal at the first run | 19 of 19 (60 cases of each row, before any gate) |
+| Reach (`coverage-v1.json`, 500 cases) | every line and every arc of the 19 bodies; **two jump outcomes not reached, both loops with a constant count that is never skipped** (`union_sets`: CX = 16; `attribute_cells`: CX = the count just tested positive); 30 uncovered items in all, 28 in shared helpers, all classified (`uncovered-classification-v1.json`: 10 as in T37, 20 new, listed with their reasons) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **41 of 42 caught** (3 to 120 of 120 each) and **1 labelled EQUIVALENT** with its reason; at least one per routine, at least three for `0831`, `0CCB` and `_clamp` (`13F6`, `14AC`) |
+| The first gate run (`gate-first-run.txt`, kept) | 41 of 42 caught; the one miss is a dead write (below); three catches were thin (1 to 4 of 120) |
+
+### What the gate and the coverage tool taught
+
+- **The equivalent mutant is a real finding about the oracle.** `expand_small_set` calls `R.arith(test_flags(0))` at 0845 and, unconditionally, `R.arith(sub_flags(...))` at 084F, which replaces all six arithmetic flags: the first call is never observed. A mutant on its flags cannot be caught by any case, so it is labelled
+  EQUIVALENT and the test names the two lines. (The Rust keeps both calls: line-for-line.)
+- **Three thin catches were strengthened, not tolerated.** `swap_bytes`'s count of 0 (65,536 exchanges) was caught in 1 of 120 cases because the generator used it by chance (1.5%); it is now in three cases of every 120 (a seed rule, so a test can say it). The `_clamp` limits (decrement stops at 1, increment stops at the limit) were caught in 2 to 4 of 120; the cell is now steered by the key
+  (0xAC: the cell at 0, 1, 2, 3; 0xB1: next to the limit). The thinnest catch after this is 3 of 120.
+- **The coverage tool had its own, shorter list of port variants.** `oracle_coverage.variants_of` knew only the T34 variants, so the variants added since (T36's `omit-1771-13d0` and, here, `omit-214b-00db`, `omit-214b-1e09`, `clamp-high-uses-lo`; T46's `centering-width-minus-one`) were never run when reach was measured: the first run showed the `return` of an omit variant as unreached. It now asks `run_all.row_variants`, the one place that says (a test checks both agree).
+  T46's coverage was measured before this fix; its body items do not depend on the variant (the expression is evaluated either way) and are complete, so its receipt is unchanged.
+- No new harness directive was needed, and no routine's logic differed from the oracle at any run.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-20 02:46 to 04:14; written while working; the reading of the 19 sources, about 15 minutes, is before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| `wave_small.rs` written and compiled clean | 2.8 min |
+| Wiring (`case.rs`, `cases.py`, `run_all.py`), the steering, first equal run | 3.7 min |
+| Reach (200 cases) and the 42 mutants written | 6.2 min (about 3 waiting) |
+| Gate, first run | 21.5 min (waiting) |
+| Steering after the gate | 1.2 min |
+| Gate, second run (the tests written meanwhile) | 24.0 min (waiting) |
+| The 500-case receipt | 16.8 min (waiting) |
+| Coverage at 500 cases | 10.6 min (waiting) |
+| **Total to the receipts** | **87.9 min (1.465 h)**, of which about 75 min waiting for a background run (estimate), about 13 min working |
+
+Per 100 Python lines (296 lines; T46 and T42 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T47 | T46 | T42 |
+| --- | --- | --- | --- |
+| The file written | 0.016 | 0.027 | 0.023 |
+| To the first run equal, with the wiring | 0.037 | 0.098 | |
+| Everything to the receipts, without the waiting | 0.073 | 0.178 | 0.1725 |
+| Everything to the receipts, wall clock | 0.495 | 0.84 | 0.438 |
+
+Per routine (19): 0.011 h of working time, 0.077 h wall.
+
+### What this says, and what it does not
+
+- **Authoring is again the smallest part** (0.016 to 0.027 hours per 100 lines in the four samples since T41), and a translator would remove at most that: over 20,923 lines, 3 to 6 hours against a build estimated at 8 to 30. T41, T42 and T46 said no; a fourth shape says the same.
+- **The all-in cost follows the data the routines follow, not their length.** These 19 leaves need pointers and set elements at their boundaries and no records: 0.073 hours per 100 lines without the waiting, against 0.178 for the news routines that walk parent frames and tables. At 0.073 the all-in pace is inside T38's 0.04 to 0.14 range, which read literally says the answer depends on the build
+  estimate; I read it as in T42: the saving of a translator is the authoring only.
+- **The waiting dominates the wall clock** (75 of 88 minutes), as in every sample. A full pass of the gate is 20 to 25 minutes for 35 to 42 mutants; running it twice per batch (the first run finds the holes) is the normal cost, not a failure.
+
+Limits, in full. Nineteen leaves of seven modules, 296 lines, chosen as the smallest by true size: the sample is biased towards the shortest and simplest routines, and none suspends, so nothing here says how the larger or the suspended ones behave (the `frame` sweeps, `ask_yes_no`, the string routines of `runtime` of 20 to 70 lines are not sampled). The
+author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock, and the waiting is my estimate from the phases. The records the cases lay out are synthetic and small. The mutants are mine, written before the first gate run; one was relabelled (the dead write), none was changed or dropped.
+
+**Input for the owner.** Nothing here changes the translator decision. 154 routines were eligible at the start of T47 and 135 remain; the next batches by true size are the string and set routines of `runtime` (`sys_str_*`, `number_to_string`, `upcase_string`) and the short `frame`/`menus` generators; the eleven hidden-helper families of T46 remain the owner's to schedule.

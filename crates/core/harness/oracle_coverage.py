@@ -239,7 +239,10 @@ def row_texts(address, far, count, chain=False, variants=()):
 
 
 def variants_of(address):
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ()
+    """The port variant a row's odd seeds ask for: `run_all.row_variants`, the one place that says (T47: the coverage had its own shorter list, so the
+    variants added since T36 were never run when reach was measured)."""
+    import run_all
+    return run_all.row_variants(address)
 
 
 def probes_copy(tmp):

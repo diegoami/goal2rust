@@ -636,7 +636,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1:       # T46 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL:       # T46 and T47 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -1014,6 +1014,122 @@ class T46News(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T47Small(unittest.TestCase):
+    """T47: the small leaves and the bit-set operations (19 routines): where they are registered, what the steering puts in the cases, the variants the coverage tool
+    now runs, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'23E4:0900': 'UNION_SETS', '23E4:0831': 'EXPAND_SMALL_SET', '214B:0C79': 'SET_INCLUDE_BIT', '214B:0CA1': 'SET_EXCLUDE_BIT',
+              '214B:0CCB': 'SET_ASSIGN_BIT', '214B:0CF4': 'SET_TOGGLE_BIT', '214B:007B': 'SWAP_BYTES', '23E4:075A': 'SYS_CHAR_TO_STR',
+              '214B:13F6': 'MOVE_BYTE_CLAMP', '214B:14AC': 'MOVE_WORD_CLAMP', '214B:158E': 'SET_LIST_PAIR', '214B:2000': 'CLAMP_INT',
+              '0791:D016': 'INCREMENT_STREAK', '0791:D032': 'CLEAR_STREAK', '0791:3C20': 'COUNT_ON_TARGET', '0791:DDCB': 'POOL_SELECTION_INDEX',
+              '214B:00DB': 'ATTRIBUTE_CELLS', '214B:1E09': 'DELAY_FRAME_MEMORY', '214B:1E75': 'SPEAKER_ON_MEMORY'}
+    NEAR = ('214B:158E', '0791:D016', '0791:D032', '0791:3C20', '0791:DDCB')
+
+    def memory(self, routine, seed, sp=0x2000):
+        lines = cases.small_lines(routine, seed, sp)
+        return {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines if l.startswith('mem ')}
+
+    def arg(self, memory, k, far=True, sp=0x2000):
+        return int.from_bytes(memory[cases.SS * 16 + sp + (4 if far else 2) + 2 * k], 'little')
+
+    def test_the_nineteen_are_registered_everywhere_and_none_suspends(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.SMALL), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], address not in self.NEAR, address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertNotIn(address, run_all.CHAIN)                               # leaves: no guest call, nothing to stop in
+            self.assertGreaterEqual(case_rs.count('wave_small::' + const), 2, const)
+
+    def test_the_three_port_variants_are_run_by_the_rows_and_by_the_coverage_tool(self):
+        import oracle_coverage
+        for address, variant in (('214B:2000', 'clamp-high-uses-lo'), ('214B:00DB', 'omit-214b-00db'), ('214B:1E09', 'omit-214b-1e09')):
+            self.assertEqual(run_all.row_variants(address), (variant,), address)
+            self.assertEqual(oracle_coverage.variants_of(address), (variant,), address)      # the coverage had its own shorter list
+        self.assertEqual(oracle_coverage.variants_of('000E:03C4'), ('centering-width-minus-one',))
+        self.assertEqual(oracle_coverage.variants_of('23E4:0900'), ())
+
+    def test_the_set_element_values_the_mask_needs_are_in_the_cases(self):
+        # the shift count is the low five bits of k - 1: 16 and 32 are where the mask is 0 and where it wraps to bit 0
+        for routine, k in (('214B:0C79', 2), ('214B:0CA1', 2), ('214B:0CF4', 2), ('214B:0CCB', 3)):
+            ks = [self.arg(self.memory(routine, seed), k) for seed in range(300)]
+            for value in (0, 1, 16, 17, 32, 33, 0xFFFF):
+                self.assertGreaterEqual(ks.count(value), 5, (routine, value))
+
+    def test_the_clamp_keys_and_the_cells_next_to_the_limit_are_in_the_cases(self):
+        keys, decrement_at_two, increment_at_limit = {}, 0, 0
+        for seed in range(400):
+            memory = self.memory('214B:13F6', seed)
+            key = memory[cases.DS_LINEAR + 0xA976][0]
+            keys[key] = keys.get(key, 0) + 1
+            limit = self.arg(memory, 0) & 0xFF
+            lin = (self.arg(memory, 2) * 16 + self.arg(memory, 1)) & 0xFFFFFF
+            cell = memory.get(lin, b'\x00')[0]
+            decrement_at_two += key == 0xAC and cell == 2
+            increment_at_limit += key == 0xB1 and cell == limit
+        for key in (0xAD, 0xAB, 0xB2, 0xB0, 0xAC, 0xB1):
+            self.assertGreaterEqual(keys.get(key, 0), 20, (key, keys))
+        # the first gate run caught the decrement and increment limits in 2 to 4 of 120 cases; steered by key the counts over 400 seeds are 23 and 32, by chance 17 and 15
+        self.assertGreaterEqual(decrement_at_two, 20)
+        self.assertGreaterEqual(increment_at_limit, 25)
+
+    def test_swap_bytes_runs_a_count_of_zero_in_three_cases_of_every_120(self):
+        zeros = [seed for seed in range(120) if self.arg(self.memory('214B:007B', seed), 0) == 0]
+        self.assertEqual(len(zeros), 3, zeros)             # 65,536 exchanges each; the first gate run caught the count-of-zero mutant in 1 of 120
+
+    def test_the_flag_of_the_tail_compare_is_what_the_dead_first_arith_hides(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T47 ') or m[4].startswith('EQUIVALENT: T47')]
+        self.assertEqual(len(mine), 42)
+        dead = [m for m in mine if 'TEST 0' in m[4]]
+        self.assertEqual(len(dead), 1)
+        self.assertTrue(dead[0][4].startswith('EQUIVALENT:'))
+        rust = (self.ROOT / 'crates/core/src/wave_small.rs').read_text()
+        self.assertEqual(rust.count('r.arith(test_flags(0));'), 1)
+        # the sub_flags arith that follows is unconditional and replaces all six flags, so the first one is never observed
+        self.assertLess(rust.index('r.arith(test_flags(0));'), rust.index('r.arith(sub_flags(32u32.wrapping_sub(length) & 255, leading, 8));'))
+
+    def test_the_mutants_cover_every_routine_and_the_three_with_more(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T47 ') or m[4].startswith('EQUIVALENT: T47')]
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 1, address)
+        for address in ('23E4:0831', '214B:0CCB', '214B:13F6', '214B:14AC'):
+            self.assertGreaterEqual(named[address], 3, address)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T47'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(receipt['chain'], {})
+        for address, row in receipt['routines'].items():
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), address)
+            digest = hashlib.sha256()
+            for text in run_all.case_texts(address, address not in self.NEAR, row['cases'], False, run_all.row_variants(address)):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], address)
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = [r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values())]
+        self.assertEqual(len(uncaught), 1, uncaught)                            # the first run, kept: the dead-write mutant was not yet labelled
+        self.assertIn('TEST 0', uncaught[0])
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 42)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 1)
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -1158,6 +1274,18 @@ class WithOracleAndCore(unittest.TestCase):
         self.assertEqual({a: {k: v for k, v in r.items() if k != 'inventory_lines'} for a, r in receipt['ports'].items()}, rows)
         self.assertEqual(receipt['summary']['ports_whose_helpers_are_at_least_3x_own_and_100_lines'], 11)
         self.assertEqual((receipt['summary']['own_lines_of_those'], receipt['summary']['distinct_helper_lines_of_those']), (238, 5699))
+
+    def test_the_small_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T47Small.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_small::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all

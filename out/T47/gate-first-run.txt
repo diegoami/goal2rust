@@ -1,0 +1,43 @@
+wave_small.rs T47 union_sets: one word short (0908 cx = 16)                          differing cases {'23E4:0900': 120}
+wave_small.rs T47 union_sets: xor for or (090E)                                      differing cases {'23E4:0900': 83}
+wave_small.rs T47 union_sets: the instruction named by the word store (0914)         differing cases {'23E4:0900': 120}
+wave_small.rs T47 expand_small_set: leading and length exchanged                     differing cases {'23E4:0831': 110}
+wave_small.rs T47 expand_small_set: the tail count masked to 7 bits (084F)           differing cases {'23E4:0831': 37}
+wave_small.rs T47 expand_small_set: the flags of the tail compare                    differing cases {'23E4:0831': 85}
+wave_small.rs T47 expand_small_set: the flags of TEST 0 (0845)                       differing cases {'23E4:0831': 0}
+wave_small.rs T47 expand_small_set: the instruction named by the copy store          differing cases {'23E4:0831': 104}
+wave_small.rs T47 mask_of: the shift count masked to 4 bits, not 5 (0C85)            differing cases {'214B:0C79': 52, '214B:0CA1': 52, '214B:0CCB': 48, '214B:0CF4': 52}
+wave_small.rs T47 set_include: the bit set is the one below                          differing cases {'214B:0C79': 50}
+wave_small.rs T47 set_exclude: the bit cleared is the one below                      differing cases {'214B:0CA1': 39}
+wave_small.rs T47 set_assign_bit: the flag is a word, not a byte (0CCE)              differing cases {'214B:0CCB': 26}
+wave_small.rs T47 set_assign_bit: the pushed words in the wrong order                differing cases {'214B:0CCB': 77}
+wave_small.rs T47 set_assign_bit: the return address of the Exclude call (0CEE)      differing cases {'214B:0CCB': 43}
+wave_small.rs T47 set_toggle_bit: or for xor (0D09)                                  differing cases {'214B:0CF4': 24}
+wave_small.rs T47 swap_bytes: a count of 0 is 65,535 (008C loop)                     differing cases {'214B:007B': 1}
+wave_small.rs T47 swap_bytes: the instruction named by the first store               differing cases {'214B:007B': 120}
+wave_small.rs T47 sys_char_to_str: the character offset not wrapped in its segment (0769) differing cases {'23E4:075A': 24}
+wave_small.rs T47 sys_char_to_str: DI after the store                                differing cases {'23E4:075A': 120}
+wave_small.rs T47 _clamp: the byte and word store sites exchanged                    differing cases {'214B:13F6': 83, '214B:14AC': 79}
+wave_small.rs T47 _clamp: the key 0xAB is not the first form                         differing cases {'214B:13F6': 12, '214B:14AC': 12}
+wave_small.rs T47 _clamp: the lower limit of the decrement (1)                       differing cases {'214B:13F6': 4, '214B:14AC': 4}
+wave_small.rs T47 _clamp: the upper limit is inclusive                               differing cases {'214B:13F6': 4, '214B:14AC': 2}
+wave_small.rs T47 _clamp: the increment                                              differing cases {'214B:13F6': 15, '214B:14AC': 11}
+wave_small.rs T47 set_list_pair: the second far pointer at +12, not +10              differing cases {'214B:158E': 120}
+wave_small.rs T47 clamp_int: the lower bound compared unsigned (2009)                differing cases {'214B:2000': 43}
+wave_small.rs T47 clamp_int: the upper bound inclusive (201D)                        differing cases {'214B:2000': 18}
+wave_small.rs T47 clamp_int: the port variant is ignored                             differing cases {'214B:2000 (variant:clamp-high-uses-lo)': 37}
+wave_small.rs T47 increment_streak: the instruction named by the second store (D028) differing cases {'0791:D016': 120}
+wave_small.rs T47 clear_streak: the instruction named by the second store (D045)     differing cases {'0791:D032': 120}
+wave_small.rs T47 count_on_target: the statistic offset (7B82)                       differing cases {'0791:3C20': 58}
+wave_small.rs T47 count_on_target: the 8326 mode test (3C24)                         differing cases {'0791:3C20': 17}
+wave_small.rs T47 pool_selection_index: the table at DS:6D18                         differing cases {'0791:DDCB': 109}
+wave_small.rs T47 pool_selection_index: the word at +0x5E                            differing cases {'0791:DDCB': 112}
+wave_small.rs T47 pool_selection_index: the flags of cmp ax, 2                       differing cases {'0791:DDCB': 90}
+wave_small.rs T47 attribute_cells: a count of 0 enters the loop (00E4)               differing cases {'214B:00DB': 14}
+wave_small.rs T47 attribute_cells: the instruction named by the byte store           differing cases {'214B:00DB': 79}
+wave_small.rs T47 attribute_cells: the omit variant is ignored                       differing cases {'214B:00DB (variant:omit-214b-00db)': 60}
+wave_small.rs T47 delay_frame_memory: the AX word stored at -8, not -6               differing cases {'214B:1E09': 91}
+wave_small.rs T47 delay_frame_memory: the omit variant is ignored                    differing cases {'214B:1E09 (variant:omit-214b-1e09)': 60}
+wave_small.rs T47 speaker_on_memory: the parity flag of OR AL, 3 is lost (1E85)      differing cases {'214B:1E75': 42}
+wave_small.rs T47 speaker_on_memory: the flags of cmp [A9FC], 0 (1E78)               differing cases {'214B:1E75': 56}
+VIOLATION wave_small.rs: not labelled EQUIVALENT but caught in no case: T47 expand_small_set: the flags of TEST 0 (0845)
