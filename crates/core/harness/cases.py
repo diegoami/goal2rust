@@ -944,12 +944,17 @@ def next_lines(routine, seed, sp):
         perf = [0x7FFF, 0x7FFF, 0, 4, 5, 54, 55, 104, 105, 154, 155, 204, 205, 254, 255, 354, 355, 454, 455, 5000, 5001, 15055, 15056, 0x8000, 0xFFFF, 0xFFC9, 0xFFCA]
         link(0xA91B, PLAYERS)
         records(60, 0x14, PLAYERS, {0: [0, 1, 2, 3], 0x10: edge})
+        at_bounds = [0x7FFF, 0x7FFF, 5, 55, 105, 155, 205, 255, 355, 455, 5000]          # the words a bound of the table is exact for (value = word - 55 = the bound)
+        chosen = rng.randrange(60)
         for p in range(60):
-            blob(ds(PLAYERS + p * 0x14 + 0x12), (rng.choice(perf + [rng.randrange(1 << 16)])).to_bytes(2, 'little'))
-        out.append(f'mem {ds(0xC1F):#x} {rng.choice([0, 0, 1, 2]):02x}')
+            kind = rng.random() if p == chosen else 1
+            value = rng.choice(at_bounds) if kind < 0.55 else rng.choice(perf) if kind < 0.7 else rng.choice(perf + [rng.randrange(1 << 16)])
+            blob(ds(PLAYERS + p * 0x14 + 0x12), value.to_bytes(2, 'little'))
+        out.append(f'mem {ds(0xC1F):#x} {rng.choice([0, 1, 1, 2]):02x}')
         put(0, rng.choice([0, 1, 40, 79, 0x100, 0x1FF, rng.randrange(1 << 16)]))
         put(1, rng.choice([0, 1, 12, 24, 0x100, rng.randrange(1 << 16)]))
-        put(2, rng.randrange(60))
+        put(2, chosen)
+        script = [rng.choice([12, 12, 11, 13, 0, 5, 0x10C, 20]), rng.choice([0, 0x100, 1, 0x101]), rng.choice([0, 1, 5, 0x100])] + answers[:6]
     elif routine in ('1771:2EE5', '1771:0F58', '1771:0FB1'):         # column (arg 0), row (arg 1), the word (arg 2): a player, or a country (0 for none)
         put(0, rng.choice([0, 1, 40, 79, 0x100, 0x1FF, rng.randrange(1 << 16)]))
         put(1, rng.choice([0, 1, 12, 24, 0x100, rng.randrange(1 << 16)]))
@@ -1018,26 +1023,41 @@ def next_lines(routine, seed, sp):
     elif routine == '1771:4CF7':                                    # the pool: DS:A91B points so that word 0xA00 lands at DS:7000; the draws (answers 0 and 1)
         pool = ds(0x7000)
         out.append(f'mem {ds(0xA91B):#x} {word(0)}{word((pool - 0xC800) >> 4)}')
-        density = rng.choice([1.0, 1.0, 0.99, 0.95, 0.8, 0.5, 0.0])
+        scenario = rng.choice(['random', 'random', 'top', 'circle'])      # `top`: the scan runs up to the wrap at 0xBF4; `circle`: it comes back to the draw and the second scan runs to the wrap
+        density = rng.choice([1.0, 1.0, 0.99, 0.95, 0.8, 0.5, 0.0]) if scenario == 'random' else 1.0
         data = bytearray(0x1F8 * 0x14)
         for i in range(0x1F8):
             data[i * 0x14] = rng.randrange(1, 256) if rng.random() < density else 0
-        if rng.random() < 0.3:
-            data[rng.randrange(0x1F8) * 0x14] = 0
+        first_draw = rng.choice([1, 1, 0x100, 0x1F1, 0x1F2, 0x1F3, rng.randrange(1, 0x1F4), rng.randrange(1, 0x1F4)])
+        second_draw = rng.choice([0, 1, 0xA00, 0xBF2, 0xBF3, 0xBF4, rng.randrange(0xA00, 0xBF4), rng.randrange(0xA00, 0xBF4), rng.randrange(0xBF4)])
+        if scenario == 'top':
+            first_draw = rng.choice([0x1F0, 0x1F1, 0x1F2, 0x1F3])
+            for i in range(0x1EC, 0x1F5):
+                data[i * 0x14] = rng.randrange(1, 256)
+            stop = rng.choice([0x1F4, 0x1F4, 0x1F5, 0x1F5, 0x1F5, None])      # where the scan stops: at the wrap word 0xBF4 itself, or (late wrap of the variant) one above it
+            if stop is not None:
+                data[stop * 0x14] = 0
+        elif scenario == 'circle':
+            second_draw = rng.choice([0xBF2, 0xBF3, 0xBF3, 0xBF4])
+            if rng.random() < 0.8:
+                data[0x1F5 * 0x14] = 0                                # the scan that wraps at 0xBF5 instead of 0xBF4 stops here
+        else:
+            if rng.random() < 0.3:
+                data[rng.randrange(0x1F8) * 0x14] = 0
+            if rng.random() < 0.5:                                  # a zero where a scan that wraps late or early would stop: the records at the top and the first ones after the wrap
+                data[rng.choice([0x1F3, 0x1F4, 0x1F4, 0x1F5, 0x1F5, 0x1F6, 1, 1, 2]) * 0x14] = 0
         blob(pool, data)
         low = bytearray(0x40 * 0x14)                                # words 1 to 0x40, for the wrap of the second scan
         for i in range(0x40):
             low[i * 0x14] = rng.randrange(1, 256) if rng.random() < 0.7 else 0
         blob((pool - 0xC800) + 0x14, low)
-        first_draw = rng.choice([1, 1, 0x100, 0x1F1, 0x1F2, 0x1F3, rng.randrange(0x1F4), rng.randrange(0x1F4)])
-        second_draw = rng.choice([0, 1, 0xA00, 0xBF2, 0xBF3, 0xBF4, rng.randrange(0xA00, 0xBF4), rng.randrange(0xA00, 0xBF4), rng.randrange(0xBF4)])
         script = [first_draw, second_draw] + answers[:8]
     elif routine == '0791:A6E4':                                    # the fixture pointer (args 0 and 1), its second country at +6; DS:A923 (the game record: +0x40, the words at +0x2C), DS:A917
         lin = pointer(0)
         out.append(f'mem {lin + 6:#x} {word(rng.randrange(4))}')
-        link(0xA923, GAME)
+        link(0xA923, 0x8000)
         link(0xA917, COUNTRIES)
-        records(1, 0x300, GAME, {0x40: [0, 0, 1, 2, 0xFF]})
+        records(1, 0x300, 0x8000, {0x40: [0, 0, 1, 2, 0xFF]})
         records(4, 0xBF, COUNTRIES, {0x2C: [0, 1, 2, 3, 5, 6, 0xFF, 0x80]})
         script = [rng.choice([0, 1, 0x100, 0x101, 5, 0xFF, 0x7F00]) for _ in range(8)]
     elif routine == '1771:5E99':                                    # the group byte (arg 0); the manager count at the first byte of the game record
@@ -1048,9 +1068,9 @@ def next_lines(routine, seed, sp):
         blob(ds(GAME), data)
     elif routine == '1771:114B':                                    # the country (arg 0); 129 countries' rank bytes (+0x2B) and continents (+0x2C), few values so that ties and matches occur
         put(0, rng.choice([0, 1, 2, 64, 127, 128, 129, rng.randrange(1, 129), rng.randrange(1, 129), rng.randrange(1 << 16)]))
-        link(0xA923, GAME)
-        link(0xA917, COUNTRIES)
         records(129, 0xBF, COUNTRIES, {0x2B: [0, 1, 2, 3, 4, 5, 7, 255], 0x2C: [0, 0, 1, 1, 2, 0xFF] if rng.random() < 0.5 else [0, 1]})
+        link(0xA923, GAME)                                           # after the records: they run on to DS:E83F, over the pointers
+        link(0xA917, COUNTRIES)
     elif routine == '1771:5FD1':                                    # (arg 0 unused), a byte (arg 1), the award index (arg 2), the points (arg 3), the country (arg 4); the awards at DS:10FD
         put(0, rng.randrange(1 << 16))
         put(1, rng.choice([0, 1, 2, 3, 0xFF, 0x80, 0x7F, 0x100, rng.randrange(1 << 16)]))

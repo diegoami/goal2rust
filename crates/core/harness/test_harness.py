@@ -636,7 +636,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE:       # T46 to T49 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT:       # T46 to T50 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -1353,6 +1353,130 @@ class T49More(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T50Next(unittest.TestCase):
+    """T50: the display routines and the short stage and update routines (21 routines, 17 of which call the guest): where they are registered, what the steering puts in the
+    cases (the pool of 1771:4CF7, the edges of the buckets, the key of the question), the variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'214B:0625': 'SAVE_BOTTOM_LINE', '214B:0643': 'RESTORE_BOTTOM_LINE', '1771:3827': 'PERFORMANCE_TEXT_STATE', '1771:2EE5': 'PLAYER_NAME_MEMORY',
+              '1771:0F58': 'COUNTRY_NAME_MEMORY', '1771:0FB1': 'COUNTRY_NAME_RIGHT_MEMORY', '1771:3B3F': 'MARK_ROW_MEMORY', '214B:1EF1': 'NOTE_MEMORY',
+              '214B:0566': 'ASK_YES_NO', '1771:4859': 'EDIT_PLAYER_NAME', '0791:8CCA': 'RESET_OFFSIDE_LINES', '0791:4D3F': 'BEGIN_CHASE',
+              '0791:1F3C': 'BEST_LEADER_AVAILABLE', '1771:4CF7': 'PICK_UNRETIRED_PLAYER', '0791:A6E4': 'HOST_COUNTRY', '1771:5E99': 'SET_MANAGER_GROUPS',
+              '1771:114B': 'RANK_WITHIN_CONTINENT', '1771:5FD1': 'ADD_PLACEMENT_BONUS', '1771:6FEB': 'MARK_PLAYOFF_FIXTURE_MANAGED',
+              '0791:B27F': 'POST_FIXTURE_STATUS_UPDATE', '1771:5A8F': 'RECOVERY_ROUTE_GRADUAL'}
+    VARIANTS = {'214B:0625': ('omit-214b-0625',), '214B:0643': ('omit-214b-0643',), '1771:3827': ('omit-1771-3827',), '1771:2EE5': ('omit-1771-2ee5',),
+                '1771:0F58': ('omit-1771-0f58',), '1771:0FB1': ('omit-1771-0fb1',), '1771:3B3F': ('omit-1771-3b3f',), '214B:1EF1': ('omit-214b-1ef1',),
+                '0791:4D3F': ('keeper-no-state',), '1771:4CF7': ('pick-wrap-limit-off-by-one',), '1771:5E99': ('group-plus-one',),
+                '1771:5FD1': ('ranking-bonus-dropped',), '1771:6FEB': ('world-playoff-mark-dropped',)}
+    NO_GUEST = ('1771:5E99', '1771:114B', '1771:5FD1', '1771:6FEB')
+
+    def memory(self, routine, seed, sp=0x2000):
+        lines = cases.next_lines(routine, seed, sp)
+        memory = {}
+        for l in lines:
+            if l.startswith('mem '):
+                memory[int(l.split()[1], 16)] = bytes.fromhex(l.split()[2])
+        return memory, lines
+
+    def arg(self, memory, routine, k, sp=0x2000):
+        return int.from_bytes(memory[cases.SS * 16 + sp + (4 if cases.NEXT[routine][1] else 2) + 2 * k], 'little')
+
+    def test_the_twenty_one_are_registered_everywhere_and_seventeen_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.NEXT), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.NEXT[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address in cases.NEXT_GUEST, address)
+            self.assertEqual(address in cases.NEXT_GUEST, address not in self.NO_GUEST, address)
+            self.assertGreaterEqual(case_rs.count('wave_next::' + const), 2, const)
+        self.assertEqual(len(cases.NEXT_GUEST), 17)
+
+    def test_the_variants_are_run_by_the_rows_and_by_the_coverage_tool(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+        chosen = {l.split()[1] for t in run_all.case_texts('1771:4CF7', True, 6, False, self.VARIANTS['1771:4CF7']) for l in t.splitlines() if l.startswith('variant ')}
+        self.assertEqual(chosen, {'pick-wrap-limit-off-by-one'})
+
+    def test_the_pool_of_the_scan_lands_in_the_generic_fill_and_the_draw_is_never_zero(self):
+        # 1771:4CF7 reads the first byte of the record of word w at (DS:A91B seg:0) + w * 0x14 (16 bits): with the pointer the case lays, word 0xA00 is at DS:7000
+        draws = set()
+        for s in range(300):
+            memory, lines = self.memory('1771:4CF7', s)
+            pointer = memory[cases.DS_LINEAR + 0xA91B]
+            off, seg = int.from_bytes(pointer[:2], 'little'), int.from_bytes(pointer[2:], 'little')
+            self.assertEqual(seg * 16 + off + ((0xA00 * 0x14) & 0xFFFF), cases.DS_LINEAR + 0x7000, s)
+            pool = memory[cases.DS_LINEAR + 0x7000]
+            self.assertEqual(len(pool), 0x1F8 * 0x14)
+            script = [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+            self.assertNotEqual(script[0], 0, s)                                  # a draw of 0 puts the scan's start at 0xA00, which the wrap never reaches again: with every record non-zero it never ends
+            draws.add(script[0])
+        self.assertTrue({1, 0x1F1, 0x1F2, 0x1F3, 0x100} <= draws, draws)
+        full = sum(1 for s in range(300) if all(self.memory('1771:4CF7', s)[0][cases.DS_LINEAR + 0x7000][i * 0x14] for i in range(0x1F8)))
+        self.assertGreaterEqual(full, 20)                                         # the scan comes back to the draw and the second scan runs
+
+    def test_the_performance_words_sit_at_the_edges_of_the_buckets_and_the_question_gets_its_keys(self):
+        seen = set()
+        for s in range(40):
+            memory, _ = self.memory('1771:3827', s)
+            for p in range(60):
+                at = cases.DS_LINEAR + 0x8C00 + p * 0x14 + 0x12
+                seen.add(int.from_bytes(memory[at], 'little'))
+        for edge in (0x7FFF, 4, 5, 54, 55, 104, 105, 454, 455, 5000, 5001, 15055, 15056):
+            self.assertIn(edge, seen, edge)
+        keys = set()
+        for s in range(200):
+            _, lines = self.memory('214B:0566', s)
+            script = [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+            keys.add(script[6] & 0xFF)
+        self.assertTrue({0x59, 0x79, 0x4E, 0, 0x58, 0x5A} <= keys, keys)
+
+    def test_the_name_edit_gets_flags_for_its_fifth_call_and_buffer_bytes_for_each_branch(self):
+        flags, first, spaces = set(), set(), set()
+        for s in range(200):
+            _, lines = self.memory('1771:4859', s, sp=0x2000)
+            zf = [int(x) for x in [l for l in lines if l.startswith('zf ')][0].split()[1:]]
+            self.assertEqual(len(zf), 8)
+            flags.add(zf[4])
+            for l in lines:
+                if l.startswith('mem ') and int(l.split()[1], 16) == cases.SS * 16 + 0x2000 - 2 - 13:
+                    first.add(int(l.split()[2], 16))
+                if l.startswith('mem ') and int(l.split()[1], 16) == cases.SS * 16 + 0x2000 - 2 - 11:
+                    spaces.add(int(l.split()[2], 16))
+        self.assertEqual(flags, {0, 1})
+        self.assertIn(0, first)
+        self.assertTrue({0x20, 0x41} <= spaces, spaces)
+
+    def test_the_ranking_loop_sees_ties_and_both_continents(self):
+        # 1771:114B counts countries 1..128 of the target's continent with a rank at most the target's: the rank bytes come from eight values, the continents from at most six
+        memory, _ = self.memory('1771:114B', 3)
+        countries = memory[cases.DS_LINEAR + 0x8900]
+        self.assertEqual(len(countries), 129 * 0xBF)
+        ranks = {countries[i * 0xBF + 0x2B] for i in range(129)}
+        continents = {countries[i * 0xBF + 0x2C] for i in range(129)}
+        self.assertTrue(ranks <= {0, 1, 2, 3, 4, 5, 7, 255}, ranks)
+        self.assertTrue(continents <= {0, 1, 2, 0xFF}, continents)
+        self.assertGreaterEqual(len(ranks), 4)
+
+    def test_the_mutants_cover_every_routine_and_the_four_with_more(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T50 ') or m[4].startswith('EQUIVALENT: T50')]
+        self.assertEqual(len(mine), 166)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 1, address)
+        for address in ('1771:3827', '1771:4859', '1771:4CF7', '214B:0566'):
+            self.assertGreaterEqual(named[address], 3, address)
+        variant_mutants = sorted(m[3][0][1] for m in mine if any(not isinstance(r, str) for r in m[3]))
+        self.assertEqual(variant_mutants, sorted('variant:' + v for vs in self.VARIANTS.values() for v in vs))
+        for old, new, _rows, what in ((m[1], m[2], m[3], m[4]) for m in mine):
+            source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_next.rs').read_text()
+            self.assertEqual(source.count(old), 1, what)                          # a mutant names a place that exists once
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -1529,6 +1653,18 @@ class WithOracleAndCore(unittest.TestCase):
         for address, const in T49More.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_more::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_next_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T50Next.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_next::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
             self.assertIsNotNone(m, const)
             self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)

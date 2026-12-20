@@ -1,0 +1,2008 @@
+[
+ {
+  "file": "wave_next.rs",
+  "what": "T50 save_bottom_line: the bottom line is at the buffer + 0xF00",
+  "routines": {
+   "214B:0625": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0625": "038f9e92f42c89a8a3e2a4dd2c15686cdf6d7084b6636ec8eacdac52591cef81"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 save_bottom_line: the length 160",
+  "routines": {
+   "214B:0625": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0625": "038f9e92f42c89a8a3e2a4dd2c15686cdf6d7084b6636ec8eacdac52591cef81"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 save_bottom_line: the return address of the copy (063F)",
+  "routines": {
+   "214B:0625": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0625": "038f9e92f42c89a8a3e2a4dd2c15686cdf6d7084b6636ec8eacdac52591cef81"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 restore_bottom_line: the saved line at DS:AA04",
+  "routines": {
+   "214B:0643": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0643": "03d33a47f231d659ea0d667983f31bc34e34250c32e645ffb7ee788437d56262"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 restore_bottom_line: the destination is the buffer + 0xF00",
+  "routines": {
+   "214B:0643": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0643": "03d33a47f231d659ea0d667983f31bc34e34250c32e645ffb7ee788437d56262"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 restore_bottom_line: the return address of the copy (065D)",
+  "routines": {
+   "214B:0643": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0643": "03d33a47f231d659ea0d667983f31bc34e34250c32e645ffb7ee788437d56262"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 save_bottom_line: the omit variant is ignored",
+  "routines": {
+   "214B:0625 (variant:omit-214b-0625)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0625 (variant:omit-214b-0625)": "54407fb114d60d404c260c891900898b4c9e2c1302a87309496b1136921ce609"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the word that shows nothing (0x7FFF)",
+  "routines": {
+   "1771:3827": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the bound 5000 (strict)",
+  "routines": {
+   "1771:3827": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the 10000 taken off the high values",
+  "routines": {
+   "1771:3827": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the 55 taken off",
+  "routines": {
+   "1771:3827": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the third bucket bound (50)",
+  "routines": {
+   "1771:3827": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the last bucket bound (400)",
+  "routines": {
+   "1771:3827": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the bucket text at DS:0E86",
+  "routines": {
+   "1771:3827": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the slot bound 12 of 3A82",
+  "routines": {
+   "1771:3827": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the bright colour 15",
+  "routines": {
+   "1771:3827": 59
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the bit tested (3)",
+  "routines": {
+   "1771:3827": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827": "da7593de1f0ad39feacd8a63545dddbe73f195c4ed44f253dd741f8a82f07cd2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 performance_text_state: the omit variant is ignored",
+  "routines": {
+   "1771:3827 (variant:omit-1771-3827)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3827 (variant:omit-1771-3827)": "fa39f2261e15621416e9e96e872a7c1d5c660131b47a5d2b872bbd229d0b88d4"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 player_name_memory: the text buffer at BP - 0x104",
+  "routines": {
+   "1771:2EE5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2EE5": "c940bb2298250c9de4aa35060176722cb8e811ed7033b5b3b78ed4ddcf969d78"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 player_name_memory: the row and column words are swapped",
+  "routines": {
+   "1771:2EE5": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2EE5": "c940bb2298250c9de4aa35060176722cb8e811ed7033b5b3b78ed4ddcf969d78"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 player_name_memory: the words held across the call (6)",
+  "routines": {
+   "1771:2EE5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2EE5": "c940bb2298250c9de4aa35060176722cb8e811ed7033b5b3b78ed4ddcf969d78"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 player_name_memory: the return address of the colour call (2F11)",
+  "routines": {
+   "1771:2EE5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2EE5": "c940bb2298250c9de4aa35060176722cb8e811ed7033b5b3b78ed4ddcf969d78"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 player_name_memory: the omit variant is ignored",
+  "routines": {
+   "1771:2EE5 (variant:omit-1771-2ee5)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2EE5 (variant:omit-1771-2ee5)": "7c42635ec97f49542c303f11403e6c76051f7334ed74bcbd448452f750131048"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: the colour table at DS:0D7A",
+  "routines": {
+   "1771:0F58": 120,
+   "1771:0FB1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: the placeholder text at DS:0D6A",
+  "routines": {
+   "1771:0F58": 120,
+   "1771:0FB1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: 16 bytes a country name",
+  "routines": {
+   "1771:0F58": 82,
+   "1771:0FB1": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: CL set to 4 (the shift count)",
+  "routines": {
+   "1771:0F58": 82,
+   "1771:0FB1": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: the name table at DS:9B68",
+  "routines": {
+   "1771:0F58": 82,
+   "1771:0FB1": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: the colour word held across the second call",
+  "routines": {
+   "1771:0F58": 82,
+   "1771:0FB1": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_right_memory: the writer 214B:0205",
+  "routines": {
+   "1771:0FB1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_memory: the return address of the first write (0F7D)",
+  "routines": {
+   "1771:0F58": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_text: the word argument (+8 near, +10 far)",
+  "routines": {
+   "1771:0F58": 111,
+   "1771:0FB1": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58": "0d9cfe68a33014ee3208a43ce1eed6ed4526b2517587eb91467fb7e181e5345a",
+   "1771:0FB1": "ddb8a065dbe90bf559edddb829ea2ea2415f66580d2beeece7a726b43f5e6d77"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_memory: the omit variant is ignored",
+  "routines": {
+   "1771:0F58 (variant:omit-1771-0f58)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0F58 (variant:omit-1771-0f58)": "6a1bbe9f257f402beba55baba4e3bcfab3e02b77826800be86bc5068153146f0"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 country_name_right_memory: the omit variant is ignored",
+  "routines": {
+   "1771:0FB1 (variant:omit-1771-0fb1)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0FB1 (variant:omit-1771-0fb1)": "85eacd6a814054141a7348b71791496c77d82e5709f7622073f6cb95651ad222"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the position byte bound 2",
+  "routines": {
+   "1771:3B3F": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the bit tested first (7), AX before the byte",
+  "routines": {
+   "1771:3B3F": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the bit passed to 0C57 (7)",
+  "routines": {
+   "1771:3B3F": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the text at 1771:3B30",
+  "routines": {
+   "1771:3B3F": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the column 61",
+  "routines": {
+   "1771:3B3F": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the country byte +0x2D",
+  "routines": {
+   "1771:3B3F": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the return address of the second bit test (3BC3)",
+  "routines": {
+   "1771:3B3F": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F": "96089404029835354717efe098e9c52525ecb117b837d3ba6002f8024f43970b"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_row_memory: the omit variant is ignored",
+  "routines": {
+   "1771:3B3F (variant:omit-1771-3b3f)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3B3F (variant:omit-1771-3b3f)": "c60c963c76ca8bacdf7e62474e188d0692bed6b32ec9c5d58dd013c68e02aa0a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the octave carry bound 11",
+  "routines": {
+   "214B:1EF1": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: 12 notes an octave",
+  "routines": {
+   "214B:1EF1": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: 11 minus the note",
+  "routines": {
+   "214B:1EF1": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: CX before the second Real call (0x84)",
+  "routines": {
+   "214B:1EF1": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: 15 minus the octave",
+  "routines": {
+   "214B:1EF1": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the Real constant 0x82",
+  "routines": {
+   "214B:1EF1": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the sound-off byte",
+  "routines": {
+   "214B:1EF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the transposition byte at DS:7968",
+  "routines": {
+   "214B:1EF1": 65
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the delay unit at DS:7966",
+  "routines": {
+   "214B:1EF1": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the return address of 0CA5 (1F5E)",
+  "routines": {
+   "214B:1EF1": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1": "25dd030b0082e4df7e4de7f47ec141e0e345a8189e535787523c5064d91bcebd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 note_memory: the omit variant is ignored",
+  "routines": {
+   "214B:1EF1 (variant:omit-214b-1ef1)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1EF1 (variant:omit-214b-1ef1)": "44539e989eb25755a467c717650d2c33d2fb9792da1cd486d3c54ccd6ae5928f"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the line buffer at BP - 0x52",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the 80 characters copied",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the row 25",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the second buffer at BP - 0x152",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: DI = 0x55E (the constant text)",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the offset passed to 06B7 (0x55E)",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the six bytes dropped before 0350",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the screen pointer DS:A96A passed to 0350",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the key set at DS:7946",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the key tested (Y)",
+  "routines": {
+   "214B:0566": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the key byte cleared",
+  "routines": {
+   "214B:0566": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 ask_yes_no: the key byte at DS:A976",
+  "routines": {
+   "214B:0566": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0566": "fbacb9b0b855e59932c88887c4837a952883370b95b812d9424c3185606440bc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the old text at BP - 0x10D",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the name at BP - 13",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the four bytes dropped before 0644",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the maximum 12 characters",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the right edge is the left plus 12",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the eight bytes dropped before the comparison",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the comparison of the two texts (ZF clear when they differ)",
+  "routines": {
+   "1771:4859": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the space tested at BP - 11",
+  "routines": {
+   "1771:4859": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: one more than the space flag",
+  "routines": {
+   "1771:4859": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the first-letter table at DS:9B70",
+  "routines": {
+   "1771:4859": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the first byte of the name tested",
+  "routines": {
+   "1771:4859": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: 11 bytes a surname",
+  "routines": {
+   "1771:4859": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the surname table at DS:9B6C",
+  "routines": {
+   "1771:4859": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the 10 characters copied",
+  "routines": {
+   "1771:4859": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: DS:0C1A set to 1",
+  "routines": {
+   "1771:4859": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 edit_player_name: the initial passed to 19B2 (BP - 12)",
+  "routines": {
+   "1771:4859": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4859": "4a2075af413ac8e4361ed9933151523a4f2b6993862fd482cecee1242a5f8306"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: the first side (1)",
+  "routines": {
+   "0791:8CCA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: the second side (0): AL cleared",
+  "routines": {
+   "0791:8CCA": 95
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: DS:82EF cleared",
+  "routines": {
+   "0791:8CCA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: DS:82EE set to 1",
+  "routines": {
+   "0791:8CCA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: the word copied to DS:82F4",
+  "routines": {
+   "0791:8CCA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 reset_offside_lines: the return address of the first call (8CD4)",
+  "routines": {
+   "0791:8CCA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8CCA": "0a2a3e32d768ca6fe7488f5bae910c54e78396477e3f738baa9bd8c4dde6ca61"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the state 13 written at +0x12",
+  "routines": {
+   "0791:4D3F": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the goal test for non-keepers",
+  "routines": {
+   "0791:4D3F": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the position byte +6 (first test)",
+  "routines": {
+   "0791:4D3F": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the word copied to +7",
+  "routines": {
+   "0791:4D3F": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the draw plus 4",
+  "routines": {
+   "0791:4D3F": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the keeper adds 10",
+  "routines": {
+   "0791:4D3F": 67
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the return address of 2EB8 (4D62)",
+  "routines": {
+   "0791:4D3F": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F": "534cbaed7ee6ea6ee0df9185ec1063300c859a83961aa1330e8c78a6b91c8c55"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 begin_chase: the keeper-no-state variant is ignored",
+  "routines": {
+   "0791:4D3F (variant:keeper-no-state)": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:4D3F (variant:keeper-no-state)": "eea7d067af6086f434f88d8ee3b94452971e7c20f16e6d6fd95d39733ec35356"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the best starts at -1",
+  "routines": {
+   "0791:1F3C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: strictly better scores only",
+  "routines": {
+   "0791:1F3C": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: eleven slots",
+  "routines": {
+   "0791:1F3C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the squad word of a slot is at 2 slot - 2",
+  "routines": {
+   "0791:1F3C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the availability routine 1771:3216",
+  "routines": {
+   "0791:1F3C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: only the low byte of the answer",
+  "routines": {
+   "0791:1F3C": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the country offset kept at BP - 12",
+  "routines": {
+   "0791:1F3C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the second score call takes the kept word",
+  "routines": {
+   "0791:1F3C": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 best_leader_available: the country word of a side is at 0x9B34 + 2 side",
+  "routines": {
+   "0791:1F3C": 81
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1F3C": "f639944f64edb8b36a6753c1a6a5f0addca67321570c860f1d08b6d4786836bd"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the draw range 0x1F3",
+  "routines": {
+   "1771:4CF7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the pool starts at 0xA00",
+  "routines": {
+   "1771:4CF7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the scan starts one above the draw",
+  "routines": {
+   "1771:4CF7": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the wrap limit 0xBF4",
+  "routines": {
+   "1771:4CF7": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the wrap goes to 0xA01",
+  "routines": {
+   "1771:4CF7": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the second draw range 0xBF3",
+  "routines": {
+   "1771:4CF7": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the second scan wraps at 0xBF4",
+  "routines": {
+   "1771:4CF7": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the scan stops back at the draw",
+  "routines": {
+   "1771:4CF7": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7": "251262bc5315559f81eea188ebedd2e4720d811f6027b252b49031cb0501037c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 pick_unretired_player: the variant is ignored",
+  "routines": {
+   "1771:4CF7 (variant:pick-wrap-limit-off-by-one)": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4CF7 (variant:pick-wrap-limit-off-by-one)": "21a062936bffb378389192802eb21387aae39bd9dcc950f269aec99d15a322d1"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the game record flag +0x40",
+  "routines": {
+   "0791:A6E4": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the country index 5",
+  "routines": {
+   "0791:A6E4": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the continent byte +0x2C",
+  "routines": {
+   "0791:A6E4": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: two bytes a continent word",
+  "routines": {
+   "0791:A6E4": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the word at +0x2C of the game record",
+  "routines": {
+   "0791:A6E4": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the second country +6 (for the continent)",
+  "routines": {
+   "0791:A6E4": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the second country +6 (the answer)",
+  "routines": {
+   "0791:A6E4": 46
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 host_country: the answer of 1771:5A03",
+  "routines": {
+   "0791:A6E4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A6E4": "4650684644a87c8d8c66a209a4af257748148a5b7060e352045d2cfcd3f6c9fe"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 set_manager_groups: the loop runs for a count of 1",
+  "routines": {
+   "1771:5E99": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E99": "62179840528f43b1fd95ad0594d18ddc5fd027639e99593df04b050bcf2dbb13"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 set_manager_groups: manager m is at +1+m",
+  "routines": {
+   "1771:5E99": 101
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E99": "62179840528f43b1fd95ad0594d18ddc5fd027639e99593df04b050bcf2dbb13"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 set_manager_groups: the group byte argument",
+  "routines": {
+   "1771:5E99": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E99": "62179840528f43b1fd95ad0594d18ddc5fd027639e99593df04b050bcf2dbb13"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 set_manager_groups: the loop ends at the count",
+  "routines": {
+   "1771:5E99": 101
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E99": "62179840528f43b1fd95ad0594d18ddc5fd027639e99593df04b050bcf2dbb13"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 set_manager_groups: the variant is ignored",
+  "routines": {
+   "1771:5E99 (variant:group-plus-one)": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E99 (variant:group-plus-one)": "d04d96b25935d17feab3c397943e22f841afe0d252056ffda90faab29afdb8b2"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 rank_within_continent: 128 countries",
+  "routines": {
+   "1771:114B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:114B": "bc32c5114921337ee2d7e378c10f53bc38a251d828b4b8f8228f275ce114329d"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 rank_within_continent: the same continent",
+  "routines": {
+   "1771:114B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:114B": "bc32c5114921337ee2d7e378c10f53bc38a251d828b4b8f8228f275ce114329d"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 rank_within_continent: ties and the country itself count",
+  "routines": {
+   "1771:114B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:114B": "bc32c5114921337ee2d7e378c10f53bc38a251d828b4b8f8228f275ce114329d"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 rank_within_continent: one a country",
+  "routines": {
+   "1771:114B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:114B": "bc32c5114921337ee2d7e378c10f53bc38a251d828b4b8f8228f275ce114329d"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 rank_within_continent: the rank byte +0x2B",
+  "routines": {
+   "1771:114B": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:114B": "bc32c5114921337ee2d7e378c10f53bc38a251d828b4b8f8228f275ce114329d"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the award byte at +0x41",
+  "routines": {
+   "1771:5FD1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the awards at DS:10FD",
+  "routines": {
+   "1771:5FD1": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the award stored at +0 of the kept pointer",
+  "routines": {
+   "1771:5FD1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the points word at +0x2F (written)",
+  "routines": {
+   "1771:5FD1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: four bytes a step of the signed byte",
+  "routines": {
+   "1771:5FD1": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the counter incremented by one",
+  "routines": {
+   "1771:5FD1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the country argument (+0xC)",
+  "routines": {
+   "1771:5FD1": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the points argument (+0xA)",
+  "routines": {
+   "1771:5FD1": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1": "24a3c6d5710581ad8c293bc8cce5015a87c1619b77d541bdec85905073d33b79"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 add_placement_bonus: the variant is ignored",
+  "routines": {
+   "1771:5FD1 (variant:ranking-bonus-dropped)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5FD1 (variant:ranking-bonus-dropped)": "d4f31f3966e405e53d3b87d08aed21eb88ef22df24f3fcdb35085aa1fb23c86c"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: managers are at index 0x80 + m",
+  "routines": {
+   "1771:6FEB": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: three bytes a manager",
+  "routines": {
+   "1771:6FEB": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the word at -2 of the fixture",
+  "routines": {
+   "1771:6FEB": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the byte written (0xFE)",
+  "routines": {
+   "1771:6FEB": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the byte written at -8",
+  "routines": {
+   "1771:6FEB": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the same continent",
+  "routines": {
+   "1771:6FEB": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the loop runs for a count of 1",
+  "routines": {
+   "1771:6FEB": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the last manager",
+  "routines": {
+   "1771:6FEB": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: 8 bytes a fixture (the first lookup)",
+  "routines": {
+   "1771:6FEB": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB": "01e2012079739f14d1219f28e1d80d274ae5faf267b5cc872be1a7036b30d3fc"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 mark_playoff_fixture_managed: the variant is ignored",
+  "routines": {
+   "1771:6FEB (variant:world-playoff-mark-dropped)": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:6FEB (variant:world-playoff-mark-dropped)": "7573c64ff50a639420dbdb9d71f293b445771cbdaadd5b8197db3935bfc9583f"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the status byte +0x10 (pointer)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the status byte +0x10 (value)",
+  "routines": {
+   "0791:B27F": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the first bit cleared (8)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the first bit tested (6)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the second bit cleared (6)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the second bit tested (5)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the third bit tested (4)",
+  "routines": {
+   "0791:B27F": 74
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the third bit tested false",
+  "routines": {
+   "0791:B27F": 74
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the bit set when the third is clear (4)",
+  "routines": {
+   "0791:B27F": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the return address (B33A)",
+  "routines": {
+   "0791:B27F": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 post_fixture_status_update: the last bit cleared (5)",
+  "routines": {
+   "0791:B27F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B27F": "8581c682d879f1d57c0bef7e76be3958c5d183c54ea730bb211c322edd026e6a"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 recovery_route_gradual: the country argument (+0xA)",
+  "routines": {
+   "1771:5A8F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A8F": "8355921e2967138f19e76b5f54dde4a5977ae286da8453923b768586f318a0f5"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 recovery_route_gradual: the first test 1771:5A38",
+  "routines": {
+   "1771:5A8F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A8F": "8355921e2967138f19e76b5f54dde4a5977ae286da8453923b768586f318a0f5"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 recovery_route_gradual: the return address of the second test (5AAE)",
+  "routines": {
+   "1771:5A8F": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A8F": "8355921e2967138f19e76b5f54dde4a5977ae286da8453923b768586f318a0f5"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 recovery_route_gradual: the second test only when the first fails",
+  "routines": {
+   "1771:5A8F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A8F": "8355921e2967138f19e76b5f54dde4a5977ae286da8453923b768586f318a0f5"
+  }
+ },
+ {
+  "file": "wave_next.rs",
+  "what": "T50 recovery_route_gradual: the answer is the flag",
+  "routines": {
+   "1771:5A8F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A8F": "8355921e2967138f19e76b5f54dde4a5977ae286da8453923b768586f318a0f5"
+  }
+ }
+]
