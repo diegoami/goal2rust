@@ -1,0 +1,116 @@
+{
+ "cases": 500,
+ "coverage": "out/T50/coverage-v1.json",
+ "items": {
+  "helper|motion.py:regs|A92->93": {
+   "class": "unreachable-caller",
+   "reason": "`motion.regs(mem, ax, dx=None)`: the call without DX; `reset_offside_lines`, the only caller here, passes AX alone (the second call of its `regs(mem, ax)` form and the first one): the `dx` branch is the other callers' (`reset_offside_line` of T49 passes both).",
+   "source": "T50"
+  },
+  "helper|motion.py:regs|J92:POP_JUMP_IF_NONE@46:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`motion.regs(mem, ax, dx=None)`: the call without DX; `reset_offside_lines`, the only caller here, passes AX alone (the second call of its `regs(mem, ax)` form and the first one): the `dx` branch is the other callers' (`reset_offside_line` of T49 passes both).",
+   "source": "T50"
+  },
+  "helper|motion.py:regs|L93": {
+   "class": "unreachable-caller",
+   "reason": "`motion.regs(mem, ax, dx=None)`: the call without DX; `reset_offside_lines`, the only caller here, passes AX alone (the second call of its `regs(mem, ax)` form and the first one): the `dx` branch is the other callers' (`reset_offside_line` of T49 passes both).",
+   "source": "T50"
+  },
+  "helper|positioning.py:guest|A95->96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|positioning.py:guest|J95:POP_JUMP_IF_NONE@54:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|positioning.py:guest|L96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.store|A204->205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|L205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|L206": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|L207": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.store|L208": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store` (`_flags_on` / `_flags_off`, set by `r.cld()`, `r.std()` and `r.arith(...)`): none of the 21 routines touches the flags, so the stored registers never include a flags write (the routines of T49 that do are `move_bytes` and the Real library).",
+   "source": "T50"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "`target if \":\" in target else f\"0791:{target}\"`: the target without a segment: every guest call of the 21 routines names its callee as `SSSS:OOOO` (the return address is the form that is sometimes short, and that branch is covered).",
+   "source": "T50"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w16` caller here (`add_placement_bonus`) names it as `1771:600B`.",
+   "source": "T50"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the four `w8` callers here (`edit_player_name`, `set_manager_groups`, `add_placement_bonus`, `mark_playoff_fixture_managed`) name it with its segment (`1771:XXXX`).",
+   "source": "T50"
+  }
+ }
+}

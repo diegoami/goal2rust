@@ -3,6 +3,7 @@
     python -m unittest discover -s crates/core/harness -p 'test_*.py'
 """
 import ast
+import collections
 import hashlib
 import json
 import os
@@ -1425,6 +1426,14 @@ class T50Next(unittest.TestCase):
                 seen.add(int.from_bytes(memory[at], 'little'))
         for edge in (0x7FFF, 4, 5, 54, 55, 104, 105, 454, 455, 5000, 5001, 15055, 15056):
             self.assertIn(edge, seen, edge)
+        # the word of the player the case asks about, at the words a bound is exact for (word - 55 = the bound): a mutant that moves one bound by one differs only there
+        chosen = collections.Counter()
+        for s in range(300):
+            memory, _ = self.memory('1771:3827', s)
+            player = self.arg(memory, '1771:3827', 2)
+            chosen[int.from_bytes(memory[cases.DS_LINEAR + 0x8C00 + player * 0x14 + 0x12], 'little')] += 1
+        for edge in (5, 55, 105, 155, 205, 255, 355, 455, 5000, 0x7FFF):
+            self.assertGreaterEqual(chosen[edge], 8, (edge, chosen[edge]))
         keys = set()
         for s in range(200):
             _, lines = self.memory('214B:0566', s)
@@ -1448,6 +1457,23 @@ class T50Next(unittest.TestCase):
         self.assertIn(0, first)
         self.assertTrue({0x20, 0x41} <= spaces, spaces)
 
+    def test_a_pointer_laid_for_the_routine_is_not_overwritten_by_a_record_array_written_after_it(self):
+        # the 129 country records of 1771:114B run from DS:8900 to DS:E83F, over the pointers at DS:A917 and DS:A923: the first run of the gate showed the pointer lines had been
+        # emitted before the array (a later `mem` line wins), so every case followed a pointer of random bytes (all cases were equal anyway: both sides read the same bytes)
+        def final_bytes(routine, seed, at, n):
+            image = {}
+            for l in cases.next_lines(routine, seed, 0x2000):
+                if l.startswith('mem '):
+                    lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                    for i, b in enumerate(data):
+                        image[lin + i] = b
+            return bytes(image.get(cases.DS_LINEAR + at + i, 0) for i in range(n))
+        for routine, laid in (('1771:114B', {0xA917: 0x8900}), ('0791:A6E4', {0xA917: 0x8900, 0xA923: 0x8000}), ('1771:6FEB', {0xA917: 0x8900, 0xA923: 0x8800, 0xA91F: 0x9600, 0xA92B: 0x9E00})):
+            for seed in range(5):
+                for at, base in laid.items():
+                    want = ((cases.DS_LINEAR + base) & 0xF).to_bytes(2, 'little') + ((cases.DS_LINEAR + base) >> 4).to_bytes(2, 'little')
+                    self.assertEqual(final_bytes(routine, seed, at, 4), want, (routine, seed, hex(at)))
+
     def test_the_ranking_loop_sees_ties_and_both_continents(self):
         # 1771:114B counts countries 1..128 of the target's continent with a rank at most the target's: the rank bytes come from eight values, the continents from at most six
         memory, _ = self.memory('1771:114B', 3)
@@ -1461,7 +1487,7 @@ class T50Next(unittest.TestCase):
 
     def test_the_mutants_cover_every_routine_and_the_four_with_more(self):
         mine = [m for m in mutants.MUTANTS if m[4].startswith('T50 ') or m[4].startswith('EQUIVALENT: T50')]
-        self.assertEqual(len(mine), 166)
+        self.assertEqual(len(mine), 167)
         named = {}
         for _, _, _, rows, _ in mine:
             for r in rows:
@@ -1476,6 +1502,43 @@ class T50Next(unittest.TestCase):
         for old, new, _rows, what in ((m[1], m[2], m[3], m[4]) for m in mine):
             source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_next.rs').read_text()
             self.assertEqual(source.count(old), 1, what)                          # a mutant names a place that exists once
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T50'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.NEXT_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.NEXT[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = sorted(r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(len(uncaught), 3, uncaught)              # the first run, kept: two mutants that turned out equivalent (dead writes) and a wrap the cases did not reach
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 167)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 2)
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 7)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        self.assertEqual(len(classification['items']), 22)
+        coverage = json.loads((out / 'coverage-v1.json').read_text())
+        import oracle_coverage
+        self.assertEqual(sorted(k for k, _, _ in oracle_coverage.uncovered(coverage)), sorted(classification['items']))      # none stale, none missing
+        self.assertFalse([k for k, _, _ in oracle_coverage.uncovered(coverage) if k.startswith('body')])                    # every line, arc and jump outcome of the 21 bodies
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""

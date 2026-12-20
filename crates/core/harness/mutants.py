@@ -382,6 +382,7 @@ MUTANTS = [
     ('wave_next.rs', 'r.set(Reg::Di, di + 0xF00);\n        r.set(Reg::Ax, 160);', 'r.set(Reg::Di, di + 0xEFF);\n        r.set(Reg::Ax, 160);', ['214B:0643'], 'T50 restore_bottom_line: the destination is the buffer + 0xF00'),
     ('wave_next.rs', '"214B:065D"', '"214B:065E"', ['214B:0643'], 'T50 restore_bottom_line: the return address of the copy (065D)'),
     ('wave_next.rs', 'Some("omit-214b-0625")', 'Some("omit-214b-062x")', [('214B:0625', 'variant:omit-214b-0625')], 'T50 save_bottom_line: the omit variant is ignored'),
+    ('wave_next.rs', 'Some("omit-214b-0643")', 'Some("omit-214b-064x")', [('214B:0643', 'variant:omit-214b-0643')], 'T50 restore_bottom_line: the omit variant is ignored'),
     ('wave_next.rs', 'if value == 0x7FFF {', 'if value == 0x7FFE {', ['1771:3827'], 'T50 performance_text_state: the word that shows nothing (0x7FFF)'),
     ('wave_next.rs', 'if s16(value) > 5000 {', 'if s16(value) >= 5000 {', ['1771:3827'], 'T50 performance_text_state: the bound 5000 (strict)'),
     ('wave_next.rs', 'value = value.wrapping_sub(10000) & 65535;', 'value = value.wrapping_sub(9999) & 65535;', ['1771:3827'], 'T50 performance_text_state: the 10000 taken off the high values'),
