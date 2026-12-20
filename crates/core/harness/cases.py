@@ -81,6 +81,17 @@ NEXT = {'214B:0625': ('save_bottom_line', True), '214B:0643': ('restore_bottom_l
         '1771:5A8F': ('recovery_route_gradual', True)}
 NEXT_GUEST = tuple(a for a in NEXT if a not in ('1771:5E99', '1771:114B', '1771:5FD1', '1771:6FEB'))      # the 17 that call the guest: they get chain rows
 ENTRIES.update({a: far for a, (_, far) in NEXT.items()})
+# T51: the tiny leaves and the short display, menu and library routines (address: (name, far)); 13 of them call the guest
+TINY = {'1771:0B77': ('is_managed', True), '214B:1E5A': ('toggle_sound_memory', True), '1771:59D8': ('stage_uses_finals_table', True),
+        '0791:D44C': ('second_team_is_host', True), '23E4:19B2': ('sys_upcase', True), '1771:0947': ('manager_name_memory', True),
+        '214B:0000': ('fill_words', True), '0791:869F': ('take_possession', True), '000E:04F5': ('play_tune_part', False),
+        '1771:2F37': ('squad_row_memory', True), '214B:04F8': ('message_wait_key', True), '214B:1F87': ('jingle_memory', True),
+        '0791:9079': ('reset_sprite_state', True), '23E4:11E4': ('sys_long_to_digits', False), '0791:58E1': ('chase_countdown', True),
+        '0791:2A6D': ('second_slot_in_side', False), '214B:1452': ('move_byte_wrap', True), '214B:1507': ('move_word_wrap', True),
+        '1771:10E7': ('country_rating', True), '0791:2648': ('reseed', False), '23E4:072F': ('sys_str_compare', True), '0791:1073': ('kit_colours', False)}
+TINY_GUEST = ('214B:1E5A', '1771:59D8', '0791:D44C', '1771:0947', '000E:04F5', '1771:2F37', '214B:04F8', '214B:1F87', '0791:9079', '0791:58E1',
+              '214B:1452', '214B:1507', '0791:2648')      # the 13 that call the guest: they get chain rows
+ENTRIES.update({a: far for a, (_, far) in TINY.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -217,6 +228,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(more_lines(routine, seed, sp))
     if routine in NEXT and hand:
         lines.extend(next_lines(routine, seed, sp))
+    if routine in TINY and hand:
+        lines.extend(tiny_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -1101,6 +1114,175 @@ def next_lines(routine, seed, sp):
         pointer(0)
         put(2, rng.randrange(4))
         script = [rng.choice([0, 0x100, 1, 0x101, 5, 0xFF, 0x7F00]) for _ in range(4)]
+    out.append('script ' + ' '.join(str(a) for a in (script if script is not None else answers)))
+    return out
+
+
+def tiny_lines(routine, seed, sp):
+    """T51: extra case lines for the tiny leaves and the short display, menu and library routines, in a stream of their own. The lessons of T50 are in it from the start:
+    the pointers are laid after the arrays that could cover them, every loop and wrap has its scenarios (the count of 1F87, the notes of 04F5, the strings of 072F, the keys of
+    the menu counters), and no input asks the original for a loop it does not end."""
+    rng = random.Random(seed * 10889 + 51)
+    far = TINY[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    region = lambda: rng.randrange(0x34A40, 0x37000)
+    edge = [0, 1, 2, 0x7F, 0x80, 0xFE, 0xFF, rng.randrange(256)]
+    small = [0, 1, 2, 3, 0x100, 0x101, 0xFF, 5]
+    GAME, COUNTRIES, PLAYERS = 0x8800, 0x8900, 0x8C00
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100, 0xFFF])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def pointer(k):
+        lin = region()
+        seg, off = pair(lin)
+        put(k, off)
+        put(k + 1, seg)
+        return lin
+
+    def link(at, off):
+        out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+
+    def far_at(at, lin):                                              # the far pointer at DS:at, to the linear address lin (a paragraph and an offset)
+        out.append(f'mem {ds(at):#x} {word(lin & 0xF)}{word(lin >> 4)}')
+
+    def records(count, size, base, fields):
+        data = bytearray(rng.randrange(256) for _ in range(count * size))
+        for i in range(count):
+            for off, values in fields.items():
+                data[i * size + off] = rng.choice(values)
+        blob(ds(base), data)
+
+    answers = [rng.choice(small if rng.random() < 0.6 else small + [0x7FFF, 0x8000, 0xFFFE, 0xFFFF, 12]) for _ in range(40)]
+    script = None
+    if routine == '1771:0B77':                                      # the country (arg 0); the byte +0x2E at 0x80, one either side
+        records(4, 0xBF, COUNTRIES, {0x2E: [0, 0x7F, 0x80, 0x80, 0x81, 0xFF, 0x40]})
+        link(0xA917, COUNTRIES)
+        put(0, rng.choice([0, 1, 2, 3, 3, rng.randrange(1 << 16)]))
+    elif routine == '214B:1E5A':
+        out.append(f'mem {ds(0xA9FC):#x} {rng.choice([0, 0, 1, 2, 0xFF]):02x}')
+    elif routine == '1771:59D8':                                    # the game record's byte +0x3C; ZF after 23E4:08DF
+        data = bytearray(rng.randrange(256) for _ in range(0x60))
+        data[0x3C] = rng.choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xFF])
+        blob(ds(GAME), data)
+        link(0xA923, GAME)
+        out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(2)))
+    elif routine == '0791:D44C':                                    # the fixture pointer (args 0 and 1), its second country +6; the host country 0791:A6E4 answers it or not
+        lin = pointer(0)
+        w6 = rng.choice([0, 1, 2, 3, 0x100, 0xFFFF, rng.randrange(1 << 16)])
+        out.append(f'mem {lin + 6:#x} {word(w6)}')
+        script = [w6 if rng.random() < 0.5 else (w6 + rng.choice([1, 2, 0x100])) & 0xFFFF] + answers[:4]
+    elif routine == '23E4:19B2':                                    # the character (arg 0, its low byte), a to z and either side of it
+        put(0, rng.choice([0x60, 0x61, 0x62, 0x79, 0x7A, 0x7B, 0x41, 0x5A, 0x20, 0, 0xFF, rng.randrange(256)]) | (rng.choice([0, 0, 1, 0x7F, 0xFF]) << 8))
+    elif routine == '1771:0947':                                    # the manager (arg 0), the result pointer (args 1 and 2); the tables at DS:9B78 / 9B7A and 9B74 / 9B76
+        put(0, rng.choice([0, 1, 2, 5, 20, rng.randrange(1 << 16)]))
+        pointer(1)
+        far_at(0x9B78, region())
+        far_at(0x9B74, region())
+    elif routine == '214B:0000':                                    # value (arg 0), count (arg 1), the destination (args 2 and 3): the range inside the generic fill
+        put(0, rng.choice([0, 1, 0xFFFF, 0x7FFF, rng.randrange(1 << 16)]))
+        put(1, rng.choice([0, 1, 2, 3, 7, 16, 40, 100, 300, rng.randrange(0x200)]))
+        seg, off = pair(region())
+        put(2, off)
+        put(3, seg)
+    elif routine == '0791:869F':                                    # the record's pointer (args 0 and 1), its byte +6
+        lin = pointer(0)
+        byte(lin + 6, rng.choice(edge))
+    elif routine == '000E:04F5':                                    # the wait (arg 0), the byte for DS:7968 (arg 1); the 16 notes at DS:0002 (two bytes each); AL of 214B:0723 (the key test) mostly 0
+        put(0, rng.choice([0, 1, 5, 0x100, rng.randrange(1 << 16)]))
+        put(1, rng.choice([0, 1, 0x100, 0x1FF, rng.randrange(1 << 16)]))
+        blob(ds(0x2), bytes(rng.randrange(256) for _ in range(0x22)))
+        script = [rng.choice([0, 1, 0x100, 5]) for _ in range(52)]
+        for i in range(16):
+            script[1 + 3 * i] = rng.choice([0, 0x100, 0x200])
+        if rng.random() < 0.35:                                     # a key press at a note: the loop ends there
+            script[1 + 3 * rng.randrange(16)] = rng.choice([1, 0x101, 5, 0xFF])
+    elif routine == '1771:2F37':                                    # column (arg 0), row (arg 1), the player (arg 2); the tables at DS:699A and DS:69A8 by the position byte +6
+        put(0, rng.choice([0, 1, 40, 0x100, rng.randrange(1 << 16)]))
+        put(1, rng.choice([0, 1, 12, 0x100, rng.randrange(1 << 16)]))
+        word_ = rng.choice([0, rng.randrange(60), rng.randrange(60), rng.randrange(60)])
+        put(2, word_)
+        records(60, 0x14, PLAYERS, {6: [0, 1, 2, 5, 7, 0xB, 0xC, 0xFF]})
+        link(0xA91B, PLAYERS)
+        blob(ds(0x6990), bytes(rng.randrange(256) for _ in range(0x40)))
+    elif routine == '214B:04F8':                                    # the text pointer (args 0 and 1); DS:7922 and DS:7924
+        pointer(0)
+        out.append(f'mem {ds(0x7922):#x} {rng.choice([0, 1, 5, 0xFF]):02x}{rng.choice([0, 1, 7, 0xFF]):02x}')
+    elif routine == '214B:1F87':                                    # the scale (arg 0); DS:A9FF and DS:AA01; the count is the answer of 23E4:0279 (the third call)
+        put(0, rng.choice([0, 1, 5, 0x100, rng.randrange(1 << 16)]))
+        out.append(f'mem {ds(0xA9FF):#x} {word(rng.randrange(1 << 16))}{word(rng.randrange(1 << 16))}')
+        count = rng.choice([0, 0, 1, 1, 2, 3, 4, 7, 12])
+        script = [rng.choice(small), rng.choice(small), count] + answers[:6]
+    elif routine == '0791:9079':                                    # the record's pointer (args 0 and 1); DS:0644 (a word and its low byte), DS:9A3E; the two cell tables at DS:7C1E and DS:7C16
+        pointer(0)
+        out.append(f'mem {ds(0x644):#x} {word(rng.choice([0, 1, 2, 5, 0x7F, 0x80, 0xFF, 0x1234, rng.randrange(1 << 16)]))}')
+        out.append(f'mem {ds(0x9A3E):#x} {rng.choice([0, 0, 0, 0, 0, 0, 0, 1, 2]):02x}')
+        far_at(0x7C1E, region())
+        far_at(0x7C16, region())
+    elif routine == '23E4:11E4':                                    # DX:AX the value, ES:DI (ES is DS) the destination; the digits and the minus
+        value = rng.choice([0, 1, -1, 9, 10, 99, 100, 12345, -12345, 2147483647, -2147483648, 65535, 65536, -65536, rng.randrange(-(1 << 31), 1 << 31)]) & 0xFFFFFFFF
+        out.append(f'reg eax {value & 0xFFFF:#x}')
+        out.append(f'reg edx {value >> 16:#x}')
+        out.append(f'reg edi {rng.randrange(0x7100, 0x9000):#x}')
+    elif routine == '0791:58E1':                                    # the record's pointer (args 0 and 1): +6 the position, +0x10 the countdown, +0x12 the state, +0 the word; DS:8302, DS:8300; AL of 0791:045D (a keeper)
+        lin = pointer(0)
+        byte(lin + 6, rng.choice(edge))
+        byte(lin + 0x10, rng.choice([0, 1, 2, 3, 0xFF, 0x80]))
+        byte(lin + 0x12, rng.choice(edge))
+        out.append(f'mem {lin:#x} {word(rng.randrange(1 << 16))}')
+        out.append(f'mem {ds(0x8302):#x} {rng.choice([0, 1, 1, 2]):02x}')
+        out.append(f'mem {ds(0x8300):#x} {word(rng.choice([0, 0, 0, 1, 0x100]))}')
+        script = [rng.choice([0, 1, 0x100, 0x101, 5]) for _ in range(4)]
+    elif routine == '0791:2A6D':                                    # the slot DS:830C; the 22 pitch records of 0x16 bytes at DS:80E8: the byte +6 at the bound 0xB and 0xC
+        out.append(f'mem {ds(0x830C):#x} {rng.choice([0, 0, 1, 5, 0xB, 0xC, 0xD, 0x15, 0x16, 0xFF]):02x}')
+        records(23, 0x16, 0x80E8, {6: [0, 1, 0xA, 0xB, 0xB, 0xC, 0xC, 0xD, 0x14, 0xFF]})
+    elif routine in ('214B:1452', '214B:1507'):                     # the bound (arg 0), the counter's pointer (args 1 and 2); the key DS:A976 (up, down or other)
+        lin = pointer(1)
+        bound = rng.choice([0, 1, 2, 3, 5, 9, 0xFF, 0x100, 0x1FF])
+        put(0, bound)
+        value = rng.choice([0, 1, 2, max(0, bound - 1), bound, bound + 1, 0xFF, 0x100])
+        out.append(f'mem {lin:#x} {word(value)}')
+        out.append(f'mem {ds(0xA976):#x} {rng.choice([0xAC, 0xAC, 0xB1, 0xB1, 0x00, 0x0D, 0xAD, 0xB0, rng.randrange(256)]):02x}')
+    elif routine == '1771:10E7':                                    # the country (arg 0); the bytes +0x2A, +0x2B and +0x2C at the edges of their sums
+        records(4, 0xBF, COUNTRIES, {0x2A: [0, 1, 32, 33, 34, 0x80, 0xFF], 0x2B: [0, 1, 128, 129, 130, 0xFF], 0x2C: [0, 1, 4, 5, 6, 0xFF]})
+        link(0xA917, COUNTRIES)
+        put(0, rng.choice([0, 1, 2, 3, 3, rng.randrange(1 << 16)]))
+    elif routine == '0791:2648':                                    # the game record's words +0x26 and +0x38; the seed pointer DS:A978 and its target; DS:9B36
+        data = bytearray(rng.randrange(256) for _ in range(0x60))
+        data[0x26:0x28] = rng.choice([0, 1, 2, 0x100, 0x7FFF, 0xFFFF, rng.randrange(1 << 16)]).to_bytes(2, 'little')
+        data[0x38:0x3A] = rng.choice([0, 1, 0xFFFF, 0x7FFF, 94, rng.randrange(1 << 16)]).to_bytes(2, 'little')
+        blob(ds(GAME), data)
+        link(0xA923, GAME)
+        far_at(0xA978, region())
+        out.append(f'mem {ds(0x9B36):#x} {word(rng.choice([0, 1, 2, 3, rng.randrange(1 << 16)]))}')
+        script = [rng.choice([0, 1, 2, 5, 0x10, 0x100, 0xFFFF, 0x7FFF]) for _ in range(40)]
+    elif routine == '23E4:072F':                                    # two Pascal strings: lengths, a common prefix, then a difference or the end
+        la, lb = rng.choice([0, 1, 2, 3, 5, 10]), rng.choice([0, 1, 2, 3, 5, 10])
+        common = rng.choice([0, 0, 1, 2, 3, 5, 10, 255])
+        text = bytes(rng.randrange(256) for _ in range(256))
+        a = bytes([la]) + text[:la]
+        b = bytes([lb]) + bytes(text[i] if i < common else (text[i] ^ rng.choice([1, 0x80, 0xFF, 0x20])) for i in range(lb))
+        alin, blin = region(), region()
+        blob(alin, a)
+        blob(blin, b)
+        aseg, aoff = pair(alin)
+        bseg, boff = pair(blin)
+        put(0, boff)
+        put(1, bseg)
+        put(2, aoff)
+        put(3, aseg)
+    elif routine == '0791:1073':                                    # DS:A964 (the fixed colours); the countries at DS:9B34 and 9B36; three bytes each at DS:9D80, few values so that the colours meet
+        out.append(f'mem {ds(0xA964):#x} {rng.choice([0, 0, 0, 1, 2]):02x}')
+        out.append(f'mem {ds(0x9B34):#x} {word(rng.randrange(4))}{word(rng.randrange(4))}')
+        blob(ds(0x9D80), bytes(rng.choice([1, 2, 3, 4]) for _ in range(12)))
     out.append('script ' + ' '.join(str(a) for a in (script if script is not None else answers)))
     return out
 

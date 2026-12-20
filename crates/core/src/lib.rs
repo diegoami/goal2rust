@@ -57,6 +57,7 @@ pub mod wave_small;
 pub mod wave_mix;
 pub mod wave_more;
 pub mod wave_next;
+pub mod wave_tiny;
 pub mod strings;
 pub mod listing;
 pub mod pilot_quick;
