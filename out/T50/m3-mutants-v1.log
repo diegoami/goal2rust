@@ -1,0 +1,168 @@
+wave_next.rs T50 save_bottom_line: the bottom line is at the buffer + 0xF00         differing cases {'214B:0625': 120}
+wave_next.rs T50 save_bottom_line: the length 160                                   differing cases {'214B:0625': 120}
+wave_next.rs T50 save_bottom_line: the return address of the copy (063F)            differing cases {'214B:0625': 120}
+wave_next.rs T50 restore_bottom_line: the saved line at DS:AA04                     differing cases {'214B:0643': 120}
+wave_next.rs T50 restore_bottom_line: the destination is the buffer + 0xF00         differing cases {'214B:0643': 120}
+wave_next.rs T50 restore_bottom_line: the return address of the copy (065D)         differing cases {'214B:0643': 120}
+wave_next.rs T50 save_bottom_line: the omit variant is ignored                      differing cases {'214B:0625 (variant:omit-214b-0625)': 60}
+wave_next.rs T50 performance_text_state: the word that shows nothing (0x7FFF)       differing cases {'1771:3827': 12}
+wave_next.rs T50 performance_text_state: the bound 5000 (strict)                    differing cases {'1771:3827': 12}
+wave_next.rs T50 performance_text_state: the 10000 taken off the high values        differing cases {'1771:3827': 10}
+wave_next.rs T50 performance_text_state: the 55 taken off                           differing cases {'1771:3827': 108}
+wave_next.rs T50 performance_text_state: the third bucket bound (50)                differing cases {'1771:3827': 10}
+wave_next.rs T50 performance_text_state: the last bucket bound (400)                differing cases {'1771:3827': 7}
+wave_next.rs T50 performance_text_state: the bucket text at DS:0E86                 differing cases {'1771:3827': 108}
+wave_next.rs T50 performance_text_state: the slot bound 12 of 3A82                  differing cases {'1771:3827': 26}
+wave_next.rs T50 performance_text_state: the bright colour 15                       differing cases {'1771:3827': 57}
+wave_next.rs T50 performance_text_state: the bit tested (3)                         differing cases {'1771:3827': 49}
+wave_next.rs T50 performance_text_state: the omit variant is ignored                differing cases {'1771:3827 (variant:omit-1771-3827)': 60}
+wave_next.rs T50 player_name_memory: the text buffer at BP - 0x104                  differing cases {'1771:2EE5': 120}
+wave_next.rs T50 player_name_memory: the row and column words are swapped           differing cases {'1771:2EE5': 103}
+wave_next.rs T50 player_name_memory: the words held across the call (6)             differing cases {'1771:2EE5': 120}
+wave_next.rs T50 player_name_memory: the return address of the colour call (2F11)   differing cases {'1771:2EE5': 120}
+wave_next.rs T50 player_name_memory: the omit variant is ignored                    differing cases {'1771:2EE5 (variant:omit-1771-2ee5)': 60}
+wave_next.rs T50 country_name_text: the colour table at DS:0D7A                     differing cases {'1771:0F58': 120, '1771:0FB1': 120}
+wave_next.rs T50 country_name_text: the placeholder text at DS:0D6A                 differing cases {'1771:0F58': 120, '1771:0FB1': 120}
+wave_next.rs T50 country_name_text: 16 bytes a country name                         differing cases {'1771:0F58': 82, '1771:0FB1': 82}
+wave_next.rs T50 country_name_text: CL set to 4 (the shift count)                   differing cases {'1771:0F58': 82, '1771:0FB1': 82}
+wave_next.rs T50 country_name_text: the name table at DS:9B68                       differing cases {'1771:0F58': 82, '1771:0FB1': 82}
+wave_next.rs T50 country_name_text: the colour word held across the second call     differing cases {'1771:0F58': 82, '1771:0FB1': 82}
+wave_next.rs T50 country_name_right_memory: the writer 214B:0205                    differing cases {'1771:0FB1': 120}
+wave_next.rs T50 country_name_memory: the return address of the first write (0F7D)  differing cases {'1771:0F58': 120}
+wave_next.rs T50 country_name_text: the word argument (+8 near, +10 far)            differing cases {'1771:0F58': 111, '1771:0FB1': 100}
+wave_next.rs T50 country_name_memory: the omit variant is ignored                   differing cases {'1771:0F58 (variant:omit-1771-0f58)': 60}
+wave_next.rs T50 country_name_right_memory: the omit variant is ignored             differing cases {'1771:0FB1 (variant:omit-1771-0fb1)': 60}
+wave_next.rs T50 mark_row_memory: the position byte bound 2                         differing cases {'1771:3B3F': 22}
+wave_next.rs EQUIVALENT: T50 mark_row_memory: AX is set to 7 before AL is replaced by the status byte and AH cleared: both halves are overwritten before AX is read, so the 7 is a dead write differing cases {'1771:3B3F': 0}
+wave_next.rs T50 mark_row_memory: the bit passed to 0C57 (7)                        differing cases {'1771:3B3F': 64}
+wave_next.rs T50 mark_row_memory: the text at 1771:3B30                             differing cases {'1771:3B3F': 52}
+wave_next.rs T50 mark_row_memory: the column 61                                     differing cases {'1771:3B3F': 52}
+wave_next.rs T50 mark_row_memory: the country byte +0x2D                            differing cases {'1771:3B3F': 12}
+wave_next.rs T50 mark_row_memory: the return address of the second bit test (3BC3)  differing cases {'1771:3B3F': 12}
+wave_next.rs T50 mark_row_memory: the omit variant is ignored                       differing cases {'1771:3B3F (variant:omit-1771-3b3f)': 60}
+wave_next.rs T50 note_memory: the octave carry bound 11                             differing cases {'214B:1EF1': 14}
+wave_next.rs T50 note_memory: 12 notes an octave                                    differing cases {'214B:1EF1': 61}
+wave_next.rs T50 note_memory: 11 minus the note                                     differing cases {'214B:1EF1': 72}
+wave_next.rs T50 note_memory: CX before the second Real call (0x84)                 differing cases {'214B:1EF1': 72}
+wave_next.rs T50 note_memory: 15 minus the octave                                   differing cases {'214B:1EF1': 72}
+wave_next.rs T50 note_memory: the Real constant 0x82                                differing cases {'214B:1EF1': 72}
+wave_next.rs T50 note_memory: the sound-off byte                                    differing cases {'214B:1EF1': 120}
+wave_next.rs T50 note_memory: the transposition byte at DS:7968                     differing cases {'214B:1EF1': 65}
+wave_next.rs T50 note_memory: the delay unit at DS:7966                             differing cases {'214B:1EF1': 93}
+wave_next.rs T50 note_memory: the return address of 0CA5 (1F5E)                     differing cases {'214B:1EF1': 72}
+wave_next.rs T50 note_memory: the omit variant is ignored                           differing cases {'214B:1EF1 (variant:omit-214b-1ef1)': 60}
+wave_next.rs T50 ask_yes_no: the line buffer at BP - 0x52                           differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the 80 characters copied                               differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the row 25                                             differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the second buffer at BP - 0x152                        differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: DI = 0x55E (the constant text)                         differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the offset passed to 06B7 (0x55E)                      differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the six bytes dropped before 0350                      differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the screen pointer DS:A96A passed to 0350              differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the key set at DS:7946                                 differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the key tested (Y)                                     differing cases {'214B:0566': 52}
+wave_next.rs T50 ask_yes_no: the key byte cleared                                   differing cases {'214B:0566': 120}
+wave_next.rs T50 ask_yes_no: the key byte at DS:A976                                differing cases {'214B:0566': 98}
+wave_next.rs T50 edit_player_name: the old text at BP - 0x10D                       differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the name at BP - 13                              differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the four bytes dropped before 0644               differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the maximum 12 characters                        differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the right edge is the left plus 12               differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the eight bytes dropped before the comparison    differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the comparison of the two texts (ZF clear when they differ) differing cases {'1771:4859': 86}
+wave_next.rs T50 edit_player_name: the space tested at BP - 11                      differing cases {'1771:4859': 16}
+wave_next.rs T50 edit_player_name: one more than the space flag                     differing cases {'1771:4859': 40}
+wave_next.rs T50 edit_player_name: the first-letter table at DS:9B70                differing cases {'1771:4859': 40}
+wave_next.rs T50 edit_player_name: the first byte of the name tested                differing cases {'1771:4859': 40}
+wave_next.rs T50 edit_player_name: 11 bytes a surname                               differing cases {'1771:4859': 30}
+wave_next.rs T50 edit_player_name: the surname table at DS:9B6C                     differing cases {'1771:4859': 30}
+wave_next.rs T50 edit_player_name: the 10 characters copied                         differing cases {'1771:4859': 30}
+wave_next.rs T50 edit_player_name: DS:0C1A set to 1                                 differing cases {'1771:4859': 30}
+wave_next.rs T50 edit_player_name: the initial passed to 19B2 (BP - 12)             differing cases {'1771:4859': 29}
+wave_next.rs T50 reset_offside_lines: the first side (1)                            differing cases {'0791:8CCA': 120}
+wave_next.rs T50 reset_offside_lines: the second side (0): AL cleared               differing cases {'0791:8CCA': 95}
+wave_next.rs T50 reset_offside_lines: DS:82EF cleared                               differing cases {'0791:8CCA': 120}
+wave_next.rs T50 reset_offside_lines: DS:82EE set to 1                              differing cases {'0791:8CCA': 120}
+wave_next.rs T50 reset_offside_lines: the word copied to DS:82F4                    differing cases {'0791:8CCA': 120}
+wave_next.rs T50 reset_offside_lines: the return address of the first call (8CD4)   differing cases {'0791:8CCA': 120}
+wave_next.rs T50 begin_chase: the state 13 written at +0x12                         differing cases {'0791:4D3F': 99}
+wave_next.rs T50 begin_chase: the goal test for non-keepers                         differing cases {'0791:4D3F': 90}
+wave_next.rs T50 begin_chase: the position byte +6 (first test)                     differing cases {'0791:4D3F': 107}
+wave_next.rs T50 begin_chase: the word copied to +7                                 differing cases {'0791:4D3F': 99}
+wave_next.rs T50 begin_chase: the draw plus 4                                       differing cases {'0791:4D3F': 99}
+wave_next.rs T50 begin_chase: the keeper adds 10                                    differing cases {'0791:4D3F': 67}
+wave_next.rs T50 begin_chase: the return address of 2EB8 (4D62)                     differing cases {'0791:4D3F': 90}
+wave_next.rs T50 begin_chase: the keeper-no-state variant is ignored                differing cases {'0791:4D3F (variant:keeper-no-state)': 47}
+wave_next.rs T50 best_leader_available: the best starts at -1                       differing cases {'0791:1F3C': 120}
+wave_next.rs T50 best_leader_available: strictly better scores only                 differing cases {'0791:1F3C': 35}
+wave_next.rs T50 best_leader_available: eleven slots                                differing cases {'0791:1F3C': 120}
+wave_next.rs T50 best_leader_available: the squad word of a slot is at 2 slot - 2   differing cases {'0791:1F3C': 120}
+wave_next.rs T50 best_leader_available: the availability routine 1771:3216          differing cases {'0791:1F3C': 120}
+wave_next.rs T50 best_leader_available: only the low byte of the answer             differing cases {'0791:1F3C': 99}
+wave_next.rs T50 best_leader_available: the country offset kept at BP - 12          differing cases {'0791:1F3C': 120}
+wave_next.rs EQUIVALENT: T50 best_leader_available: the second score call takes the word just written at BP-6 (`kept` is `player` by construction: the frame word is read back one statement after it was written) differing cases {'0791:1F3C': 0}
+wave_next.rs T50 best_leader_available: the country word of a side is at 0x9B34 + 2 side differing cases {'0791:1F3C': 81}
+wave_next.rs T50 pick_unretired_player: the draw range 0x1F3                        differing cases {'1771:4CF7': 120}
+wave_next.rs T50 pick_unretired_player: the pool starts at 0xA00                    differing cases {'1771:4CF7': 120}
+wave_next.rs T50 pick_unretired_player: the scan starts one above the draw          differing cases {'1771:4CF7': 17}
+wave_next.rs T50 pick_unretired_player: the wrap limit 0xBF4                        differing cases {'1771:4CF7': 12}
+wave_next.rs T50 pick_unretired_player: the wrap goes to 0xA01                      differing cases {'1771:4CF7': 14}
+wave_next.rs T50 pick_unretired_player: the second draw range 0xBF3                 differing cases {'1771:4CF7': 64}
+wave_next.rs T50 pick_unretired_player: the second scan wraps at 0xBF4              differing cases {'1771:4CF7': 39}
+wave_next.rs T50 pick_unretired_player: the scan stops back at the draw             differing cases {'1771:4CF7': 108}
+wave_next.rs T50 pick_unretired_player: the variant is ignored                      differing cases {'1771:4CF7 (variant:pick-wrap-limit-off-by-one)': 20}
+wave_next.rs T50 host_country: the game record flag +0x40                           differing cases {'0791:A6E4': 66}
+wave_next.rs T50 host_country: the country index 5                                  differing cases {'0791:A6E4': 41}
+wave_next.rs T50 host_country: the continent byte +0x2C                             differing cases {'0791:A6E4': 23}
+wave_next.rs T50 host_country: two bytes a continent word                           differing cases {'0791:A6E4': 61}
+wave_next.rs T50 host_country: the word at +0x2C of the game record                 differing cases {'0791:A6E4': 66}
+wave_next.rs T50 host_country: the second country +6 (for the continent)            differing cases {'0791:A6E4': 22}
+wave_next.rs T50 host_country: the second country +6 (the answer)                   differing cases {'0791:A6E4': 46}
+wave_next.rs T50 host_country: the answer of 1771:5A03                              differing cases {'0791:A6E4': 120}
+wave_next.rs T50 set_manager_groups: the loop runs for a count of 1                 differing cases {'1771:5E99': 17}
+wave_next.rs T50 set_manager_groups: manager m is at +1+m                           differing cases {'1771:5E99': 101}
+wave_next.rs T50 set_manager_groups: the group byte argument                        differing cases {'1771:5E99': 90}
+wave_next.rs T50 set_manager_groups: the loop ends at the count                     differing cases {'1771:5E99': 101}
+wave_next.rs T50 set_manager_groups: the variant is ignored                         differing cases {'1771:5E99 (variant:group-plus-one)': 47}
+wave_next.rs T50 rank_within_continent: 128 countries                               differing cases {'1771:114B': 120}
+wave_next.rs T50 rank_within_continent: the same continent                          differing cases {'1771:114B': 120}
+wave_next.rs T50 rank_within_continent: ties and the country itself count           differing cases {'1771:114B': 115}
+wave_next.rs T50 rank_within_continent: one a country                               differing cases {'1771:114B': 115}
+wave_next.rs T50 rank_within_continent: the rank byte +0x2B                         differing cases {'1771:114B': 83}
+wave_next.rs T50 add_placement_bonus: the award byte at +0x41                       differing cases {'1771:5FD1': 120}
+wave_next.rs T50 add_placement_bonus: the awards at DS:10FD                         differing cases {'1771:5FD1': 114}
+wave_next.rs T50 add_placement_bonus: the award stored at +0 of the kept pointer    differing cases {'1771:5FD1': 120}
+wave_next.rs T50 add_placement_bonus: the points word at +0x2F (written)            differing cases {'1771:5FD1': 120}
+wave_next.rs T50 add_placement_bonus: four bytes a step of the signed byte          differing cases {'1771:5FD1': 90}
+wave_next.rs T50 add_placement_bonus: the counter incremented by one                differing cases {'1771:5FD1': 120}
+wave_next.rs T50 add_placement_bonus: the country argument (+0xC)                   differing cases {'1771:5FD1': 111}
+wave_next.rs T50 add_placement_bonus: the points argument (+0xA)                    differing cases {'1771:5FD1': 111}
+wave_next.rs T50 add_placement_bonus: the variant is ignored                        differing cases {'1771:5FD1 (variant:ranking-bonus-dropped)': 60}
+wave_next.rs T50 mark_playoff_fixture_managed: managers are at index 0x80 + m       differing cases {'1771:6FEB': 97}
+wave_next.rs T50 mark_playoff_fixture_managed: three bytes a manager                differing cases {'1771:6FEB': 99}
+wave_next.rs T50 mark_playoff_fixture_managed: the word at -2 of the fixture        differing cases {'1771:6FEB': 11}
+wave_next.rs T50 mark_playoff_fixture_managed: the byte written (0xFE)              differing cases {'1771:6FEB': 88}
+wave_next.rs T50 mark_playoff_fixture_managed: the byte written at -8               differing cases {'1771:6FEB': 88}
+wave_next.rs T50 mark_playoff_fixture_managed: the same continent                   differing cases {'1771:6FEB': 102}
+wave_next.rs T50 mark_playoff_fixture_managed: the loop runs for a count of 1       differing cases {'1771:6FEB': 21}
+wave_next.rs T50 mark_playoff_fixture_managed: the last manager                     differing cases {'1771:6FEB': 102}
+wave_next.rs T50 mark_playoff_fixture_managed: 8 bytes a fixture (the first lookup) differing cases {'1771:6FEB': 24}
+wave_next.rs T50 mark_playoff_fixture_managed: the variant is ignored               differing cases {'1771:6FEB (variant:world-playoff-mark-dropped)': 44}
+wave_next.rs T50 post_fixture_status_update: the status byte +0x10 (pointer)        differing cases {'0791:B27F': 120}
+wave_next.rs T50 post_fixture_status_update: the status byte +0x10 (value)          differing cases {'0791:B27F': 119}
+wave_next.rs T50 post_fixture_status_update: the first bit cleared (8)              differing cases {'0791:B27F': 120}
+wave_next.rs T50 post_fixture_status_update: the first bit tested (6)               differing cases {'0791:B27F': 120}
+wave_next.rs T50 post_fixture_status_update: the second bit cleared (6)             differing cases {'0791:B27F': 120}
+wave_next.rs T50 post_fixture_status_update: the second bit tested (5)              differing cases {'0791:B27F': 120}
+wave_next.rs T50 post_fixture_status_update: the third bit tested (4)               differing cases {'0791:B27F': 74}
+wave_next.rs T50 post_fixture_status_update: the third bit tested false             differing cases {'0791:B27F': 74}
+wave_next.rs T50 post_fixture_status_update: the bit set when the third is clear (4) differing cases {'0791:B27F': 33}
+wave_next.rs T50 post_fixture_status_update: the return address (B33A)              differing cases {'0791:B27F': 41}
+wave_next.rs T50 post_fixture_status_update: the last bit cleared (5)               differing cases {'0791:B27F': 120}
+wave_next.rs T50 recovery_route_gradual: the country argument (+0xA)                differing cases {'1771:5A8F': 120}
+wave_next.rs T50 recovery_route_gradual: the first test 1771:5A38                   differing cases {'1771:5A8F': 120}
+wave_next.rs T50 recovery_route_gradual: the return address of the second test (5AAE) differing cases {'1771:5A8F': 54}
+wave_next.rs T50 recovery_route_gradual: the second test only when the first fails  differing cases {'1771:5A8F': 120}
+wave_next.rs T50 recovery_route_gradual: the answer is the flag                     differing cases {'1771:5A8F': 120}
+wave_next.rs T50 restore_bottom_line: the omit variant is ignored                   differing cases {'214B:0643 (variant:omit-214b-0643)': 60}
+(the 167th mutant, the omit variant of restore_bottom_line, was added after the run above and run alone on the same generator and binary: `mutants.py 120 OUT.json "T50 restore_bottom_line: the omit variant"`; its row is in the receipt in the order of MUTANTS)

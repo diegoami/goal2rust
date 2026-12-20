@@ -1,0 +1,38 @@
+214B:0625 save_bottom_line           500/500 equal  sequences   2  guest calls per case {0: 250, 1: 250}
+214B:0643 restore_bottom_line        500/500 equal  sequences   2  guest calls per case {0: 250, 1: 250}
+1771:3827 performance_text_state     500/500 equal  sequences   5  guest calls per case {0: 278, 2: 128, 3: 47, 4: 47}
+1771:2EE5 player_name_memory         500/500 equal  sequences   2  guest calls per case {0: 250, 3: 250}
+1771:0F58 country_name_memory        500/500 equal  sequences   3  guest calls per case {0: 250, 1: 76, 3: 174}
+1771:0FB1 country_name_right_memory  500/500 equal  sequences   3  guest calls per case {0: 250, 1: 76, 3: 174}
+1771:3B3F mark_row_memory            500/500 equal  sequences   3  guest calls per case {0: 359, 2: 109, 3: 32}
+214B:1EF1 note_memory                500/500 equal  sequences   3  guest calls per case {0: 250, 1: 102, 9: 148}
+214B:0566 ask_yes_no                 500/500 equal  sequences   1  guest calls per case {8: 500}
+1771:4859 edit_player_name           500/500 equal  sequences   4  guest calls per case {0: 140, 5: 186, 6: 34, 8: 140}
+0791:8CCA reset_offside_lines        500/500 equal  sequences   1  guest calls per case {2: 500}
+0791:4D3F begin_chase                500/500 equal  sequences   3  guest calls per case {2: 92, 3: 127, 4: 281}
+0791:1F3C best_leader_available      500/500 equal  sequences 404  guest calls per case {11: 50, 13: 34, 14: 30, 15: 50, 16: 34, 17: 36, 18: 39, 19: 38, 20: 25, 21: 42, 22: 22, 23: 28, 24: 35, 25: 12, 26: 6, 27: 12, 28: 5, 29: 1, 30: 1}
+1771:4CF7 pick_unretired_player      500/500 equal  sequences   2  guest calls per case {1: 354, 2: 146}
+0791:A6E4 host_country               500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:5E99 set_manager_groups         500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:114B rank_within_continent      500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:5FD1 add_placement_bonus        500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:6FEB mark_playoff_fixture_managed 500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:B27F post_fixture_status_update 500/500 equal  sequences   6  guest calls per case {5: 101, 6: 111, 7: 50, 8: 147, 9: 91}
+1771:5A8F recovery_route_gradual     500/500 equal  sequences   2  guest calls per case {1: 292, 2: 208}
+214B:0625 save_bottom_line           chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+214B:0643 restore_bottom_line        chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:3827 performance_text_state     chain 500/500 equal  sequences   9  guest calls per case {0: 65, 1: 108, 2: 240, 3: 52, 4: 35}  ends {'not-returned': 122, 'stopped': 128}
+1771:2EE5 player_name_memory         chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 133, 3: 244}  ends {'not-returned': 158, 'stopped': 160}
+1771:0F58 country_name_memory        chain 500/500 equal  sequences   3  guest calls per case {1: 235, 2: 85, 3: 180}  ends {'not-returned': 124, 'stopped': 129}
+1771:0FB1 country_name_right_memory  chain 500/500 equal  sequences   3  guest calls per case {1: 235, 2: 85, 3: 180}  ends {'not-returned': 124, 'stopped': 129}
+1771:3B3F mark_row_memory            chain 500/500 equal  sequences   5  guest calls per case {0: 218, 1: 70, 2: 179, 3: 33}  ends {'not-returned': 79, 'stopped': 73}
+214B:1EF1 note_memory                chain 500/500 equal  sequences   7  guest calls per case {1: 274, 2: 81, 3: 34, 4: 37, 6: 38, 9: 36}  ends {'not-returned': 169, 'stopped': 180}
+214B:0566 ask_yes_no                 chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 8: 65}  ends {'not-returned': 208, 'stopped': 227}
+1771:4859 edit_player_name           chain 500/500 equal  sequences   8  guest calls per case {0: 140, 1: 85, 2: 107, 3: 46, 4: 37, 5: 41, 6: 28, 8: 16}  ends {'not-returned': 147, 'stopped': 149}
+0791:8CCA reset_offside_lines        chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+0791:4D3F begin_chase                chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 178, 3: 94, 4: 105}  ends {'not-returned': 165, 'stopped': 172}
+0791:1F3C best_leader_available      chain 500/500 equal  sequences  50  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+1771:4CF7 pick_unretired_player      chain 500/500 equal  sequences   2  guest calls per case {1: 335, 2: 165}  ends {'not-returned': 100, 'stopped': 88}
+0791:A6E4 host_country               chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:B27F post_fixture_status_update chain 500/500 equal  sequences  14  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 29, 6: 64, 7: 7, 8: 15, 9: 13}  ends {'not-returned': 206, 'stopped': 230}
+1771:5A8F recovery_route_gradual     chain 500/500 equal  sequences   2  guest calls per case {1: 348, 2: 152}  ends {'not-returned': 86, 'stopped': 85}
