@@ -1208,7 +1208,7 @@ def tiny_lines(routine, seed, sp):
     elif routine == '1771:2F37':                                    # column (arg 0), row (arg 1), the player (arg 2); the tables at DS:699A and DS:69A8 by the position byte +6
         put(0, rng.choice([0, 1, 40, 0x100, rng.randrange(1 << 16)]))
         put(1, rng.choice([0, 1, 12, 0x100, rng.randrange(1 << 16)]))
-        word_ = rng.choice([0, rng.randrange(60), rng.randrange(60), rng.randrange(60)])
+        word_ = rng.choice([0, 1, 1, rng.randrange(60), rng.randrange(60)])
         put(2, word_)
         records(60, 0x14, PLAYERS, {6: [0, 1, 2, 5, 7, 0xB, 0xC, 0xFF]})
         link(0xA91B, PLAYERS)

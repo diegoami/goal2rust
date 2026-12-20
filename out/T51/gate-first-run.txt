@@ -1,0 +1,138 @@
+wave_tiny.rs T51 is_managed: strictly above 0x80                                    differing cases {'1771:0B77': 29}
+wave_tiny.rs T51 is_managed: 0xBF bytes a country                                   differing cases {'1771:0B77': 64}
+wave_tiny.rs T51 is_managed: the byte +0x2E                                         differing cases {'1771:0B77': 55}
+wave_tiny.rs T51 is_managed: the instruction named by the local store (0B98)        differing cases {'1771:0B77': 120}
+wave_tiny.rs T51 toggle_sound_memory: the toggle                                    differing cases {'214B:1E5A': 120}
+wave_tiny.rs T51 toggle_sound_memory: the flags of cmp [A9FC], 0                    differing cases {'214B:1E5A': 97}
+wave_tiny.rs T51 toggle_sound_memory: the mute byte DS:A9FC                         differing cases {'214B:1E5A': 120}
+wave_tiny.rs T51 toggle_sound_memory: the return address of the speaker call (1E61) differing cases {'214B:1E5A': 120}
+wave_tiny.rs T51 stage_uses_finals_table: the stage byte +0x3C                      differing cases {'1771:59D8': 119}
+wave_tiny.rs T51 stage_uses_finals_table: the set at 1771:59B8                      differing cases {'1771:59D8': 120}
+wave_tiny.rs T51 stage_uses_finals_table: member is ZF clear                        differing cases {'1771:59D8': 120}
+wave_tiny.rs T51 second_team_is_host: the pointer kept at BP-5                      differing cases {'0791:D44C': 120}
+wave_tiny.rs T51 second_team_is_host: the pointer passed to A6E4                    differing cases {'0791:D44C': 120}
+wave_tiny.rs T51 second_team_is_host: the second country +6                         differing cases {'0791:D44C': 43}
+wave_tiny.rs T51 second_team_is_host: equal means 1                                 differing cases {'0791:D44C': 120}
+wave_tiny.rs T51 sys_upcase: the lower bound a                                      differing cases {'23E4:19B2': 9}
+wave_tiny.rs T51 sys_upcase: the upper bound z                                      differing cases {'23E4:19B2': 12}
+wave_tiny.rs T51 sys_upcase: 0x20 taken off                                         differing cases {'23E4:19B2': 34}
+wave_tiny.rs T51 sys_upcase: BX left at the entry SP                                differing cases {'23E4:19B2': 120}
+wave_tiny.rs T51 manager_name_memory: the text buffer at BP - 0x100                 differing cases {'1771:0947': 120}
+wave_tiny.rs T51 manager_name_memory: the byte table at DS:9B78                     differing cases {'1771:0947': 120}
+wave_tiny.rs T51 manager_name_memory: 13 bytes a name                               differing cases {'1771:0947': 102}
+wave_tiny.rs T51 manager_name_memory: the name table at DS:9B74                     differing cases {'1771:0947': 120}
+wave_tiny.rs T51 manager_name_memory: 14 characters copied                          differing cases {'1771:0947': 120}
+wave_tiny.rs T51 manager_name_memory: the four bytes dropped before 0644            differing cases {'1771:0947': 120}
+wave_tiny.rs T51 manager_name_memory: the omit variant is ignored                   differing cases {'1771:0947 (variant:omit-1771-0947)': 60}
+wave_tiny.rs T51 fill_words: one word short                                         differing cases {'214B:0000': 108}
+wave_tiny.rs T51 fill_words: two bytes a word                                       differing cases {'214B:0000': 102}
+wave_tiny.rs T51 fill_words: the instruction named by the stores (0010)             differing cases {'214B:0000': 108}
+wave_tiny.rs T51 fill_words: DI after the fill                                      differing cases {'214B:0000': 120}
+wave_tiny.rs T51 fill_words: the direction flag cleared                             differing cases {'214B:0000': 120}
+wave_tiny.rs T51 take_possession: the record byte +6                                differing cases {'0791:869F': 109}
+wave_tiny.rs T51 take_possession: DS:8300 cleared                                   differing cases {'0791:869F': 120}
+wave_tiny.rs T51 take_possession: DS:8327 cleared                                   differing cases {'0791:869F': 120}
+wave_tiny.rs T51 take_possession: the instruction named by the DS:830D store (86B6) differing cases {'0791:869F': 120}
+wave_tiny.rs T51 take_possession: returns 0                                         differing cases {'0791:869F': 120}
+wave_tiny.rs T51 play_tune_part: sixteen notes                                      differing cases {'000E:04F5': 82}
+wave_tiny.rs T51 play_tune_part: the mode 3                                         differing cases {'000E:04F5': 119}
+wave_tiny.rs T51 play_tune_part: the second byte of the note (+1) for the note call differing cases {'000E:04F5': 119}
+wave_tiny.rs T51 play_tune_part: the byte DS:7968                                   differing cases {'000E:04F5': 120}
+wave_tiny.rs T51 play_tune_part: the arguments of the note call                     differing cases {'000E:04F5': 119}
+wave_tiny.rs T51 play_tune_part: the arguments of the wait                          differing cases {'000E:04F5': 119}
+wave_tiny.rs T51 play_tune_part: a key press ends the tune                          differing cases {'000E:04F5': 120}
+wave_tiny.rs T51 play_tune_part: the return address of the key test (0515)          differing cases {'000E:04F5': 120}
+wave_tiny.rs T51 squad_row_memory: the text buffer at BP - 0x104                    differing cases {'1771:2F37': 85}
+wave_tiny.rs T51 squad_row_memory: the colour table at DS:699A                      differing cases {'1771:2F37': 77}
+wave_tiny.rs T51 squad_row_memory: the text table at DS:69A8                        differing cases {'1771:2F37': 77}
+wave_tiny.rs T51 squad_row_memory: the column is 13 right of the name               differing cases {'1771:2F37': 85}
+wave_tiny.rs T51 squad_row_memory: the words held across the call (6)               differing cases {'1771:2F37': 85}
+wave_tiny.rs T51 squad_row_memory: a zero word shows nothing                        differing cases {'1771:2F37': 0}
+wave_tiny.rs T51 squad_row_memory: the omit variant is ignored                      differing cases {'1771:2F37 (variant:omit-1771-2f37)': 60}
+wave_tiny.rs T51 message_wait_key: the line buffer at BP - 0x51                     differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 message_wait_key: the second buffer at BP - 0x153                  differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 message_wait_key: the byte DS:7922 kept                            differing cases {'214B:04F8': 102}
+wave_tiny.rs T51 message_wait_key: the byte DS:7924 set meanwhile                   differing cases {'214B:04F8': 71}
+wave_tiny.rs T51 message_wait_key: the kept byte at BP - 0x53                       differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 message_wait_key: DI = 0x4E7 (the constant text)                   differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 message_wait_key: the offset passed to 06B7 (0x4E7)                differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 message_wait_key: the key wait 0983                                differing cases {'214B:04F8': 120}
+wave_tiny.rs T51 jingle_memory: the first note of a step (6, 9)                     differing cases {'214B:1F87': 85}
+wave_tiny.rs T51 jingle_memory: the second note of a step (6, 7)                    differing cases {'214B:1F87': 85}
+wave_tiny.rs T51 jingle_memory: the scale word DS:A9FF                              differing cases {'214B:1F87': 120}
+wave_tiny.rs T51 jingle_memory: CX = 10 for the division                            differing cases {'214B:1F87': 120}
+wave_tiny.rs T51 jingle_memory: DS:7966 := 1                                        differing cases {'214B:1F87': 120}
+wave_tiny.rs T51 jingle_memory: the last step                                       differing cases {'214B:1F87': 85}
+wave_tiny.rs T51 jingle_memory: the omit variant is ignored                         differing cases {'214B:1F87 (variant:omit-214b-1f87)': 60}
+wave_tiny.rs T51 reset_sprite_state: the word DS:0644 stored                        differing cases {'0791:9079': 107}
+wave_tiny.rs T51 reset_sprite_state: the cell restored unless DS:9A3E               differing cases {'0791:9079': 120}
+wave_tiny.rs T51 reset_sprite_state: the first cell table DS:7C1E                   differing cases {'0791:9079': 40}
+wave_tiny.rs T51 reset_sprite_state: the second cell table DS:7C16                  differing cases {'0791:9079': 90}
+wave_tiny.rs T51 reset_sprite_state: the cell word +0x90E read                      differing cases {'0791:9079': 42}
+wave_tiny.rs T51 reset_sprite_state: the cell word +0x90E written                   differing cases {'0791:9079': 90}
+wave_tiny.rs T51 reset_sprite_state: the omit variant is ignored                    differing cases {'0791:9079 (variant:omit-0791-9079)': 60}
+wave_tiny.rs T51 sys_long_to_digits: DX the high word                               differing cases {'23E4:11E4': 55}
+wave_tiny.rs T51 sys_long_to_digits: the instruction named by a digit store (122B)  differing cases {'23E4:11E4': 120}
+wave_tiny.rs T51 sys_long_to_digits: the instruction named by the minus store (11F8) differing cases {'23E4:11E4': 37}
+wave_tiny.rs T51 sys_long_to_digits: SI left at 0x125E                              differing cases {'23E4:11E4': 120}
+wave_tiny.rs T51 sys_long_to_digits: CX the number of characters                    differing cases {'23E4:11E4': 120}
+wave_tiny.rs T51 sys_long_to_digits: the saved DI                                   differing cases {'23E4:11E4': 120}
+wave_tiny.rs T51 chase_countdown: the byte DS:8302                                  differing cases {'0791:58E1': 24}
+wave_tiny.rs T51 chase_countdown: the word DS:8300 is zero                          differing cases {'0791:58E1': 49}
+wave_tiny.rs T51 chase_countdown: state 5 at once                                   differing cases {'0791:58E1': 29}
+wave_tiny.rs T51 chase_countdown: the countdown above 0                             differing cases {'0791:58E1': 14}
+wave_tiny.rs T51 chase_countdown: the countdown runs down by one                    differing cases {'0791:58E1': 62}
+wave_tiny.rs T51 chase_countdown: state 5 at zero                                   differing cases {'0791:58E1': 29}
+wave_tiny.rs T51 chase_countdown: the destination word +7                           differing cases {'0791:58E1': 120}
+wave_tiny.rs T51 chase_countdown: the variant is ignored                            differing cases {'0791:58E1 (variant:countdown-double)': 41}
+wave_tiny.rs T51 second_slot_in_side: the pitch records at DS:80E8                  differing cases {'0791:2A6D': 97}
+wave_tiny.rs T51 second_slot_in_side: the slots above 0xB                           differing cases {'0791:2A6D': 18}
+wave_tiny.rs T51 second_slot_in_side: 0xB taken off                                 differing cases {'0791:2A6D': 48}
+wave_tiny.rs T51 second_slot_in_side: the record byte +6                            differing cases {'0791:2A6D': 92}
+wave_tiny.rs T51 second_slot_in_side: 0x16 bytes a record                           differing cases {'0791:2A6D': 97}
+wave_tiny.rs T51 second_slot_in_side: AH cleared                                    differing cases {'0791:2A6D': 97}
+wave_tiny.rs T51 second_slot_in_side: the variant is ignored                        differing cases {'0791:2A6D (variant:slot-side-12)': 12}
+wave_tiny.rs T51 wrap: the key 0xAC (down)                                          differing cases {'214B:1452': 41, '214B:1507': 41}
+wave_tiny.rs T51 wrap: the key 0xB1 (up)                                            differing cases {'214B:1452': 32, '214B:1507': 32}
+wave_tiny.rs T51 wrap: counts down while above 1                                    differing cases {'214B:1452': 5, '214B:1507': 5}
+wave_tiny.rs T51 move_byte_wrap: the instruction named by the decrement (1468)      differing cases {'214B:1452': 12}
+wave_tiny.rs T51 move_word_wrap: the instruction named by the decrement (151D)      differing cases {'214B:1507': 18}
+wave_tiny.rs T51 wrap: counts up by one                                             differing cases {'214B:1452': 18, '214B:1507': 12}
+wave_tiny.rs T51 wrap: wraps to 1                                                   differing cases {'214B:1452': 14, '214B:1507': 20}
+wave_tiny.rs T51 wrap: counts up while below the bound                              differing cases {'214B:1452': 7, '214B:1507': 9}
+wave_tiny.rs T51 move_word_wrap: the menu callee 14AC                               differing cases {'214B:1507': 61}
+wave_tiny.rs T51 move_byte_wrap: the menu callee 13F6                               differing cases {'214B:1452': 61}
+wave_tiny.rs T51 wrap: the key byte DS:A976                                         differing cases {'214B:1452': 108, '214B:1507': 108}
+wave_tiny.rs T51 country_rating: 5 minus the byte +0x2C                             differing cases {'1771:10E7': 105}
+wave_tiny.rs T51 country_rating: 33 minus the byte +0x2A                            differing cases {'1771:10E7': 105}
+wave_tiny.rs T51 country_rating: 129 minus the byte +0x2B                           differing cases {'1771:10E7': 120}
+wave_tiny.rs T51 country_rating: the byte +0x2C                                     differing cases {'1771:10E7': 87}
+wave_tiny.rs T51 country_rating: the byte +0x2A                                     differing cases {'1771:10E7': 87}
+wave_tiny.rs T51 country_rating: halved                                             differing cases {'1771:10E7': 120}
+wave_tiny.rs T51 reseed: the index word +0x26                                       differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: the year word +0x38                                        differing cases {'0791:2648': 101}
+wave_tiny.rs T51 reseed: the year plus one                                          differing cases {'0791:2648': 102}
+wave_tiny.rs T51 reseed: the draw table at DS:8337                                  differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: 255 draws                                                  differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: a draw minus one                                           differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: the index word DS:8437                                     differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: the range 0x10 of each draw                                differing cases {'0791:2648': 120}
+wave_tiny.rs T51 reseed: the variant is ignored                                     differing cases {'0791:2648 (variant:seed-year-not-incremented)': 51}
+wave_tiny.rs T51 sys_str_compare: the shorter length                                differing cases {'23E4:072F': 0}
+wave_tiny.rs T51 sys_str_compare: the first text starts after its length byte       differing cases {'23E4:072F': 86}
+wave_tiny.rs T51 sys_str_compare: stops at the first difference                     differing cases {'23E4:072F': 57}
+wave_tiny.rs T51 sys_str_compare: the first text against the second                 differing cases {'23E4:072F': 32}
+wave_tiny.rs T51 sys_str_compare: a difference ends the comparison                  differing cases {'23E4:072F': 73}
+wave_tiny.rs T51 sys_str_compare: the lengths compared                              differing cases {'23E4:072F': 71}
+wave_tiny.rs T51 sys_str_compare: ES the second text's segment                      differing cases {'23E4:072F': 120}
+wave_tiny.rs T51 sys_str_compare: AL the first length, AH the second                differing cases {'23E4:072F': 94}
+wave_tiny.rs T51 kit_colours: the fixed colours when DS:A964                        differing cases {'0791:1073': 120}
+wave_tiny.rs T51 kit_colours: the fixed colour 1                                    differing cases {'0791:1073': 50}
+wave_tiny.rs T51 kit_colours: the fixed colour 9                                    differing cases {'0791:1073': 50}
+wave_tiny.rs T51 kit_colours: the kit bytes at DS:9D80 + 3 country                  differing cases {'0791:1073': 70}
+wave_tiny.rs T51 kit_colours: team 0 takes its own third byte                       differing cases {'0791:1073': 9}
+wave_tiny.rs T51 kit_colours: team 1's shirt equals team 0's                        differing cases {'0791:1073': 70}
+wave_tiny.rs T51 kit_colours: team 1's shirt equals team 0's second colour          differing cases {'0791:1073': 39}
+wave_tiny.rs T51 kit_colours: team 0's shirt equals team 1's second colour          differing cases {'0791:1073': 70}
+VIOLATION wave_tiny.rs: not labelled EQUIVALENT but caught in no case: T51 squad_row_memory: a zero word shows nothing
+VIOLATION wave_tiny.rs: not labelled EQUIVALENT but caught in no case: T51 sys_str_compare: the shorter length

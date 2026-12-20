@@ -1,0 +1,5 @@
+First full run (gate-first-run.txt): 134 of 136 caught, two violations; thinnest catch 9 of 120.
+Then, on the final generator (only squad_row_memory's case steering changed: the word 1 added), the seven T51 squad_row_memory mutants and the sys_str_compare one (labelled EQUIVALENT, 0 differing cases) were run alone:
+  mutants.py 120 OUT.json "T51 squad_row_memory"
+  mutants.py 120 OUT.json "T51 sys_str_compare: the shorter length"
+and their rows replace the first run's in m3-mutants-v1.json; the other 128 rows are the first run's (their rows' generators did not change).

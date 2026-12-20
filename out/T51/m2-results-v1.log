@@ -1,0 +1,35 @@
+1771:0B77 is_managed                 500/500 equal  sequences   1  guest calls per case {0: 500}
+214B:1E5A toggle_sound_memory        500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:59D8 stage_uses_finals_table    500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:D44C second_team_is_host        500/500 equal  sequences   1  guest calls per case {1: 500}
+23E4:19B2 sys_upcase                 500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:0947 manager_name_memory        500/500 equal  sequences   2  guest calls per case {0: 250, 4: 250}
+214B:0000 fill_words                 500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:869F take_possession            500/500 equal  sequences   1  guest calls per case {0: 500}
+000E:04F5 play_tune_part             500/500 equal  sequences  17  guest calls per case {2: 6, 5: 11, 8: 14, 11: 5, 14: 7, 17: 11, 20: 19, 23: 12, 26: 10, 29: 12, 32: 9, 35: 13, 38: 10, 41: 14, 44: 10, 47: 12, 50: 325}
+1771:2F37 squad_row_memory           500/500 equal  sequences   2  guest calls per case {0: 303, 3: 197}
+214B:04F8 message_wait_key           500/500 equal  sequences   1  guest calls per case {7: 500}
+214B:1F87 jingle_memory              500/500 equal  sequences   8  guest calls per case {0: 250, 4: 66, 6: 59, 8: 18, 10: 19, 12: 28, 18: 25, 28: 35}
+0791:9079 reset_sprite_state         500/500 equal  sequences   2  guest calls per case {0: 310, 1: 190}
+23E4:11E4 sys_long_to_digits         500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:58E1 chase_countdown            500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:2A6D second_slot_in_side        500/500 equal  sequences   1  guest calls per case {0: 500}
+214B:1452 move_byte_wrap             500/500 equal  sequences   2  guest calls per case {0: 225, 1: 275}
+214B:1507 move_word_wrap             500/500 equal  sequences   2  guest calls per case {0: 225, 1: 275}
+1771:10E7 country_rating             500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:2648 reseed                     500/500 equal  sequences   1  guest calls per case {255: 500}
+23E4:072F sys_str_compare            500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:1073 kit_colours                500/500 equal  sequences   1  guest calls per case {0: 500}
+214B:1E5A toggle_sound_memory        chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:59D8 stage_uses_finals_table    chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:D44C second_team_is_host        chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:0947 manager_name_memory        chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+000E:04F5 play_tune_part             chain 500/500 equal  sequences   8  guest calls per case {1: 123, 2: 137, 3: 60, 4: 53, 5: 3, 6: 60, 8: 2, 9: 62}  ends {'not-returned': 230, 'stopped': 261}
+1771:2F37 squad_row_memory           chain 500/500 equal  sequences   4  guest calls per case {0: 112, 1: 91, 2: 102, 3: 195}  ends {'not-returned': 124, 'stopped': 120}
+214B:04F8 message_wait_key           chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 65}  ends {'not-returned': 208, 'stopped': 227}
+214B:1F87 jingle_memory              chain 500/500 equal  sequences   9  guest calls per case {1: 123, 2: 133, 3: 62, 4: 101, 6: 58, 8: 2, 9: 21}  ends {'not-returned': 211, 'stopped': 224}
+0791:9079 reset_sprite_state         chain 500/500 equal  sequences   2  guest calls per case {0: 111, 1: 389}  ends {'not-returned': 54, 'stopped': 44}
+0791:58E1 chase_countdown            chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+214B:1452 move_byte_wrap             chain 500/500 equal  sequences   2  guest calls per case {0: 225, 1: 275}  ends {'not-returned': 42, 'stopped': 34}
+214B:1507 move_word_wrap             chain 500/500 equal  sequences   2  guest calls per case {0: 225, 1: 275}  ends {'not-returned': 42, 'stopped': 34}
+0791:2648 reseed                     chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
