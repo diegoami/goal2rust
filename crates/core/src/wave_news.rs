@@ -73,7 +73,7 @@ async fn heading<H: Machine>(cx: &Cx<H>, mut r: Regs, row: u32, seg: u32, off: u
 }
 
 /// `silent.country_of(mem, r, word)`: `mov dx, 0xbf; mul dx; les di, ptr [0xa917]; add di, ax`: the country record in ES:DI.
-fn country_of<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(u32, u32), H> {
+pub(crate) fn country_of<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(u32, u32), H> {
     r.set(Reg::Ax, word);
     r.set(Reg::Dx, 0xBF);
     let dx = get(h, r, Reg::Dx)?;
@@ -88,7 +88,7 @@ fn country_of<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(u32, u32),
 }
 
 /// `silent.save_ptr(r, off)`: `mov [bp + off], di; mov [bp + off + 2], es`.
-fn save_ptr<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
+pub(crate) fn save_ptr<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     let di = get(h, r, Reg::Di)?;
     r.local16(h, off, di)?;
     let es = get(h, r, Reg::Es)?;

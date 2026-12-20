@@ -1,0 +1,37 @@
+000E:7072 shareware_limit_reached    500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:0000 draw_initial               500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:0C0B raise_speed                500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:26C2 show_message_8304          500/500 equal  sequences   1  guest calls per case {1: 500}
+214B:179C unpack_screen_7aec         500/500 equal  sequences   1  guest calls per case {1: 500}
+214B:13C5 highlight_memory           500/500 equal  sequences   2  guest calls per case {0: 250, 1: 250}
+0791:0481 digit_vertical_memory      500/500 equal  sequences   1  guest calls per case {0: 500}
+000E:038E news_background            500/500 equal  sequences   1  guest calls per case {3: 500}
+0791:DE27 selected_index             500/500 equal  sequences   2  guest calls per case {0: 170, 1: 330}
+1771:3291 roll_peak_age              500/500 equal  sequences   1  guest calls per case {2: 500}
+1771:56E4 continent_order_offset     500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:2DCA pitch                      500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:2CC5 destination                500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:4925 next_position              500/500 equal  sequences   1  guest calls per case {1: 500}
+214B:1765 message_if_flag            500/500 equal  sequences   2  guest calls per case {1: 135, 2: 365}
+0791:A699 save_pitch_copy            500/500 equal  sequences   2  guest calls per case {0: 250, 2: 250}
+0791:DE51 selected_pointer           500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:B15F result_needs_winner        500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:3AE2 mark_text_memory           500/500 equal  sequences   2  guest calls per case {0: 250, 1: 250}
+1771:5C60 fixture_absolute_margin    500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:006C summary_statistic_bar      500/500 equal  sequences   2  guest calls per case {0: 227, 2: 273}
+0791:A3B6 init_point_record          500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:5A38 friendly_continents_differ 500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:7F40 retirement_test            500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:0000 draw_initial               chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:26C2 show_message_8304          chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+214B:179C unpack_screen_7aec         chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+214B:13C5 highlight_memory           chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+000E:038E news_background            chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 133, 3: 244}  ends {'not-returned': 158, 'stopped': 160}
+0791:DE27 selected_index             chain 500/500 equal  sequences   2  guest calls per case {0: 170, 1: 330}  ends {'not-returned': 37, 'stopped': 40}
+1771:3291 roll_peak_age              chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+1771:4925 next_position              chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+214B:1765 message_if_flag            chain 500/500 equal  sequences   2  guest calls per case {1: 223, 2: 277}  ends {'not-returned': 110, 'stopped': 113}
+0791:A699 save_pitch_copy            chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+0791:B15F result_needs_winner        chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:3AE2 mark_text_memory           chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:006C summary_statistic_bar      chain 500/500 equal  sequences   3  guest calls per case {0: 227, 1: 63, 2: 210}  ends {'not-returned': 58, 'stopped': 68}

@@ -871,3 +871,69 @@ Limits, in full. Nineteen leaves of seven modules, 296 lines, chosen as the smal
 author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock, and the waiting is my estimate from the phases. The records the cases lay out are synthetic and small. The mutants are mine, written before the first gate run; one was relabelled (the dead write), none was changed or dropped.
 
 **Input for the owner.** Nothing here changes the translator decision. 154 routines were eligible at the start of T47 and 135 remain; the next batches by true size are the string and set routines of `runtime` (`sys_str_*`, `number_to_string`, `upcase_string`) and the short `frame`/`menus` generators; the eleven hidden-helper families of T46 remain the owner's to schedule.
+
+
+## Eleventh sample (T48, the short routines of the next waves: 24 routines, 13 of them calling the guest)
+
+[confirmed: measured 2026-12-20 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T48/` (README there); task: [T48](tasks/T48.md).] The third batch, chosen like T47 by true size (own lines plus same-module helpers, T46's receipt) among the 149 routines with no open callee:
+24 routines of `route`, `ageing`, `takers`, `geometry`, `newgame`, `display`, `selection`, `stages`, `entrypoints`, `menus`, `silent`, `update` and `setup`. Unlike T47, **13 of them call the guest** (one to three calls), so they have chain rows (a stop or a refused return at the K-th call), and several walk
+the player, country, game and pitch records T46's steering lays out. Left out: `23E4:11D7` (it reads the kit's clock, a hook the harness cannot express) and `1771:011B` (a DOS file open).
+
+### What was translated
+
+`crates/core/src/wave_mix.rs`: 833 Rust lines for 295 Python lines (254 in the routines, 41 in the distinct helpers): **2.82 Rust per Python line**, between T47's 1.94 (no guest call) and T46's 3.46 (every routine suspends): the ratio follows the share of routines that call the guest and so need the `cx.with` blocks between awaits.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **18,500 of 18,500**: 24 main rows and 13 chain rows, every tap, write, call, final register, flag and changed byte; no error case |
+| Equal at the first run | 24 of 24 routines and 13 of 13 chain rows (60 cases each, before any gate) |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | **every line, arc and jump outcome of all 24 bodies**, already at 200 cases on the first generator (nothing was added to the steering after the first measurement); 14 helper items not reached, all classified (`uncovered-classification-v1.json`: 6 as in T37, T46 and T47, 8 new) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **52 of 52 mutants caught on the first run**, 7 to 120 of 120 each; none equivalent; at least one per routine, at least three for `006C`, `7F40` and `1765`; five on the port variants (each routed through its variant lines) |
+
+### What it shows, and what it does not
+
+- **The first gate run had no hole.** T46's and T47's first runs missed 5 and 1 of their mutants, and the generator was steered each time. Here the steering written before the first run (the records of `news1_world` reused, boundary values for each threshold and each limit, the variants routed, `zf` for a membership test, `bump` and the cap
+  not needed) caught all 52. That is the lesson of T46 and T47 applied, not luck, and it is the one claim about the process this task adds: **a batch written after two gate rounds needs none**. It does not show that 52 mutants are enough; the mutants are mine and written from the same reading of the code as the steering.
+- **Coverage was complete at 200 cases** and stayed so at 500: with the variants run by the coverage tool (fixed in T47), the `omit` returns are reached. Zero body items were left unreached.
+- No new harness directive, and no routine's logic differed from the oracle at any run. Two of the 24 (`shareware_limit_reached`, `continent_order_offset`) are near constants; the others walk records and boundaries.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-20 04:30 to 06:00; written while working; the reading of the 24 sources, about 15 minutes, is before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| `wave_mix.rs` written and compiled (one type fix) | 3.1 min |
+| Wiring (`case.rs`, `cases.py`, `run_all.py`), the steering, first equal run | 4.8 min |
+| The 52 mutants written | 0.8 min |
+| Gate, the one run (reach at 200 cases ran beside it) | 26.8 min (waiting) |
+| The 500-case receipt (the tests written meanwhile) | 27.1 min (waiting) |
+| Coverage at 500 cases | 27.2 min (waiting) |
+| **Total to the receipts** | **89.8 min (1.50 h)**, of which about 81 min waiting for a background run, about 9 min working |
+
+Per 100 Python lines (295 lines; T47 and T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T48 | T47 | T46 |
+| --- | --- | --- | --- |
+| The file written | 0.018 | 0.016 | 0.027 |
+| To the first run equal, with the wiring | 0.045 | 0.037 | 0.098 |
+| Everything to the receipts, without the waiting | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.51 | 0.495 | 0.84 |
+
+Per routine (24): 0.006 h of working time, 0.062 h wall.
+
+### What this says, and what it does not
+
+- **The cost to the receipts, without the waiting, fell from 0.178 to 0.073 to 0.049 hours per 100 lines over the three batches**, and what fell is the verification: the steering and the mutants were written once, before the first run, using what the earlier gates had shown. The file written (0.016 to 0.027) did not move. A translator would
+  remove the authoring only; the thing that moved is what a translator cannot remove, and what the process learns by itself.
+- **The wall clock is almost all waiting** (81 of 90 minutes), three background runs of 27 minutes each: the gate, the receipt and the coverage. They can run in parallel with each other (the coverage uses no Rust), which would cut the wall to about 55 minutes; a gate run is the one thing that cannot share the case binary with another run.
+- **The extrapolation, as an estimate and labelled so.** At 0.049 to 0.073 hours per 100 lines without the waiting, the 23,581 lines of tiers M and P (without the eleven hidden-helper families, whose 5,699 lines are another question) are about 12 to 17 hours of work plus the runs; the waiting at three runs per batch of 20 to 25 routines is about 80 minutes a batch.
+  The routines so far are the shortest ones: the median routine is 32 lines and these have averaged about 11 of their own; the longer routines and the suspended chains are not sampled, and the cost per line of steering grows with them (T41, T42).
+
+Limits, in full. Twenty-four short routines (the smallest by true size) of thirteen modules; none is over 19 lines of true size, and 13 of the 24 call the guest only once to three times. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the waiting is my estimate from the phases. The
+records the cases lay out are synthetic and small. A first gate run with no hole is a result about this batch and this steering; the mutants and the steering share an author. The true-size measure follows same-module helpers by name: `pilot.on_pitch` (4 lines) and `postmatch.half` (3) are imported and were not counted.
+
+**Input for the owner.** T46 to T48 added 60 routines to the core (17, 19 and 24); 125 of the 149 routines that were eligible at the start of T48 remain (others become eligible as their callees are translated), and the eleven hidden-helper families are unscheduled. Whether to keep taking batches by true size, or to take on the larger routines (the `frame` sweeps, the
+string routines of `runtime`, the 300-line listings) is the owner's.

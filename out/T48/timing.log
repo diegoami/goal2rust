@@ -1,0 +1,8 @@
+2026-12-20T04:30:24Z T48 start: 149 eligible routines listed by true size; the 24 smallest chosen (23E4:11D7 and 1771:011B left out: a kit clock and a DOS open); sources read; spec written
+2026-12-20T04:33:32Z wave_mix.rs written (24 routines; one type fix to compile) and wired in case.rs
+2026-12-20T04:38:17Z harness (MIX table, mix_lines, rows, chain rows for 13, five variants) added; all 24 main rows and 13 chain rows equal 60/60 at the first run; coverage (200) started
+2026-12-20T04:39:05Z 52 mutants written; first gate run started
+2026-12-20T05:05:53Z first gate run: 52 of 52 caught, 0 violations, thinnest catch 7 of 120 (no hole to steer, so the first run is the final one); coverage (200) complete on all 24 bodies; the 500-case receipt (24 main + 13 chain rows) started
+2026-12-20T05:32:59Z 500-case receipt: 24 main + 13 chain rows, 18,500 of 18,500 equal; coverage at 500 started
+2026-12-20T06:01:15Z coverage 500 complete (every body item reached; 14 helper items classified); docs and tests written; running the suite and the mutation checks of the new tests
+2026-12-20T06:02:05Z tests: 112 OK; four mutation checks of the new tests; committing
