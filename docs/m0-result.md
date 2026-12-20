@@ -723,3 +723,80 @@ design or tune any change). The criteria were merged before the first run. Every
 
 **Input for the owner.** The search now runs unattended on any routine of this shape and matches the hand steering in reach on 10 of 11 routines and in mutants on 38 of 43, with no routine-specific steering. Its measured gap is the branchless routines (generic corpus) and the
 one large loop routine. Whether to close that gap in the search, or to keep hand steering for those shapes and use the search for the rest, is the owner's.
+
+
+## Ninth sample (T46, the news roots: 17 routines of the plan's first waves)
+
+[confirmed: measured 2026-12-19 and 20 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T46/` (README there); task: [T46](tasks/T46.md).] The first batch of the plan's wave order after the samples: seventeen routines of
+`port/news.py` (000E), written by me line by line from the Python in the same evaluation order, with the module's plumbing (`copy_string`, `local_texts`, `heading`, `parent_country`, `parent_fixture`, `country_name`, `silent.country_of`).
+
+### What was translated, and what was left out and why
+
+`crates/core/src/wave_news.rs`: 840 Rust lines for 243 Python lines (197 in the routines, 46 in the helpers): **3.46 Rust per Python line**, against 2.2 to 2.5 in the first samples. The excess is the executor's shape, not the routines': every stretch between two guest calls is a
+`cx.with(|h| ...)` closure with its explicit reads (a register read is a tap, so each `r.di`, `r.ax` of the Python is a `get` in the same place), and these routines are mostly register moves between calls.
+
+**The inventory's line counts hide the helpers.** `inventory-goal2-vendored.json` counts the lines of a port's own function. `result_column` (`000E:11D9`) is 13 lines of its own and dispatches into 30 module-level functions (1,681 lines); `result_headline_and_sack` (`319B`) is 6 lines over 17 (1,020);
+`secondary_result_column` (`26F2`) 6 over 11 (884); the three `statistics_*` quotes 5 lines each over 401 to 464. `tools/t46_hidden_helpers.py` (receipt `hidden-helpers-v1.json`) measures it for all 566 ports of the oracle: **11 ports with 238 lines of their own have 5,699 distinct lines of same-module helpers behind them** (24 times),
+eight in `news`, one each in `stages`, `contests` and `duels`. A lower bound (only helpers reached by name in the same module, a helper shared by several ports counted once for the 11); the other 440 ports with helpers reach small shared ones (`guest`, `farg`). The plan's wave order, its 23,581 lines for tiers M and P and the pace figures built on them did not count these. **These eleven were not
+translated here and are not estimated from the inventory**; the batch took the seventeen whose helpers are the shared plumbing above.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **16,000 of 16,000**: 17 main rows and 15 chain rows (a stop or a refused return at the K-th guest call), every tap, write, call, final register and changed byte; no error case; one row (`center_text`) has cases that run to the 4,000-call cap |
+| Equal at the first run | 17 of 17 routines (60 cases of each row, before any steering); no defect of a routine's logic was found by the harness |
+| Reach (`oracle_coverage.py 500`, `coverage-v1.json`) | **every line, arc and jump outcome of all 17 bodies**; 16 helper items never reached, all in shared infrastructure, classified (`uncovered-classification-v1.json`: 6 as in T37, 10 new: the flag branch of `Regs.store`, and the address forms without a segment in `setup.guest` and `setup.w8`, neither used by any of the 17) |
+| Reach before the steering (`coverage-before-v1.json`, 200 cases) | 16 of 17 bodies complete; `manager_sack_score` 10 of 22 lines |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **35 of 35 mutants caught**, 5 to 120 of 120 each; none labelled equivalent; at least one per routine, at least three for `03C4`, `0C3A` and `0B77` |
+| The first gate run (`gate-first-run.txt`, `gate-first-run-v1.json`, kept) | 30 of 35 caught; five uncaught |
+
+### What the harness could not do, and what it needed
+
+- **A loop the scripted callee cannot end.** `center_text` loops until the text reaches a width, and the scripted callee (which sets AX and clobbers registers) never grows the text: the first 60-case run of the batch was killed for memory (the oracle's log grew without end). Two additive directives, the same on both
+  sides and tested together: `bump LINEAR` (the callee adds one to a byte after each answered call, as a string producer does) and a cap of 4,000 answered calls per case (`capped`). The cap does not change any earlier row (none comes near it).
+- **The gate found what coverage could not.** Reach was complete for 16 of 17 on the generic cases, and the first gate run still missed five mutants: four of them change *which word of a record is read* and the generic fill leaves the pointers' targets at zero (so every word read is 0 whichever is read), and one is the
+  foul limit moved by one, which differs only on a tally of exactly 10 or 11. The generator was steered (`news1_world`: small valid country, player, fixture and game records, the parent frame, small scripted answers, the tallies at the limits) and the fifth mutant, the port variant, was a routing error of mine (it ran without its variant
+  case lines): both are in `gate-first-run.txt`. The gate was not weakened. **This is T42's finding again: coverage of the Python is not coverage of values, and the gate is what tells.**
+- The cases cannot say what the original game's records hold: the records are synthetic and small, laid out by the harness, from the offsets the routines read.
+
+### Hours, measured
+
+By file times and commits (UTC, 2026-12-19 23:37 to 2026-12-20 01:40; the stamps are in `timing.log`, the early ones reconstructed from commit and file times and labelled so; the reading of `news.py`, the plan and the harness before 23:37, about 25 minutes, is not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| `wave_news.rs` written (first file time to last) | about 4 min |
+| Wiring (`case.rs`, `cases.py`, `run_all.py`), the memory kill, `bump` and the cap, first equal run | 14 min |
+| Reach, first measurement (200 cases), `0B77` steering, the 35 mutants written | 11.7 min (about 10 waiting) |
+| Gate, first run | 17.3 min (waiting) |
+| Steering after the gate, 100-case check | about 6 min |
+| Gate, second run | 17.9 min (waiting) |
+| The 500-case receipt (and the tests written meanwhile) | 24.2 min (waiting) |
+| Coverage at 500 cases | 26.5 min (waiting) |
+| **Total to the receipts** | **122 min (2.04 h)**, of which about 96 min waiting for a background run (estimate from the phases above), about 26 min working |
+
+Per 100 Python lines (243 lines; T41 and T42 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T46 | T42 | T41 |
+| --- | --- | --- | --- |
+| The file written | 0.027 | 0.023 | 0.023 |
+| To the first run equal, with the wiring | 0.098 | | |
+| Everything to the receipts, without the waiting | 0.178 | 0.1725 | 0.0421 |
+| Everything to the receipts, wall clock | 0.84 | 0.438 | 0.0632 |
+
+Per routine (17): 0.015 h of working time, 0.12 h wall.
+
+### What this says, and what it does not
+
+- **The three samples now agree on authoring** (0.023, 0.023, 0.027 hours per 100 lines) **and on verification without the waiting** (0.17 for the two shapes that needed steering). T46 adds that the pace is the same for small, register-and-string routines: 17 equal at the first run is no surprise in a corpus written by following the Python order.
+- **What a translator would remove is still the 0.027.** Over 20,923 lines that is about 5.6 hours, against a build estimated at 8 to 30: the answer of T41 and T42 stands (no), on a third shape.
+- **The inventory is the finding.** The plan's effort, its wave packing (`[40, 41, ..., 42]` routines) and T38's survey (350 of 395 routines "unblocked") all count a routine's own lines. Eleven routines carry 5,699 lines of helpers that the survey does not see: the news result, secondary and headline families
+  (30 + 11 + 17 functions of 3 to 625 lines), the three statistics quotes, and five more (`2071`, `4E0E`, `60CB`, `0791:5565`, `0791:5B36`). Any estimate that multiplies a routine count by a pace per routine, including the plan's, should be read with that in mind; the lines per hour of this task, and of T36 to T42, are those of the routines that have no such family.
+- **The gate kept its worth.** Complete reach, and a gate that still found five holes in a batch of seventeen routines that were all equal on the first run.
+
+Limits, in full. Seventeen routines of one module, 243 lines, the shortest of the news family: the longest routines and the three families above are not sampled. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock, not a person's, and the waiting is my estimate from the
+phases (the log's stamps for the early phases are reconstructed). The data are synthetic and small; the real game's records (counts above 60, a country index above 3, names that are not copied by a scripted callee) are not exercised. The mutants are mine, written before the first gate run and not changed after it except the routing of one.
+The coverage is of the oracle's Python bodies, not of values. The hidden-helper measure follows names inside one module only.
+
+**Input for the owner.** Nothing here changes the translator decision. The plan's size estimate should be revisited with the 5,699 lines of the eleven families in mind, and the question whether to translate those eleven by hand, one family at a time, or to leave the `news` result families to the last waves is yours.

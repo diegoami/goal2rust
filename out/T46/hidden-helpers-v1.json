@@ -1,0 +1,4613 @@
+{
+ "oracle_commit": "10fe5febf700516eeebfeec83484196112841aa9",
+ "ports": {
+  "000E:01FA": {
+   "helper_functions": 4,
+   "helper_lines": 58,
+   "inventory_lines": 124,
+   "module": "news",
+   "name": "unmanage_country",
+   "own_lines": 124
+  },
+  "000E:038E": {
+   "helper_functions": 2,
+   "helper_lines": 4,
+   "inventory_lines": 7,
+   "module": "route",
+   "name": "news_background",
+   "own_lines": 7
+  },
+  "000E:03C4": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 27,
+   "module": "news",
+   "name": "center_text",
+   "own_lines": 27
+  },
+  "000E:045D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 27,
+   "module": "news",
+   "name": "crowd_animation",
+   "own_lines": 27
+  },
+  "000E:04F5": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 18,
+   "module": "news",
+   "name": "play_tune_part",
+   "own_lines": 18
+  },
+  "000E:0572": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 26,
+   "module": "news",
+   "name": "news_celebration",
+   "own_lines": 26
+  },
+  "000E:05F6": {
+   "helper_functions": 3,
+   "helper_lines": 6,
+   "inventory_lines": 11,
+   "module": "route",
+   "name": "news_key_wait",
+   "own_lines": 11
+  },
+  "000E:062F": {
+   "helper_functions": 4,
+   "helper_lines": 47,
+   "inventory_lines": 2,
+   "module": "route",
+   "name": "news_left",
+   "own_lines": 2
+  },
+  "000E:070B": {
+   "helper_functions": 3,
+   "helper_lines": 6,
+   "inventory_lines": 30,
+   "module": "route",
+   "name": "news_heading",
+   "own_lines": 30
+  },
+  "000E:075F": {
+   "helper_functions": 4,
+   "helper_lines": 47,
+   "inventory_lines": 2,
+   "module": "route",
+   "name": "news_right",
+   "own_lines": 2
+  },
+  "000E:0868": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 11,
+   "module": "news",
+   "name": "manager_quote",
+   "own_lines": 11
+  },
+  "000E:08F9": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 8,
+   "module": "news",
+   "name": "player_name",
+   "own_lines": 8
+  },
+  "000E:094A": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 15,
+   "module": "news",
+   "name": "sent_off_name",
+   "own_lines": 15
+  },
+  "000E:09DB": {
+   "helper_functions": 1,
+   "helper_lines": 7,
+   "inventory_lines": 10,
+   "module": "news",
+   "name": "opponent_outclassed",
+   "own_lines": 10
+  },
+  "000E:0A53": {
+   "helper_functions": 1,
+   "helper_lines": 7,
+   "inventory_lines": 10,
+   "module": "news",
+   "name": "own_side_competitive",
+   "own_lines": 10
+  },
+  "000E:0ACB": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 8,
+   "module": "news",
+   "name": "manager_name",
+   "own_lines": 8
+  },
+  "000E:0B0A": {
+   "helper_functions": 3,
+   "helper_lines": 20,
+   "inventory_lines": 1,
+   "module": "news",
+   "name": "opponent_name",
+   "own_lines": 1
+  },
+  "000E:0B4D": {
+   "helper_functions": 3,
+   "helper_lines": 20,
+   "inventory_lines": 1,
+   "module": "news",
+   "name": "own_name",
+   "own_lines": 1
+  },
+  "000E:0B77": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 23,
+   "module": "news",
+   "name": "manager_sack_score",
+   "own_lines": 23
+  },
+  "000E:0C3A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 20,
+   "module": "news",
+   "name": "red_card_headline",
+   "own_lines": 20
+  },
+  "000E:11D9": {
+   "helper_functions": 31,
+   "helper_lines": 1681,
+   "inventory_lines": 13,
+   "module": "news",
+   "name": "result_column",
+   "own_lines": 13
+  },
+  "000E:1F4D": {
+   "helper_functions": 1,
+   "helper_lines": 1,
+   "inventory_lines": 10,
+   "module": "news",
+   "name": "own_stats_ahead",
+   "own_lines": 10
+  },
+  "000E:2071": {
+   "helper_functions": 7,
+   "helper_lines": 266,
+   "inventory_lines": 84,
+   "module": "news",
+   "name": "recommend_pool_player",
+   "own_lines": 84
+  },
+  "000E:26F2": {
+   "helper_functions": 13,
+   "helper_lines": 884,
+   "inventory_lines": 6,
+   "module": "news",
+   "name": "secondary_result_column",
+   "own_lines": 6
+  },
+  "000E:2E1F": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 7,
+   "module": "news",
+   "name": "result_headings",
+   "own_lines": 7
+  },
+  "000E:319B": {
+   "helper_functions": 16,
+   "helper_lines": 1020,
+   "inventory_lines": 6,
+   "module": "news",
+   "name": "result_headline_and_sack",
+   "own_lines": 6
+  },
+  "000E:3A5E": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 17,
+   "module": "news",
+   "name": "fan_quote",
+   "own_lines": 17
+  },
+  "000E:3CC8": {
+   "helper_functions": 13,
+   "helper_lines": 464,
+   "inventory_lines": 5,
+   "module": "news",
+   "name": "statistics_fan_quote",
+   "own_lines": 5
+  },
+  "000E:4045": {
+   "helper_functions": 2,
+   "helper_lines": 10,
+   "inventory_lines": 7,
+   "module": "news",
+   "name": "manager_quote_at_parent_row",
+   "own_lines": 7
+  },
+  "000E:4440": {
+   "helper_functions": 4,
+   "helper_lines": 458,
+   "inventory_lines": 5,
+   "module": "news",
+   "name": "statistics_manager_quote",
+   "own_lines": 5
+  },
+  "000E:47E6": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 12,
+   "module": "news",
+   "name": "board_quote",
+   "own_lines": 12
+  },
+  "000E:4865": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "news",
+   "name": "excessive_fouls",
+   "own_lines": 10
+  },
+  "000E:4A87": {
+   "helper_functions": 10,
+   "helper_lines": 401,
+   "inventory_lines": 5,
+   "module": "news",
+   "name": "statistics_board_quote",
+   "own_lines": 5
+  },
+  "000E:4DB7": {
+   "helper_functions": 4,
+   "helper_lines": 55,
+   "inventory_lines": 6,
+   "module": "news",
+   "name": "headline_statistics_pages",
+   "own_lines": 6
+  },
+  "000E:4E0E": {
+   "helper_functions": 11,
+   "helper_lines": 176,
+   "inventory_lines": 41,
+   "module": "news",
+   "name": "post_match_news_and_sack",
+   "own_lines": 41
+  },
+  "000E:50D4": {
+   "helper_functions": 1,
+   "helper_lines": 8,
+   "inventory_lines": 208,
+   "module": "preplay",
+   "name": "retirement_news",
+   "own_lines": 208
+  },
+  "000E:544D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 44,
+   "module": "preplay",
+   "name": "retirement_news_choice",
+   "own_lines": 44
+  },
+  "000E:54F0": {
+   "helper_functions": 1,
+   "helper_lines": 15,
+   "inventory_lines": 128,
+   "module": "preplay",
+   "name": "create_managed_replacement",
+   "own_lines": 128
+  },
+  "000E:56F3": {
+   "helper_functions": 1,
+   "helper_lines": 8,
+   "inventory_lines": 88,
+   "module": "preplay",
+   "name": "replace_retiree",
+   "own_lines": 88
+  },
+  "000E:57E5": {
+   "helper_functions": 2,
+   "helper_lines": 12,
+   "inventory_lines": 135,
+   "module": "preplay",
+   "name": "managed_retirement_scan",
+   "own_lines": 135
+  },
+  "000E:5978": {
+   "helper_functions": 3,
+   "helper_lines": 6,
+   "inventory_lines": 44,
+   "module": "route",
+   "name": "news_championship",
+   "own_lines": 44
+  },
+  "000E:5AC5": {
+   "helper_functions": 1,
+   "helper_lines": 8,
+   "inventory_lines": 160,
+   "module": "preplay",
+   "name": "finals_squad_page",
+   "own_lines": 160
+  },
+  "000E:5CF4": {
+   "helper_functions": 1,
+   "helper_lines": 8,
+   "inventory_lines": 66,
+   "module": "preplay",
+   "name": "finals_squad_news",
+   "own_lines": 66
+  },
+  "000E:5DAF": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 21,
+   "module": "stages",
+   "name": "stage_tour_line",
+   "own_lines": 21
+  },
+  "000E:5E6C": {
+   "helper_functions": 6,
+   "helper_lines": 22,
+   "inventory_lines": 41,
+   "module": "stages",
+   "name": "failed_qualification_news",
+   "own_lines": 41
+  },
+  "000E:60CB": {
+   "helper_functions": 12,
+   "helper_lines": 169,
+   "inventory_lines": 36,
+   "module": "stages",
+   "name": "stage_news",
+   "own_lines": 36
+  },
+  "000E:6685": {
+   "helper_functions": 4,
+   "helper_lines": 12,
+   "inventory_lines": 110,
+   "module": "route",
+   "name": "news_competition_result",
+   "own_lines": 110
+  },
+  "000E:68A4": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 219,
+   "module": "newgame_ui",
+   "name": "listing_000E_68A4",
+   "own_lines": 219
+  },
+  "000E:6970": {
+   "helper_functions": 4,
+   "helper_lines": 21,
+   "inventory_lines": 163,
+   "module": "silent",
+   "name": "simulate_fixture",
+   "own_lines": 163
+  },
+  "000E:6C21": {
+   "helper_functions": 2,
+   "helper_lines": 4,
+   "inventory_lines": 21,
+   "module": "route",
+   "name": "maybe_ask_watch_match",
+   "own_lines": 21
+  },
+  "000E:6CA7": {
+   "helper_functions": 5,
+   "helper_lines": 19,
+   "inventory_lines": 171,
+   "module": "route",
+   "name": "route_fixture",
+   "own_lines": 171
+  },
+  "000E:7072": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 6,
+   "module": "route",
+   "name": "shareware_limit_reached",
+   "own_lines": 6
+  },
+  "000E:70B9": {
+   "helper_functions": 3,
+   "helper_lines": 6,
+   "inventory_lines": 35,
+   "module": "route",
+   "name": "play_round_body",
+   "own_lines": 35
+  },
+  "000E:715E": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 221,
+   "module": "newgame_ui",
+   "name": "listing_000E_715E",
+   "own_lines": 221
+  },
+  "000E:721E": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 55,
+   "module": "newgame_ui",
+   "name": "listing_000E_721E",
+   "own_lines": 55
+  },
+  "000E:724A": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 557,
+   "module": "newgame_ui",
+   "name": "listing_000E_724A",
+   "own_lines": 557
+  },
+  "000E:7439": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "module": "newgame_ui",
+   "name": "listing_000E_7439",
+   "own_lines": 1153
+  },
+  "000E:772A": {
+   "helper_functions": 2,
+   "helper_lines": 12,
+   "inventory_lines": 71,
+   "module": "preplay",
+   "name": "play_action",
+   "own_lines": 71
+  },
+  "0791:0000": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 20,
+   "module": "display",
+   "name": "shootout_board_numbers",
+   "own_lines": 20
+  },
+  "0791:006C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 19,
+   "module": "display",
+   "name": "summary_statistic_bar",
+   "own_lines": 19
+  },
+  "0791:0106": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 181,
+   "module": "display",
+   "name": "summary_boundary",
+   "own_lines": 181
+  },
+  "0791:0441": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 7,
+   "module": "display",
+   "name": "whistle_memory",
+   "own_lines": 7
+  },
+  "0791:045D": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 5,
+   "module": "entrypoints",
+   "name": "keeper",
+   "own_lines": 5
+  },
+  "0791:0481": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "display",
+   "name": "digit_vertical_memory",
+   "own_lines": 10
+  },
+  "0791:04C9": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 19,
+   "module": "display",
+   "name": "digit_segments_memory",
+   "own_lines": 19
+  },
+  "0791:054C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 21,
+   "module": "display",
+   "name": "big_digits_memory",
+   "own_lines": 21
+  },
+  "0791:05C6": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 68,
+   "module": "display",
+   "name": "pitch_glyph",
+   "own_lines": 68
+  },
+  "0791:0691": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 42,
+   "module": "display",
+   "name": "refresh_pitch_glyphs",
+   "own_lines": 42
+  },
+  "0791:0712": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 29,
+   "module": "display",
+   "name": "score_into_buffer",
+   "own_lines": 29
+  },
+  "0791:0B7C": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 22,
+   "module": "takers",
+   "name": "ask_do_you_want",
+   "own_lines": 22
+  },
+  "0791:0C0B": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 8,
+   "module": "takers",
+   "name": "raise_speed",
+   "own_lines": 8
+  },
+  "0791:0C65": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "display",
+   "name": "replay_no_boundary",
+   "own_lines": 16
+  },
+  "0791:1073": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 37,
+   "module": "setup",
+   "name": "kit_colours",
+   "own_lines": 37
+  },
+  "0791:15B9": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 130,
+   "module": "display",
+   "name": "snapshot_state",
+   "own_lines": 130
+  },
+  "0791:1829": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 57,
+   "module": "display",
+   "name": "commentary_line_memory",
+   "own_lines": 57
+  },
+  "0791:1C78": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 49,
+   "module": "frame",
+   "name": "commentary_record_is_new",
+   "own_lines": 49
+  },
+  "0791:1D4A": {
+   "helper_functions": 5,
+   "helper_lines": 23,
+   "inventory_lines": 52,
+   "module": "frame",
+   "name": "write_commentary_line",
+   "own_lines": 52
+  },
+  "0791:1E53": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 24,
+   "module": "frame",
+   "name": "apply_perf_delta",
+   "own_lines": 24
+  },
+  "0791:1EB5": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 32,
+   "module": "frame",
+   "name": "emit_commentary",
+   "own_lines": 32
+  },
+  "0791:1F3C": {
+   "helper_functions": 5,
+   "helper_lines": 17,
+   "inventory_lines": 23,
+   "module": "positioning",
+   "name": "best_leader_available",
+   "own_lines": 23
+  },
+  "0791:1FDD": {
+   "helper_functions": 9,
+   "helper_lines": 32,
+   "inventory_lines": 34,
+   "module": "positioning",
+   "name": "pick_marker_by_skill",
+   "own_lines": 34
+  },
+  "0791:20E3": {
+   "helper_functions": 8,
+   "helper_lines": 23,
+   "inventory_lines": 37,
+   "module": "positioning",
+   "name": "assign_marking_slots",
+   "own_lines": 37
+  },
+  "0791:2218": {
+   "helper_functions": 2,
+   "helper_lines": 9,
+   "inventory_lines": 17,
+   "module": "positioning",
+   "name": "swap_squad_slots",
+   "own_lines": 17
+  },
+  "0791:230C": {
+   "helper_functions": 4,
+   "helper_lines": 20,
+   "inventory_lines": 112,
+   "module": "frame",
+   "name": "resort_pitch_and_bench",
+   "own_lines": 112
+  },
+  "0791:261A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "geometry",
+   "name": "draw_table_byte",
+   "own_lines": 14
+  },
+  "0791:2648": {
+   "helper_functions": 5,
+   "helper_lines": 15,
+   "inventory_lines": 32,
+   "module": "setup",
+   "name": "reseed",
+   "own_lines": 32
+  },
+  "0791:26A0": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 11,
+   "module": "geometry",
+   "name": "set_message_word",
+   "own_lines": 11
+  },
+  "0791:26C2": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 8,
+   "module": "geometry",
+   "name": "show_message_8304",
+   "own_lines": 8
+  },
+  "0791:26D7": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 40,
+   "module": "geometry",
+   "name": "player_effective_tactic",
+   "own_lines": 40
+  },
+  "0791:278A": {
+   "helper_functions": 5,
+   "helper_lines": 13,
+   "inventory_lines": 93,
+   "module": "geometry",
+   "name": "skill_of_pitch_record",
+   "own_lines": 93
+  },
+  "0791:287C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 18,
+   "module": "geometry",
+   "name": "skill_draw_passes",
+   "own_lines": 18
+  },
+  "0791:28B2": {
+   "helper_functions": 2,
+   "helper_lines": 6,
+   "inventory_lines": 47,
+   "module": "geometry",
+   "name": "all_players_in_state",
+   "own_lines": 47
+  },
+  "0791:2929": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 16,
+   "module": "geometry",
+   "name": "fill_pitch_state",
+   "own_lines": 16
+  },
+  "0791:2956": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 12,
+   "module": "geometry",
+   "name": "player_unavailable_on_pitch",
+   "own_lines": 12
+  },
+  "0791:2974": {
+   "helper_functions": 1,
+   "helper_lines": 8,
+   "inventory_lines": 5,
+   "module": "entrypoints",
+   "name": "side",
+   "own_lines": 5
+  },
+  "0791:2996": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 5,
+   "module": "geometry",
+   "name": "ball_holder_is_side0",
+   "own_lines": 5
+  },
+  "0791:29B3": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 32,
+   "module": "geometry",
+   "name": "ball_holder_farther_flag",
+   "own_lines": 32
+  },
+  "0791:2A15": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 47,
+   "module": "geometry",
+   "name": "advance_unavailable_ball_slot",
+   "own_lines": 47
+  },
+  "0791:2A6D": {
+   "helper_functions": 2,
+   "helper_lines": 20,
+   "inventory_lines": 5,
+   "module": "geometry",
+   "name": "second_slot_in_side",
+   "own_lines": 5
+  },
+  "0791:2AA3": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 27,
+   "module": "geometry",
+   "name": "commentary_with_ball_slot",
+   "own_lines": 27
+  },
+  "0791:2AD4": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 27,
+   "module": "geometry",
+   "name": "commentary_with_both_slots",
+   "own_lines": 27
+  },
+  "0791:2B0F": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 12,
+   "module": "geometry",
+   "name": "commentary_plain",
+   "own_lines": 12
+  },
+  "0791:2B28": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 23,
+   "module": "geometry",
+   "name": "commentary_for_record",
+   "own_lines": 23
+  },
+  "0791:2B51": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "geometry",
+   "name": "slot_is_on_ball_side",
+   "own_lines": 16
+  },
+  "0791:2B7B": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 15,
+   "module": "geometry",
+   "name": "energy_gate_chance",
+   "own_lines": 15
+  },
+  "0791:2BB1": {
+   "helper_functions": 2,
+   "helper_lines": 13,
+   "inventory_lines": 6,
+   "module": "geometry",
+   "name": "slot_in_side",
+   "own_lines": 6
+  },
+  "0791:2BE5": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 21,
+   "module": "entrypoints",
+   "name": "direction",
+   "own_lines": 21
+  },
+  "0791:2C29": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 11,
+   "module": "geometry",
+   "name": "slot_is_idle_ball_slot",
+   "own_lines": 11
+  },
+  "0791:2C54": {
+   "helper_functions": 6,
+   "helper_lines": 31,
+   "inventory_lines": 6,
+   "module": "geometry",
+   "name": "in_own_half",
+   "own_lines": 6
+  },
+  "0791:2C86": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 22,
+   "module": "geometry",
+   "name": "mirror_to_team_frame",
+   "own_lines": 22
+  },
+  "0791:2CC5": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 8,
+   "module": "entrypoints",
+   "name": "destination",
+   "own_lines": 8
+  },
+  "0791:2CEC": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 11,
+   "module": "geometry",
+   "name": "player_at_ball",
+   "own_lines": 11
+  },
+  "0791:2D10": {
+   "helper_functions": 6,
+   "helper_lines": 19,
+   "inventory_lines": 39,
+   "module": "geometry",
+   "name": "ball_ahead_of_by",
+   "own_lines": 39
+  },
+  "0791:2D6D": {
+   "helper_functions": 6,
+   "helper_lines": 19,
+   "inventory_lines": 36,
+   "module": "geometry",
+   "name": "ahead_of_ball_by",
+   "own_lines": 36
+  },
+  "0791:2DCA": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 7,
+   "module": "entrypoints",
+   "name": "pitch",
+   "own_lines": 7
+  },
+  "0791:2E00": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 18,
+   "module": "geometry",
+   "name": "on_pitch_wide",
+   "own_lines": 18
+  },
+  "0791:2E36": {
+   "helper_functions": 5,
+   "helper_lines": 19,
+   "inventory_lines": 25,
+   "module": "geometry",
+   "name": "in_own_goal_area",
+   "own_lines": 25
+  },
+  "0791:2E82": {
+   "helper_functions": 4,
+   "helper_lines": 25,
+   "inventory_lines": 5,
+   "module": "geometry",
+   "name": "in_penalty_strip",
+   "own_lines": 5
+  },
+  "0791:2EB8": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 17,
+   "module": "geometry",
+   "name": "in_own_goal_strip",
+   "own_lines": 17
+  },
+  "0791:2EF0": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 17,
+   "module": "geometry",
+   "name": "in_opposing_goal_strip",
+   "own_lines": 17
+  },
+  "0791:2F28": {
+   "helper_functions": 7,
+   "helper_lines": 28,
+   "inventory_lines": 38,
+   "module": "geometry",
+   "name": "in_attack_zone",
+   "own_lines": 38
+  },
+  "0791:2FB1": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 110,
+   "module": "ball",
+   "name": "find_nearest_to_ball",
+   "own_lines": 110
+  },
+  "0791:30EA": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 17,
+   "module": "ball",
+   "name": "slot_in_record_side",
+   "own_lines": 17
+  },
+  "0791:3111": {
+   "helper_functions": 2,
+   "helper_lines": 6,
+   "inventory_lines": 187,
+   "module": "ball",
+   "name": "pick_pass_target",
+   "own_lines": 187
+  },
+  "0791:3323": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "ball",
+   "name": "pass_to_selected_receiver",
+   "own_lines": 16
+  },
+  "0791:333F": {
+   "helper_functions": 2,
+   "helper_lines": 6,
+   "inventory_lines": 106,
+   "module": "ball",
+   "name": "mark_offside_candidate",
+   "own_lines": 106
+  },
+  "0791:34C1": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 314,
+   "module": "ball",
+   "name": "launch_ball",
+   "own_lines": 314
+  },
+  "0791:384C": {
+   "helper_functions": 3,
+   "helper_lines": 10,
+   "inventory_lines": 252,
+   "module": "ball",
+   "name": "move_ball_to_slot",
+   "own_lines": 252
+  },
+  "0791:3B15": {
+   "helper_functions": 3,
+   "helper_lines": 10,
+   "inventory_lines": 58,
+   "module": "ball",
+   "name": "long_ball_target",
+   "own_lines": 58
+  },
+  "0791:3B9E": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 39,
+   "module": "ball",
+   "name": "launch_to_slot_with_half_event",
+   "own_lines": 39
+  },
+  "0791:3BEE": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 19,
+   "module": "ball",
+   "name": "choose_pass_or_long_ball",
+   "own_lines": 19
+  },
+  "0791:3C20": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 15,
+   "module": "ball",
+   "name": "count_on_target",
+   "own_lines": 15
+  },
+  "0791:3C3F": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 85,
+   "module": "ball",
+   "name": "shot_or_header",
+   "own_lines": 85
+  },
+  "0791:3D38": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 72,
+   "module": "ball",
+   "name": "find_cross_target",
+   "own_lines": 72
+  },
+  "0791:3DF6": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 77,
+   "module": "ball",
+   "name": "cross_to_candidate_or_random_point",
+   "own_lines": 77
+  },
+  "0791:3EC5": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "ball",
+   "name": "take_shot",
+   "own_lines": 14
+  },
+  "0791:3EDF": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "ball",
+   "name": "take_header",
+   "own_lines": 14
+  },
+  "0791:3EF8": {
+   "helper_functions": 3,
+   "helper_lines": 10,
+   "inventory_lines": 74,
+   "module": "ball",
+   "name": "long_kick_target",
+   "own_lines": 74
+  },
+  "0791:3FAD": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 76,
+   "module": "ball",
+   "name": "clear_to_random_target",
+   "own_lines": 76
+  },
+  "0791:408E": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "ball",
+   "name": "choose_clearance",
+   "own_lines": 16
+  },
+  "0791:40BC": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 55,
+   "module": "ball",
+   "name": "holder_in_advanced_central_strip",
+   "own_lines": 55
+  },
+  "0791:4151": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 28,
+   "module": "ball",
+   "name": "keeper_clearance_if_in_strip",
+   "own_lines": 28
+  },
+  "0791:419C": {
+   "helper_functions": 7,
+   "helper_lines": 16,
+   "inventory_lines": 30,
+   "module": "positioning",
+   "name": "assign_start_posts",
+   "own_lines": 30
+  },
+  "0791:42CB": {
+   "helper_functions": 7,
+   "helper_lines": 22,
+   "inventory_lines": 23,
+   "module": "positioning",
+   "name": "position_group",
+   "own_lines": 23
+  },
+  "0791:4354": {
+   "helper_functions": 10,
+   "helper_lines": 28,
+   "inventory_lines": 23,
+   "module": "positioning",
+   "name": "set_destination_from_post",
+   "own_lines": 23
+  },
+  "0791:4438": {
+   "helper_functions": 7,
+   "helper_lines": 22,
+   "inventory_lines": 14,
+   "module": "positioning",
+   "name": "near_post_zone",
+   "own_lines": 14
+  },
+  "0791:44C1": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 12,
+   "module": "positioning",
+   "name": "near_player_zone",
+   "own_lines": 12
+  },
+  "0791:4532": {
+   "helper_functions": 7,
+   "helper_lines": 27,
+   "inventory_lines": 31,
+   "module": "positioning",
+   "name": "depth_step_attack",
+   "own_lines": 31
+  },
+  "0791:4649": {
+   "helper_functions": 9,
+   "helper_lines": 33,
+   "inventory_lines": 34,
+   "module": "positioning",
+   "name": "depth_step_defend",
+   "own_lines": 34
+  },
+  "0791:474D": {
+   "helper_functions": 9,
+   "helper_lines": 26,
+   "inventory_lines": 20,
+   "module": "positioning",
+   "name": "adjust_depth_offset",
+   "own_lines": 20
+  },
+  "0791:47C5": {
+   "helper_functions": 12,
+   "helper_lines": 39,
+   "inventory_lines": 72,
+   "module": "positioning",
+   "name": "choose_marking_target",
+   "own_lines": 72
+  },
+  "0791:4A28": {
+   "helper_functions": 10,
+   "helper_lines": 28,
+   "inventory_lines": 45,
+   "module": "positioning",
+   "name": "update_marking_destination",
+   "own_lines": 45
+  },
+  "0791:4B64": {
+   "helper_functions": 14,
+   "helper_lines": 44,
+   "inventory_lines": 73,
+   "module": "positioning",
+   "name": "update_player_destination",
+   "own_lines": 73
+  },
+  "0791:4D3F": {
+   "helper_functions": 8,
+   "helper_lines": 22,
+   "inventory_lines": 17,
+   "module": "positioning",
+   "name": "begin_chase",
+   "own_lines": 17
+  },
+  "0791:4DA9": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 35,
+   "module": "contests",
+   "name": "challenger_would_foul",
+   "own_lines": 35
+  },
+  "0791:4E28": {
+   "helper_functions": 8,
+   "helper_lines": 39,
+   "inventory_lines": 106,
+   "module": "contests",
+   "name": "holder_action_choice",
+   "own_lines": 106
+  },
+  "0791:500C": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 19,
+   "module": "contests",
+   "name": "defending_keeper_in_state13",
+   "own_lines": 19
+  },
+  "0791:5049": {
+   "helper_functions": 10,
+   "helper_lines": 49,
+   "inventory_lines": 164,
+   "module": "contests",
+   "name": "energy_chance_branch",
+   "own_lines": 164
+  },
+  "0791:533B": {
+   "helper_functions": 5,
+   "helper_lines": 22,
+   "inventory_lines": 27,
+   "module": "contests",
+   "name": "pass_receiver_destination",
+   "own_lines": 27
+  },
+  "0791:539F": {
+   "helper_functions": 4,
+   "helper_lines": 23,
+   "inventory_lines": 54,
+   "module": "contests",
+   "name": "foul_outcome_line",
+   "own_lines": 54
+  },
+  "0791:5474": {
+   "helper_functions": 6,
+   "helper_lines": 30,
+   "inventory_lines": 47,
+   "module": "contests",
+   "name": "tackle_roll",
+   "own_lines": 47
+  },
+  "0791:5513": {
+   "helper_functions": 5,
+   "helper_lines": 22,
+   "inventory_lines": 21,
+   "module": "contests",
+   "name": "challenge_foul_gate",
+   "own_lines": 21
+  },
+  "0791:5565": {
+   "helper_functions": 9,
+   "helper_lines": 118,
+   "inventory_lines": 12,
+   "module": "contests",
+   "name": "challenge_duel",
+   "own_lines": 12
+  },
+  "0791:56D9": {
+   "helper_functions": 3,
+   "helper_lines": 14,
+   "inventory_lines": 20,
+   "module": "contests",
+   "name": "offside_call",
+   "own_lines": 20
+  },
+  "0791:5729": {
+   "helper_functions": 5,
+   "helper_lines": 21,
+   "inventory_lines": 33,
+   "module": "contests",
+   "name": "chase_ball_gate",
+   "own_lines": 33
+  },
+  "0791:57AC": {
+   "helper_functions": 6,
+   "helper_lines": 23,
+   "inventory_lines": 74,
+   "module": "contests",
+   "name": "play_state_update",
+   "own_lines": 74
+  },
+  "0791:58E1": {
+   "helper_functions": 5,
+   "helper_lines": 16,
+   "inventory_lines": 28,
+   "module": "contests",
+   "name": "chase_countdown",
+   "own_lines": 28
+  },
+  "0791:593B": {
+   "helper_functions": 3,
+   "helper_lines": 11,
+   "inventory_lines": 40,
+   "module": "contests",
+   "name": "woodwork_bounce",
+   "own_lines": 40
+  },
+  "0791:59B3": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 27,
+   "module": "contests",
+   "name": "check_woodwork",
+   "own_lines": 27
+  },
+  "0791:5A33": {
+   "helper_functions": 5,
+   "helper_lines": 22,
+   "inventory_lines": 29,
+   "module": "contests",
+   "name": "saved_line",
+   "own_lines": 29
+  },
+  "0791:5A8E": {
+   "helper_functions": 4,
+   "helper_lines": 19,
+   "inventory_lines": 27,
+   "module": "contests",
+   "name": "write_save_line",
+   "own_lines": 27
+  },
+  "0791:5B36": {
+   "helper_functions": 7,
+   "helper_lines": 194,
+   "inventory_lines": 25,
+   "module": "duels",
+   "name": "duel_line",
+   "own_lines": 25
+  },
+  "0791:5E41": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 39,
+   "module": "duels",
+   "name": "deflect_from_record",
+   "own_lines": 39
+  },
+  "0791:5EAB": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 21,
+   "module": "duels",
+   "name": "loose_ball_to_nearest",
+   "own_lines": 21
+  },
+  "0791:5F06": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 36,
+   "module": "duels",
+   "name": "deflection",
+   "own_lines": 36
+  },
+  "0791:5F8A": {
+   "helper_functions": 2,
+   "helper_lines": 9,
+   "inventory_lines": 108,
+   "module": "duels",
+   "name": "react_off_ball",
+   "own_lines": 108
+  },
+  "0791:6188": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 26,
+   "module": "duels",
+   "name": "handle_player_at_ball",
+   "own_lines": 26
+  },
+  "0791:61EC": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 25,
+   "module": "duels",
+   "name": "kick_off_to_conceding_side",
+   "own_lines": 25
+  },
+  "0791:6240": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 70,
+   "module": "duels",
+   "name": "kick_off_state",
+   "own_lines": 70
+  },
+  "0791:6337": {
+   "helper_functions": 2,
+   "helper_lines": 13,
+   "inventory_lines": 82,
+   "module": "duels",
+   "name": "repick_kickoff_keeper",
+   "own_lines": 82
+  },
+  "0791:6443": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 108,
+   "module": "duels",
+   "name": "record_goal",
+   "own_lines": 108
+  },
+  "0791:65A4": {
+   "helper_functions": 1,
+   "helper_lines": 7,
+   "inventory_lines": 29,
+   "module": "duels",
+   "name": "reset_pitch_states",
+   "own_lines": 29
+  },
+  "0791:65FE": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 99,
+   "module": "duels",
+   "name": "after_goal",
+   "own_lines": 99
+  },
+  "0791:6755": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 29,
+   "module": "duels",
+   "name": "ball_over_goal_line",
+   "own_lines": 29
+  },
+  "0791:67B6": {
+   "helper_functions": 3,
+   "helper_lines": 16,
+   "inventory_lines": 82,
+   "module": "duels",
+   "name": "goal_scored",
+   "own_lines": 82
+  },
+  "0791:690C": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 38,
+   "module": "restarts",
+   "name": "penalty_contest",
+   "own_lines": 38
+  },
+  "0791:698E": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 19,
+   "module": "restarts",
+   "name": "ball_out_at_goal_line",
+   "own_lines": 19
+  },
+  "0791:69BD": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 64,
+   "module": "restarts",
+   "name": "kickoff_placement",
+   "own_lines": 64
+  },
+  "0791:6AAD": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 24,
+   "module": "restarts",
+   "name": "kickoff_taken",
+   "own_lines": 24
+  },
+  "0791:6AF7": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 27,
+   "module": "restarts",
+   "name": "walk_off_state",
+   "own_lines": 27
+  },
+  "0791:6B65": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 40,
+   "module": "restarts",
+   "name": "taker_squad_index",
+   "own_lines": 40
+  },
+  "0791:6BF1": {
+   "helper_functions": 4,
+   "helper_lines": 12,
+   "inventory_lines": 94,
+   "module": "restarts",
+   "name": "restart_setup",
+   "own_lines": 94
+  },
+  "0791:6D4E": {
+   "helper_functions": 3,
+   "helper_lines": 9,
+   "inventory_lines": 56,
+   "module": "restarts",
+   "name": "pick_dead_ball_taker",
+   "own_lines": 56
+  },
+  "0791:6DEA": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 20,
+   "module": "restarts",
+   "name": "restart_line_and_count",
+   "own_lines": 20
+  },
+  "0791:6E11": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 28,
+   "module": "restarts",
+   "name": "dead_ball_throw_in",
+   "own_lines": 28
+  },
+  "0791:6E6E": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 26,
+   "module": "restarts",
+   "name": "dead_ball_corner",
+   "own_lines": 26
+  },
+  "0791:6ECF": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 60,
+   "module": "rare",
+   "name": "listing_0791_6ECF",
+   "own_lines": 60
+  },
+  "0791:6F01": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 22,
+   "module": "restarts",
+   "name": "dead_ball_goal_kick_or_free_kick",
+   "own_lines": 22
+  },
+  "0791:6F3E": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 47,
+   "module": "restarts",
+   "name": "dead_ball_free_kick",
+   "own_lines": 47
+  },
+  "0791:6FB6": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 17,
+   "module": "restarts",
+   "name": "foul_restart",
+   "own_lines": 17
+  },
+  "0791:6FEE": {
+   "helper_functions": 3,
+   "helper_lines": 23,
+   "inventory_lines": 24,
+   "module": "restarts",
+   "name": "throw_in_taker",
+   "own_lines": 24
+  },
+  "0791:7069": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 46,
+   "module": "restarts",
+   "name": "throw_in_state",
+   "own_lines": 46
+  },
+  "0791:70F6": {
+   "helper_functions": 3,
+   "helper_lines": 23,
+   "inventory_lines": 17,
+   "module": "restarts",
+   "name": "corner_taker",
+   "own_lines": 17
+  },
+  "0791:715A": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 11,
+   "module": "restarts",
+   "name": "corner_state",
+   "own_lines": 11
+  },
+  "0791:717F": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 32,
+   "module": "restarts",
+   "name": "goal_area_clear",
+   "own_lines": 32
+  },
+  "0791:71E8": {
+   "helper_functions": 4,
+   "helper_lines": 11,
+   "inventory_lines": 41,
+   "module": "restarts",
+   "name": "goal_kick_taker",
+   "own_lines": 41
+  },
+  "0791:7287": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 26,
+   "module": "restarts",
+   "name": "goal_kick_state",
+   "own_lines": 26
+  },
+  "0791:72F2": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 233,
+   "module": "rare",
+   "name": "listing_0791_72F2",
+   "own_lines": 233
+  },
+  "0791:73BA": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 345,
+   "module": "rare",
+   "name": "listing_0791_73BA",
+   "own_lines": 345
+  },
+  "0791:74C2": {
+   "helper_functions": 3,
+   "helper_lines": 23,
+   "inventory_lines": 58,
+   "module": "restarts",
+   "name": "free_kick_taker",
+   "own_lines": 58
+  },
+  "0791:7621": {
+   "helper_functions": 3,
+   "helper_lines": 15,
+   "inventory_lines": 157,
+   "module": "restarts",
+   "name": "free_kick_state",
+   "own_lines": 157
+  },
+  "0791:7881": {
+   "helper_functions": 5,
+   "helper_lines": 17,
+   "inventory_lines": 80,
+   "module": "restarts",
+   "name": "walk_player_off",
+   "own_lines": 80
+  },
+  "0791:798D": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 47,
+   "module": "restarts",
+   "name": "booking",
+   "own_lines": 47
+  },
+  "0791:7A43": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 70,
+   "module": "restarts",
+   "name": "side_may_lose_a_player",
+   "own_lines": 70
+  },
+  "0791:7B24": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 100,
+   "module": "rare",
+   "name": "listing_0791_7B24",
+   "own_lines": 100
+  },
+  "0791:7B77": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 424,
+   "module": "rare",
+   "name": "listing_0791_7B77",
+   "own_lines": 424
+  },
+  "0791:7CC5": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 50,
+   "module": "discipline",
+   "name": "adjust_player_form",
+   "own_lines": 50
+  },
+  "0791:7D56": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 83,
+   "module": "discipline",
+   "name": "injure",
+   "own_lines": 83
+  },
+  "0791:7E60": {
+   "helper_functions": 1,
+   "helper_lines": 9,
+   "inventory_lines": 31,
+   "module": "discipline",
+   "name": "foul_whistle",
+   "own_lines": 31
+  },
+  "0791:7EEF": {
+   "helper_functions": 2,
+   "helper_lines": 18,
+   "inventory_lines": 43,
+   "module": "discipline",
+   "name": "foul_dispatch",
+   "own_lines": 43
+  },
+  "0791:7FCF": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 21,
+   "module": "menus",
+   "name": "timed_notice",
+   "own_lines": 21
+  },
+  "0791:8062": {
+   "helper_functions": 4,
+   "helper_lines": 21,
+   "inventory_lines": 112,
+   "module": "discipline",
+   "name": "check_substitutions",
+   "own_lines": 112
+  },
+  "0791:8206": {
+   "helper_functions": 3,
+   "helper_lines": 24,
+   "inventory_lines": 53,
+   "module": "discipline",
+   "name": "watched_foul_sequence",
+   "own_lines": 53
+  },
+  "0791:82EB": {
+   "helper_functions": 1,
+   "helper_lines": 9,
+   "inventory_lines": 35,
+   "module": "discipline",
+   "name": "offside",
+   "own_lines": 35
+  },
+  "0791:835F": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 11,
+   "module": "motion",
+   "name": "ball_travel",
+   "own_lines": 11
+  },
+  "0791:83A2": {
+   "helper_functions": 9,
+   "helper_lines": 38,
+   "inventory_lines": 72,
+   "module": "motion",
+   "name": "move_ball",
+   "own_lines": 72
+  },
+  "0791:8537": {
+   "helper_functions": 7,
+   "helper_lines": 28,
+   "inventory_lines": 55,
+   "module": "motion",
+   "name": "move_player_sprite",
+   "own_lines": 55
+  },
+  "0791:869F": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 11,
+   "module": "motion",
+   "name": "take_possession",
+   "own_lines": 11
+  },
+  "0791:8889": {
+   "helper_functions": 9,
+   "helper_lines": 64,
+   "inventory_lines": 52,
+   "module": "pilot",
+   "name": "player_run_step",
+   "own_lines": 52
+  },
+  "0791:8AE9": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 39,
+   "module": "motion",
+   "name": "update_player",
+   "own_lines": 39
+  },
+  "0791:8C67": {
+   "helper_functions": 4,
+   "helper_lines": 16,
+   "inventory_lines": 15,
+   "module": "motion",
+   "name": "reset_offside_line",
+   "own_lines": 15
+  },
+  "0791:8CCA": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 14,
+   "module": "motion",
+   "name": "reset_offside_lines",
+   "own_lines": 14
+  },
+  "0791:8CF5": {
+   "helper_functions": 6,
+   "helper_lines": 23,
+   "inventory_lines": 44,
+   "module": "motion",
+   "name": "track_offside_line",
+   "own_lines": 44
+  },
+  "0791:8E24": {
+   "helper_functions": 5,
+   "helper_lines": 21,
+   "inventory_lines": 15,
+   "module": "motion",
+   "name": "move_sprite",
+   "own_lines": 15
+  },
+  "0791:8F10": {
+   "helper_functions": 1,
+   "helper_lines": 14,
+   "inventory_lines": 46,
+   "module": "display",
+   "name": "draw_ball_state",
+   "own_lines": 46
+  },
+  "0791:9079": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 25,
+   "module": "display",
+   "name": "reset_sprite_state",
+   "own_lines": 25
+  },
+  "0791:90C5": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 14,
+   "module": "motion",
+   "name": "place_marker",
+   "own_lines": 14
+  },
+  "0791:9119": {
+   "helper_functions": 11,
+   "helper_lines": 44,
+   "inventory_lines": 63,
+   "module": "motion",
+   "name": "move_referee",
+   "own_lines": 63
+  },
+  "0791:92FC": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 15,
+   "module": "menus",
+   "name": "switch_to_quick",
+   "own_lines": 15
+  },
+  "0791:9372": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 62,
+   "module": "menus",
+   "name": "match_key_poll",
+   "own_lines": 62
+  },
+  "0791:94C9": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 9,
+   "module": "display",
+   "name": "speaker_seed_step",
+   "own_lines": 9
+  },
+  "0791:94E8": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 28,
+   "module": "display",
+   "name": "speaker_noise_state",
+   "own_lines": 28
+  },
+  "0791:9564": {
+   "helper_functions": 6,
+   "helper_lines": 25,
+   "inventory_lines": 95,
+   "module": "frame",
+   "name": "watched_match_engine",
+   "own_lines": 95
+  },
+  "0791:970C": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 47,
+   "module": "frame",
+   "name": "match_clock",
+   "own_lines": 47
+  },
+  "0791:97D0": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 31,
+   "module": "frame",
+   "name": "match_tick_loop",
+   "own_lines": 31
+  },
+  "0791:983F": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 32,
+   "module": "frame",
+   "name": "run_one_half",
+   "own_lines": 32
+  },
+  "0791:98C4": {
+   "helper_functions": 4,
+   "helper_lines": 18,
+   "inventory_lines": 37,
+   "module": "frame",
+   "name": "kickoff_sweeps",
+   "own_lines": 37
+  },
+  "0791:9955": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 17,
+   "module": "frame",
+   "name": "fulltime_sweeps",
+   "own_lines": 17
+  },
+  "0791:998C": {
+   "helper_functions": 6,
+   "helper_lines": 28,
+   "inventory_lines": 33,
+   "module": "frame",
+   "name": "start_of_half",
+   "own_lines": 33
+  },
+  "0791:9A32": {
+   "helper_functions": 6,
+   "helper_lines": 25,
+   "inventory_lines": 51,
+   "module": "frame",
+   "name": "pre_half_sequence",
+   "own_lines": 51
+  },
+  "0791:9B0C": {
+   "helper_functions": 2,
+   "helper_lines": 9,
+   "inventory_lines": 14,
+   "module": "takers",
+   "name": "extra_time_first",
+   "own_lines": 14
+  },
+  "0791:9B5B": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 8,
+   "module": "takers",
+   "name": "extra_time_second",
+   "own_lines": 8
+  },
+  "0791:9B93": {
+   "helper_functions": 13,
+   "helper_lines": 46,
+   "inventory_lines": 68,
+   "module": "takers",
+   "name": "managed_order",
+   "own_lines": 68
+  },
+  "0791:9ED3": {
+   "helper_functions": 7,
+   "helper_lines": 22,
+   "inventory_lines": 28,
+   "module": "takers",
+   "name": "computer_order",
+   "own_lines": 28
+  },
+  "0791:A006": {
+   "helper_functions": 7,
+   "helper_lines": 22,
+   "inventory_lines": 23,
+   "module": "takers",
+   "name": "shootout_kick",
+   "own_lines": 23
+  },
+  "0791:A10A": {
+   "helper_functions": 3,
+   "helper_lines": 11,
+   "inventory_lines": 45,
+   "module": "takers",
+   "name": "shootout",
+   "own_lines": 45
+  },
+  "0791:A260": {
+   "helper_functions": 4,
+   "helper_lines": 22,
+   "inventory_lines": 36,
+   "module": "discipline",
+   "name": "bind_pitch_player",
+   "own_lines": 36
+  },
+  "0791:A2E6": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 38,
+   "module": "discipline",
+   "name": "initialize_pitch_player",
+   "own_lines": 38
+  },
+  "0791:A375": {
+   "helper_functions": 4,
+   "helper_lines": 11,
+   "inventory_lines": 15,
+   "module": "setup",
+   "name": "init_ball_record",
+   "own_lines": 15
+  },
+  "0791:A3B6": {
+   "helper_functions": 3,
+   "helper_lines": 8,
+   "inventory_lines": 11,
+   "module": "setup",
+   "name": "init_point_record",
+   "own_lines": 11
+  },
+  "0791:A3DE": {
+   "helper_functions": 7,
+   "helper_lines": 22,
+   "inventory_lines": 56,
+   "module": "setup",
+   "name": "prepare_computer_sides",
+   "own_lines": 56
+  },
+  "0791:A4A1": {
+   "helper_functions": 6,
+   "helper_lines": 23,
+   "inventory_lines": 108,
+   "module": "setup",
+   "name": "match_setup",
+   "own_lines": 108
+  },
+  "0791:A699": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "display",
+   "name": "save_pitch_copy",
+   "own_lines": 16
+  },
+  "0791:A6E4": {
+   "helper_functions": 5,
+   "helper_lines": 23,
+   "inventory_lines": 36,
+   "module": "setup",
+   "name": "host_country",
+   "own_lines": 36
+  },
+  "0791:A75D": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 33,
+   "module": "display",
+   "name": "lineup_memory",
+   "own_lines": 33
+  },
+  "0791:A841": {
+   "helper_functions": 2,
+   "helper_lines": 9,
+   "inventory_lines": 78,
+   "module": "setup",
+   "name": "setup_screen",
+   "own_lines": 78
+  },
+  "0791:A920": {
+   "helper_functions": 3,
+   "helper_lines": 18,
+   "inventory_lines": 45,
+   "module": "discipline",
+   "name": "pitch_slot_of_player",
+   "own_lines": 45
+  },
+  "0791:A9B8": {
+   "helper_functions": 4,
+   "helper_lines": 20,
+   "inventory_lines": 86,
+   "module": "discipline",
+   "name": "pick_best_bench_keeper",
+   "own_lines": 86
+  },
+  "0791:AAE8": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 119,
+   "module": "discipline",
+   "name": "pick_bench_by_formation",
+   "own_lines": 119
+  },
+  "0791:AC67": {
+   "helper_functions": 8,
+   "helper_lines": 41,
+   "inventory_lines": 43,
+   "module": "setup",
+   "name": "bench_best_for_position",
+   "own_lines": 43
+  },
+  "0791:AD8F": {
+   "helper_functions": 12,
+   "helper_lines": 56,
+   "inventory_lines": 65,
+   "module": "setup",
+   "name": "swap_bench_into_slot",
+   "own_lines": 65
+  },
+  "0791:AFA3": {
+   "helper_functions": 10,
+   "helper_lines": 51,
+   "inventory_lines": 76,
+   "module": "setup",
+   "name": "fill_starters_from_bench",
+   "own_lines": 76
+  },
+  "0791:B11F": {
+   "helper_functions": 2,
+   "helper_lines": 13,
+   "inventory_lines": 17,
+   "module": "setup",
+   "name": "choose_computer_lineup",
+   "own_lines": 17
+  },
+  "0791:B15F": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 13,
+   "module": "silent",
+   "name": "result_needs_winner",
+   "own_lines": 13
+  },
+  "0791:B19D": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 281,
+   "module": "quick",
+   "name": "listing_0791_B19D",
+   "own_lines": 281
+  },
+  "0791:B27F": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 33,
+   "module": "update",
+   "name": "post_fixture_status_update",
+   "own_lines": 33
+  },
+  "0791:B364": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 21,
+   "module": "update",
+   "name": "adjust_player_confidence",
+   "own_lines": 21
+  },
+  "0791:B3B7": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 712,
+   "module": "rare",
+   "name": "listing_0791_B3B7",
+   "own_lines": 712
+  },
+  "0791:B602": {
+   "helper_functions": 3,
+   "helper_lines": 20,
+   "inventory_lines": 60,
+   "module": "silent",
+   "name": "credit_silent_match_scorers",
+   "own_lines": 60
+  },
+  "0791:B6CC": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 22,
+   "module": "update",
+   "name": "add_manager_delta",
+   "own_lines": 22
+  },
+  "0791:B71C": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 56,
+   "module": "update",
+   "name": "fixture_confidence_delta",
+   "own_lines": 56
+  },
+  "0791:B7FA": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 115,
+   "module": "update",
+   "name": "update_fixture_player_state",
+   "own_lines": 115
+  },
+  "0791:BA4E": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 54,
+   "module": "update",
+   "name": "update_pool_player_state",
+   "own_lines": 54
+  },
+  "0791:BB2F": {
+   "helper_functions": 2,
+   "helper_lines": 12,
+   "inventory_lines": 59,
+   "module": "silent",
+   "name": "prepare_unplayed_match",
+   "own_lines": 59
+  },
+  "0791:BBFF": {
+   "helper_functions": 2,
+   "helper_lines": 12,
+   "inventory_lines": 25,
+   "module": "discipline",
+   "name": "set_team_tactics",
+   "own_lines": 25
+  },
+  "0791:BC5D": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 25,
+   "module": "postmatch",
+   "name": "reset_team_tactics",
+   "own_lines": 25
+  },
+  "0791:BD03": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 36,
+   "module": "discipline",
+   "name": "team_strength_greater",
+   "own_lines": 36
+  },
+  "0791:BD83": {
+   "helper_functions": 4,
+   "helper_lines": 19,
+   "inventory_lines": 63,
+   "module": "discipline",
+   "name": "computer_tactic_change",
+   "own_lines": 63
+  },
+  "0791:BEC7": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 206,
+   "module": "rare",
+   "name": "listing_0791_BEC7",
+   "own_lines": 206
+  },
+  "0791:BF6B": {
+   "helper_functions": 3,
+   "helper_lines": 16,
+   "inventory_lines": 35,
+   "module": "discipline",
+   "name": "computer_tactic_shift",
+   "own_lines": 35
+  },
+  "0791:C01A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 229,
+   "module": "rare",
+   "name": "listing_0791_C01A",
+   "own_lines": 229
+  },
+  "0791:C0DF": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 171,
+   "module": "rare",
+   "name": "listing_0791_C0DF",
+   "own_lines": 171
+  },
+  "0791:C173": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 59,
+   "module": "discipline",
+   "name": "update_computer_tactics",
+   "own_lines": 59
+  },
+  "0791:C24D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 113,
+   "module": "rare",
+   "name": "listing_0791_C24D",
+   "own_lines": 113
+  },
+  "0791:C2A8": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 382,
+   "module": "rare",
+   "name": "listing_0791_C2A8",
+   "own_lines": 382
+  },
+  "0791:C406": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 163,
+   "module": "rare",
+   "name": "listing_0791_C406",
+   "own_lines": 163
+  },
+  "0791:C48D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 177,
+   "module": "rare",
+   "name": "listing_0791_C48D",
+   "own_lines": 177
+  },
+  "0791:C50C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 28,
+   "module": "display",
+   "name": "substitution_notice_memory",
+   "own_lines": 28
+  },
+  "0791:C5DC": {
+   "helper_functions": 5,
+   "helper_lines": 24,
+   "inventory_lines": 126,
+   "module": "discipline",
+   "name": "refresh_pitch_slot",
+   "own_lines": 126
+  },
+  "0791:C7EB": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 48,
+   "module": "discipline",
+   "name": "map_bench_roles",
+   "own_lines": 48
+  },
+  "0791:C88D": {
+   "helper_functions": 7,
+   "helper_lines": 35,
+   "inventory_lines": 128,
+   "module": "discipline",
+   "name": "substitute_player",
+   "own_lines": 128
+  },
+  "0791:CAB0": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 44,
+   "module": "postmatch",
+   "name": "select_man_of_the_match",
+   "own_lines": 44
+  },
+  "0791:CB7D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 34,
+   "module": "postmatch",
+   "name": "restore_match_player_state",
+   "own_lines": 34
+  },
+  "0791:CC2E": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 14,
+   "module": "takers",
+   "name": "wait_or_key",
+   "own_lines": 14
+  },
+  "0791:CC7B": {
+   "helper_functions": 9,
+   "helper_lines": 32,
+   "inventory_lines": 88,
+   "module": "takers",
+   "name": "choose_captain_or_taker",
+   "own_lines": 88
+  },
+  "0791:D016": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "postmatch",
+   "name": "increment_streak",
+   "own_lines": 10
+  },
+  "0791:D032": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "postmatch",
+   "name": "clear_streak",
+   "own_lines": 10
+  },
+  "0791:D050": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 173,
+   "module": "postmatch",
+   "name": "update_country_match_records",
+   "own_lines": 173
+  },
+  "0791:D44C": {
+   "helper_functions": 3,
+   "helper_lines": 13,
+   "inventory_lines": 13,
+   "module": "setup",
+   "name": "second_team_is_host",
+   "own_lines": 13
+  },
+  "0791:D47E": {
+   "helper_functions": 4,
+   "helper_lines": 27,
+   "inventory_lines": 77,
+   "module": "silent",
+   "name": "quick_result_silent",
+   "own_lines": 77
+  },
+  "0791:D5C1": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 444,
+   "module": "quick",
+   "name": "listing_0791_D5C1",
+   "own_lines": 444
+  },
+  "0791:D733": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 1107,
+   "module": "quick",
+   "name": "listing_0791_D733",
+   "own_lines": 1107
+  },
+  "0791:DAF8": {
+   "helper_functions": 3,
+   "helper_lines": 7,
+   "inventory_lines": 10,
+   "module": "assistant",
+   "name": "next_fixture_is_tour",
+   "own_lines": 10
+  },
+  "0791:DB38": {
+   "helper_functions": 4,
+   "helper_lines": 12,
+   "inventory_lines": 21,
+   "module": "assistant",
+   "name": "on_tour",
+   "own_lines": 21
+  },
+  "0791:DBFA": {
+   "helper_functions": 3,
+   "helper_lines": 13,
+   "inventory_lines": 12,
+   "module": "assistant",
+   "name": "squad_change_allowed",
+   "own_lines": 12
+  },
+  "0791:DC7E": {
+   "helper_functions": 5,
+   "helper_lines": 16,
+   "inventory_lines": 41,
+   "module": "assistant",
+   "name": "recommend_squad",
+   "own_lines": 41
+  },
+  "0791:DDCB": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 15,
+   "module": "selection",
+   "name": "pool_selection_index",
+   "own_lines": 15
+  },
+  "0791:DE27": {
+   "helper_functions": 2,
+   "helper_lines": 5,
+   "inventory_lines": 6,
+   "module": "selection",
+   "name": "selected_index",
+   "own_lines": 6
+  },
+  "0791:DE51": {
+   "helper_functions": 2,
+   "helper_lines": 5,
+   "inventory_lines": 11,
+   "module": "selection",
+   "name": "selected_pointer",
+   "own_lines": 11
+  },
+  "0791:DEA6": {
+   "helper_functions": 4,
+   "helper_lines": 10,
+   "inventory_lines": 65,
+   "module": "selection",
+   "name": "swap_pre_match_squad",
+   "own_lines": 65
+  },
+  "0791:E022": {
+   "helper_functions": 5,
+   "helper_lines": 13,
+   "inventory_lines": 60,
+   "module": "selection",
+   "name": "swap_in_match",
+   "own_lines": 60
+  },
+  "0791:E2A0": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 6,
+   "module": "selection",
+   "name": "substitution_instructions",
+   "own_lines": 6
+  },
+  "0791:E2E6": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 75,
+   "module": "selection",
+   "name": "draw_pool_view",
+   "own_lines": 75
+  },
+  "0791:E44F": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 92,
+   "module": "selection",
+   "name": "select_team",
+   "own_lines": 92
+  },
+  "0791:E80D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 65,
+   "module": "route",
+   "name": "ask_watch_match",
+   "own_lines": 65
+  },
+  "0791:E929": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "postmatch",
+   "name": "show_updated_group_tables",
+   "own_lines": 10
+  },
+  "0791:E949": {
+   "helper_functions": 2,
+   "helper_lines": 5,
+   "inventory_lines": 11,
+   "module": "selection",
+   "name": "open_selection",
+   "own_lines": 11
+  },
+  "0791:EA09": {
+   "helper_functions": 5,
+   "helper_lines": 21,
+   "inventory_lines": 57,
+   "module": "selection",
+   "name": "first_team_valid",
+   "own_lines": 57
+  },
+  "0791:ED8A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 101,
+   "module": "menus",
+   "name": "in_match_menu",
+   "own_lines": 101
+  },
+  "0791:F098": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 48,
+   "module": "frame",
+   "name": "play_match",
+   "own_lines": 48
+  },
+  "0791:F1F6": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 101,
+   "module": "postmatch",
+   "name": "run_match",
+   "own_lines": 101
+  },
+  "1771:0000": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 7,
+   "module": "ageing",
+   "name": "draw_initial",
+   "own_lines": 7
+  },
+  "1771:0021": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 46,
+   "module": "newgame",
+   "name": "manager_count_menu",
+   "own_lines": 46
+  },
+  "1771:011B": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "newgame",
+   "name": "open_data_file",
+   "own_lines": 16
+  },
+  "1771:018A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "newgame",
+   "name": "load_goal_dat",
+   "own_lines": 16
+  },
+  "1771:0947": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "display",
+   "name": "manager_name_memory",
+   "own_lines": 14
+  },
+  "1771:09A0": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 290,
+   "module": "newgame_ui",
+   "name": "listing_1771_09A0",
+   "own_lines": 290
+  },
+  "1771:0AA7": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 10,
+   "module": "attributes",
+   "name": "manager_bonus",
+   "own_lines": 10
+  },
+  "1771:0AF8": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "module": "newgame_ui",
+   "name": "listing_1771_0AF8",
+   "own_lines": 158
+  },
+  "1771:0B77": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 7,
+   "module": "attributes",
+   "name": "is_managed",
+   "own_lines": 7
+  },
+  "1771:0BC4": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 757,
+   "module": "quick",
+   "name": "listing_1771_0BC4",
+   "own_lines": 757
+  },
+  "1771:0E24": {
+   "helper_functions": 5,
+   "helper_lines": 20,
+   "inventory_lines": 14,
+   "module": "attributes",
+   "name": "country_colour",
+   "own_lines": 14
+  },
+  "1771:0E6C": {
+   "helper_functions": 6,
+   "helper_lines": 25,
+   "inventory_lines": 47,
+   "module": "attributes",
+   "name": "formation_label",
+   "own_lines": 47
+  },
+  "1771:0F58": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 20,
+   "module": "display",
+   "name": "country_name_memory",
+   "own_lines": 20
+  },
+  "1771:0FB1": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 13,
+   "module": "display",
+   "name": "country_name_right_memory",
+   "own_lines": 13
+  },
+  "1771:101A": {
+   "helper_functions": 3,
+   "helper_lines": 11,
+   "inventory_lines": 242,
+   "module": "newgame_ui",
+   "name": "listing_1771_101A",
+   "own_lines": 242
+  },
+  "1771:10E7": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 24,
+   "module": "update",
+   "name": "country_rating",
+   "own_lines": 24
+  },
+  "1771:114B": {
+   "helper_functions": 4,
+   "helper_lines": 18,
+   "inventory_lines": 30,
+   "module": "stages",
+   "name": "rank_within_continent",
+   "own_lines": 30
+  },
+  "1771:11E1": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 17,
+   "module": "display",
+   "name": "line_strength_bars_memory",
+   "own_lines": 17
+  },
+  "1771:1289": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 33,
+   "module": "display",
+   "name": "live_line_performance_memory",
+   "own_lines": 33
+  },
+  "1771:13D0": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 32,
+   "module": "display",
+   "name": "team_aggregate_memory",
+   "own_lines": 32
+  },
+  "1771:1527": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "module": "newgame_ui",
+   "name": "listing_1771_1527",
+   "own_lines": 106
+  },
+  "1771:157D": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 67,
+   "module": "display",
+   "name": "team_panel_memory",
+   "own_lines": 67
+  },
+  "1771:1934": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 94,
+   "module": "newgame_ui",
+   "name": "listing_1771_1934",
+   "own_lines": 94
+  },
+  "1771:1981": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 34,
+   "module": "menus",
+   "name": "edit_team_tactics",
+   "own_lines": 34
+  },
+  "1771:1A7D": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 187,
+   "module": "newgame_ui",
+   "name": "listing_1771_1A7D",
+   "own_lines": 187
+  },
+  "1771:1B2E": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 80,
+   "module": "preplay",
+   "name": "rank_table_insert",
+   "own_lines": 80
+  },
+  "1771:1C85": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 218,
+   "module": "newgame_ui",
+   "name": "listing_1771_1C85",
+   "own_lines": 218
+  },
+  "1771:1D5C": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 2347,
+   "module": "newgame_ui",
+   "name": "listing_1771_1D5C",
+   "own_lines": 2347
+  },
+  "1771:25EA": {
+   "helper_functions": 3,
+   "helper_lines": 10,
+   "inventory_lines": 186,
+   "module": "newgame_ui",
+   "name": "listing_1771_25EA",
+   "own_lines": 186
+  },
+  "1771:26B9": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 1849,
+   "module": "newgame_ui",
+   "name": "listing_1771_26B9",
+   "own_lines": 1849
+  },
+  "1771:2D15": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 299,
+   "module": "newgame_ui",
+   "name": "listing_1771_2D15",
+   "own_lines": 299
+  },
+  "1771:2E20": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 19,
+   "module": "attributes",
+   "name": "player_name_colour",
+   "own_lines": 19
+  },
+  "1771:2E93": {
+   "helper_functions": 5,
+   "helper_lines": 21,
+   "inventory_lines": 19,
+   "module": "attributes",
+   "name": "player_name",
+   "own_lines": 19
+  },
+  "1771:2EE5": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 16,
+   "module": "display",
+   "name": "player_name_memory",
+   "own_lines": 16
+  },
+  "1771:2F37": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 19,
+   "module": "display",
+   "name": "squad_row_memory",
+   "own_lines": 19
+  },
+  "1771:2FAD": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 11,
+   "module": "attributes",
+   "name": "player_height",
+   "own_lines": 11
+  },
+  "1771:2FFB": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 10,
+   "module": "attributes",
+   "name": "player_hardness",
+   "own_lines": 10
+  },
+  "1771:3041": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 11,
+   "module": "attributes",
+   "name": "is_two_footed",
+   "own_lines": 11
+  },
+  "1771:3088": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 13,
+   "module": "attributes",
+   "name": "foot_index",
+   "own_lines": 13
+  },
+  "1771:30D9": {
+   "helper_functions": 4,
+   "helper_lines": 18,
+   "inventory_lines": 15,
+   "module": "attributes",
+   "name": "player_leadership",
+   "own_lines": 15
+  },
+  "1771:3179": {
+   "helper_functions": 6,
+   "helper_lines": 25,
+   "inventory_lines": 31,
+   "module": "attributes",
+   "name": "out_of_place_flag",
+   "own_lines": 31
+  },
+  "1771:3216": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 38,
+   "module": "attributes",
+   "name": "player_unavailable",
+   "own_lines": 38
+  },
+  "1771:3291": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 9,
+   "module": "ageing",
+   "name": "roll_peak_age",
+   "own_lines": 9
+  },
+  "1771:32EB": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 29,
+   "module": "ageing",
+   "name": "compute_ability",
+   "own_lines": 29
+  },
+  "1771:33CD": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 9,
+   "module": "attributes",
+   "name": "force_tactic4_off",
+   "own_lines": 9
+  },
+  "1771:3431": {
+   "helper_functions": 7,
+   "helper_lines": 29,
+   "inventory_lines": 25,
+   "module": "attributes",
+   "name": "set_player_tactics",
+   "own_lines": 25
+  },
+  "1771:34E7": {
+   "helper_functions": 5,
+   "helper_lines": 20,
+   "inventory_lines": 18,
+   "module": "attributes",
+   "name": "reset_own_tactics",
+   "own_lines": 18
+  },
+  "1771:3558": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 58,
+   "module": "update",
+   "name": "roll_fitness_energy",
+   "own_lines": 58
+  },
+  "1771:3651": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 78,
+   "module": "update",
+   "name": "recover_fitness_energy",
+   "own_lines": 78
+  },
+  "1771:377E": {
+   "helper_functions": 6,
+   "helper_lines": 26,
+   "inventory_lines": 38,
+   "module": "attributes",
+   "name": "player_strength",
+   "own_lines": 38
+  },
+  "1771:3827": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 35,
+   "module": "display",
+   "name": "performance_text_state",
+   "own_lines": 35
+  },
+  "1771:3A06": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 16,
+   "module": "attributes",
+   "name": "derived_skill",
+   "own_lines": 16
+  },
+  "1771:3A82": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 16,
+   "module": "attributes",
+   "name": "squad_slot_of_player",
+   "own_lines": 16
+  },
+  "1771:3AE2": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 12,
+   "module": "display",
+   "name": "mark_text_memory",
+   "own_lines": 12
+  },
+  "1771:3B3F": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 18,
+   "module": "display",
+   "name": "mark_row_memory",
+   "own_lines": 18
+  },
+  "1771:3BD3": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 73,
+   "module": "display",
+   "name": "tactics_panel_memory",
+   "own_lines": 73
+  },
+  "1771:3E2F": {
+   "helper_functions": 6,
+   "helper_lines": 25,
+   "inventory_lines": 40,
+   "module": "attributes",
+   "name": "pick_mark_target",
+   "own_lines": 40
+  },
+  "1771:3EF8": {
+   "helper_functions": 6,
+   "helper_lines": 24,
+   "inventory_lines": 99,
+   "module": "attributes",
+   "name": "set_marking_words",
+   "own_lines": 99
+  },
+  "1771:42BC": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 128,
+   "module": "display",
+   "name": "player_card_memory",
+   "own_lines": 128
+  },
+  "1771:4859": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 35,
+   "module": "menus",
+   "name": "edit_player_name",
+   "own_lines": 35
+  },
+  "1771:4925": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 9,
+   "module": "menus",
+   "name": "next_position",
+   "own_lines": 9
+  },
+  "1771:4952": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 18,
+   "module": "menus",
+   "name": "edit_position",
+   "own_lines": 18
+  },
+  "1771:49B8": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 53,
+   "module": "menus",
+   "name": "cycle_marking",
+   "own_lines": 53
+  },
+  "1771:4B61": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 60,
+   "module": "menus",
+   "name": "edit_own_tactics",
+   "own_lines": 60
+  },
+  "1771:4CF7": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 36,
+   "module": "preplay",
+   "name": "pick_unretired_player",
+   "own_lines": 36
+  },
+  "1771:4D8A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 15,
+   "module": "display",
+   "name": "squad_list_memory",
+   "own_lines": 15
+  },
+  "1771:4E22": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 39,
+   "module": "display",
+   "name": "squad_screen_memory",
+   "own_lines": 39
+  },
+  "1771:517A": {
+   "helper_functions": 9,
+   "helper_lines": 45,
+   "inventory_lines": 75,
+   "module": "setup",
+   "name": "quicksort_words",
+   "own_lines": 75
+  },
+  "1771:52CC": {
+   "helper_functions": 8,
+   "helper_lines": 41,
+   "inventory_lines": 79,
+   "module": "setup",
+   "name": "sort_squad_by_position",
+   "own_lines": 79
+  },
+  "1771:53E8": {
+   "helper_functions": 4,
+   "helper_lines": 11,
+   "inventory_lines": 28,
+   "module": "selection",
+   "name": "pool_quicksort",
+   "own_lines": 28
+  },
+  "1771:5532": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 20,
+   "module": "selection",
+   "name": "sort_pool",
+   "own_lines": 20
+  },
+  "1771:55FC": {
+   "helper_functions": 4,
+   "helper_lines": 15,
+   "inventory_lines": 27,
+   "module": "assistant",
+   "name": "find_next_managed_fixture",
+   "own_lines": 27
+  },
+  "1771:56E4": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 11,
+   "module": "stages",
+   "name": "continent_order_offset",
+   "own_lines": 11
+  },
+  "1771:56FF": {
+   "helper_functions": 2,
+   "helper_lines": 10,
+   "inventory_lines": 36,
+   "module": "stages",
+   "name": "build_draw_order",
+   "own_lines": 36
+  },
+  "1771:580B": {
+   "helper_functions": 2,
+   "helper_lines": 11,
+   "inventory_lines": 12,
+   "module": "setup",
+   "name": "kind_title",
+   "own_lines": 12
+  },
+  "1771:59D8": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 10,
+   "module": "postmatch",
+   "name": "stage_uses_finals_table",
+   "own_lines": 10
+  },
+  "1771:5A03": {
+   "helper_functions": 4,
+   "helper_lines": 17,
+   "inventory_lines": 11,
+   "module": "attributes",
+   "name": "fixture_kind_in_result_set",
+   "own_lines": 11
+  },
+  "1771:5A38": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 16,
+   "module": "update",
+   "name": "friendly_continents_differ",
+   "own_lines": 16
+  },
+  "1771:5A8F": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "update",
+   "name": "recovery_route_gradual",
+   "own_lines": 14
+  },
+  "1771:5AC4": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 34,
+   "module": "display",
+   "name": "competition_stage_header_memory",
+   "own_lines": 34
+  },
+  "1771:5BF6": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 15,
+   "module": "display",
+   "name": "silent_results_header",
+   "own_lines": 15
+  },
+  "1771:5C60": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 15,
+   "module": "update",
+   "name": "fixture_absolute_margin",
+   "own_lines": 15
+  },
+  "1771:5C94": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 77,
+   "module": "_display_finals",
+   "name": "listing_1771_5C94",
+   "own_lines": 77
+  },
+  "1771:5CCB": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 77,
+   "module": "_display_finals",
+   "name": "listing_1771_5CCB",
+   "own_lines": 77
+  },
+  "1771:5D02": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 49,
+   "module": "stages",
+   "name": "append_country_fixture",
+   "own_lines": 49
+  },
+  "1771:5D94": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 50,
+   "module": "stages",
+   "name": "add_fixture",
+   "own_lines": 50
+  },
+  "1771:5E3A": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 22,
+   "module": "stages",
+   "name": "add_fixture_with_bonus",
+   "own_lines": 22
+  },
+  "1771:5E99": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 28,
+   "module": "stages",
+   "name": "set_manager_groups",
+   "own_lines": 28
+  },
+  "1771:5EE1": {
+   "helper_functions": 3,
+   "helper_lines": 17,
+   "inventory_lines": 55,
+   "module": "stages",
+   "name": "sort_countries_by_points",
+   "own_lines": 55
+  },
+  "1771:5FD1": {
+   "helper_functions": 4,
+   "helper_lines": 18,
+   "inventory_lines": 26,
+   "module": "stages",
+   "name": "add_placement_bonus",
+   "own_lines": 26
+  },
+  "1771:602D": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 25,
+   "module": "stages",
+   "name": "world_placement_bonuses",
+   "own_lines": 25
+  },
+  "1771:6103": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 33,
+   "module": "stages",
+   "name": "continent_placement_bonuses",
+   "own_lines": 33
+  },
+  "1771:61F8": {
+   "helper_functions": 6,
+   "helper_lines": 55,
+   "inventory_lines": 43,
+   "module": "stages",
+   "name": "add_group_points",
+   "own_lines": 43
+  },
+  "1771:63A4": {
+   "helper_functions": 7,
+   "helper_lines": 29,
+   "inventory_lines": 165,
+   "module": "stages",
+   "name": "recompute_country_ranks",
+   "own_lines": 165
+  },
+  "1771:6617": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 111,
+   "module": "stages",
+   "name": "mark_group_fixtures_managed",
+   "own_lines": 111
+  },
+  "1771:6730": {
+   "helper_functions": 8,
+   "helper_lines": 48,
+   "inventory_lines": 288,
+   "module": "stages",
+   "name": "stage_qualifying",
+   "own_lines": 288
+  },
+  "1771:6B55": {
+   "helper_functions": 6,
+   "helper_lines": 22,
+   "inventory_lines": 214,
+   "module": "stages",
+   "name": "stage_continental_finals",
+   "own_lines": 214
+  },
+  "1771:6E59": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 130,
+   "module": "stages",
+   "name": "stage_continental_knockout",
+   "own_lines": 130
+  },
+  "1771:6FEB": {
+   "helper_functions": 5,
+   "helper_lines": 20,
+   "inventory_lines": 28,
+   "module": "stages",
+   "name": "mark_playoff_fixture_managed",
+   "own_lines": 28
+  },
+  "1771:7090": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 38,
+   "module": "stages",
+   "name": "stage_playoffs",
+   "own_lines": 38
+  },
+  "1771:71B2": {
+   "helper_functions": 6,
+   "helper_lines": 22,
+   "inventory_lines": 96,
+   "module": "stages",
+   "name": "stage_world_cup_groups",
+   "own_lines": 96
+  },
+  "1771:74BE": {
+   "helper_functions": 4,
+   "helper_lines": 14,
+   "inventory_lines": 73,
+   "module": "stages",
+   "name": "stage_world_cup_knockout",
+   "own_lines": 73
+  },
+  "1771:76B1": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 16,
+   "module": "stages",
+   "name": "run_stage",
+   "own_lines": 16
+  },
+  "1771:76FA": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 20,
+   "module": "display",
+   "name": "fixture_score_memory",
+   "own_lines": 20
+  },
+  "1771:77C3": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 11,
+   "module": "display",
+   "name": "fixture_row_memory",
+   "own_lines": 11
+  },
+  "1771:7812": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 27,
+   "module": "display",
+   "name": "silent_fixture_row",
+   "own_lines": 27
+  },
+  "1771:78BA": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 167,
+   "module": "newgame_ui",
+   "name": "listing_1771_78BA",
+   "own_lines": 167
+  },
+  "1771:793F": {
+   "helper_functions": 3,
+   "helper_lines": 11,
+   "inventory_lines": 387,
+   "module": "newgame_ui",
+   "name": "listing_1771_793F",
+   "own_lines": 387
+  },
+  "1771:7A9A": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 293,
+   "module": "newgame_ui",
+   "name": "listing_1771_7A9A",
+   "own_lines": 293
+  },
+  "1771:7BA2": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 769,
+   "module": "newgame_ui",
+   "name": "listing_1771_7BA2",
+   "own_lines": 769
+  },
+  "1771:7E4A": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 8,
+   "module": "ageing",
+   "name": "advance_player_age",
+   "own_lines": 8
+  },
+  "1771:7E80": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 25,
+   "module": "ageing",
+   "name": "recreate_retired_player",
+   "own_lines": 25
+  },
+  "1771:7F40": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 17,
+   "module": "ageing",
+   "name": "retirement_test",
+   "own_lines": 17
+  },
+  "1771:7FB1": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 8,
+   "module": "ageing",
+   "name": "age_one_player",
+   "own_lines": 8
+  },
+  "1771:7FDF": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 35,
+   "module": "ageing",
+   "name": "age_country_squad",
+   "own_lines": 35
+  },
+  "1771:80DA": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 51,
+   "module": "ageing",
+   "name": "yearly_ageing",
+   "own_lines": 51
+  },
+  "1771:8208": {
+   "helper_functions": 3,
+   "helper_lines": 12,
+   "inventory_lines": 50,
+   "module": "stages",
+   "name": "stage_end",
+   "own_lines": 50
+  },
+  "1771:82BD": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 142,
+   "module": "postmatch",
+   "name": "sort_group_table",
+   "own_lines": 142
+  },
+  "1771:85F7": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 90,
+   "module": "postmatch",
+   "name": "decide_playoff_aggregates",
+   "own_lines": 90
+  },
+  "1771:8757": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 62,
+   "module": "postmatch",
+   "name": "update_group_tables",
+   "own_lines": 62
+  },
+  "1771:883F": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 282,
+   "module": "_display_finals",
+   "name": "listing_1771_883F",
+   "own_lines": 282
+  },
+  "1771:8939": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 22,
+   "module": "display",
+   "name": "competition_header_memory",
+   "own_lines": 22
+  },
+  "1771:89C1": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 66,
+   "module": "_display_finals",
+   "name": "listing_1771_89C1",
+   "own_lines": 66
+  },
+  "1771:89FE": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 113,
+   "module": "_display_finals",
+   "name": "listing_1771_89FE",
+   "own_lines": 113
+  },
+  "1771:8A5D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 55,
+   "module": "_display_finals",
+   "name": "listing_1771_8A5D",
+   "own_lines": 55
+  },
+  "1771:8A87": {
+   "helper_functions": 1,
+   "helper_lines": 6,
+   "inventory_lines": 42,
+   "module": "display",
+   "name": "group_rows_memory",
+   "own_lines": 42
+  },
+  "1771:8CA2": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 9,
+   "module": "display",
+   "name": "competition_fixture_memory",
+   "own_lines": 9
+  },
+  "1771:8CCF": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 225,
+   "module": "_display_finals",
+   "name": "listing_1771_8CCF",
+   "own_lines": 225
+  },
+  "1771:8D84": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 341,
+   "module": "_display_finals",
+   "name": "listing_1771_8D84",
+   "own_lines": 341
+  },
+  "1771:8E9A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 46,
+   "module": "display",
+   "name": "competition_groups_memory",
+   "own_lines": 46
+  },
+  "1771:9028": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 433,
+   "module": "_display_finals",
+   "name": "listing_1771_9028",
+   "own_lines": 433
+  },
+  "1771:91CE": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 460,
+   "module": "_display_finals",
+   "name": "listing_1771_91CE",
+   "own_lines": 460
+  },
+  "1771:937C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 461,
+   "module": "_display_finals",
+   "name": "listing_1771_937C",
+   "own_lines": 461
+  },
+  "1771:9509": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 119,
+   "module": "_display_finals",
+   "name": "listing_1771_9509",
+   "own_lines": 119
+  },
+  "1771:958D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 43,
+   "module": "display",
+   "name": "competition_view_memory",
+   "own_lines": 43
+  },
+  "1771:96D3": {
+   "helper_functions": 1,
+   "helper_lines": 2,
+   "inventory_lines": 30,
+   "module": "ageing",
+   "name": "make_player",
+   "own_lines": 30
+  },
+  "1771:97CC": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 50,
+   "module": "newgame",
+   "name": "make_squad",
+   "own_lines": 50
+  },
+  "1771:9873": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 85,
+   "module": "newgame_ui",
+   "name": "listing_1771_9873",
+   "own_lines": 85
+  },
+  "1771:98C4": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 449,
+   "module": "newgame_ui",
+   "name": "listing_1771_98C4",
+   "own_lines": 449
+  },
+  "1771:9A40": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 70,
+   "module": "newgame",
+   "name": "load_countries",
+   "own_lines": 70
+  },
+  "1771:9B85": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "inventory_lines": 49,
+   "module": "newgame",
+   "name": "init_new_game",
+   "own_lines": 49
+  },
+  "214B:0000": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 14,
+   "module": "runtime",
+   "name": "fill_words",
+   "own_lines": 14
+  },
+  "214B:0018": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 22,
+   "module": "runtime",
+   "name": "fill_bytes",
+   "own_lines": 22
+  },
+  "214B:003C": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 34,
+   "module": "runtime",
+   "name": "move_bytes",
+   "own_lines": 34
+  },
+  "214B:007B": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 23,
+   "module": "runtime",
+   "name": "swap_bytes",
+   "own_lines": 23
+  },
+  "214B:009C": {
+   "helper_functions": 2,
+   "helper_lines": 9,
+   "inventory_lines": 40,
+   "module": "runtime",
+   "name": "upcase_string",
+   "own_lines": 40
+  },
+  "214B:00DB": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 14,
+   "module": "display",
+   "name": "attribute_cells",
+   "own_lines": 14
+  },
+  "214B:00FF": {
+   "helper_functions": 1,
+   "helper_lines": 25,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "text_cells_forward",
+   "own_lines": 3
+  },
+  "214B:0123": {
+   "helper_functions": 1,
+   "helper_lines": 25,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "text_cells_backward",
+   "own_lines": 3
+  },
+  "214B:0147": {
+   "helper_functions": 2,
+   "helper_lines": 60,
+   "inventory_lines": 5,
+   "module": "runtime",
+   "name": "unpack_screen_rle",
+   "own_lines": 5
+  },
+  "214B:01A3": {
+   "helper_functions": 1,
+   "helper_lines": 42,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "string_at_attr",
+   "own_lines": 3
+  },
+  "214B:0205": {
+   "helper_functions": 1,
+   "helper_lines": 42,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "string_at_set_attr",
+   "own_lines": 3
+  },
+  "214B:026D": {
+   "helper_functions": 1,
+   "helper_lines": 42,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "string_forward_attr",
+   "own_lines": 3
+  },
+  "214B:02C8": {
+   "helper_functions": 1,
+   "helper_lines": 42,
+   "inventory_lines": 3,
+   "module": "display",
+   "name": "string_forward_set_attr",
+   "own_lines": 3
+  },
+  "214B:0329": {
+   "helper_functions": 4,
+   "helper_lines": 79,
+   "inventory_lines": 5,
+   "module": "runtime",
+   "name": "unpack_screen_to_buffer",
+   "own_lines": 5
+  },
+  "214B:0350": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 57,
+   "module": "display",
+   "name": "message_line_memory",
+   "own_lines": 57
+  },
+  "214B:04F8": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 21,
+   "module": "menus",
+   "name": "message_wait_key",
+   "own_lines": 21
+  },
+  "214B:0566": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 24,
+   "module": "menus",
+   "name": "ask_yes_no",
+   "own_lines": 24
+  },
+  "214B:05DB": {
+   "helper_functions": 1,
+   "helper_lines": 12,
+   "inventory_lines": 8,
+   "module": "runtime",
+   "name": "unpack_screen_796a_to_back",
+   "own_lines": 8
+  },
+  "214B:05F0": {
+   "helper_functions": 2,
+   "helper_lines": 16,
+   "inventory_lines": 15,
+   "module": "runtime",
+   "name": "unpack_screen_row_record",
+   "own_lines": 15
+  },
+  "214B:0625": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 8,
+   "module": "display",
+   "name": "save_bottom_line",
+   "own_lines": 8
+  },
+  "214B:0643": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 8,
+   "module": "display",
+   "name": "restore_bottom_line",
+   "own_lines": 8
+  },
+  "214B:0688": {
+   "helper_functions": 1,
+   "helper_lines": 18,
+   "inventory_lines": 5,
+   "module": "entrypoints",
+   "name": "explicit_seed_draw",
+   "own_lines": 5
+  },
+  "214B:06B1": {
+   "helper_functions": 1,
+   "helper_lines": 13,
+   "inventory_lines": 2,
+   "module": "entrypoints",
+   "name": "random_n",
+   "own_lines": 2
+  },
+  "214B:06D0": {
+   "helper_functions": 3,
+   "helper_lines": 33,
+   "inventory_lines": 5,
+   "module": "runtime",
+   "name": "random_is_one",
+   "own_lines": 5
+  },
+  "214B:06FA": {
+   "helper_functions": 1,
+   "helper_lines": 13,
+   "inventory_lines": 2,
+   "module": "entrypoints",
+   "name": "coin",
+   "own_lines": 2
+  },
+  "214B:0723": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 4,
+   "module": "menus",
+   "name": "key_pressed",
+   "own_lines": 4
+  },
+  "214B:08DD": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 10,
+   "module": "menus",
+   "name": "read_key",
+   "own_lines": 10
+  },
+  "214B:0983": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 5,
+   "module": "menus",
+   "name": "wait_key_clear",
+   "own_lines": 5
+  },
+  "214B:0993": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 6,
+   "module": "menus",
+   "name": "push_back_key",
+   "own_lines": 6
+  },
+  "214B:09A7": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 11,
+   "module": "menus",
+   "name": "wait_key_in_set",
+   "own_lines": 11
+  },
+  "214B:09DA": {
+   "helper_functions": 6,
+   "helper_lines": 84,
+   "inventory_lines": 25,
+   "module": "runtime",
+   "name": "number_to_string",
+   "own_lines": 25
+  },
+  "214B:0C57": {
+   "helper_functions": 3,
+   "helper_lines": 16,
+   "inventory_lines": 6,
+   "module": "runtime",
+   "name": "set_test_bit",
+   "own_lines": 6
+  },
+  "214B:0C79": {
+   "helper_functions": 4,
+   "helper_lines": 19,
+   "inventory_lines": 6,
+   "module": "runtime",
+   "name": "set_include_bit",
+   "own_lines": 6
+  },
+  "214B:0CA1": {
+   "helper_functions": 4,
+   "helper_lines": 20,
+   "inventory_lines": 6,
+   "module": "runtime",
+   "name": "set_exclude_bit",
+   "own_lines": 6
+  },
+  "214B:0CCB": {
+   "helper_functions": 2,
+   "helper_lines": 16,
+   "inventory_lines": 11,
+   "module": "runtime",
+   "name": "set_assign_bit",
+   "own_lines": 11
+  },
+  "214B:0CF4": {
+   "helper_functions": 3,
+   "helper_lines": 11,
+   "inventory_lines": 12,
+   "module": "runtime",
+   "name": "set_toggle_bit",
+   "own_lines": 12
+  },
+  "214B:0D1C": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 19,
+   "module": "runtime",
+   "name": "min_longint",
+   "own_lines": 19
+  },
+  "214B:0D56": {
+   "helper_functions": 2,
+   "helper_lines": 25,
+   "inventory_lines": 21,
+   "module": "runtime",
+   "name": "max_longint",
+   "own_lines": 21
+  },
+  "214B:0D90": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 211,
+   "module": "newgame_ui",
+   "name": "listing_214B_0D90",
+   "own_lines": 211
+  },
+  "214B:0E41": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 370,
+   "module": "newgame_ui",
+   "name": "listing_214B_0E41",
+   "own_lines": 370
+  },
+  "214B:0FB5": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 171,
+   "module": "newgame_ui",
+   "name": "listing_214B_0FB5",
+   "own_lines": 171
+  },
+  "214B:1086": {
+   "helper_functions": 4,
+   "helper_lines": 13,
+   "inventory_lines": 901,
+   "module": "newgame_ui",
+   "name": "listing_214B_1086",
+   "own_lines": 901
+  },
+  "214B:13C5": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 9,
+   "module": "display",
+   "name": "highlight_memory",
+   "own_lines": 9
+  },
+  "214B:13F6": {
+   "helper_functions": 1,
+   "helper_lines": 28,
+   "inventory_lines": 2,
+   "module": "menus",
+   "name": "move_byte_clamp",
+   "own_lines": 2
+  },
+  "214B:1452": {
+   "helper_functions": 2,
+   "helper_lines": 35,
+   "inventory_lines": 2,
+   "module": "menus",
+   "name": "move_byte_wrap",
+   "own_lines": 2
+  },
+  "214B:14AC": {
+   "helper_functions": 1,
+   "helper_lines": 28,
+   "inventory_lines": 2,
+   "module": "menus",
+   "name": "move_word_clamp",
+   "own_lines": 2
+  },
+  "214B:1507": {
+   "helper_functions": 2,
+   "helper_lines": 35,
+   "inventory_lines": 2,
+   "module": "menus",
+   "name": "move_word_wrap",
+   "own_lines": 2
+  },
+  "214B:1560": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 11,
+   "module": "menus",
+   "name": "menu_read_move",
+   "own_lines": 11
+  },
+  "214B:158E": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 13,
+   "module": "menus",
+   "name": "set_list_pair",
+   "own_lines": 13
+  },
+  "214B:15B1": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 76,
+   "module": "menus",
+   "name": "list_scroll",
+   "own_lines": 76
+  },
+  "214B:1765": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 11,
+   "module": "menus",
+   "name": "message_if_flag",
+   "own_lines": 11
+  },
+  "214B:179C": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 8,
+   "module": "newgame",
+   "name": "unpack_screen_7aec",
+   "own_lines": 8
+  },
+  "214B:1A36": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "module": "newgame",
+   "name": "dos_close_handle",
+   "own_lines": 8
+  },
+  "214B:1B47": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "module": "newgame",
+   "name": "dos_read_file",
+   "own_lines": 17
+  },
+  "214B:1BF5": {
+   "helper_functions": 1,
+   "helper_lines": 5,
+   "module": "newgame",
+   "name": "dos_open_file_rw",
+   "own_lines": 20
+  },
+  "214B:1C86": {
+   "helper_functions": 3,
+   "helper_lines": 48,
+   "inventory_lines": 7,
+   "module": "runtime",
+   "name": "wrap_add_in_range",
+   "own_lines": 7
+  },
+  "214B:1D6F": {
+   "helper_functions": 3,
+   "helper_lines": 33,
+   "inventory_lines": 6,
+   "module": "runtime",
+   "name": "wrap_add_in_range_byte",
+   "own_lines": 6
+  },
+  "214B:1E09": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 12,
+   "module": "display",
+   "name": "delay_frame_memory",
+   "own_lines": 12
+  },
+  "214B:1E5A": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 9,
+   "module": "display",
+   "name": "toggle_sound_memory",
+   "own_lines": 9
+  },
+  "214B:1E75": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 13,
+   "module": "display",
+   "name": "speaker_on_memory",
+   "own_lines": 13
+  },
+  "214B:1E8D": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 11,
+   "module": "display",
+   "name": "speaker_off_memory",
+   "own_lines": 11
+  },
+  "214B:1EF1": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 32,
+   "module": "display",
+   "name": "note_memory",
+   "own_lines": 32
+  },
+  "214B:1F87": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 22,
+   "module": "display",
+   "name": "jingle_memory",
+   "own_lines": 22
+  },
+  "214B:2000": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 17,
+   "module": "runtime",
+   "name": "clamp_int",
+   "own_lines": 17
+  },
+  "214B:2031": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 18,
+   "module": "runtime",
+   "name": "clamp_byte",
+   "own_lines": 18
+  },
+  "235C:0000": {
+   "helper_functions": 2,
+   "helper_lines": 60,
+   "inventory_lines": 6,
+   "module": "menus",
+   "name": "dos_msdos",
+   "own_lines": 6
+  },
+  "235C:000B": {
+   "helper_functions": 2,
+   "helper_lines": 60,
+   "inventory_lines": 3,
+   "module": "menus",
+   "name": "dos_intr",
+   "own_lines": 3
+  },
+  "23E4:025D": {
+   "helper_functions": 3,
+   "helper_lines": 21,
+   "inventory_lines": 10,
+   "module": "runtime",
+   "name": "sys_move",
+   "own_lines": 10
+  },
+  "23E4:0279": {
+   "helper_functions": 1,
+   "helper_lines": 21,
+   "inventory_lines": 17,
+   "module": "runtime",
+   "name": "sys_long_mul",
+   "own_lines": 17
+  },
+  "23E4:0294": {
+   "helper_functions": 1,
+   "helper_lines": 11,
+   "inventory_lines": 57,
+   "module": "runtime",
+   "name": "sys_long_div",
+   "own_lines": 57
+  },
+  "23E4:062A": {
+   "helper_functions": 3,
+   "helper_lines": 21,
+   "inventory_lines": 13,
+   "module": "runtime",
+   "name": "sys_str_store",
+   "own_lines": 13
+  },
+  "23E4:0644": {
+   "helper_functions": 3,
+   "helper_lines": 21,
+   "inventory_lines": 15,
+   "module": "runtime",
+   "name": "sys_str_store_max",
+   "own_lines": 15
+  },
+  "23E4:0676": {
+   "helper_functions": 4,
+   "helper_lines": 42,
+   "inventory_lines": 8,
+   "module": "runtime",
+   "name": "sys_str_copy",
+   "own_lines": 8
+  },
+  "23E4:06B7": {
+   "helper_functions": 4,
+   "helper_lines": 34,
+   "inventory_lines": 8,
+   "module": "runtime",
+   "name": "sys_str_concat",
+   "own_lines": 8
+  },
+  "23E4:06E3": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 71,
+   "module": "runtime",
+   "name": "sys_str_pos",
+   "own_lines": 71
+  },
+  "23E4:072F": {
+   "helper_functions": 3,
+   "helper_lines": 28,
+   "inventory_lines": 35,
+   "module": "runtime",
+   "name": "sys_str_compare",
+   "own_lines": 35
+  },
+  "23E4:075A": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 12,
+   "module": "runtime",
+   "name": "sys_char_to_str",
+   "own_lines": 12
+  },
+  "23E4:0787": {
+   "helper_functions": 7,
+   "helper_lines": 57,
+   "inventory_lines": 20,
+   "module": "runtime",
+   "name": "sys_str_insert",
+   "own_lines": 20
+  },
+  "23E4:07DB": {
+   "helper_functions": 7,
+   "helper_lines": 57,
+   "inventory_lines": 22,
+   "module": "runtime",
+   "name": "sys_str_delete",
+   "own_lines": 22
+  },
+  "23E4:0831": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 18,
+   "module": "entrypoints",
+   "name": "expand_small_set",
+   "own_lines": 18
+  },
+  "23E4:08BF": {
+   "helper_functions": 2,
+   "helper_lines": 18,
+   "inventory_lines": 10,
+   "module": "runtime",
+   "name": "sys_set_compact",
+   "own_lines": 10
+  },
+  "23E4:08DF": {
+   "helper_functions": 1,
+   "helper_lines": 3,
+   "inventory_lines": 9,
+   "module": "entrypoints",
+   "name": "membership",
+   "own_lines": 9
+  },
+  "23E4:0900": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 11,
+   "module": "entrypoints",
+   "name": "union_sets",
+   "own_lines": 11
+  },
+  "23E4:0C93": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 4,
+   "module": "real",
+   "name": "real_add",
+   "own_lines": 4
+  },
+  "23E4:0CA5": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 4,
+   "module": "real",
+   "name": "real_multiply",
+   "own_lines": 4
+  },
+  "23E4:0CAB": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 6,
+   "module": "real",
+   "name": "real_divide",
+   "own_lines": 6
+  },
+  "23E4:0CB9": {
+   "helper_functions": 1,
+   "helper_lines": 4,
+   "inventory_lines": 2,
+   "module": "real",
+   "name": "long_to_real",
+   "own_lines": 2
+  },
+  "23E4:0CC5": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 4,
+   "module": "real",
+   "name": "real_to_long",
+   "own_lines": 4
+  },
+  "23E4:0E67": {
+   "helper_functions": 3,
+   "helper_lines": 10,
+   "inventory_lines": 34,
+   "module": "real",
+   "name": "real_logarithm",
+   "own_lines": 34
+  },
+  "23E4:0F10": {
+   "helper_functions": 2,
+   "helper_lines": 8,
+   "inventory_lines": 36,
+   "module": "real",
+   "name": "real_exponential",
+   "own_lines": 36
+  },
+  "23E4:11D7": {
+   "helper_functions": 0,
+   "helper_lines": 0,
+   "inventory_lines": 16,
+   "module": "stages",
+   "name": "reference_seed_from_registers",
+   "own_lines": 16
+  },
+  "23E4:11E4": {
+   "helper_functions": 2,
+   "helper_lines": 22,
+   "inventory_lines": 5,
+   "module": "runtime",
+   "name": "sys_long_to_digits",
+   "own_lines": 5
+  },
+  "23E4:12F6": {
+   "helper_functions": 5,
+   "helper_lines": 73,
+   "inventory_lines": 6,
+   "module": "runtime",
+   "name": "sys_str_of_long",
+   "own_lines": 6
+  },
+  "23E4:19B2": {
+   "helper_functions": 2,
+   "helper_lines": 7,
+   "inventory_lines": 10,
+   "module": "runtime",
+   "name": "sys_upcase",
+   "own_lines": 10
+  }
+ },
+ "source_digest": "3f75523015da9e8eaaa54adec4fd34a430d591fdd0f91329dc3e14998a166810",
+ "summary": {
+  "distinct_helper_lines_of_those": 5699,
+  "helper_lines_counted_per_port": 12478,
+  "helper_lines_of_those": 5831,
+  "own_lines": 39802,
+  "own_lines_of_those": 238,
+  "ports": 566,
+  "ports_whose_helpers_are_at_least_3x_own_and_100_lines": 11,
+  "ports_with_helpers": 451,
+  "the_largest": [
+   [
+    1681,
+    "000E:11D9",
+    "result_column"
+   ],
+   [
+    1020,
+    "000E:319B",
+    "result_headline_and_sack"
+   ],
+   [
+    884,
+    "000E:26F2",
+    "secondary_result_column"
+   ],
+   [
+    464,
+    "000E:3CC8",
+    "statistics_fan_quote"
+   ],
+   [
+    458,
+    "000E:4440",
+    "statistics_manager_quote"
+   ],
+   [
+    401,
+    "000E:4A87",
+    "statistics_board_quote"
+   ],
+   [
+    266,
+    "000E:2071",
+    "recommend_pool_player"
+   ],
+   [
+    194,
+    "0791:5B36",
+    "duel_line"
+   ],
+   [
+    176,
+    "000E:4E0E",
+    "post_match_news_and_sack"
+   ],
+   [
+    169,
+    "000E:60CB",
+    "stage_news"
+   ],
+   [
+    118,
+    "0791:5565",
+    "challenge_duel"
+   ],
+   [
+    84,
+    "214B:09DA",
+    "number_to_string"
+   ]
+  ],
+  "those": [
+   "000E:11D9",
+   "000E:2071",
+   "000E:26F2",
+   "000E:319B",
+   "000E:3CC8",
+   "000E:4440",
+   "000E:4A87",
+   "000E:4E0E",
+   "000E:60CB",
+   "0791:5565",
+   "0791:5B36"
+  ]
+ }
+}

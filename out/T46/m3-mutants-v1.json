@@ -1,0 +1,442 @@
+[
+ {
+  "file": "wave_news.rs",
+  "what": "T46 center_text: the limit of the first copy (03DB)",
+  "routines": {
+   "000E:03C4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:03C4": "2547654594a557cfea677710dc90b3c776a7ecd7a3398f56d53e65503bb7724c"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 center_text: the loop ends one character late (03F2 jge)",
+  "routines": {
+   "000E:03C4": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:03C4": "2547654594a557cfea677710dc90b3c776a7ecd7a3398f56d53e65503bb7724c"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 center_text: the return address of the second 06B7 call (0434)",
+  "routines": {
+   "000E:03C4": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:03C4": "2547654594a557cfea677710dc90b3c776a7ecd7a3398f56d53e65503bb7724c"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 center_text: the port variant is ignored",
+  "routines": {
+   "000E:03C4 (variant:centering-width-minus-one)": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:03C4 (variant:centering-width-minus-one)": "0a408f33aaaeb2eb3fd5eab5d2fbeeb77578c1508f26e048e133767bc9d9e03a"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_quote: the heading text offset of the second form (084B)",
+  "routines": {
+   "000E:0868": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0868": "4b372ca81d799c48ee93c91a56e5b6688fa327d78af69bde8914792bcdf5abad"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_quote: the row of the second text (+2)",
+  "routines": {
+   "000E:0868": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0868": "4b372ca81d799c48ee93c91a56e5b6688fa327d78af69bde8914792bcdf5abad"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 player_name: the slot word read two bytes off (parent - 6)",
+  "routines": {
+   "000E:08F9": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:08F9": "8db385d6c9d46ac162205fb3d192a45055b8777a2ab29540d8fc7ddf8aa77148"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 sent_off_name: one slot short",
+  "routines": {
+   "000E:094A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:094A": "2ca542dfc7fdf14f507a37d0a5d5b451f1cedbed46d90c2e047db9500caf22e3"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 opponent_outclassed: the +2 of the rating (0A19)",
+  "routines": {
+   "000E:09DB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:09DB": "7cc5fe9985108b6010743752951836bef9bcd229569f9d908475710a5b6227de"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 own_side_competitive: the sum of rating and side byte",
+  "routines": {
+   "000E:0A53": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0A53": "e71b21a7ef4de81d59764c7ef1f6b8ca61814fae7cf67fbafc797c117d8bd2f9"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_name: the pointer words of the copy swapped",
+  "routines": {
+   "000E:0ACB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0ACB": "e0481ac816abf1fa166c58249fd94c2eb1b9fa5bb23de319edd7762b4d53f91b"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 country_name: the opponent side is the own side (0B0A)",
+  "routines": {
+   "000E:0B0A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B0A": "82752f8853c8e093aada4a9c7eb4e41379f092958bb658f980c9522b0a77b486"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 country_name: the own country word read at +6, not +8 (0B4D)",
+  "routines": {
+   "000E:0B4D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B4D": "a61992bbf81d421e32db67949b4097197f68fef93039cd1e96292f66a5cdb70d"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 country_name: the name record size (16)",
+  "routines": {
+   "000E:0B0A": 93,
+   "000E:0B4D": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B0A": "82752f8853c8e093aada4a9c7eb4e41379f092958bb658f980c9522b0a77b486",
+   "000E:0B4D": "a61992bbf81d421e32db67949b4097197f68fef93039cd1e96292f66a5cdb70d"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_sack_score: the game record word threshold (0B94 >= 2)",
+  "routines": {
+   "000E:0B77": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B77": "48db76672026e548fdb221fb07583e46cf153fe545f359ff1f85f1a0d65c73ca"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_sack_score: the fixture byte tested against 1",
+  "routines": {
+   "000E:0B77": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B77": "48db76672026e548fdb221fb07583e46cf153fe545f359ff1f85f1a0d65c73ca"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_sack_score: the team base 0x80",
+  "routines": {
+   "000E:0B77": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B77": "48db76672026e548fdb221fb07583e46cf153fe545f359ff1f85f1a0d65c73ca"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_sack_score: the country byte +0xBE",
+  "routines": {
+   "000E:0B77": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0B77": "48db76672026e548fdb221fb07583e46cf153fe545f359ff1f85f1a0d65c73ca"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 red_card_headline: the first text offset (0C07)",
+  "routines": {
+   "000E:0C3A": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0C3A": "7e329c36f7b3571fb3cc8eecf719a0b854a006d132fc9c52bc51f1c0a027453b"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 red_card_headline: the text offset of the first and third form",
+  "routines": {
+   "000E:0C3A": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0C3A": "7e329c36f7b3571fb3cc8eecf719a0b854a006d132fc9c52bc51f1c0a027453b"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 red_card_headline: the buffer of the second form (bp - 0x200)",
+  "routines": {
+   "000E:0C3A": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0C3A": "7e329c36f7b3571fb3cc8eecf719a0b854a006d132fc9c52bc51f1c0a027453b"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 red_card_headline: the return address of the third form (0CC1)",
+  "routines": {
+   "000E:0C3A": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0C3A": "7e329c36f7b3571fb3cc8eecf719a0b854a006d132fc9c52bc51f1c0a027453b"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 own_stats_ahead: the first tally offset (7B7E)",
+  "routines": {
+   "000E:1F4D": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:1F4D": "fd35e72c3a5425a7aeb6ab22774268dab547acae1d16357317d53e0ff13f07f9"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 result_headings: the return address of the second row (2E7C)",
+  "routines": {
+   "000E:2E1F": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:2E1F": "edc53046caec3182b92f8b7b215fa82e293fde3ff3d68b793f2265d19d5927af"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 result_headings: the first row is shown only when not empty",
+  "routines": {
+   "000E:2E1F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:2E1F": "edc53046caec3182b92f8b7b215fa82e293fde3ff3d68b793f2265d19d5927af"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 fan_quote: the row of the drawn heading (6)",
+  "routines": {
+   "000E:3A5E": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:3A5E": "30427c3fe91a84f9522a65ba1754bd1d95b28678ed2f58b091846970047d8606"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 fan_quote: the instruction named by the marker write (3AE6)",
+  "routines": {
+   "000E:3A5E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:3A5E": "30427c3fe91a84f9522a65ba1754bd1d95b28678ed2f58b091846970047d8606"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 manager_quote_at_parent_row: the row word read at +4, not +6",
+  "routines": {
+   "000E:4045": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:4045": "3a8754bc6e0479a7f5979608f10eac05f4dd42788854347f845ffc12be22fddb"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 board_quote: the answer 1 is not a heading form",
+  "routines": {
+   "000E:47E6": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:47E6": "d10c2d64fafbe0b0eb6a8868db704a117545612f0ae2001d304e27cb545bf18a"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 board_quote: the row of the first text (11)",
+  "routines": {
+   "000E:47E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:47E6": "d10c2d64fafbe0b0eb6a8868db704a117545612f0ae2001d304e27cb545bf18a"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 excessive_fouls: the foul limit (10)",
+  "routines": {
+   "000E:4865": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:4865": "8c42c18f2dd04a12b808b569ff8b61ed274984691295e514d232b531f743f392"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 excessive_fouls: the limit is inclusive",
+  "routines": {
+   "000E:4865": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:4865": "8c42c18f2dd04a12b808b569ff8b61ed274984691295e514d232b531f743f392"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 local_texts: the copy limit of each local string (0x14)",
+  "routines": {
+   "000E:0868": 120,
+   "000E:2E1F": 120,
+   "000E:3A5E": 120,
+   "000E:4045": 120,
+   "000E:47E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0868": "4b372ca81d799c48ee93c91a56e5b6688fa327d78af69bde8914792bcdf5abad",
+   "000E:2E1F": "edc53046caec3182b92f8b7b215fa82e293fde3ff3d68b793f2265d19d5927af",
+   "000E:3A5E": "30427c3fe91a84f9522a65ba1754bd1d95b28678ed2f58b091846970047d8606",
+   "000E:4045": "3a8754bc6e0479a7f5979608f10eac05f4dd42788854347f845ffc12be22fddb",
+   "000E:47E6": "d10c2d64fafbe0b0eb6a8868db704a117545612f0ae2001d304e27cb545bf18a"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 heading: the words of the call in the wrong order",
+  "routines": {
+   "000E:0868": 120,
+   "000E:2E1F": 120,
+   "000E:47E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:0868": "4b372ca81d799c48ee93c91a56e5b6688fa327d78af69bde8914792bcdf5abad",
+   "000E:2E1F": "edc53046caec3182b92f8b7b215fa82e293fde3ff3d68b793f2265d19d5927af",
+   "000E:47E6": "d10c2d64fafbe0b0eb6a8868db704a117545612f0ae2001d304e27cb545bf18a"
+  }
+ },
+ {
+  "file": "wave_news.rs",
+  "what": "T46 country_of: the country record size (0xBF)",
+  "routines": {
+   "000E:08F9": 90,
+   "000E:0ACB": 90,
+   "000E:094A": 90,
+   "000E:0B77": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:08F9": "8db385d6c9d46ac162205fb3d192a45055b8777a2ab29540d8fc7ddf8aa77148",
+   "000E:0ACB": "e0481ac816abf1fa166c58249fd94c2eb1b9fa5bb23de319edd7762b4d53f91b",
+   "000E:094A": "2ca542dfc7fdf14f507a37d0a5d5b451f1cedbed46d90c2e047db9500caf22e3",
+   "000E:0B77": "48db76672026e548fdb221fb07583e46cf153fe545f359ff1f85f1a0d65c73ca"
+  }
+ }
+]
