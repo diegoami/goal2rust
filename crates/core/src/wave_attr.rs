@@ -17,7 +17,7 @@ pub const TEAM_AGGREGATE_MEMORY: &str = "1771:13D0";
 const PLAYERS: u32 = 0xA91B;
 
 /// `Mem.enter(size, at)`: the prologue `push bp; mov bp, sp; sub sp, size`, returns the frame's BP.
-fn menter<H: Host>(h: &mut H, size: u32, at: &str) -> Res<u32, H> {
+pub(crate) fn menter<H: Host>(h: &mut H, size: u32, at: &str) -> Res<u32, H> {
     let sp = h.reg(Reg::Sp)?.wrapping_sub(2) & M16;
     let ss = h.ss_lin(sp)?;
     let bp = h.reg(Reg::Bp)?;
@@ -30,58 +30,61 @@ fn menter<H: Host>(h: &mut H, size: u32, at: &str) -> Res<u32, H> {
 }
 
 /// `Mem.arg(i)`: argument word i of the routine running, read at its entry.
-fn marg<H: Host>(h: &mut H, i: u32) -> Res<u32, H> {
+pub(crate) fn marg<H: Host>(h: &mut H, i: u32) -> Res<u32, H> {
     let (sp, far) = h.entry();
     let lin = h.ss_lin(sp + if far { 4 } else { 2 } + 2 * i)?;
     Ok(h.u16(lin)? as u32)
 }
 
 /// `Frame.w16(off, value, at)` and `w8`: SS:(bp + off).
-fn fw16<H: Host>(h: &mut H, bp: u32, off: i32, value: u32, at: &str) -> Res<(), H> {
+pub(crate) fn fw16<H: Host>(h: &mut H, bp: u32, off: i32, value: u32, at: &str) -> Res<(), H> {
     let lin = h.ss_lin(((bp as i64 + off as i64) & 0xFFFF) as u32)?;
     let at = code_at(h, at);
     h.write(lin, &((value & M16) as u16).to_le_bytes(), at)
 }
-fn fw8<H: Host>(h: &mut H, bp: u32, off: i32, value: u32, at: &str) -> Res<(), H> {
+pub(crate) fn fw8<H: Host>(h: &mut H, bp: u32, off: i32, value: u32, at: &str) -> Res<(), H> {
     let lin = h.ss_lin(((bp as i64 + off as i64) & 0xFFFF) as u32)?;
     let at = code_at(h, at);
     h.write(lin, &[(value & 0xFF) as u8], at)
 }
 
 /// `attributes.Rec(mem, ptr, ax)`: the record at the far pointer DS:ptr plus ax.
-struct Rec {
-    seg: u32,
-    off: u32,
+pub(crate) struct Rec {
+    pub(crate) seg: u32,
+    pub(crate) off: u32,
 }
 impl Rec {
-    fn new<H: Host>(h: &mut H, ptr: u32, ax: u32) -> Res<Rec, H> {
+    pub(crate) fn new<H: Host>(h: &mut H, ptr: u32, ax: u32) -> Res<Rec, H> {
         let p = h.ds() as u32 * 16 + ptr;
         let off = h.u16(p)? as u32;
         let seg = h.u16(p + 2)? as u32;
         Ok(Rec { seg, off: (off + ax) & M16 })
     }
-    fn lin(&self, k: u32) -> u32 {
+    pub(crate) fn lin(&self, k: u32) -> u32 {
         (self.seg << 4) + ((self.off + k) & M16)
     }
-    fn u8<H: Host>(&self, h: &mut H, k: u32) -> Res<u32, H> {
+    pub(crate) fn u8<H: Host>(&self, h: &mut H, k: u32) -> Res<u32, H> {
         Ok(h.u8(self.lin(k))? as u32)
+    }
+    pub(crate) fn u16<H: Host>(&self, h: &mut H, k: u32) -> Res<u32, H> {
+        Ok(h.u16(self.lin(k))? as u32)
     }
 }
 
 /// `attributes.mul(a, b)`: (AX, DX), the low and high word of `(a & 0xFFFF) * b`.
-fn amul(a: u32, b: u32) -> (u32, u32) {
+pub(crate) fn amul(a: u32, b: u32) -> (u32, u32) {
     let p = (a & 0xFFFF) * b;
     (p & 0xFFFF, p >> 16)
 }
 
 /// `ptr_local(f, off, rec, at_off, at_seg)`.
-fn ptr_local<H: Host>(h: &mut H, bp: u32, off: i32, rec: &Rec, at_off: &str, at_seg: &str) -> Res<(), H> {
+pub(crate) fn ptr_local<H: Host>(h: &mut H, bp: u32, off: i32, rec: &Rec, at_off: &str, at_seg: &str) -> Res<(), H> {
     fw16(h, bp, off, rec.off, at_off)?;
     fw16(h, bp, off + 2, rec.seg, at_seg)
 }
 
 /// `ret(mem, ax, dx)`: DX set here, AX returned.
-fn aret<H: Host>(h: &mut H, ax: u32, dx: u32) -> Res<Value, H> {
+pub(crate) fn aret<H: Host>(h: &mut H, ax: u32, dx: u32) -> Res<Value, H> {
     h.set_reg(Reg::Dx, dx & M16)?;
     Ok(Some((ax & M16) as i64))
 }

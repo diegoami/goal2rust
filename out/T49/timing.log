@@ -1,0 +1,9 @@
+2026-12-20T10:53:24Z T49 start (spec written after the sources were read; the true-size measure extended with --refs and --imports because the first reading showed it missed helpers passed as arguments and imported ones)
+2026-12-20T10:52:58Z wave_more.rs written (22 routines, three idioms) and compiling clean
+2026-12-20T10:57:39Z harness (MORE table, more_lines, rows, 14 chain rows, six variants, two-variant rows) added; all 22 main rows and 14 chain rows equal 60/60 at the first run; coverage (200) started
+2026-12-20T10:57:48Z 64 mutants written; first gate run started
+2026-12-20T11:23:33Z first gate run: 62 of 64 caught (kept: gate-first-run.txt); misses: add_manager_delta upper clamp (equivalent: coalesced identical write, relabelled) and country_colour table at DS:6905 (below the generic fill: steered); second gate run started
+2026-12-20T11:50:09Z second gate run: 63 caught + 1 equivalent, 0 violations, thinnest catches 2 and 3 of 120 (add_manager_delta lower clamp, player_name_colour table): sums aimed at the clamps, boundary pairs and the zero-AL script path strengthened; also oracle_coverage.row_texts now uses run_all.case_texts (it ran only the first variant); third gate run (on the final generator) started
+2026-12-20T12:17:29Z third gate run (final generator): 63 caught + 1 equivalent, 0 violations, thinnest catch 5 of 120; the 500-case receipt (22 main + 14 chain rows) started
+2026-12-20T12:38:18Z 500-case receipt: 22 main + 14 chain rows, 18,000 of 18,000 equal; coverage 500 complete (0 body items unreached, 13 new helper items classified); docs next
+2026-12-20T12:39:56Z docs written; checked the extended size measure against the earlier batches (the shared basics, 57 functions of 230 lines, inflate every total; routine-specific helper lines are at most 28; one claim written from memory was wrong and corrected); running the suite and the mutation checks of the new tests
