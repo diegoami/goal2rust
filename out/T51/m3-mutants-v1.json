@@ -1,0 +1,1648 @@
+[
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 is_managed: strictly above 0x80",
+  "routines": {
+   "1771:0B77": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0B77": "cb7e64f8d5e473dff290b2a3d223d25acc029a25d24c71d4b6f3744065e74144"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 is_managed: 0xBF bytes a country",
+  "routines": {
+   "1771:0B77": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0B77": "cb7e64f8d5e473dff290b2a3d223d25acc029a25d24c71d4b6f3744065e74144"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 is_managed: the byte +0x2E",
+  "routines": {
+   "1771:0B77": 55
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0B77": "cb7e64f8d5e473dff290b2a3d223d25acc029a25d24c71d4b6f3744065e74144"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 is_managed: the instruction named by the local store (0B98)",
+  "routines": {
+   "1771:0B77": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0B77": "cb7e64f8d5e473dff290b2a3d223d25acc029a25d24c71d4b6f3744065e74144"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 toggle_sound_memory: the toggle",
+  "routines": {
+   "214B:1E5A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E5A": "bfa9be403deec8392dae2c48fc8f6e526bf238fb5ef96af0263aec554ca94f3b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 toggle_sound_memory: the flags of cmp [A9FC], 0",
+  "routines": {
+   "214B:1E5A": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E5A": "bfa9be403deec8392dae2c48fc8f6e526bf238fb5ef96af0263aec554ca94f3b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 toggle_sound_memory: the mute byte DS:A9FC",
+  "routines": {
+   "214B:1E5A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E5A": "bfa9be403deec8392dae2c48fc8f6e526bf238fb5ef96af0263aec554ca94f3b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 toggle_sound_memory: the return address of the speaker call (1E61)",
+  "routines": {
+   "214B:1E5A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1E5A": "bfa9be403deec8392dae2c48fc8f6e526bf238fb5ef96af0263aec554ca94f3b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 stage_uses_finals_table: the stage byte +0x3C",
+  "routines": {
+   "1771:59D8": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:59D8": "9b443e4884cd91c2530c3d4e00fc4fc8eb694fa6b00f7eb9453c168b5ab4819a"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 stage_uses_finals_table: the set at 1771:59B8",
+  "routines": {
+   "1771:59D8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:59D8": "9b443e4884cd91c2530c3d4e00fc4fc8eb694fa6b00f7eb9453c168b5ab4819a"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 stage_uses_finals_table: member is ZF clear",
+  "routines": {
+   "1771:59D8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:59D8": "9b443e4884cd91c2530c3d4e00fc4fc8eb694fa6b00f7eb9453c168b5ab4819a"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_team_is_host: the pointer kept at BP-5",
+  "routines": {
+   "0791:D44C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D44C": "36e0b8579e9635c066a57757726d2290bcd8788d9a36d5cc47c1d204e4c960e8"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_team_is_host: the pointer passed to A6E4",
+  "routines": {
+   "0791:D44C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D44C": "36e0b8579e9635c066a57757726d2290bcd8788d9a36d5cc47c1d204e4c960e8"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_team_is_host: the second country +6",
+  "routines": {
+   "0791:D44C": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D44C": "36e0b8579e9635c066a57757726d2290bcd8788d9a36d5cc47c1d204e4c960e8"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_team_is_host: equal means 1",
+  "routines": {
+   "0791:D44C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:D44C": "36e0b8579e9635c066a57757726d2290bcd8788d9a36d5cc47c1d204e4c960e8"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_upcase: the lower bound a",
+  "routines": {
+   "23E4:19B2": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:19B2": "15fd3dabaf527bfeebaff769a1f87b1f8634fff1b7bde827f27a986d605c0b89"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_upcase: the upper bound z",
+  "routines": {
+   "23E4:19B2": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:19B2": "15fd3dabaf527bfeebaff769a1f87b1f8634fff1b7bde827f27a986d605c0b89"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_upcase: 0x20 taken off",
+  "routines": {
+   "23E4:19B2": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:19B2": "15fd3dabaf527bfeebaff769a1f87b1f8634fff1b7bde827f27a986d605c0b89"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_upcase: BX left at the entry SP",
+  "routines": {
+   "23E4:19B2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:19B2": "15fd3dabaf527bfeebaff769a1f87b1f8634fff1b7bde827f27a986d605c0b89"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: the text buffer at BP - 0x100",
+  "routines": {
+   "1771:0947": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: the byte table at DS:9B78",
+  "routines": {
+   "1771:0947": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: 13 bytes a name",
+  "routines": {
+   "1771:0947": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: the name table at DS:9B74",
+  "routines": {
+   "1771:0947": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: 14 characters copied",
+  "routines": {
+   "1771:0947": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: the four bytes dropped before 0644",
+  "routines": {
+   "1771:0947": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947": "064e67888753deba2f8d44bc6f4386adf8cce27ae3d0f1d0fa02bacfe35c635b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 manager_name_memory: the omit variant is ignored",
+  "routines": {
+   "1771:0947 (variant:omit-1771-0947)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0947 (variant:omit-1771-0947)": "a11a4c6c61681ca82e65490d9d2f8962ce9d98ccf32f4616164ed8642ae2afd0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 fill_words: one word short",
+  "routines": {
+   "214B:0000": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0000": "e30d11a26ce90ae95fc1c271f5e189513de1f35f9e17bc56dd2d0aa35cd3ddcb"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 fill_words: two bytes a word",
+  "routines": {
+   "214B:0000": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0000": "e30d11a26ce90ae95fc1c271f5e189513de1f35f9e17bc56dd2d0aa35cd3ddcb"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 fill_words: the instruction named by the stores (0010)",
+  "routines": {
+   "214B:0000": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0000": "e30d11a26ce90ae95fc1c271f5e189513de1f35f9e17bc56dd2d0aa35cd3ddcb"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 fill_words: DI after the fill",
+  "routines": {
+   "214B:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0000": "e30d11a26ce90ae95fc1c271f5e189513de1f35f9e17bc56dd2d0aa35cd3ddcb"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 fill_words: the direction flag cleared",
+  "routines": {
+   "214B:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0000": "e30d11a26ce90ae95fc1c271f5e189513de1f35f9e17bc56dd2d0aa35cd3ddcb"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 take_possession: the record byte +6",
+  "routines": {
+   "0791:869F": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:869F": "346e6dfc7289a821f82198b958518a2887677c825d0f4c456d67c44e6fce2fd2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 take_possession: DS:8300 cleared",
+  "routines": {
+   "0791:869F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:869F": "346e6dfc7289a821f82198b958518a2887677c825d0f4c456d67c44e6fce2fd2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 take_possession: DS:8327 cleared",
+  "routines": {
+   "0791:869F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:869F": "346e6dfc7289a821f82198b958518a2887677c825d0f4c456d67c44e6fce2fd2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 take_possession: the instruction named by the DS:830D store (86B6)",
+  "routines": {
+   "0791:869F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:869F": "346e6dfc7289a821f82198b958518a2887677c825d0f4c456d67c44e6fce2fd2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 take_possession: returns 0",
+  "routines": {
+   "0791:869F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:869F": "346e6dfc7289a821f82198b958518a2887677c825d0f4c456d67c44e6fce2fd2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: sixteen notes",
+  "routines": {
+   "000E:04F5": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the mode 3",
+  "routines": {
+   "000E:04F5": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the second byte of the note (+1) for the note call",
+  "routines": {
+   "000E:04F5": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the byte DS:7968",
+  "routines": {
+   "000E:04F5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the arguments of the note call",
+  "routines": {
+   "000E:04F5": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the arguments of the wait",
+  "routines": {
+   "000E:04F5": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: a key press ends the tune",
+  "routines": {
+   "000E:04F5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 play_tune_part: the return address of the key test (0515)",
+  "routines": {
+   "000E:04F5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:04F5": "8056d831590cd03ab412d2421219e0f07d0b7b33d8f3cfcfed66e7eb7a4c3b46"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the text buffer at BP - 0x104",
+  "routines": {
+   "1771:2F37": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the colour table at DS:699A",
+  "routines": {
+   "1771:2F37": 81
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the text table at DS:69A8",
+  "routines": {
+   "1771:2F37": 81
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the column is 13 right of the name",
+  "routines": {
+   "1771:2F37": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the words held across the call (6)",
+  "routines": {
+   "1771:2F37": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: a zero word shows nothing",
+  "routines": {
+   "1771:2F37": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37": "26e7057d03dd946bf202ac71fcdcfc16a6da8d03c52d01b4b90231ffe9aa79f2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 squad_row_memory: the omit variant is ignored",
+  "routines": {
+   "1771:2F37 (variant:omit-1771-2f37)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:2F37 (variant:omit-1771-2f37)": "76d5fecd0306bc7d2e0d5a73acefe5de5e4aecc8845b2e190551c55b9a52c7ea"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the line buffer at BP - 0x51",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the second buffer at BP - 0x153",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the byte DS:7922 kept",
+  "routines": {
+   "214B:04F8": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the byte DS:7924 set meanwhile",
+  "routines": {
+   "214B:04F8": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the kept byte at BP - 0x53",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: DI = 0x4E7 (the constant text)",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the offset passed to 06B7 (0x4E7)",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 message_wait_key: the key wait 0983",
+  "routines": {
+   "214B:04F8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:04F8": "8a08d2e4fb118445b05322ee8d90c885e28281b4bc8aad6f857f63b614c52024"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: the first note of a step (6, 9)",
+  "routines": {
+   "214B:1F87": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: the second note of a step (6, 7)",
+  "routines": {
+   "214B:1F87": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: the scale word DS:A9FF",
+  "routines": {
+   "214B:1F87": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: CX = 10 for the division",
+  "routines": {
+   "214B:1F87": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: DS:7966 := 1",
+  "routines": {
+   "214B:1F87": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: the last step",
+  "routines": {
+   "214B:1F87": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87": "baebc4045c471aa163282270a93e4f9ca6ccf729007b6cf7ac6cc8ac0048d6e9"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 jingle_memory: the omit variant is ignored",
+  "routines": {
+   "214B:1F87 (variant:omit-214b-1f87)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1F87 (variant:omit-214b-1f87)": "f89d0d8c4b43e8f447ee8f75f73ef3cb4181d27ebfef1e2c87068be6ce524586"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the word DS:0644 stored",
+  "routines": {
+   "0791:9079": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the cell restored unless DS:9A3E",
+  "routines": {
+   "0791:9079": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the first cell table DS:7C1E",
+  "routines": {
+   "0791:9079": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the second cell table DS:7C16",
+  "routines": {
+   "0791:9079": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the cell word +0x90E read",
+  "routines": {
+   "0791:9079": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the cell word +0x90E written",
+  "routines": {
+   "0791:9079": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079": "6777465e90e0bba8b879ca7718b8097871fffbc396bccd170ce7c1b6624d601f"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reset_sprite_state: the omit variant is ignored",
+  "routines": {
+   "0791:9079 (variant:omit-0791-9079)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9079 (variant:omit-0791-9079)": "82f61aad78d5330151ea7e2e86423f123faff033f2d6ef614bf11cea1145c2e2"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: DX the high word",
+  "routines": {
+   "23E4:11E4": 55
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: the instruction named by a digit store (122B)",
+  "routines": {
+   "23E4:11E4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: the instruction named by the minus store (11F8)",
+  "routines": {
+   "23E4:11E4": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: SI left at 0x125E",
+  "routines": {
+   "23E4:11E4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: CX the number of characters",
+  "routines": {
+   "23E4:11E4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_long_to_digits: the saved DI",
+  "routines": {
+   "23E4:11E4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:11E4": "0933ca9b4dd65b0c0261933141204a970dbe3f821ac806bb7f4a5fdd609a982b"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the byte DS:8302",
+  "routines": {
+   "0791:58E1": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the word DS:8300 is zero",
+  "routines": {
+   "0791:58E1": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: state 5 at once",
+  "routines": {
+   "0791:58E1": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the countdown above 0",
+  "routines": {
+   "0791:58E1": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the countdown runs down by one",
+  "routines": {
+   "0791:58E1": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: state 5 at zero",
+  "routines": {
+   "0791:58E1": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the destination word +7",
+  "routines": {
+   "0791:58E1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1": "cc48f74c4faa7f1826105ffb4abed96fab6722f9d0e9895cd751b0234cad0b65"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 chase_countdown: the variant is ignored",
+  "routines": {
+   "0791:58E1 (variant:countdown-double)": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:58E1 (variant:countdown-double)": "adee1d4431aa1c5949fc72ba38d4f3a8a40c82fc603a939f2c1a6e0fd1d8b521"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: the pitch records at DS:80E8",
+  "routines": {
+   "0791:2A6D": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: the slots above 0xB",
+  "routines": {
+   "0791:2A6D": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: 0xB taken off",
+  "routines": {
+   "0791:2A6D": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: the record byte +6",
+  "routines": {
+   "0791:2A6D": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: 0x16 bytes a record",
+  "routines": {
+   "0791:2A6D": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: AH cleared",
+  "routines": {
+   "0791:2A6D": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D": "e82f7919ffec620497ab36f194ae1411a2d60fda9b28d4245bc06170b749eeba"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 second_slot_in_side: the variant is ignored",
+  "routines": {
+   "0791:2A6D (variant:slot-side-12)": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A6D (variant:slot-side-12)": "6209dbd72edbafc30720ddde133b6a8f0596d501e68b0d3bb24e09dbb76d24d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: the key 0xAC (down)",
+  "routines": {
+   "214B:1452": 41,
+   "214B:1507": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: the key 0xB1 (up)",
+  "routines": {
+   "214B:1452": 32,
+   "214B:1507": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: counts down while above 1",
+  "routines": {
+   "214B:1452": 5,
+   "214B:1507": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 move_byte_wrap: the instruction named by the decrement (1468)",
+  "routines": {
+   "214B:1452": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 move_word_wrap: the instruction named by the decrement (151D)",
+  "routines": {
+   "214B:1507": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: counts up by one",
+  "routines": {
+   "214B:1452": 18,
+   "214B:1507": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: wraps to 1",
+  "routines": {
+   "214B:1452": 14,
+   "214B:1507": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: counts up while below the bound",
+  "routines": {
+   "214B:1452": 7,
+   "214B:1507": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 move_word_wrap: the menu callee 14AC",
+  "routines": {
+   "214B:1507": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 move_byte_wrap: the menu callee 13F6",
+  "routines": {
+   "214B:1452": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 wrap: the key byte DS:A976",
+  "routines": {
+   "214B:1452": 108,
+   "214B:1507": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1452": "219aa1766eb9d850174d00c919f495bf4f37740d4b36c3cacb42acc3ec6294ef",
+   "214B:1507": "39ea71b18817737fe99704fe0813a829e8fea8b092f189912b75c00b3ad38185"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: 5 minus the byte +0x2C",
+  "routines": {
+   "1771:10E7": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: 33 minus the byte +0x2A",
+  "routines": {
+   "1771:10E7": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: 129 minus the byte +0x2B",
+  "routines": {
+   "1771:10E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: the byte +0x2C",
+  "routines": {
+   "1771:10E7": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: the byte +0x2A",
+  "routines": {
+   "1771:10E7": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 country_rating: halved",
+  "routines": {
+   "1771:10E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:10E7": "039a6d3da0b1511eda0c7eb8f3dc5720f96d5b24fc75c66e7cd0e687bbfc80d0"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the index word +0x26",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the year word +0x38",
+  "routines": {
+   "0791:2648": 101
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the year plus one",
+  "routines": {
+   "0791:2648": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the draw table at DS:8337",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: 255 draws",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: a draw minus one",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the index word DS:8437",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the range 0x10 of each draw",
+  "routines": {
+   "0791:2648": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648": "695b81b50e5cc974a7361a2d9875799416b22f6d97b78d045bb9fe9d8cf2a947"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 reseed: the variant is ignored",
+  "routines": {
+   "0791:2648 (variant:seed-year-not-incremented)": 51
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2648 (variant:seed-year-not-incremented)": "b6c4624b918406ec1fccd48459979389835250c6979338afe6938795fea03ae7"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "EQUIVALENT: T51 sys_str_compare: the shorter length taken with `<` instead of `<=`: for two equal lengths both give the same count, and for unequal ones the same minimum",
+  "routines": {
+   "23E4:072F": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: the first text starts after its length byte",
+  "routines": {
+   "23E4:072F": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: stops at the first difference",
+  "routines": {
+   "23E4:072F": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: the first text against the second",
+  "routines": {
+   "23E4:072F": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: a difference ends the comparison",
+  "routines": {
+   "23E4:072F": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: the lengths compared",
+  "routines": {
+   "23E4:072F": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: ES the second text's segment",
+  "routines": {
+   "23E4:072F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 sys_str_compare: AL the first length, AH the second",
+  "routines": {
+   "23E4:072F": 94
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:072F": "edd9c3d135e165beb52f22f674357811ffc6b5fc7ec91a0265f39bdd05404376"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: the fixed colours when DS:A964",
+  "routines": {
+   "0791:1073": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: the fixed colour 1",
+  "routines": {
+   "0791:1073": 50
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: the fixed colour 9",
+  "routines": {
+   "0791:1073": 50
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: the kit bytes at DS:9D80 + 3 country",
+  "routines": {
+   "0791:1073": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: team 0 takes its own third byte",
+  "routines": {
+   "0791:1073": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: team 1's shirt equals team 0's",
+  "routines": {
+   "0791:1073": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: team 1's shirt equals team 0's second colour",
+  "routines": {
+   "0791:1073": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ },
+ {
+  "file": "wave_tiny.rs",
+  "what": "T51 kit_colours: team 0's shirt equals team 1's second colour",
+  "routines": {
+   "0791:1073": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1073": "49007ebf3d0524341008f44d6fc482380a91bd075816734a4eb84bff0fd0ad66"
+  }
+ }
+]

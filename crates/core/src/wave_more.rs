@@ -273,7 +273,7 @@ pub fn move_bytes<H: Machine>(h: &mut H) -> Res<Value, H> {
 }
 
 /// `restarts.idiv_by(r, divisor)`: `cwd; mov cx, divisor; idiv cx`: AX the quotient toward zero, DX the remainder.
-fn idiv_by<H: Machine>(h: &mut H, r: &mut Regs, divisor: u32) -> Res<(), H> {
+pub(crate) fn idiv_by<H: Machine>(h: &mut H, r: &mut Regs, divisor: u32) -> Res<(), H> {
     crate::holder::cwd(h, r)?;
     r.set(Reg::Cx, divisor);
     let a = s16(get(h, r, Reg::Ax)?) as i64;

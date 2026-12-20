@@ -37,25 +37,25 @@ const MANAGERS: u32 = 0xA91F;
 const FIXTURES: u32 = 0xA92B;
 
 /// A guest call as `setup.guest` / `menus._g` write it: an address without its segment is in `seg`.
-async fn g<H: Machine>(cx: &Cx<H>, r: Regs, seg: &str, target: &str, a: &[u32], ret: &str, far: bool) -> Res<Regs, H> {
+pub(crate) async fn g<H: Machine>(cx: &Cx<H>, r: Regs, seg: &str, target: &str, a: &[u32], ret: &str, far: bool) -> Res<Regs, H> {
     let full = |s: &str| if s.contains(':') { s.to_string() } else { format!("{seg}:{s}") };
     gcall(cx, r, &full(target), a, &full(ret), far).await
 }
-fn add<H: Machine>(h: &mut H, r: &mut Regs, reg: Reg, n: u32) -> Res<(), H> {
+pub(crate) fn add<H: Machine>(h: &mut H, r: &mut Regs, reg: Reg, n: u32) -> Res<(), H> {
     let v = get(h, r, reg)?;
     r.set(reg, v.wrapping_add(n));
     Ok(())
 }
-fn word_at<H: Machine>(h: &mut H, r: &mut Regs, k: i32) -> Res<u32, H> {
+pub(crate) fn word_at<H: Machine>(h: &mut H, r: &mut Regs, k: i32) -> Res<u32, H> {
     let bp = get(h, r, Reg::Bp)?;
     ss16(h, r, (bp as i32 + k) as u32 & M)
 }
-fn byte_at<H: Machine>(h: &mut H, r: &mut Regs, k: i32) -> Res<u32, H> {
+pub(crate) fn byte_at<H: Machine>(h: &mut H, r: &mut Regs, k: i32) -> Res<u32, H> {
     let bp = get(h, r, Reg::Bp)?;
     ss8(h, r, (bp as i32 + k) as u32 & M)
 }
 /// `setup.player_of(mem, r, word)`: the player record in ES:DI, returned as (es, di).
-fn player_of<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(u32, u32), H> {
+pub(crate) fn player_of<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(u32, u32), H> {
     r.set(Reg::Ax, word);
     r.set(Reg::Dx, 0x14);
     let dx = get(h, r, Reg::Dx)?;
@@ -81,7 +81,7 @@ fn far_ds<H: Machine>(h: &mut H, r: &mut Regs, ptr: u32) -> Res<(), H> {
     Ok(())
 }
 /// stages `_local_far(mem, r, off)`: `r.di, r.es = ss16(bp + off), ss16(bp + off + 2)`.
-fn local_far<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
+pub(crate) fn local_far<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     let bp = get(h, r, Reg::Bp)?;
     let di = ss16(h, r, (bp as i32 + off) as u32 & M)?;
     let bp = get(h, r, Reg::Bp)?;
@@ -91,7 +91,7 @@ fn local_far<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     Ok(())
 }
 /// stages `_country_record(mem, r, country)`: the country record in ES:DI.
-fn country_record<H: Machine>(h: &mut H, r: &mut Regs, country: u32) -> Res<(), H> {
+pub(crate) fn country_record<H: Machine>(h: &mut H, r: &mut Regs, country: u32) -> Res<(), H> {
     r.set(Reg::Ax, country);
     r.set(Reg::Dx, 0xBF);
     let dx = get(h, r, Reg::Dx)?;
@@ -109,20 +109,20 @@ fn keep<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     r.local16(h, off + 2, es)
 }
 /// `r.di += r.ax`.
-fn add_di_ax<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
+pub(crate) fn add_di_ax<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
     let (di, ax) = (get(h, r, Reg::Di)?, get(h, r, Reg::Ax)?);
     r.set(Reg::Di, di + ax);
     Ok(())
 }
 /// `r.al = ...; r.ah = 0` then AX.
-fn al_ah0<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
+pub(crate) fn al_ah0<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
     set_al(h, r, v)?;
     set_ah(h, r, 0)?;
     get(h, r, Reg::Ax)
 }
 
 /// `display.write_buffer_text(mem, r, source, row, column, target, ret, colour, held)`: DI := 0xA96E, SP := SP + held, then the call with the colour first when there is one.
-async fn write_buffer_text<H: Machine>(cx: &Cx<H>, mut r: Regs, source: (u32, u32), row: u32, column: u32, target: &str, ret: &str, colour: Option<u32>, held: u32) -> Res<Regs, H> {
+pub(crate) async fn write_buffer_text<H: Machine>(cx: &Cx<H>, mut r: Regs, source: (u32, u32), row: u32, column: u32, target: &str, ret: &str, colour: Option<u32>, held: u32) -> Res<Regs, H> {
     let (ds, di) = cx.with(|h| -> Res<(u32, u32), H> {
         r.set(Reg::Di, 0xA96E);
         add(h, &mut r, Reg::Sp, held)?;

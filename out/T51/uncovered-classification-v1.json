@@ -1,0 +1,81 @@
+{
+ "cases": 500,
+ "coverage": "out/T51/coverage-v1.json",
+ "items": {
+  "body|runtime.py:sys_str_compare|J1331:POP_JUMP_IF_FALSE@374:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of `while cx:`, which the compiler places before the loop: it sits inside `if cl:`, so `cx = cl` is at least 1 and the first test is never false; the loop-back test that ends the loop is the other jump instruction and is covered.",
+   "source": "T51"
+  },
+  "body|runtime.py:sys_str_compare|J1339:POP_JUMP_IF_NONE@586:jump": {
+   "class": "unreachable-structure",
+   "reason": "`flags is not None`: `flags` is None only when the loop never ran, and the loop runs at least once inside `if cl:`; the `not flags & ZF` half of the test is covered both ways.",
+   "source": "T51"
+  },
+  "helper|contests.py:guest|J31:POP_JUMP_IF_FALSE@58:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`target if \":\" in target else f\"0791:{target}\"`: the form of the target with its segment; the only caller here (`chase_countdown`, 0791:045D) names its callee without one.",
+   "source": "T51"
+  },
+  "helper|display.py:write_buffer_text|J122:POP_JUMP_IF_NONE@62:jump": {
+   "class": "unreachable-caller",
+   "reason": "`(colour,) if colour is not None else ()`: the call without a colour; the only caller here (`squad_row_memory`) always passes one (the call without is `performance_text_state`'s, translated in T50).",
+   "source": "T51"
+  },
+  "helper|menus.py:_g|J27:POP_JUMP_IF_FALSE@54:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`ret if \":\" in ret else \"214B:\" + ret`: the return address with its segment; the three callers here (`message_wait_key`, `move_byte_wrap`, `move_word_wrap`) name theirs without one.",
+   "source": "T51"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`4 if far else 2` in `args`: the near form of the entry; the three routines here that read their arguments through `args` (`fill_words`, `sys_upcase`, `sys_str_compare`) are all far.",
+   "source": "T51"
+  },
+  "helper|runtime.py:invoke|A242->244": {
+   "class": "unreachable-caller",
+   "reason": "`if cs_paragraph is not None`: the near-call form (no segment pushed); `second_slot_in_side` calls its helper through the far form (CS 0791), the only `invoke` caller here.",
+   "source": "T51"
+  },
+  "helper|runtime.py:invoke|J242:POP_JUMP_IF_NONE@76:jump": {
+   "class": "unreachable-caller",
+   "reason": "`if cs_paragraph is not None`: the near-call form (no segment pushed); `second_slot_in_side` calls its helper through the far form (CS 0791), the only `invoke` caller here.",
+   "source": "T51"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w8` caller here (`move_byte_wrap`) names it as `214B:XXXX`.",
+   "source": "T51"
+  }
+ }
+}
