@@ -35,6 +35,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.NEWS1.items()],
     # T47: the small leaves and the bit-set operations (cases.SMALL)
     *[(a, far, name) for a, (name, far) in cases.SMALL.items()],
+    # T48: the short routines of the next waves (cases.MIX)
+    *[(a, far, name) for a, (name, far) in cases.MIX.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -48,6 +50,8 @@ CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF
 CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
 # T46: the news routines that suspend (the leaves 1F4D and 4865 have nothing to stop in)
 CHAIN += [a for a in cases.NEWS1 if a not in ('000E:1F4D', '000E:4865')]
+# T48: the 13 short routines that call the guest
+CHAIN += list(cases.MIX_GUEST)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -61,7 +65,7 @@ def receipt_meta(count, only):
 
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ()
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ()
 
 
 def case_texts(address, far, count, chain=False, variants=()):

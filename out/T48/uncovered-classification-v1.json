@@ -1,0 +1,76 @@
+{
+ "cases": 500,
+ "coverage": "out/T48/coverage-v1.json",
+ "items": {
+  "helper|display.py:write_buffer_text|J122:POP_JUMP_IF_NONE@62:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`write_buffer_text` is called by `mark_text_memory` only, without a colour (`colour is None`); the form with a colour belongs to another caller (display).",
+   "source": "T48"
+  },
+  "helper|pilot.py:on_pitch|J65:POP_JUMP_IF_FALSE@10:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`pilot.on_pitch(word, variant)` is called by `pitch` with `variant` None; the branch of the port variant `bound-36` belongs to its callers in `pilot`.",
+   "source": "T48"
+  },
+  "helper|runtime.py:Regs.flush|A167->174": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@718:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48"
+  },
+  "helper|runtime.py:Regs.flush|J167:POP_JUMP_IF_FALSE@538:jump": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@592:jump": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48"
+  },
+  "helper|runtime.py:Regs.flush|L174": {
+   "class": "unreachable-caller",
+   "reason": "a flush of pending stack writes with a gap between them (`seen[i]` false inside the range): every routine here writes contiguous words or one run, so no gap occurs.",
+   "source": "T48"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T37 (the same helper item, same reason)"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else ...` with a colon: every `w16` here names its instruction without a segment (0791).",
+   "source": "T48"
+  }
+ }
+}

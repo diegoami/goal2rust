@@ -1,0 +1,626 @@
+[
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 shareware_limit_reached: the flags of the registered build (707A)",
+  "routines": {
+   "000E:7072": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:7072": "4f85252d9652398c01099547db86214a27c8556b4cb7d06640ecb49484c00250"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 draw_initial: the return address of the draw (0011)",
+  "routines": {
+   "1771:0000": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0000": "6cb6fceee7ac8650fd28cb03142d1d8006454473d0d18760b7464cdea8b4e98c"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 draw_initial: the table entry read one byte off",
+  "routines": {
+   "1771:0000": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0000": "6cb6fceee7ac8650fd28cb03142d1d8006454473d0d18760b7464cdea8b4e98c"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 raise_speed: the cap of 5 (0C22)",
+  "routines": {
+   "0791:0C0B": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0C0B": "0443720b213148faf97bfa76175998cf44ae70110d227dcc12389951b3daa32c"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 raise_speed: the floor of 2 (0C33)",
+  "routines": {
+   "0791:0C0B": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0C0B": "0443720b213148faf97bfa76175998cf44ae70110d227dcc12389951b3daa32c"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 show_message_8304: the DS byte cleared (8328)",
+  "routines": {
+   "0791:26C2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:26C2": "aa02fc810b09fc0542cfed2e686ed7e93e7fcc7d8652ac11ae2aa027920b1644"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 show_message_8304: the message offset passed (8304)",
+  "routines": {
+   "0791:26C2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:26C2": "aa02fc810b09fc0542cfed2e686ed7e93e7fcc7d8652ac11ae2aa027920b1644"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 unpack_screen_7aec: the return address (17AD)",
+  "routines": {
+   "214B:179C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:179C": "69117f50cb7d1f3234782b9b625009c1b888ef65f9ec87c9a82d639e2f4d4fae"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 unpack_screen_7aec: the source offset (7AEC)",
+  "routines": {
+   "214B:179C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:179C": "69117f50cb7d1f3234782b9b625009c1b888ef65f9ec87c9a82d639e2f4d4fae"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 highlight_memory: the cell address base (0xA2)",
+  "routines": {
+   "214B:13C5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13C5": "26c2b44a18d9db277ba6b59b555a59bcff3a8485156c79072249fba8a5a7deed"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 highlight_memory: two bytes a column",
+  "routines": {
+   "214B:13C5": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13C5": "26c2b44a18d9db277ba6b59b555a59bcff3a8485156c79072249fba8a5a7deed"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 highlight_memory: the omit variant is ignored",
+  "routines": {
+   "214B:13C5 (variant:omit-214b-13c5)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:13C5 (variant:omit-214b-13c5)": "6f00540f4af83fd18c9a9245f58f6baed883744babd04365f891998988a1e580"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 digit_vertical_memory: the glyph of the second word (DB)",
+  "routines": {
+   "0791:0481": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0481": "977b48effed594a94af5de83fe4df2a6e705994b8224cd9cc6677329959d885f"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 digit_vertical_memory: the omit variant is ignored",
+  "routines": {
+   "0791:0481 (variant:omit-0791-0481)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0481 (variant:omit-0791-0481)": "cc27d5f471cfdaa749b6dcaebd3cf165df2a625bd71ca508fecfb8fc4c6874ba"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 news_background: the second screen offset (5796)",
+  "routines": {
+   "000E:038E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:038E": "e7e908602a68d678209de33ca4e3bb8109669a658f542543413c7f23a0525a41"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 selected_index: the parent word tested against 1 (DE30)",
+  "routines": {
+   "0791:DE27": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DE27": "8fce163261f22cabc6f23caf1bbd53e81b586560c4d3a4b2c1acb20fb268914e"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 selected_index: the DS word returned (0C1B)",
+  "routines": {
+   "0791:DE27": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DE27": "8fce163261f22cabc6f23caf1bbd53e81b586560c4d3a4b2c1acb20fb268914e"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 selected_index: the return address of the near call (DE45)",
+  "routines": {
+   "0791:DE27": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DE27": "8fce163261f22cabc6f23caf1bbd53e81b586560c4d3a4b2c1acb20fb268914e"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 roll_peak_age: the table at DS:0E80",
+  "routines": {
+   "1771:3291": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3291": "5471ff9b5f5d8228da220f8930634a846f206ca5de5fb1d6e6498e94fe2a0089"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 roll_peak_age: the second draw is subtracted (32D8)",
+  "routines": {
+   "1771:3291": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3291": "5471ff9b5f5d8228da220f8930634a846f206ca5de5fb1d6e6498e94fe2a0089"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 continent_order_offset: the shift (5)",
+  "routines": {
+   "1771:56E4": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:56E4": "ffbdb94828b452ea38f188654d69bf27ca009a43ce7d8de9dbb45f12dc340a44"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 pitch: the flags of the high-byte bound (0x25)",
+  "routines": {
+   "0791:2DCA": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2DCA": "28923cf6c0ad2a63118f7cd278c811c50e665e83253427a67ee88f415ff33685"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 pitch: the bound 0x25 (2DE9)",
+  "routines": {
+   "0791:2DCA": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2DCA": "28923cf6c0ad2a63118f7cd278c811c50e665e83253427a67ee88f415ff33685"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 destination: the word compared is at +7",
+  "routines": {
+   "0791:2CC5": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2CC5": "59791cf218f50e71e8bf449467a96850db6585adea31c9f08fb7ed5164766b2e"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 next_position: the key byte set (0xB1)",
+  "routines": {
+   "1771:4925": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4925": "871ffcd6e1c8c2f7c6643c04e110d263cdd97bfb0de050161556aafe3b2f2bd5"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 next_position: the byte lowered by two",
+  "routines": {
+   "1771:4925": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4925": "871ffcd6e1c8c2f7c6643c04e110d263cdd97bfb0de050161556aafe3b2f2bd5"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 message_if_flag: the frame size (0x52)",
+  "routines": {
+   "214B:1765": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1765": "3c53fc089ed4e5fcc9a8c9c55bfea0b0ca81a86b6954eb61f15fb73899132a1a"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 message_if_flag: the flag byte read at +8, not +10",
+  "routines": {
+   "214B:1765": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1765": "3c53fc089ed4e5fcc9a8c9c55bfea0b0ca81a86b6954eb61f15fb73899132a1a"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 message_if_flag: the copy limit (80)",
+  "routines": {
+   "214B:1765": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:1765": "3c53fc089ed4e5fcc9a8c9c55bfea0b0ca81a86b6954eb61f15fb73899132a1a"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 save_pitch_copy: the first source pointer (7C1E)",
+  "routines": {
+   "0791:A699": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A699": "a98160b29e76eb06da3ab932c928d444b99d767d14b0077440f4e0d66d2fdce6"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 save_pitch_copy: the return address of the second form (A6CF)",
+  "routines": {
+   "0791:A699": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A699": "a98160b29e76eb06da3ab932c928d444b99d767d14b0077440f4e0d66d2fdce6"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 save_pitch_copy: the omit variant is ignored",
+  "routines": {
+   "0791:A699 (variant:omit-0791-a699)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A699 (variant:omit-0791-a699)": "2d59ee18c4313329f915414806b16ff5a4c6723b1a9b4dc7742e7b651d3ba3ed"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 selected_pointer: the squad slot pointer is two bytes below (DE72)",
+  "routines": {
+   "0791:DE51": 45
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DE51": "f2154856777c97b7c28be535a3b4a1f253e22b885632899abc0821cf9f44a9b6"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 selected_pointer: the mode tested against 1 (DE59)",
+  "routines": {
+   "0791:DE51": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DE51": "f2154856777c97b7c28be535a3b4a1f253e22b885632899abc0821cf9f44a9b6"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 result_needs_winner: the membership sense (B183)",
+  "routines": {
+   "0791:B15F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B15F": "9b1bd0103458adf99d5d3cef6f7ef9465c33afeb904a1e733776c0b9ae39437f"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 result_needs_winner: the second DS byte (9B3D)",
+  "routines": {
+   "0791:B15F": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:B15F": "9b1bd0103458adf99d5d3cef6f7ef9465c33afeb904a1e733776c0b9ae39437f"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 mark_text_memory: the text table base (0E90)",
+  "routines": {
+   "1771:3AE2": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3AE2": "283578e0e7926a58e2e39a0e1622cad20aa98e8b6ffffcab7b5cec2d5fa2545f"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 mark_text_memory: the column (61)",
+  "routines": {
+   "1771:3AE2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3AE2": "283578e0e7926a58e2e39a0e1622cad20aa98e8b6ffffcab7b5cec2d5fa2545f"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 mark_text_memory: the omit variant is ignored",
+  "routines": {
+   "1771:3AE2 (variant:omit-1771-3ae2)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3AE2 (variant:omit-1771-3ae2)": "5e69a4b392e5bfd84a18467ea487bca6ba968dd5620f66d9c0c1afd20acea2b6"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 fixture_absolute_margin: the first byte is not sign-extended (5C6F)",
+  "routines": {
+   "1771:5C60": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5C60": "5c7b49b75f422ddcdbe7fc128d4e0cbc05c682bf1351c46ec748cdfe05a87dab"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 summary_statistic_bar: the quotient (the divisor plus one)",
+  "routines": {
+   "0791:006C": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:006C": "99c1abd829c16e4aaed74d58b43d9a3bf7cf049846795192fa3eebe35d438627"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 summary_statistic_bar: the cell offset of the first bar (FFA4)",
+  "routines": {
+   "0791:006C": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:006C": "99c1abd829c16e4aaed74d58b43d9a3bf7cf049846795192fa3eebe35d438627"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 summary_statistic_bar: the second bar starts at 0x23",
+  "routines": {
+   "0791:006C": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:006C": "99c1abd829c16e4aaed74d58b43d9a3bf7cf049846795192fa3eebe35d438627"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 summary_statistic_bar: the bar width (24)",
+  "routines": {
+   "0791:006C": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:006C": "99c1abd829c16e4aaed74d58b43d9a3bf7cf049846795192fa3eebe35d438627"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 init_point_record: the constant stored at +4 (0xD01)",
+  "routines": {
+   "0791:A3B6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A3B6": "8124768b7b2e25b58dce13429323af5f485723f83f0e094ede503507cd61c6eb"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 friendly_continents_differ: the continents compared for equality",
+  "routines": {
+   "1771:5A38": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A38": "965330db777cebb5ed347785fceb30374e6d1fd0c60886eccc862db2cad55640"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 friendly_continents_differ: the fixture kind tested against 1",
+  "routines": {
+   "1771:5A38": 69
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5A38": "965330db777cebb5ed347785fceb30374e6d1fd0c60886eccc862db2cad55640"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 retirement_test: the age compared with the limit, inclusive (7F6B)",
+  "routines": {
+   "1771:7F40": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7F40": "22ed4a7dd987de62967b20cf9835ec41da1ba532342e2ab3aa163958d1d7b4e7"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 retirement_test: the table at DS:110E",
+  "routines": {
+   "1771:7F40": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7F40": "22ed4a7dd987de62967b20cf9835ec41da1ba532342e2ab3aa163958d1d7b4e7"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 retirement_test: the margin of 5 (7F98)",
+  "routines": {
+   "1771:7F40": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7F40": "22ed4a7dd987de62967b20cf9835ec41da1ba532342e2ab3aa163958d1d7b4e7"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 retirement_test: the word at +8 tested for zero",
+  "routines": {
+   "1771:7F40": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7F40": "22ed4a7dd987de62967b20cf9835ec41da1ba532342e2ab3aa163958d1d7b4e7"
+  }
+ },
+ {
+  "file": "wave_mix.rs",
+  "what": "T48 retirement_test: the port variant is ignored",
+  "routines": {
+   "1771:7F40 (variant:retirement-threshold-plus-one)": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7F40 (variant:retirement-threshold-plus-one)": "a36692388c3b8aea13a01b939c1b72ef7206f3c450160231011ac79ec77766a6"
+  }
+ }
+]

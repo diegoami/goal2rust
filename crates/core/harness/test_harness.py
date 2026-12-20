@@ -636,7 +636,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL:       # T46 and T47 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX:       # T46, T47 and T48 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -1130,6 +1130,111 @@ class T47Small(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T48Mix(unittest.TestCase):
+    """T48: the short routines of the next waves (24 routines, 13 of which call the guest): where they are registered, what the steering puts in the cases, the variants,
+    and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'000E:7072': 'SHAREWARE_LIMIT_REACHED', '1771:0000': 'DRAW_INITIAL', '0791:0C0B': 'RAISE_SPEED', '0791:26C2': 'SHOW_MESSAGE_8304',
+              '214B:179C': 'UNPACK_SCREEN_7AEC', '214B:13C5': 'HIGHLIGHT_MEMORY', '0791:0481': 'DIGIT_VERTICAL_MEMORY', '000E:038E': 'NEWS_BACKGROUND',
+              '0791:DE27': 'SELECTED_INDEX', '1771:3291': 'ROLL_PEAK_AGE', '1771:56E4': 'CONTINENT_ORDER_OFFSET', '0791:2DCA': 'PITCH',
+              '0791:2CC5': 'DESTINATION', '1771:4925': 'NEXT_POSITION', '214B:1765': 'MESSAGE_IF_FLAG', '0791:A699': 'SAVE_PITCH_COPY',
+              '0791:DE51': 'SELECTED_POINTER', '0791:B15F': 'RESULT_NEEDS_WINNER', '1771:3AE2': 'MARK_TEXT_MEMORY', '1771:5C60': 'FIXTURE_ABSOLUTE_MARGIN',
+              '0791:006C': 'SUMMARY_STATISTIC_BAR', '0791:A3B6': 'INIT_POINT_RECORD', '1771:5A38': 'FRIENDLY_CONTINENTS_DIFFER', '1771:7F40': 'RETIREMENT_TEST'}
+    VARIANTS = {'214B:13C5': 'omit-214b-13c5', '0791:0481': 'omit-0791-0481', '0791:A699': 'omit-0791-a699', '1771:3AE2': 'omit-1771-3ae2',
+                '1771:7F40': 'retirement-threshold-plus-one'}
+
+    def memory(self, routine, seed, sp=0x2000):
+        lines = cases.mix_lines(routine, seed, sp)
+        return {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines if l.startswith('mem ')}, lines
+
+    def arg(self, memory, routine, k, sp=0x2000):
+        return int.from_bytes(memory[cases.SS * 16 + sp + (4 if cases.MIX[routine][1] else 2) + 2 * k], 'little')
+
+    def test_the_twenty_four_are_registered_everywhere_and_thirteen_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.MIX), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.MIX[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address in cases.MIX_GUEST, address)
+            self.assertGreaterEqual(case_rs.count('wave_mix::' + const), 2, const)
+        self.assertEqual(len(cases.MIX_GUEST), 13)
+
+    def test_the_five_port_variants_are_run_by_the_rows_and_by_the_coverage_tool(self):
+        import oracle_coverage
+        for address, variant in self.VARIANTS.items():
+            self.assertEqual(run_all.row_variants(address), (variant,), address)
+            self.assertEqual(oracle_coverage.variants_of(address), (variant,), address)
+
+    def test_the_pitch_bounds_the_retirement_limit_and_the_speed_cap_are_met_on_both_sides_by_the_cases(self):
+        # the boundaries a threshold moved by one differs on
+        pitch = [self.arg(self.memory('0791:2DCA', s)[0], '0791:2DCA', 0) for s in range(300)]
+        for value in (8, 9, 0xF8, 0xF7, 0xF9):
+            self.assertGreaterEqual(sum(1 for w in pitch if w & 0xFF == value), 8, value)
+        for value in (0x25, 0x26, 0xDB, 0xDA, 0xDC):
+            self.assertGreaterEqual(sum(1 for w in pitch if w >> 8 == value), 8, value)
+        speed = [self.memory('0791:0C0B', s)[0][cases.DS_LINEAR + 0x8800 + 0x3F][0] for s in range(300)]
+        for value in (1, 2, 3, 4, 5, 6):
+            self.assertGreaterEqual(speed.count(value), 12, value)
+        at_limit = past = 0
+        for s in range(300):
+            memory, _ = self.memory('1771:7F40', s)
+            limit = memory[cases.DS_LINEAR + 0x110E][0]
+            record = cases.DS_LINEAR + 0x8C00 + self.arg(memory, '1771:7F40', 0) * 0x14
+            age = memory[record + 1][0]
+            at_limit += age == limit
+            past += age == (limit + 1) & 0xFF
+        self.assertGreaterEqual(at_limit, 40)
+        self.assertGreaterEqual(past, 40)
+
+    def test_the_membership_test_of_result_needs_winner_gets_both_flag_values(self):
+        first = [int([l for l in self.memory('0791:B15F', s)[1] if l.startswith('zf ')][0].split()[1]) for s in range(300)]
+        self.assertGreaterEqual(first.count(0), 100)               # ZF clear: a member, the two DS bytes are compared
+        self.assertGreaterEqual(first.count(1), 100)
+
+    def test_the_mutants_cover_every_routine_and_the_three_with_more(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T48 ')]
+        self.assertEqual(len(mine), 52)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 1, address)
+        for address in ('0791:006C', '1771:7F40', '214B:1765'):
+            self.assertGreaterEqual(named[address], 3, address)
+        variant_mutants = [m for m in mine if any(not isinstance(r, str) for r in m[3])]
+        self.assertEqual(sorted(m[3][0][0] for m in variant_mutants), sorted(self.VARIANTS))
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T48'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.MIX_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.MIX[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 52)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 0)
+        self.assertFalse((out / 'gate-first-run.txt').exists())       # the first gate run was the final one: there was no hole to steer
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -1282,6 +1387,18 @@ class WithOracleAndCore(unittest.TestCase):
         for address, const in T47Small.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_small::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_mix_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T48Mix.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_mix::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
             self.assertIsNotNone(m, const)
             self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)

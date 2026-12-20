@@ -1,0 +1,52 @@
+wave_mix.rs  T48 shareware_limit_reached: the flags of the registered build (707A)  differing cases {'000E:7072': 120}
+wave_mix.rs  T48 draw_initial: the return address of the draw (0011)                differing cases {'1771:0000': 120}
+wave_mix.rs  T48 draw_initial: the table entry read one byte off                    differing cases {'1771:0000': 56}
+wave_mix.rs  T48 raise_speed: the cap of 5 (0C22)                                   differing cases {'0791:0C0B': 10}
+wave_mix.rs  T48 raise_speed: the floor of 2 (0C33)                                 differing cases {'0791:0C0B': 17}
+wave_mix.rs  T48 show_message_8304: the DS byte cleared (8328)                      differing cases {'0791:26C2': 120}
+wave_mix.rs  T48 show_message_8304: the message offset passed (8304)                differing cases {'0791:26C2': 120}
+wave_mix.rs  T48 unpack_screen_7aec: the return address (17AD)                      differing cases {'214B:179C': 120}
+wave_mix.rs  T48 unpack_screen_7aec: the source offset (7AEC)                       differing cases {'214B:179C': 120}
+wave_mix.rs  T48 highlight_memory: the cell address base (0xA2)                     differing cases {'214B:13C5': 120}
+wave_mix.rs  T48 highlight_memory: two bytes a column                               differing cases {'214B:13C5': 73}
+wave_mix.rs  T48 highlight_memory: the omit variant is ignored                      differing cases {'214B:13C5 (variant:omit-214b-13c5)': 60}
+wave_mix.rs  T48 digit_vertical_memory: the glyph of the second word (DB)           differing cases {'0791:0481': 120}
+wave_mix.rs  T48 digit_vertical_memory: the omit variant is ignored                 differing cases {'0791:0481 (variant:omit-0791-0481)': 60}
+wave_mix.rs  T48 news_background: the second screen offset (5796)                   differing cases {'000E:038E': 120}
+wave_mix.rs  T48 selected_index: the parent word tested against 1 (DE30)            differing cases {'0791:DE27': 62}
+wave_mix.rs  T48 selected_index: the DS word returned (0C1B)                        differing cases {'0791:DE27': 36}
+wave_mix.rs  T48 selected_index: the return address of the near call (DE45)         differing cases {'0791:DE27': 82}
+wave_mix.rs  T48 roll_peak_age: the table at DS:0E80                                differing cases {'1771:3291': 87}
+wave_mix.rs  T48 roll_peak_age: the second draw is subtracted (32D8)                differing cases {'1771:3291': 100}
+wave_mix.rs  T48 continent_order_offset: the shift (5)                              differing cases {'1771:56E4': 109}
+wave_mix.rs  T48 pitch: the flags of the high-byte bound (0x25)                     differing cases {'0791:2DCA': 49}
+wave_mix.rs  T48 pitch: the bound 0x25 (2DE9)                                       differing cases {'0791:2DCA': 16}
+wave_mix.rs  T48 destination: the word compared is at +7                            differing cases {'0791:2CC5': 103}
+wave_mix.rs  T48 next_position: the key byte set (0xB1)                             differing cases {'1771:4925': 120}
+wave_mix.rs  T48 next_position: the byte lowered by two                             differing cases {'1771:4925': 120}
+wave_mix.rs  T48 message_if_flag: the frame size (0x52)                             differing cases {'214B:1765': 120}
+wave_mix.rs  T48 message_if_flag: the flag byte read at +8, not +10                 differing cases {'214B:1765': 25}
+wave_mix.rs  T48 message_if_flag: the copy limit (80)                               differing cases {'214B:1765': 120}
+wave_mix.rs  T48 save_pitch_copy: the first source pointer (7C1E)                   differing cases {'0791:A699': 48}
+wave_mix.rs  T48 save_pitch_copy: the return address of the second form (A6CF)      differing cases {'0791:A699': 62}
+wave_mix.rs  T48 save_pitch_copy: the omit variant is ignored                       differing cases {'0791:A699 (variant:omit-0791-a699)': 60}
+wave_mix.rs  T48 selected_pointer: the squad slot pointer is two bytes below (DE72) differing cases {'0791:DE51': 45}
+wave_mix.rs  T48 selected_pointer: the mode tested against 1 (DE59)                 differing cases {'0791:DE51': 75}
+wave_mix.rs  T48 result_needs_winner: the membership sense (B183)                   differing cases {'0791:B15F': 120}
+wave_mix.rs  T48 result_needs_winner: the second DS byte (9B3D)                     differing cases {'0791:B15F': 41}
+wave_mix.rs  T48 mark_text_memory: the text table base (0E90)                       differing cases {'1771:3AE2': 61}
+wave_mix.rs  T48 mark_text_memory: the column (61)                                  differing cases {'1771:3AE2': 120}
+wave_mix.rs  T48 mark_text_memory: the omit variant is ignored                      differing cases {'1771:3AE2 (variant:omit-1771-3ae2)': 60}
+wave_mix.rs  T48 fixture_absolute_margin: the first byte is not sign-extended (5C6F) differing cases {'1771:5C60': 109}
+wave_mix.rs  T48 summary_statistic_bar: the quotient (the divisor plus one)         differing cases {'0791:006C': 54}
+wave_mix.rs  T48 summary_statistic_bar: the cell offset of the first bar (FFA4)     differing cases {'0791:006C': 76}
+wave_mix.rs  T48 summary_statistic_bar: the second bar starts at 0x23               differing cases {'0791:006C': 76}
+wave_mix.rs  T48 summary_statistic_bar: the bar width (24)                          differing cases {'0791:006C': 76}
+wave_mix.rs  T48 init_point_record: the constant stored at +4 (0xD01)               differing cases {'0791:A3B6': 120}
+wave_mix.rs  T48 friendly_continents_differ: the continents compared for equality   differing cases {'1771:5A38': 42}
+wave_mix.rs  T48 friendly_continents_differ: the fixture kind tested against 1      differing cases {'1771:5A38': 69}
+wave_mix.rs  T48 retirement_test: the age compared with the limit, inclusive (7F6B) differing cases {'1771:7F40': 16}
+wave_mix.rs  T48 retirement_test: the table at DS:110E                              differing cases {'1771:7F40': 16}
+wave_mix.rs  T48 retirement_test: the margin of 5 (7F98)                            differing cases {'1771:7F40': 76}
+wave_mix.rs  T48 retirement_test: the word at +8 tested for zero                    differing cases {'1771:7F40': 73}
+wave_mix.rs  T48 retirement_test: the port variant is ignored                       differing cases {'1771:7F40 (variant:retirement-threshold-plus-one)': 7}
