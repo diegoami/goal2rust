@@ -1,0 +1,10 @@
+2026-12-19T22:50:00Z T46 session start (reconstructed from the tool-call order; not stamped at the time): handover read, PRs 71/75/77 handled, T31 found already done; reading the plan, the inventory, the harness
+2026-12-19T23:37:47Z T46.md written and pushed (99866ac; stamp from the commit): 17 routines chosen from news.py; the inventory's hidden helper families found (30+11+17 helpers behind 11D9, 26F2, 319B)
+2026-12-19T23:41:49Z wave_news.rs first draft written (stamp from the file's mtime; later appended); the other 16 routines appended and compiled clean in the same stretch
+2026-12-19T23:49:57Z case.rs wired, cases.py NEWS1 table and run_all rows added (stamp from the mtime of cases.py); first run of 60 cases killed by memory: center_text's loop never ends with a scripted callee that does not grow the text
+2026-12-19T23:56:00Z bump directive and the 4000-call cap added to oracle.py and case.rs; center_text equal 20/20; all 17 routines equal 60/60 on the main row and 60/60 on 15 chain rows at the first run (no defect found in any routine); -D warnings, wasm32, no pyo3 pass. M2 reached; reach and mutants (M3) next
+2026-12-20T00:07:42Z mutant gate (35 mutants, 120 cases) started in the background; src/ must not be edited until it finishes
+2026-12-20T00:31:00Z first gate run: 30 of 35 caught (kept: gate-first-run.txt); steering added (news1_world: valid records, the parent frame, small answers, the fouls boundaries) and the variant mutant routed through its variant lines; 100 cases of all rows equal; second gate run started
+2026-12-20T00:49:25Z second gate run: 35 of 35 caught (5 to 120 of 120), 0 violations, no equivalents; the 500-case receipt (17 main rows + 15 chain rows) started in the background
+2026-12-20T01:13:30Z 500-case receipt: 17 main rows + 15 chain rows, 16,000 of 16,000 equal; coverage before (200 cases, M2 generator) saved; coverage at 500 cases on the final generator started
+2026-12-20T01:46:27Z coverage 500 complete (17 of 17 bodies, 16 helper items classified); hidden-helpers measure (11 ports, 5,699 lines); docs, tests (95 OK), mutation checks of the new tests; committing M3/M4

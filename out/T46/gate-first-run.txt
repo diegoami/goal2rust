@@ -1,0 +1,40 @@
+wave_news.rs T46 center_text: the limit of the first copy (03DB)                    differing cases {'000E:03C4': 120}
+wave_news.rs T46 center_text: the loop ends one character late (03F2 jge)           differing cases {'000E:03C4': 24}
+wave_news.rs T46 center_text: the return address of the second 06B7 call (0434)     differing cases {'000E:03C4': 52}
+wave_news.rs T46 center_text: the port variant is ignored                           differing cases {'000E:03C4': 0}
+wave_news.rs T46 manager_quote: the heading text offset of the second form (084B)   differing cases {'000E:0868': 13}
+wave_news.rs T46 manager_quote: the row of the second text (+2)                     differing cases {'000E:0868': 119}
+wave_news.rs T46 player_name: the slot word read two bytes off (parent - 6)         differing cases {'000E:08F9': 0}
+wave_news.rs T46 sent_off_name: one slot short                                      differing cases {'000E:094A': 120}
+wave_news.rs T46 opponent_outclassed: the +2 of the rating (0A19)                   differing cases {'000E:09DB': 120}
+wave_news.rs T46 own_side_competitive: the sum of rating and side byte              differing cases {'000E:0A53': 1}
+wave_news.rs T46 manager_name: the pointer words of the copy swapped                differing cases {'000E:0ACB': 120}
+wave_news.rs T46 country_name: the opponent side is the own side (0B0A)             differing cases {'000E:0B0A': 0}
+wave_news.rs T46 country_name: the own country word read at +6, not +8 (0B4D)       differing cases {'000E:0B4D': 2}
+wave_news.rs T46 country_name: the name record size (16)                            differing cases {'000E:0B0A': 0, '000E:0B4D': 2}
+wave_news.rs T46 manager_sack_score: the game record word threshold (0B94 >= 2)     differing cases {'000E:0B77': 37}
+wave_news.rs T46 manager_sack_score: the fixture byte tested against 1              differing cases {'000E:0B77': 59}
+wave_news.rs T46 manager_sack_score: the team base 0x80                             differing cases {'000E:0B77': 12}
+wave_news.rs T46 manager_sack_score: the country byte +0xBE                         differing cases {'000E:0B77': 22}
+wave_news.rs T46 red_card_headline: the first text offset (0C07)                    differing cases {'000E:0C3A': 18}
+wave_news.rs T46 red_card_headline: the text offset of the first and third form     differing cases {'000E:0C3A': 22}
+wave_news.rs T46 red_card_headline: the buffer of the second form (bp - 0x200)      differing cases {'000E:0C3A': 4}
+wave_news.rs T46 red_card_headline: the return address of the third form (0CC1)     differing cases {'000E:0C3A': 0}
+wave_news.rs T46 own_stats_ahead: the first tally offset (7B7E)                     differing cases {'000E:1F4D': 72}
+wave_news.rs T46 result_headings: the return address of the second row (2E7C)       differing cases {'000E:2E1F': 119}
+wave_news.rs T46 result_headings: the first row is shown only when not empty        differing cases {'000E:2E1F': 120}
+wave_news.rs T46 fan_quote: the row of the drawn heading (6)                        differing cases {'000E:3A5E': 24}
+wave_news.rs T46 fan_quote: the instruction named by the marker write (3AE6)        differing cases {'000E:3A5E': 120}
+wave_news.rs T46 manager_quote_at_parent_row: the row word read at +4, not +6       differing cases {'000E:4045': 2}
+wave_news.rs T46 board_quote: the answer 1 is not a heading form                    differing cases {'000E:47E6': 21}
+wave_news.rs T46 board_quote: the row of the first text (11)                        differing cases {'000E:47E6': 120}
+wave_news.rs T46 excessive_fouls: the foul limit (10)                               differing cases {'000E:4865': 0}
+wave_news.rs T46 excessive_fouls: the limit is inclusive                            differing cases {'000E:4865': 21}
+wave_news.rs T46 local_texts: the copy limit of each local string (0x14)            differing cases {'000E:0868': 120, '000E:2E1F': 120, '000E:3A5E': 120, '000E:4045': 120, '000E:47E6': 120}
+wave_news.rs T46 heading: the words of the call in the wrong order                  differing cases {'000E:0868': 120, '000E:2E1F': 120, '000E:47E6': 120}
+wave_news.rs T46 country_of: the country record size (0xBF)                         differing cases {'000E:08F9': 2, '000E:0ACB': 2, '000E:094A': 2, '000E:0B77': 62}
+VIOLATION wave_news.rs: not labelled EQUIVALENT but caught in no case: T46 center_text: the port variant is ignored
+VIOLATION wave_news.rs: not labelled EQUIVALENT but caught in no case: T46 player_name: the slot word read two bytes off (parent - 6)
+VIOLATION wave_news.rs: not labelled EQUIVALENT but caught in no case: T46 country_name: the opponent side is the own side (0B0A)
+VIOLATION wave_news.rs: not labelled EQUIVALENT but caught in no case: T46 red_card_headline: the return address of the third form (0CC1)
+VIOLATION wave_news.rs: not labelled EQUIVALENT but caught in no case: T46 excessive_fouls: the foul limit (10)

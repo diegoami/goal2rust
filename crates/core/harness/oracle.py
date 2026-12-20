@@ -38,7 +38,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[])
+                variant=None, stop=None, badret=None, zf=[], bump=None)
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -65,6 +65,8 @@ def parse(text):
             case['stop'] = int(t[1], 0)  # T34: the K-th guest call is never answered
         elif t[0] == 'zf':
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
+        elif t[0] == 'bump':
+            case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
         elif t[0] == 'badret':
             case['badret'] = int(t[1], 0)  # T34: the K-th call returns with SP two bytes off
     return case
@@ -138,6 +140,9 @@ def probes():
             '0791:FFF2': Entry('0791:FFF2', 'ret 4', probe_delta, 'probe_delta', return_stack_delta=2),
             '0791:FFF4': Entry('0791:FFF4', 'ret', probe_strings, 'probe_strings'),
             '0791:FFF6': Entry('0791:FFF6', 'ret', probe_stores, 'probe_stores')}
+
+
+CALL_CAP = 4000      # T46: guest calls answered per case, at most; the same constant in crates/core/src/bin/case.rs
 
 
 def build(case, module_path='original_match.port'):
@@ -220,6 +225,9 @@ def run(case):
             if case['stop'] == step + 1:
                 log.append('stopped')
                 break
+            if step >= CALL_CAP:
+                log.append('capped')       # T46: a loop the scripted callee never ends is cut here (the same cap in case.rs)
+                break
             m.frames.pop()
             ax = script[step % len(script)] if script else 0
             step += 1
@@ -233,6 +241,8 @@ def run(case):
             m._registers['esp'] = (m._registers['esp'] & 0xFFFF0000) | sp
             if case['zf']:
                 m._registers['eflags'] = (m._registers['eflags'] & ~0x40) | (0x40 if case['zf'][(step - 1) % len(case['zf'])] else 0)
+            if case['bump'] is not None:
+                m._memory[case['bump']] = (m._memory[case['bump']] + 1) & 0xFF
             rseg, roff = (int(x, 16) for x in frame.waiting.ret_to.split(':'))
             m._registers['cs'] = m.seg(rseg)      # the callee's `ret` puts CS:IP back at the caller's return address
             m._registers['eip'] = roff

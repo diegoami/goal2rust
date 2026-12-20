@@ -10,6 +10,7 @@ use goal2_core::pilot_quick;
 use goal2_core::pilot_rare;
 use goal2_core::probe;
 use goal2_core::wave_attr;
+use goal2_core::wave_news;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -53,7 +54,12 @@ struct Case {
     badret: Option<usize>,
     /// T36: ZF after each guest call, from this list in turn (`zf 1 1 0`): the scripted callee's flags
     zf: Vec<u32>,
+    /// T46: the scripted callee adds 1 to the byte at this linear address after each call (a string producer that grows the text)
+    bump: Option<u32>,
 }
+
+/// T46: guest calls answered per case, at most (the same constant in harness/oracle.py)
+const CALL_CAP: usize = 4000;
 
 fn entry_of(address: &str) -> EntryInfo {
     match address {
@@ -72,6 +78,17 @@ fn entry_of(address: &str) -> EntryInfo {
             EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false }
         }
         wave_attr::TEAM_AGGREGATE_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_news::CENTER_TEXT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_news::MANAGER_QUOTE | wave_news::MANAGER_QUOTE_AT_PARENT_ROW | wave_news::BOARD_QUOTE => {
+            EntryInfo { far: false, pop: 0xA, return_stack_delta: 0, long: false }
+        }
+        wave_news::FAN_QUOTE => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_news::RESULT_HEADINGS => EntryInfo { far: false, pop: 0xE, return_stack_delta: 0, long: false },
+        wave_news::PLAYER_NAME | wave_news::SENT_OFF_NAME | wave_news::OPPONENT_OUTCLASSED | wave_news::OWN_SIDE_COMPETITIVE
+        | wave_news::MANAGER_NAME | wave_news::OPPONENT_NAME | wave_news::OWN_NAME | wave_news::MANAGER_SACK_SCORE
+        | wave_news::RED_CARD_HEADLINE | wave_news::OWN_STATS_AHEAD | wave_news::EXCESSIVE_FOULS => {
+            EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false }
+        }
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -107,6 +124,23 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),
         wave_ui::NEWS_KEY_WAIT => Box::pin(wave_ui::news_key_wait(cx)),
+        wave_news::CENTER_TEXT => Box::pin(wave_news::center_text(cx, variant)),
+        wave_news::MANAGER_QUOTE => Box::pin(wave_news::manager_quote(cx)),
+        wave_news::PLAYER_NAME => Box::pin(wave_news::player_name(cx)),
+        wave_news::SENT_OFF_NAME => Box::pin(wave_news::sent_off_name(cx)),
+        wave_news::OPPONENT_OUTCLASSED => Box::pin(wave_news::opponent_outclassed(cx)),
+        wave_news::OWN_SIDE_COMPETITIVE => Box::pin(wave_news::own_side_competitive(cx)),
+        wave_news::MANAGER_NAME => Box::pin(wave_news::manager_name(cx)),
+        wave_news::OPPONENT_NAME => Box::pin(wave_news::opponent_name(cx)),
+        wave_news::OWN_NAME => Box::pin(wave_news::own_name(cx)),
+        wave_news::MANAGER_SACK_SCORE => Box::pin(wave_news::manager_sack_score(cx)),
+        wave_news::RED_CARD_HEADLINE => Box::pin(wave_news::red_card_headline(cx)),
+        wave_news::OWN_STATS_AHEAD => Box::pin(wave_news::own_stats_ahead(cx)),
+        wave_news::RESULT_HEADINGS => Box::pin(wave_news::result_headings(cx)),
+        wave_news::FAN_QUOTE => Box::pin(wave_news::fan_quote(cx)),
+        wave_news::MANAGER_QUOTE_AT_PARENT_ROW => Box::pin(wave_news::manager_quote_at_parent_row(cx)),
+        wave_news::BOARD_QUOTE => Box::pin(wave_news::board_quote(cx)),
+        wave_news::EXCESSIVE_FOULS => Box::pin(async move { wave_news::excessive_fouls(&mut *cx.h()) }),
         wave_attr::PLAYER_HARDNESS => Box::pin(async move { wave_attr::player_hardness(&mut *cx.h()) }),
         wave_attr::PLAYER_HEIGHT => Box::pin(async move { wave_attr::player_height(&mut *cx.h()) }),
         wave_attr::PLAYER_LEADERSHIP => Box::pin(async move { wave_attr::player_leadership(&mut *cx.h()) }),
@@ -143,7 +177,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![] };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -170,6 +204,7 @@ fn main() {
             "variant" => case.variant = Some(t[1].to_string()),
             "stop" => case.stop = Some(num(t[1]) as usize),
             "zf" => case.zf = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "bump" => case.bump = Some(num(t[1]) as u32),
             "badret" => case.badret = Some(num(t[1]) as usize),
             _ => {}
         }
@@ -221,6 +256,10 @@ fn main() {
                             cx.h().log.push("stopped".to_string());
                             return Ok(None);
                         }
+                        if n >= CALL_CAP {
+                            cx.h().log.push("capped".to_string());
+                            return Ok(None);
+                        }
                         calls.push(c.text());
                         let ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
                         n += 1;
@@ -239,6 +278,9 @@ fn main() {
                             let esp = h.regs[7];
                             let sp = if case.badret == Some(n) { (frame.expect_sp + 2) & 0xFFFF } else { frame.expect_sp };
                             h.regs[7] = (esp & 0xFFFF_0000) | sp;
+                            if let Some(b) = case.bump {
+                                h.memory[b as usize] = h.memory[b as usize].wrapping_add(1);
+                            }
                             h.regs[9] = h.seg(c.ret_to.0) as u32; // the callee's `ret` puts CS:IP back at the return
                             h.regs[13] = c.ret_to.1 as u32;
                             if !case.zf.is_empty() {

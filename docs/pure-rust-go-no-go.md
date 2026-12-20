@@ -212,6 +212,12 @@ GOAL.EXE generates them locally) and the CLI refuses tables whose digests differ
   tasks of section 2, in order. **M12** acceptance on ALL75/F40/A700 and the season receipts, wasm and win_amd64
   smokes, owner review of the engine milestone (roadmap section 3), then goal2's adoption gates.
 
+### What the inventory's line counts leave out (T46, measured 2026-12-20)
+
+The routine sizes of section 2 and the Python-line figures above are the lines of each port's own function. `tools/t46_hidden_helpers.py` (receipt `out/T46/hidden-helpers-v1.json`) adds the same-module helper functions a port reaches by name: **11 of the 566 ports, with 238 lines of their own, have 5,699 distinct helper lines
+behind them** (`000E:11D9` 13 lines over 1,681; `319B` 6 over 1,020; `26F2` 6 over 884; the statistics quotes `3CC8`, `4440`, `4A87` 5 each over 401 to 464; `2071`, `4E0E`, `60CB`, `0791:5565` and `0791:5B36`: 118 to 266 lines each). They are in the first waves (the `news` roots), so the packs of section 2 are heavier at the start than their routine counts say. A lower bound
+(helpers imported from another module and helpers reached through a table are not followed). The estimates below that multiply a routine count by a pace per routine do not include them.
+
 ### Effort (an *estimate*, not a measurement)
 
 Observed pace of this project: 90 native bodies in 30 tasks between 2026-10-29 and 2026-12-16 (seven weeks, about

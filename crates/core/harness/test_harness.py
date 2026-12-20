@@ -636,6 +636,8 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
+            if address in cases.NEWS1:       # T46 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+                continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
                     digest.update(cases.case_text(address, far, seed, chain=chain).encode())
@@ -892,6 +894,126 @@ class T45Changes(unittest.TestCase):
         self.assertEqual(result['schema'], 't45-corpus-v5')
 
 
+class T46News(unittest.TestCase):
+    """T46: the news roots (17 routines of `news.py`): where they are registered, what the steering puts in the cases, the `bump` directive and
+    the call cap on both sides, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'000E:03C4': 'CENTER_TEXT', '000E:0868': 'MANAGER_QUOTE', '000E:08F9': 'PLAYER_NAME', '000E:094A': 'SENT_OFF_NAME',
+              '000E:09DB': 'OPPONENT_OUTCLASSED', '000E:0A53': 'OWN_SIDE_COMPETITIVE', '000E:0ACB': 'MANAGER_NAME', '000E:0B0A': 'OPPONENT_NAME',
+              '000E:0B4D': 'OWN_NAME', '000E:0B77': 'MANAGER_SACK_SCORE', '000E:0C3A': 'RED_CARD_HEADLINE', '000E:1F4D': 'OWN_STATS_AHEAD',
+              '000E:2E1F': 'RESULT_HEADINGS', '000E:3A5E': 'FAN_QUOTE', '000E:4045': 'MANAGER_QUOTE_AT_PARENT_ROW', '000E:47E6': 'BOARD_QUOTE',
+              '000E:4865': 'EXCESSIVE_FOULS'}
+    LEAVES = ('000E:1F4D', '000E:4865')       # no guest call: nothing to stop in
+
+    def memory(self, routine, seed, sp=0x2000):
+        lines = cases.news1_lines(routine, seed, sp)
+        return {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines if l.startswith('mem ')}, lines
+
+    def test_the_seventeen_are_registered_everywhere(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.NEWS1), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertIs(cases.ENTRIES[address], False, address)                  # every one is a near entry
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address not in self.LEAVES, address)
+            self.assertGreaterEqual(case_rs.count('wave_news::' + const), 2, const)   # the entry form and the dispatch
+        self.assertEqual(sum(1 for a in run_all.CHAIN if a in self.CONSTS), 15)
+
+    def test_the_parent_frame_and_the_tables_are_laid_out_for_every_routine_that_follows_them(self):
+        ds = lambda off: cases.DS_LINEAR + off
+        for routine in self.CONSTS:
+            if routine == '000E:03C4':
+                continue
+            for seed in range(20):
+                memory, lines = self.memory(routine, seed)
+                parent = int.from_bytes(memory[cases.SS * 16 + 0x2002], 'little')           # [bp + 4] of a near entry at SP 0x2000
+                self.assertIn(cases.SS * 16 + parent + 8, memory, (routine, seed))          # the country index
+                for pointer in (0xA917, 0xA91B, 0xA923, 0xA91F, 0x9B68, 0x9B6C):
+                    self.assertEqual(len(memory[ds(pointer)]), 4, (routine, seed, pointer))
+                self.assertTrue(any(l.startswith('script ') for l in lines), routine)
+
+    def test_the_fouls_boundaries_are_in_the_cases(self):
+        # the first gate run missed the limit 10 moved by one: it differs only on a tally of exactly 10 or 11
+        hit = {10: 0, 1: 0, 2: 0}
+        for seed in range(400):
+            memory, _ = self.memory('000E:4865', seed)
+            third = int.from_bytes(memory[cases.SS * 16 + (int.from_bytes(memory[cases.SS * 16 + 0x2002], 'little') + 4)], 'little')
+            third = int.from_bytes(memory[cases.SS * 16 + ((third + 4) & 0xFFFF)], 'little')
+            side = memory[cases.SS * 16 + ((third - 1) & 0xFFFF)][0]
+            side = side - 256 if side >= 128 else side
+            for off, limit in ((0x7B84, 10), (0x7B86, 1), (0x7B85, 2)):
+                if memory[cases.DS_LINEAR + ((side * 10 + off) & 0xFFFF)][0] in (limit, limit + 1):
+                    hit[limit] += 1
+        for limit, n in hit.items():
+            self.assertGreaterEqual(n, 100, (limit, hit))
+
+    def test_center_text_gets_a_width_a_text_length_and_a_callee_that_grows_the_text(self):
+        for seed in range(100):
+            memory, lines = self.memory('000E:03C4', seed)
+            text = cases.SS * 16 + 0x2000 - 2 - 0x51
+            self.assertIn(text, memory, seed)
+            self.assertIn(f'bump {text:#x}', lines, seed)
+            width = int.from_bytes(memory[cases.SS * 16 + 0x2002], 'little')
+            self.assertGreaterEqual(width, memory[text][0], seed)
+
+    def test_both_readers_take_the_bump_directive_and_the_call_cap_the_same_way(self):
+        import oracle
+        self.assertEqual(oracle.parse('routine 000E:03C4\nbump 0x1234\n')['bump'], 0x1234)
+        self.assertIsNone(oracle.parse('routine 000E:03C4\n')['bump'])
+        rust = (self.ROOT / 'crates/core/src/bin/case.rs').read_text()
+        self.assertIn('"bump" => case.bump = Some(num(t[1]) as u32)', rust)
+        self.assertIn('const CALL_CAP: usize = 4000;', rust)
+        self.assertEqual(oracle.CALL_CAP, 4000)
+        self.assertIn('h.memory[b as usize].wrapping_add(1)', rust)
+        self.assertIn("(m._memory[case['bump']] + 1) & 0xFF", (Path(__file__).parent / 'oracle.py').read_text())
+
+    def test_the_variant_mutant_runs_with_its_variant_lines(self):
+        routed = [m for m in mutants.MUTANTS if 'centering-width-minus-one' in m[1]]
+        self.assertEqual(len(routed), 1)
+        self.assertEqual(routed[0][3], [('000E:03C4', 'variant:centering-width-minus-one')])
+
+    def test_the_mutants_cover_every_routine_and_the_three_with_more(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T46 ')]
+        self.assertEqual(len(mine), 35)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                named[r if isinstance(r, str) else r[0]] = named.get(r if isinstance(r, str) else r[0], 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 1, address)
+        for address in ('000E:03C4', '000E:0C3A', '000E:0B77'):
+            self.assertGreaterEqual(named[address], 3, address)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T46'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        for kind, chain in (('routines', False), ('chain', True)):
+            self.assertEqual(sorted(receipt[kind]), sorted(a for a in rows if not chain or a not in self.LEAVES))
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, False, row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = sorted(r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(len(uncaught), 5, uncaught)                            # the first run, kept: the generator was steered, not the gate weakened
+        self.assertEqual(mutants.check([out / 'gate-first-run-v1.json']), 1)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 35)
+        self.assertEqual([r['what'] for r in final], [r['what'] for r in first])
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -994,6 +1116,48 @@ class WithOracleAndCore(unittest.TestCase):
             self.assertEqual((m.group(1) == 'true', int(m.group(2)), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_a_loop_the_callee_never_ends_is_capped_on_both_sides_and_bump_ends_it(self):
+        # T46: center_text loops until the text reaches the width; a scripted callee that does not grow it never ends the loop. Both
+        # sides cut it at 4000 guest calls (the first full run of the news rows died of memory without a cap); `bump` grows the text.
+        base = cases.case_text('000E:03C4', False, 5, chain=[])
+        sp = int([l for l in base.splitlines() if l.startswith('entry ')][0].split()[2], 16)          # the case's own stack pointer
+        text = cases.SS * 16 + ((sp - 2 - 0x51) & 0xFFFF)
+        never = [l for l in base.splitlines() if not l.startswith('bump ')] + [f'mem {text:#x} 02', f'mem {cases.SS * 16 + ((sp + 2) & 0xFFFF):#x} ff00']
+        log, problem = self.run_case('\n'.join(never) + '\n')
+        self.assertIn('capped', log)
+        self.assertEqual(sum(l.startswith('call ') for l in log), 4001)           # 4000 answered, and the 4001st, issued and logged but not answered
+        self.assertIsNone(problem)
+        grows = [l for l in never] + [f'bump {text:#x}']
+        log, problem = self.run_case('\n'.join(grows) + '\n')
+        self.assertNotIn('capped', log)
+        self.assertGreater(sum(l.startswith('call ') for l in log), 2)
+        self.assertIsNone(problem)
+
+    def test_the_news_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T46News.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_hidden_helper_receipt_is_what_the_script_measures_on_the_pinned_oracle(self):
+        # T46: the inventory's blind spot (11 ports with 238 lines of their own reach 5,699 distinct helper lines) recomputed from the oracle tree
+        import importlib.util
+        root = Path(__file__).resolve().parents[3]
+        spec = importlib.util.spec_from_file_location('t46_hidden_helpers', root / 'tools' / 't46_hidden_helpers.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        rows = module.scan()
+        receipt = json.loads((root / 'out' / 'T46' / 'hidden-helpers-v1.json').read_text())
+        self.assertEqual({a: {k: v for k, v in r.items() if k != 'inventory_lines'} for a, r in receipt['ports'].items()}, rows)
+        self.assertEqual(receipt['summary']['ports_whose_helpers_are_at_least_3x_own_and_100_lines'], 11)
+        self.assertEqual((receipt['summary']['own_lines_of_those'], receipt['summary']['distinct_helper_lines_of_those']), (238, 5699))
 
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all

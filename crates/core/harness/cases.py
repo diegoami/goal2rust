@@ -29,6 +29,14 @@ WAVE1 = {'23E4:025D': ('sys_move', True), '23E4:08BF': ('sys_set_compact', True)
          '1771:2FFB': ('player_hardness', True), '1771:2FAD': ('player_height', True), '1771:30D9': ('player_leadership', True),
          '1771:13D0': ('team_aggregate_memory', False)}
 ENTRIES.update({a: far for a, (_, far) in WAVE1.items()})
+# T46: the news roots, first batch (address: (name, far)); all near entries of segment 000E
+NEWS1 = {'000E:03C4': ('center_text', False), '000E:0868': ('manager_quote', False), '000E:08F9': ('player_name', False),
+         '000E:094A': ('sent_off_name', False), '000E:09DB': ('opponent_outclassed', False), '000E:0A53': ('own_side_competitive', False),
+         '000E:0ACB': ('manager_name', False), '000E:0B0A': ('opponent_name', False), '000E:0B4D': ('own_name', False),
+         '000E:0B77': ('manager_sack_score', False), '000E:0C3A': ('red_card_headline', False), '000E:1F4D': ('own_stats_ahead', False),
+         '000E:2E1F': ('result_headings', False), '000E:3A5E': ('fan_quote', False), '000E:4045': ('manager_quote_at_parent_row', False),
+         '000E:47E6': ('board_quote', False), '000E:4865': ('excessive_fouls', False)}
+ENTRIES.update({a: far for a, (_, far) in NEWS1.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -155,6 +163,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
     if routine in WAVE1:
         wave = wave1_lines(routine, seed, sp)
         lines.extend(wave if hand else [l for l in wave if l.startswith('zf ')])      # the `zf` directive is what lets a key-wait loop end, not steering: it stays
+    if routine in NEWS1 and hand:
+        lines.extend(news1_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -504,6 +514,78 @@ def wave1_lines(routine, seed, sp):
         out.append(f'fill {base:#x} 0x16 {seed * 2 + 11} small')   # eleven small player indexes, so the records stay in the data
         out.append(rng.choice(['variant aggregate-divisor-ten', 'variant omit-1771-13d0', '#', '#', '#']))
     return out
+
+
+def news1_lines(routine, seed, sp):
+    """T46: extra case lines for the news routines, in a stream of their own (the generic part of every case is unchanged).
+    `center_text` gets a text length, a width and `bump` (a string producer that grows the text). The others read the parent's frame
+    (the pointer at [bp + 4]: the fixture, its side byte, a slot word, a country index) and the tables DS:A917 / A91B / A923 / A91F / 9B68 / 9B6C
+    the generic fill leaves as random garbage (a pointer into it is out of range, or reads zeros): `news1_world` lays out small valid records,
+    so a mutant that reads another word of a record changes a call argument. The scripted answers are small values (the draws 1 to 3,
+    the 0 or 1 of 214B:06FA, the ratings of 1771:10E7)."""
+    rng = random.Random(seed * 7919 + 46)
+    out = []
+    if routine == '000E:03C4':
+        bp = (sp - 2) & 0xFFFF                                   # a near entry: `enter` pushes BP at sp - 2 and BP is that SP
+        text0 = rng.choice([0, 1, 2, 5, 0x20, 0x4E, 0x4F, 0x50, 0x51, rng.randrange(256)])
+        width = (text0 + rng.choice([0, 0, 1, 2, 3, 5, 9, 20, 0x50, 0x51, 0xFFFF - text0 if rng.random() < 0.05 else 4])) & 0xFFFF
+        out.append(f'mem {SS * 16 + ((bp - 0x51) & 0xFFFF):#x} {text0:02x}')
+        out.append(f'mem {SS * 16 + ((bp + 4) & 0xFFFF):#x} {width & 0xFF:02x}{width >> 8:02x}')
+        out.append(f'bump {SS * 16 + ((bp - 0x51) & 0xFFFF):#x}')
+        return out
+    news1_world(routine, rng, sp, out)
+    answers = [0, 1, 2, 3, 0x100, 0x101, 0xFF, 5, 0x7FFF, 0x8000, 0xFFFE, 0xFFFF, 12]
+    out.append('script ' + ' '.join(str(rng.choice(answers[:8] if rng.random() < 0.6 else answers)) for _ in range(32)))
+    return out
+
+
+def news1_world(routine, rng, sp, out):
+    """The records the news routines follow, small and valid, at DS offsets 0x8800 to 0x9800 (the generic fill's data region, above the
+    restart routines' steered bytes); the parent frame on the stack above SP."""
+    ds = lambda off: DS_LINEAR + off
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    GAME, COUNTRIES, PLAYERS, NAMES1, NAMES2, TABLE, FIXTURES = 0x8800, 0x8900, 0x8C00, 0x9200, 0x9500, 0x9600, 0x9700
+    pointer = lambda at, off: out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+    for at, off in ((0xA923, GAME), (0xA917, COUNTRIES), (0xA91B, PLAYERS), (0x9B6C, NAMES1), (0x9B68, NAMES2), (0xA91F, TABLE)):
+        pointer(at, off)
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    out.append(f'mem {ds(GAME + 0x38):#x} {word(rng.choice([0, 1, 2, 2, 3, 0x100, 0xFFFF]))}')
+    for k in range(1, 6):                                                    # the game table byte of a team (0x80 + k - 1), +1
+        byte(ds(GAME + k), rng.choice([0, 0, 0, 1, 2]))
+    for c in range(4):                                                       # the country records: twenty squad words, the team byte, +2, the flag at +0xBE
+        base = ds(COUNTRIES + c * 0xBF)
+        out.append(f'mem {base:#x} ' + ''.join(word(rng.randrange(60)) for _ in range(20)))
+        byte(base + 0x2E, rng.choice([0x80, 0x81, 0x82, 0x83, 0x80, 0x81, 0x7F, 0xFF, rng.randrange(256)]))
+        byte(base + 2, rng.choice([0, 1, 0x7F, 0x80, 0xFF]))
+        byte(base + 0xBE, rng.choice([0, 0, 0, 1, 0xFF]))
+    for p in range(60):                                                      # the player records: byte +0x10 is the bit-test argument
+        byte(ds(PLAYERS + p * 0x14 + 0x10), rng.choice([0, 1, 2, 3, 7, 8, 0x7F, 0x80, 0xFF, rng.randrange(256)]))
+    for k in range(0, 0x40):                                                 # the table at DS:A91F (three bytes a team)
+        byte(ds(TABLE + k), rng.choice([0, 1, 2, 0x7F, 0x80, 0xFF]))
+    for k in range(4):                                                       # the fixtures: country words at +4 and +6, the byte +2
+        base = ds(FIXTURES + k * 0x10)
+        out.append(f'mem {base + 4:#x} {word(rng.randrange(4))}{word(rng.randrange(4))}')
+        byte(base + 2, rng.choice([0, 1, 1, 2, 0xFF]))
+    for k in range(0x7B7E, 0x7B90):                                          # the tallies by side (10 bytes a side)
+        byte(ds(k), rng.choice([0, 1, 2, 3, 5, 9, 10, 11, 0x7F, 0x80, 0xFF]))
+    stack = lambda off, v: out.append(f'mem {SS * 16 + (off & 0xFFFF):#x} {word(v)}')
+    fixture = ds(FIXTURES + rng.randrange(4) * 0x10)
+    parent = (sp + 0x10 + 2 * rng.randrange(0x100)) & 0xFFFF
+    stack(sp + 2, parent)                                                    # [bp + 4]
+    byte(SS * 16 + ((parent - 1) & 0xFFFF), rng.choice([0, 1, 0, 1, 2, 0xFF, 0x80]))   # the side
+    stack(parent - 6, rng.randrange(1, 21))                                  # the slot word
+    stack(parent + 4, fixture & 0xF)
+    stack(parent + 6, fixture >> 4)
+    stack(parent + 8, rng.randrange(4))                                      # the country index
+    if routine == '000E:4865':                                               # the chain of three frames: parent -> [parent + 4] -> [that + 4], then the side byte
+        second = (parent + 0x40) & 0xFFFF
+        third = (parent + 0x80) & 0xFFFF
+        stack(parent + 4, second)
+        stack(second + 4, third)
+        side = rng.choice([0, 1, 0, 1, 2, 0xFF])
+        byte(SS * 16 + ((third - 1) & 0xFFFF), side)
+        for off, limit in ((0x7B84, 10), (0x7B86, 1), (0x7B85, 2)):         # the boundary of each limit, for the side the chain names
+            byte(ds(((side if side < 128 else side - 256) * 10 + off) & 0xFFFF), rng.choice([limit - 1, limit, limit, limit + 1, 0, 0xFF, 0x80]))
 
 
 def chain_lines(seed):

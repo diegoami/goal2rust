@@ -31,6 +31,8 @@ ROUTINES = [
     ('214B:1D6F', True, 'wrap_add_in_range_byte'),
     # T36 wave 1: twelve more (cases.WAVE1)
     *[(a, far, name) for a, (name, far) in cases.WAVE1.items()],
+    # T46: the news roots, first batch (cases.NEWS1)
+    *[(a, far, name) for a, (name, far) in cases.NEWS1.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -42,6 +44,8 @@ PROBES = [('0791:FFF0', True, 'probe_long'), ('0791:FFF2', False, 'probe_delta')
 CHAIN = [a for a, _, _ in ROUTINES[5:20]] + ['235C:0000', '0791:FFF0', '0791:FFF2']
 # T36: the wave-1 routines that suspend (the ones without guest calls have nothing to stop in)
 CHAIN += ['214B:09A7', '214B:1560', '0791:E2A0', '000E:05F6', '0791:287C', '1771:13D0']
+# T46: the news routines that suspend (the leaves 1F4D and 4865 have nothing to stop in)
+CHAIN += [a for a in cases.NEWS1 if a not in ('000E:1F4D', '000E:4865')]
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -55,7 +59,7 @@ def receipt_meta(count, only):
 
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ()
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ()
 
 
 def case_texts(address, far, count, chain=False, variants=()):
@@ -87,7 +91,7 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
         for l in log:
             if l.startswith('error '):
                 errors[l[:48]] += 1
-            if l in ('stopped', 'not-returned'):
+            if l in ('stopped', 'not-returned', 'capped'):
                 ends[l] += 1
         problem = compare.compare(path, expected)
         if problem:
