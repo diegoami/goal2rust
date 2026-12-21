@@ -21,7 +21,7 @@ pub const SKILL_DRAW_PASSES: &str = "0791:287C";
 /// same bytes in the same order. It is kept for line-for-line fidelity (PR #82 re-review F2: the threshold mutants are
 /// equivalent by construction, labelled so in mutants.py). The overlap test is what matters: a forward overlap must not be
 /// read first.
-fn copy_forward<H: Host>(h: &mut H, sseg: i64, soff: i64, dseg: i64, doff: i64, n: i64, at: &str) -> Res<(u32, u32), H> {
+pub(crate) fn copy_forward<H: Host>(h: &mut H, sseg: i64, soff: i64, dseg: i64, doff: i64, n: i64, at: &str) -> Res<(u32, u32), H> {
     if n <= 0 {
         return Ok(((soff & 0xFFFF) as u32, (doff & 0xFFFF) as u32));
     }

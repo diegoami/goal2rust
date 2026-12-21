@@ -581,7 +581,7 @@ pub async fn wait_or_key<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
 }
 
 /// `attributes.gcall(mem, ax, dx, target, *args, ret_to, far)`: AX and DX set in the machine, the call, the AX it answers and DX as it leaves it.
-async fn agcall<H: Machine>(cx: &Cx<H>, ax: u32, dx: u32, target: &str, a: &[u32], ret: &str) -> Res<(u32, u32), H> {
+pub(crate) async fn agcall<H: Machine>(cx: &Cx<H>, ax: u32, dx: u32, target: &str, a: &[u32], ret: &str) -> Res<(u32, u32), H> {
     cx.with(|h| -> Res<(), H> {
         h.set_reg(Reg::Ax, ax & M)?;
         h.set_reg(Reg::Dx, dx & M)

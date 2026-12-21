@@ -16,6 +16,7 @@ use goal2_core::wave_mix;
 use goal2_core::wave_more;
 use goal2_core::wave_next;
 use goal2_core::wave_tiny;
+use goal2_core::wave_mid;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -202,6 +203,20 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_tiny::RESEED => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_tiny::SYS_STR_COMPARE => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_tiny::KIT_COLOURS => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_mid::WHISTLE_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_mid::COMPUTE_ABILITY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_mid::CHALLENGER_WOULD_FOUL => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_mid::LIVE_LINE_PERFORMANCE_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_mid::TAKER_SQUAD_INDEX => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_mid::FIND_NEXT_MANAGED_FIXTURE => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_mid::BUILD_DRAW_ORDER => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_mid::RETIREMENT_NEWS_CHOICE => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_mid::TEAM_STRENGTH_GREATER => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_mid::RESTORE_MATCH_PLAYER_STATE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_mid::UPCASE_STRING => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_mid::ASSIGN_START_POSTS => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_mid::SET_PLAYER_TACTICS => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_mid::SYS_STR_COPY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -359,6 +374,20 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_tiny::RESEED => Box::pin(wave_tiny::reseed(cx, variant)),
         wave_tiny::SYS_STR_COMPARE => Box::pin(async move { wave_tiny::sys_str_compare(&mut *cx.h()) }),
         wave_tiny::KIT_COLOURS => Box::pin(async move { wave_tiny::kit_colours(&mut *cx.h()) }),
+        wave_mid::WHISTLE_MEMORY => Box::pin(wave_mid::whistle_memory(cx, variant)),
+        wave_mid::COMPUTE_ABILITY => Box::pin(async move { wave_mid::compute_ability(&mut *cx.h()) }),
+        wave_mid::CHALLENGER_WOULD_FOUL => Box::pin(wave_mid::challenger_would_foul(cx)),
+        wave_mid::LIVE_LINE_PERFORMANCE_MEMORY => Box::pin(wave_mid::live_line_performance_memory(cx, variant)),
+        wave_mid::TAKER_SQUAD_INDEX => Box::pin(async move { wave_mid::taker_squad_index(&mut *cx.h()) }),
+        wave_mid::FIND_NEXT_MANAGED_FIXTURE => Box::pin(async move { wave_mid::find_next_managed_fixture(&mut *cx.h(), variant) }),
+        wave_mid::BUILD_DRAW_ORDER => Box::pin(wave_mid::build_draw_order(cx)),
+        wave_mid::RETIREMENT_NEWS_CHOICE => Box::pin(wave_mid::retirement_news_choice(cx, variant)),
+        wave_mid::TEAM_STRENGTH_GREATER => Box::pin(wave_mid::team_strength_greater(cx)),
+        wave_mid::RESTORE_MATCH_PLAYER_STATE => Box::pin(async move { wave_mid::restore_match_player_state(&mut *cx.h(), variant) }),
+        wave_mid::UPCASE_STRING => Box::pin(async move { wave_mid::upcase_string(&mut *cx.h()) }),
+        wave_mid::ASSIGN_START_POSTS => Box::pin(async move { wave_mid::assign_start_posts(&mut *cx.h()) }),
+        wave_mid::SET_PLAYER_TACTICS => Box::pin(wave_mid::set_player_tactics(cx, variant)),
+        wave_mid::SYS_STR_COPY => Box::pin(async move { wave_mid::sys_str_copy(&mut *cx.h()) }),
         wave_more::RUN_STAGE => Box::pin(wave_more::run_stage(cx, variant)),
         wave_more::LINE_STRENGTH_BARS_MEMORY => Box::pin(wave_more::line_strength_bars_memory(cx, variant)),
         wave_more::DIGIT_SEGMENTS_MEMORY => Box::pin(wave_more::digit_segments_memory(cx, variant)),

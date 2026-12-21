@@ -38,11 +38,11 @@ const M: u32 = 0xFFFF;
 const COUNTRIES: u32 = 0xA917;
 
 /// `r.es, r.di = es, di` (ES first) and `r.di, r.es = di, es` (DI first): the order the registers are first set in.
-fn es_di(r: &mut Regs, es: u32, di: u32) {
+pub(crate) fn es_di(r: &mut Regs, es: u32, di: u32) {
     r.set(Reg::Es, es);
     r.set(Reg::Di, di);
 }
-fn di_es(r: &mut Regs, di: u32, es: u32) {
+pub(crate) fn di_es(r: &mut Regs, di: u32, es: u32) {
     r.set(Reg::Di, di);
     r.set(Reg::Es, es);
 }
