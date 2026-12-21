@@ -17,6 +17,7 @@ use goal2_core::wave_more;
 use goal2_core::wave_next;
 use goal2_core::wave_tiny;
 use goal2_core::wave_mid;
+use goal2_core::wave_geo;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -217,6 +218,18 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_mid::ASSIGN_START_POSTS => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_mid::SET_PLAYER_TACTICS => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_mid::SYS_STR_COPY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_geo::ADVANCE_PLAYER_AGE => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::NEXT_FIXTURE_IS_TOUR => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::NEWS_HEADING => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_geo::RESET_OWN_TACTICS => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::SET_TEAM_TACTICS => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_geo::COMMENTARY_FOR_RECORD => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_geo::BALL_HOLDER_FARTHER_FLAG => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_geo::ALL_PLAYERS_IN_STATE => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::FAILED_QUALIFICATION_NEWS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::APPEND_COUNTRY_FIXTURE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_geo::COMMENTARY_WITH_BOTH_SLOTS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_geo::COMMENTARY_WITH_BALL_SLOT => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -388,6 +401,18 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_mid::ASSIGN_START_POSTS => Box::pin(async move { wave_mid::assign_start_posts(&mut *cx.h()) }),
         wave_mid::SET_PLAYER_TACTICS => Box::pin(wave_mid::set_player_tactics(cx, variant)),
         wave_mid::SYS_STR_COPY => Box::pin(async move { wave_mid::sys_str_copy(&mut *cx.h()) }),
+        wave_geo::ADVANCE_PLAYER_AGE => Box::pin(wave_geo::advance_player_age(cx, variant)),
+        wave_geo::NEXT_FIXTURE_IS_TOUR => Box::pin(wave_geo::next_fixture_is_tour(cx)),
+        wave_geo::NEWS_HEADING => Box::pin(wave_geo::news_heading(cx)),
+        wave_geo::RESET_OWN_TACTICS => Box::pin(wave_geo::reset_own_tactics(cx)),
+        wave_geo::SET_TEAM_TACTICS => Box::pin(wave_geo::set_team_tactics(cx)),
+        wave_geo::COMMENTARY_FOR_RECORD => Box::pin(wave_geo::commentary_for_record(cx, variant)),
+        wave_geo::BALL_HOLDER_FARTHER_FLAG => Box::pin(async move { wave_geo::ball_holder_farther_flag(&mut *cx.h()) }),
+        wave_geo::ALL_PLAYERS_IN_STATE => Box::pin(wave_geo::all_players_in_state(cx)),
+        wave_geo::FAILED_QUALIFICATION_NEWS => Box::pin(wave_geo::failed_qualification_news(cx, variant)),
+        wave_geo::APPEND_COUNTRY_FIXTURE => Box::pin(wave_geo::append_country_fixture(cx, variant)),
+        wave_geo::COMMENTARY_WITH_BOTH_SLOTS => Box::pin(wave_geo::commentary_with_both_slots(cx, variant)),
+        wave_geo::COMMENTARY_WITH_BALL_SLOT => Box::pin(wave_geo::commentary_with_ball_slot(cx, variant)),
         wave_more::RUN_STAGE => Box::pin(wave_more::run_stage(cx, variant)),
         wave_more::LINE_STRENGTH_BARS_MEMORY => Box::pin(wave_more::line_strength_bars_memory(cx, variant)),
         wave_more::DIGIT_SEGMENTS_MEMORY => Box::pin(wave_more::digit_segments_memory(cx, variant)),
