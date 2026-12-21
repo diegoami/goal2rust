@@ -1,0 +1,1 @@
+2026-12-21T16:45:04Z T52 start: 112 routines not yet in the core with every callee in it, ranked by own + routine-specific helper lines; the 14 chosen are those of 25 to 50 lines that need no new idiom and no unbounded loop (whole-match frame loops, pool_quicksort, the invoke-chained geometry routines left for later); sources read; spec written
