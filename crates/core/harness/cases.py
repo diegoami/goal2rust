@@ -1366,7 +1366,7 @@ def mid_lines(routine, seed, sp):
         for p in range(60):
             lo = rng.randrange(0, 40)
             data[p * 0x14 + 2] = lo
-            data[p * 0x14 + 1] = max(0, min(255, lo + rng.choice([-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 10, 20])))
+            data[p * 0x14 + 1] = max(0, min(255, lo + rng.choice([-3, -2, -1, 0, 1, 2, 3, 3, 4, 4, 5, 6, 10, 20])))
             data[p * 0x14 + 3] = rng.choice([0, 1, 5, 20, 100, 255])
             for k in range(4, 20):
                 data[p * 0x14 + k] = rng.randrange(256)
@@ -1379,8 +1379,12 @@ def mid_lines(routine, seed, sp):
         out.append(f'mem {ds(0x830B):#x} {rng.choice([0, 1, 5, 11, 22, 0xFF]):02x}')
         blob(ds(0x80F5), bytes(rng.randrange(256) for _ in range(0x16 * 24)))
         script = [rng.choice([0, 1, 2, 5, 9, 0x11, 0x12, 0x100, 0x101]) for _ in range(5)] + [rng.choice([0, 1, 2, 5, 0x7FFF, 0x8000, 0xFFFF]) for _ in range(5)]
-        if rng.random() < 0.3:                                      # the two draws equal: not greater
-            script[6] = script[8] = rng.choice([0, 3, 5, 0x7FFF])
+        if rng.random() < 0.4:                                      # the two draws equal: not greater (their positions in the script depend on the path: AL of the first test non-zero skips 26D7)
+            equal = rng.choice([0, 3, 5, 0x7FFF, 0x8000])
+            if script[1] & 0xFF:
+                script[3] = script[5] = equal
+            else:
+                script[4] = script[6] = equal
     elif routine == '1771:1289':                                    # the side byte (arg 0); the country words at DS:9B34 + 2 side; the squads, players and the group table at DS:0D7C
         put(0, rng.choice([0, 1, 0, 1, 0xFF, 0x80, 0x7F, rng.randrange(1 << 16)]))
         words_at(0x9B30, 16, [0, 1, 2, 3])
@@ -1410,7 +1414,8 @@ def mid_lines(routine, seed, sp):
     elif routine == '1771:55FC':                                    # the game record (+1 the manager, +0x26 the date, +0x47 sacked), the manager's country, the 0x24 fixtures of each country's list and their states
         data = bytearray(rng.randrange(256) for _ in range(0x60))
         data[1] = rng.randrange(0, 12)
-        data[0x47] = rng.choice([0, 0, 0, 1])
+        for m_ in range(16):                                        # the sacked byte of manager m is at +0x47 + m
+            data[0x47 + m_] = rng.choice([0, 0, 0, 1])
         date = rng.choice([0, 1, 3, 8, 15])
         data[0x26:0x28] = date.to_bytes(2, 'little')
         blob(ds(GAME), data)
@@ -1423,7 +1428,7 @@ def mid_lines(routine, seed, sp):
                 lists += n.to_bytes(2, 'little')
             lists += bytes(0x48 - 0x48)
         blob(ds(LISTS), lists)
-        states = bytearray(rng.choice([0xFE, 0xFF]) if walk == 'full' else rng.choice([0xFC, 0xFD, 0xFE, 0xFF, 0]) for _ in range(0x100))
+        states = bytearray(rng.choice([0xFE, 0xFF]) if walk == 'full' else rng.choice([0xFC, 0xFD, 0xFE, 0xFF, 0, 0x7F, 0x80]) for _ in range(0x100))
         blob(ds(FIXTURES), states)
         link(0xA923, GAME)
         link(0xA91F, TABLE)
@@ -1439,12 +1444,12 @@ def mid_lines(routine, seed, sp):
     elif routine == '000E:544D':                                    # the parent frame (arg 0): the flag at -0xC, the retiree's index at -9, the club at +4; the name tables at DS:9B6C (11 bytes each) and DS:9B68 (16); the draw
         parent = (sp + 0x40 + 2 * rng.randrange(0x60)) & 0xFFFF
         put(0, parent)
-        byte(SS * 16 + ((parent - 0xC) & 0xFFFF), rng.choice([0, 1, 1, 1, 0xFF]))
+        byte(SS * 16 + ((parent - 0xC) & 0xFFFF), rng.choice([0, 1, 1, 1, 1, 0xFF]))
         stack(parent - 9, rng.choice([0, 1, 5, 40, rng.randrange(1 << 16)]))
         stack(parent + 4, rng.choice([0, 1, 5, 40, rng.randrange(1 << 16)]))
         far_at(0x9B6C, region())
         far_at(0x9B68, region())
-        script = [rng.choice([1, 2, 3, 3, 0, 4, 0x103, 0x101]) for _ in range(6)]
+        script = [rng.choice([1, 1, 1, 2, 2, 3, 3, 4, 0, 0x103]) for _ in range(6)]
     elif routine == '0791:BD03':                                    # the two countries (args 0 and 1): their squads; the strengths answered: constant, pairwise equal but the last, or free
         put(0, rng.randrange(4))
         put(1, rng.randrange(4))
@@ -1491,13 +1496,13 @@ def mid_lines(routine, seed, sp):
             pdata[p * 0x14 + 6] = rng.randrange(4)
         blob(ds(PLAYERS), pdata)
         link(0xA91B, PLAYERS)
-        words_at(0x79E, 4, [0x0002, 0x0003, 0x00FE, 0x0020, 0x01E0])
+        words_at(0x79E, 4, [0x0002, 0x0003, 0x00FE, 0x0020, 0x01E0, 0x0004, 0x00FC, 0x0005, 0x00FB])
         out.append(f'mem {ds(0x7920):#x} {rng.choice([1, 0xFF]):02x}{rng.choice([1, 0xFF]):02x}')
     elif routine == '1771:3431':                                    # the player (arg 0); his position +6 and byte +5; the answers of the hardness (AL below 4 or not) and the set test (ZF) per call
         data = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
         for p in range(60):
-            data[p * 0x14 + 6] = rng.choice([0, 1, 2, 2, 3, 5])
-            data[p * 0x14 + 5] = rng.choice([0, 5, 0xD, 0xE, 0xF, 0xFF])
+            data[p * 0x14 + 6] = rng.choice([0, 1, 2, 2, 2, 3])
+            data[p * 0x14 + 5] = rng.choice([5, 0xD, 0xE, 0xE, 0xF])
         blob(ds(PLAYERS), data)
         link(0xA91B, PLAYERS)
         put(0, rng.randrange(60))

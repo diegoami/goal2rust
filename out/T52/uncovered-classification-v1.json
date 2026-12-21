@@ -1,0 +1,56 @@
+{
+ "cases": 500,
+ "coverage": "out/T52/coverage-v1.json",
+ "items": {
+  "body|restarts.py:taker_squad_index|J338:POP_JUMP_IF_FALSE@682:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of `while k < 0xC`, which the compiler places before the loop: `k` starts at 1, so the first test is never false; the loop-back test that ends the loop is the other jump instruction and is covered.",
+   "source": "T52"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`4 if far else 2` in `args`: the near form of the entry; the two routines here that read their arguments through `args` (`upcase_string`, `sys_str_copy`) are both far.",
+   "source": "T52"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "`target if \":\" in target else f\"0791:{target}\"`: the target without a segment; every guest call of the routines here that go through `setup.guest` names its callee as `SSSS:OOOO`.",
+   "source": "T52"
+  },
+  "helper|setup.py:guest|J57:POP_JUMP_IF_FALSE@86:jump": {
+   "class": "unreachable-caller",
+   "reason": "`ret if \":\" in ret else f\"0791:{ret}\"`: the return address without a segment; the four routines here that go through `setup.guest` (`whistle_memory`, `live_line_performance_memory`, `build_draw_order`, `retirement_news_choice`) name theirs with one.",
+   "source": "T52"
+  }
+ }
+}

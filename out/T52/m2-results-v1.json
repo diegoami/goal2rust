@@ -1,0 +1,342 @@
+{
+ "chain": {
+  "000E:544D": {
+   "case_digest": "d3d562dc56cf4ca8223ada0b26585a37bc8351fa6caf5b3070d9dc6978230347",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 95,
+    "stopped": 97
+   },
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 62,
+    "1": 205,
+    "2": 233
+   },
+   "name": "retirement_news_choice",
+   "same": 500
+  },
+  "0791:0441": {
+   "case_digest": "5bd4e8066e193d560632688b3a6cb5d5850e1aa0c2fb6cf5db0216c64efc90ef",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 37,
+    "stopped": 32
+   },
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 197,
+    "1": 303
+   },
+   "name": "whistle_memory",
+   "same": 500
+  },
+  "0791:4DA9": {
+   "case_digest": "e2c870de66163c5e537d534e352b840dc93aeb0c4f2c2031e54f572f0e9082b7",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 224
+   },
+   "differences": [],
+   "distinct_call_sequences": 9,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 72,
+    "4": 52,
+    "6": 110,
+    "7": 10
+   },
+   "name": "challenger_would_foul",
+   "same": 500
+  },
+  "0791:BD03": {
+   "case_digest": "36be1f68597bea7ca91a5c420e1c5a083d0a137e70e8e291382cf168b5f4eb55",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "team_strength_greater",
+   "same": 500
+  },
+  "1771:1289": {
+   "case_digest": "79956037668bc4dbb8b37b99cb5fb08faa099e881f56c663dfff7da147d4d7b5",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "live_line_performance_memory",
+   "same": 500
+  },
+  "1771:3431": {
+   "case_digest": "10edf60e1e2c8b5ebbbfd8f96dad74eb25d7e3d97141bd96c421518028925dae",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 175,
+    "stopped": 181
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 155,
+    "3": 88,
+    "4": 74,
+    "5": 54,
+    "6": 6
+   },
+   "name": "set_player_tactics",
+   "same": 500
+  },
+  "1771:56FF": {
+   "case_digest": "66e8c21a5685545a771a0e54275824e51d59f9aec5cb06593d0d5ce71edb7f74",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 30,
+    "stopped": 24
+   },
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 303,
+    "1": 197
+   },
+   "name": "build_draw_order",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "000E:544D",
+   "0791:0441",
+   "0791:419C",
+   "0791:4DA9",
+   "0791:6B65",
+   "0791:BD03",
+   "0791:CB7D",
+   "1771:1289",
+   "1771:32EB",
+   "1771:3431",
+   "1771:55FC",
+   "1771:56FF",
+   "214B:009C",
+   "23E4:0676"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "000E:544D": {
+   "case_digest": "e473ded35533aa40c9abbba537fd0acc7b93f5fef401adce643589c0a5951666",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 62,
+    "1": 215,
+    "2": 223
+   },
+   "name": "retirement_news_choice",
+   "same": 500
+  },
+  "0791:0441": {
+   "case_digest": "1ced34960621c3e979a993f87b1d003644dfeed24a58436388fe74b2948b1a0d",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 343,
+    "1": 157
+   },
+   "name": "whistle_memory",
+   "same": 500
+  },
+  "0791:419C": {
+   "case_digest": "857e7bd75f053fad92939d1e8abe2e4316585f378a31f9eb48b66b417ad1d91d",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "assign_start_posts",
+   "same": 500
+  },
+  "0791:4DA9": {
+   "case_digest": "ea4de3e49fe70a030c14fd166d299338aed71f81c5eef5e8c1f55c83e3ebdf56",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 32,
+    "6": 386,
+    "7": 82
+   },
+   "name": "challenger_would_foul",
+   "same": 500
+  },
+  "0791:6B65": {
+   "case_digest": "03a5977330d6ba5707e33772b84926de83a3f365bcf45c7389624c2bc48dcd5c",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "taker_squad_index",
+   "same": 500
+  },
+  "0791:BD03": {
+   "case_digest": "3c8bd515ec255f4a093bd7d974913ef2061b6e658364e39f602bf83208d6e933",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "22": 500
+   },
+   "name": "team_strength_greater",
+   "same": 500
+  },
+  "0791:CB7D": {
+   "case_digest": "23258119bcc65239ba072d5f3ec39117b1928ad4ed644401b43a6009f7f8a411",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "restore_match_player_state",
+   "same": 500
+  },
+  "1771:1289": {
+   "case_digest": "ffde2a07d664ad3971d95faabf15f9b6fd8e212e26604e92656f385992e8dc24",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 250,
+    "13": 250
+   },
+   "name": "live_line_performance_memory",
+   "same": 500
+  },
+  "1771:32EB": {
+   "case_digest": "fe83e2934087af56dbc024564039e976701f98e997b6204bb45567ff8e72eb7b",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "compute_ability",
+   "same": 500
+  },
+  "1771:3431": {
+   "case_digest": "1aaed7144ddd762aab2e47ddc66b008a28c2e09f2c1d1d798132529ef2c95894",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 54,
+    "3": 70,
+    "4": 129,
+    "5": 216,
+    "6": 31
+   },
+   "name": "set_player_tactics",
+   "same": 500
+  },
+  "1771:55FC": {
+   "case_digest": "dd506234e3abd9a90ca2d5a26c5650c0bfe3075c5f9425a340cf2e5effd7d5cb",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "find_next_managed_fixture",
+   "same": 500
+  },
+  "1771:56FF": {
+   "case_digest": "02bb9400a36661edfd9bc111c02030788da6447c8779525926c179b2d8e32bde",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 303,
+    "1": 197
+   },
+   "name": "build_draw_order",
+   "same": 500
+  },
+  "214B:009C": {
+   "case_digest": "d5c84a1cbcd8051cc810ca8d3e59c551a0bf93647059f4b5a2f963a2438f9508",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "upcase_string",
+   "same": 500
+  },
+  "23E4:0676": {
+   "case_digest": "d208290c448db37daaacaad248530bf1252d19c2d863934a9187b2fab3326fba",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "sys_str_copy",
+   "same": 500
+  }
+ }
+}

@@ -1,0 +1,135 @@
+wave_mid.rs  T52 whistle_memory: the byte +0x3F above 0                             differing cases {'0791:0441': 19}
+wave_mid.rs  T52 whistle_memory: the game record pointer DS:A923                    differing cases {'0791:0441': 120}
+wave_mid.rs  T52 whistle_memory: the return address of the jingle (0457)            differing cases {'0791:0441': 71}
+wave_mid.rs  T52 whistle_memory: the word argument at +4                            differing cases {'0791:0441': 63}
+wave_mid.rs  T52 whistle_memory: the omit variant is ignored                        differing cases {'0791:0441 (variant:omit-0791-0441)': 60}
+wave_mid.rs  T52 compute_ability: the window is the lower bound plus 3              differing cases {'1771:32EB': 47}
+wave_mid.rs  T52 compute_ability: below the lower bound                             differing cases {'1771:32EB': 13}
+wave_mid.rs  T52 compute_ability: above the window                                  differing cases {'1771:32EB': 7}
+wave_mid.rs  T52 compute_ability: the byte +4 written inside the window             differing cases {'1771:32EB': 39}
+wave_mid.rs  T52 compute_ability: divided by 16                                     differing cases {'1771:32EB': 51}
+wave_mid.rs  T52 compute_ability: half the difference                               differing cases {'1771:32EB': 12}
+wave_mid.rs  T52 compute_ability: the instruction named by the scaled store (33C3)  differing cases {'1771:32EB': 81}
+wave_mid.rs  T52 challenger_would_foul: 0x12 minus the hardness                     differing cases {'0791:4DA9': 120}
+wave_mid.rs  T52 challenger_would_foul: the element test only when the draw failed  differing cases {'0791:4DA9': 120}
+wave_mid.rs  T52 challenger_would_foul: the element 4                               differing cases {'0791:4DA9': 22}
+wave_mid.rs  T52 challenger_would_foul: the ball holder's player word at DS:80F5 + 0x16 slot differing cases {'0791:4DA9': 109}
+wave_mid.rs  T52 challenger_would_foul: the ball holder's slot DS:830B              differing cases {'0791:4DA9': 98}
+wave_mid.rs  T52 challenger_would_foul: the answer of the element test              differing cases {'0791:4DA9': 22}
+wave_mid.rs  T52 challenger_would_foul: strictly greater (signed)                   differing cases {'0791:4DA9': 2}
+wave_mid.rs  T52 challenger_would_foul: the record's player word +0xD               differing cases {'0791:4DA9': 100}
+wave_mid.rs  T52 live_line_performance_memory: the table cleared at DS:9B45         differing cases {'1771:1289': 120}
+wave_mid.rs  T52 live_line_performance_memory: sixteen bytes cleared                differing cases {'1771:1289': 120}
+wave_mid.rs  T52 live_line_performance_memory: the side's country word at DS:9B34   differing cases {'1771:1289': 105}
+wave_mid.rs  T52 live_line_performance_memory: the live country word                differing cases {'1771:1289': 92}
+wave_mid.rs  T52 live_line_performance_memory: 55 taken off the performance         differing cases {'1771:1289': 120}
+wave_mid.rs  T52 live_line_performance_memory: the bound 5000                       differing cases {'1771:1289': 50}
+wave_mid.rs  T52 live_line_performance_memory: 100 added                            differing cases {'1771:1289': 120}
+wave_mid.rs  T52 live_line_performance_memory: the group table at DS:0D7C           differing cases {'1771:1289': 101}
+wave_mid.rs  T52 live_line_performance_memory: groups below 4                       differing cases {'1771:1289': 60}
+wave_mid.rs  T52 live_line_performance_memory: the first shift (3)                  differing cases {'1771:1289': 96}
+wave_mid.rs  T52 live_line_performance_memory: the class words at DS:9B47           differing cases {'1771:1289': 107}
+wave_mid.rs  T52 live_line_performance_memory: the final call with 20               differing cases {'1771:1289': 120}
+wave_mid.rs  T52 live_line_performance_memory: the omit variant is ignored          differing cases {'1771:1289 (variant:omit-1771-1289)': 60}
+wave_mid.rs  T52 taker_squad_index: eleven slots                                    differing cases {'0791:6B65': 49}
+wave_mid.rs  T52 taker_squad_index: ten bytes a side in the pick table              differing cases {'0791:6B65': 71}
+wave_mid.rs  T52 taker_squad_index: the pick table at DS:9976                       differing cases {'0791:6B65': 113}
+wave_mid.rs  T52 taker_squad_index: the side's country word at DS:9B34              differing cases {'0791:6B65': 110}
+wave_mid.rs  T52 taker_squad_index: two bytes a role                                differing cases {'0791:6B65': 97}
+wave_mid.rs  T52 taker_squad_index: the squad word k - 1                            differing cases {'0791:6B65': 120}
+wave_mid.rs  T52 taker_squad_index: stops at the pick                               differing cases {'0791:6B65': 120}
+wave_mid.rs  T52 find_next_managed_fixture: 0x24 fixtures                           differing cases {'1771:55FC': 7}
+wave_mid.rs  T52 find_next_managed_fixture: a sacked manager has none               differing cases {'1771:55FC': 2}
+wave_mid.rs  T52 find_next_managed_fixture: the sacked byte +0x47                   differing cases {'1771:55FC': 88}
+wave_mid.rs  T52 find_next_managed_fixture: the manager's record at index 0x80 + m  differing cases {'1771:55FC': 4}
+wave_mid.rs  T52 find_next_managed_fixture: 0x48 bytes a country's list (the walk)  differing cases {'1771:55FC': 6}
+wave_mid.rs  T52 find_next_managed_fixture: 0x48 bytes a country's list (the result) differing cases {'1771:55FC': 5}
+wave_mid.rs  T52 find_next_managed_fixture: a fixture below 0xFE stops the walk     differing cases {'1771:55FC': 5}
+wave_mid.rs  T52 find_next_managed_fixture: a fixture before the date stops the walk differing cases {'1771:55FC': 4}
+wave_mid.rs  T52 find_next_managed_fixture: one fixture a step                      differing cases {'1771:55FC': 5}
+wave_mid.rs  T52 find_next_managed_fixture: the first fixture stops at once         differing cases {'1771:55FC': 2}
+wave_mid.rs  T52 find_next_managed_fixture: the instruction named by the zero store (56A9) differing cases {'1771:55FC': 2}
+wave_mid.rs  T52 find_next_managed_fixture: the next fixture DS:9B43                differing cases {'1771:55FC': 5}
+wave_mid.rs  T52 find_next_managed_fixture: 8 bytes a fixture                       differing cases {'1771:55FC': 2}
+wave_mid.rs  T52 find_next_managed_fixture: the variant is ignored                  differing cases {'1771:55FC (variant:next-write-omitted)': 3}
+wave_mid.rs  T52 build_draw_order: the copy when the byte +0x40 is clear            differing cases {'1771:56FF': 120}
+wave_mid.rs  T52 build_draw_order: the copy's source DS:9C7E                        differing cases {'1771:56FF': 49}
+wave_mid.rs  T52 build_draw_order: the copy's destination DS:9CFF                   differing cases {'1771:56FF': 49}
+wave_mid.rs  T52 build_draw_order: four continents                                  differing cases {'1771:56FF': 71}
+wave_mid.rs  T52 build_draw_order: 128 countries                                    differing cases {'1771:56FF': 71}
+wave_mid.rs  T52 build_draw_order: the country of a position at DS:9BFD             differing cases {'1771:56FF': 71}
+wave_mid.rs  T52 build_draw_order: the continent byte +0x2C                         differing cases {'1771:56FF': 71}
+wave_mid.rs  T52 build_draw_order: the appended order at DS:9CFF                    differing cases {'1771:56FF': 71}
+wave_mid.rs  T52 build_draw_order: 0x81 bytes copied                                differing cases {'1771:56FF': 49}
+wave_mid.rs  T52 retirement_news_choice: nothing when the parent's flag is clear    differing cases {'000E:544D': 120}
+wave_mid.rs  T52 retirement_news_choice: a draw of 3                                differing cases {'000E:544D': 97}
+wave_mid.rs  T52 retirement_news_choice: the first text of choice 1                 differing cases {'000E:544D': 14}
+wave_mid.rs  T52 retirement_news_choice: the return address of choice 1 (548C)      differing cases {'000E:544D': 14}
+wave_mid.rs  T52 retirement_news_choice: DI = 0x5447                                differing cases {'000E:544D': 0}
+wave_mid.rs  T52 retirement_news_choice: the text 0x5447 of choice 3                differing cases {'000E:544D': 25}
+wave_mid.rs  T52 retirement_news_choice: 16 bytes a club name                       differing cases {'000E:544D': 21}
+wave_mid.rs  T52 retirement_news_choice: the club table at DS:9B68                  differing cases {'000E:544D': 25}
+wave_mid.rs  T52 retirement_news_choice: the parent's club word +4                  differing cases {'000E:544D': 23}
+wave_mid.rs  T52 retirement_news_choice: choices 1 and 2 pair the name              differing cases {'000E:544D': 5}
+wave_mid.rs  T52 retirement_news_choice: choice 3 is the club                       differing cases {'000E:544D': 40}
+wave_mid.rs  T52 retirement_news_choice: the news-draw-dropped variant is ignored   differing cases {'000E:544D (variant:news-draw-dropped)': 49}
+wave_mid.rs  T52 retirement_news_choice: the news-order-swapped variant is ignored  differing cases {'000E:544D (variant:news-order-swapped)': 5}
+wave_mid.rs  T52 team_strength_greater: two bytes a squad word                      differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 team_strength_greater: eleven squad words                          differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 team_strength_greater: the return address of the second country's strength (BD60) differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 team_strength_greater: the sum of the first country                differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 team_strength_greater: strictly greater                            differing cases {'0791:BD03': 56}
+wave_mid.rs  T52 team_strength_greater: the squad word k - 1                        differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 team_strength_greater: the strength routine 1771:377E              differing cases {'0791:BD03': 120}
+wave_mid.rs  T52 restore_match_player_state: twenty slots                           differing cases {'0791:CB7D': 120}
+wave_mid.rs  T52 restore_match_player_state: the side's country word at DS:9B34     differing cases {'0791:CB7D': 117}
+wave_mid.rs  T52 restore_match_player_state: the kept byte at DS:9B07               differing cases {'0791:CB7D': 119}
+wave_mid.rs  T52 restore_match_player_state: the energy below 0x80                  differing cases {'0791:CB7D': 110}
+wave_mid.rs  T52 restore_match_player_state: the byte +0xC written                  differing cases {'0791:CB7D': 120}
+wave_mid.rs  T52 restore_match_player_state: the energy +0xE restored               differing cases {'0791:CB7D': 120}
+wave_mid.rs  T52 restore_match_player_state: 20 slots a side in the kept table      differing cases {'0791:CB7D': 114}
+wave_mid.rs  T52 restore_match_player_state: an empty squad slot is skipped         differing cases {'0791:CB7D': 120}
+wave_mid.rs  T52 restore_match_player_state: the variant is ignored                 differing cases {'0791:CB7D (variant:restore-energy-omitted)': 60}
+wave_mid.rs  T52 upcase_string: the clipped copy at BP - 0x51                       differing cases {'214B:009C': 120}
+wave_mid.rs  T52 upcase_string: the clip 0x50                                       differing cases {'214B:009C': 60}
+wave_mid.rs  T52 upcase_string: the lower bound a                                   differing cases {'214B:009C': 71}
+wave_mid.rs  T52 upcase_string: the upper bound z                                   differing cases {'214B:009C': 65}
+wave_mid.rs  T52 upcase_string: 0x20 taken off                                      differing cases {'214B:009C': 90}
+wave_mid.rs  T52 upcase_string: the instruction named by the length store (00BF)    differing cases {'214B:009C': 120}
+wave_mid.rs  T52 upcase_string: the destination starts after its length byte        differing cases {'214B:009C': 120}
+wave_mid.rs  T52 upcase_string: ES the destination segment                          differing cases {'214B:009C': 120}
+wave_mid.rs  T52 assign_start_posts: the last slot kept at BP-7                     differing cases {'0791:419C': 120}
+wave_mid.rs  T52 assign_start_posts: eleven slots a side                            differing cases {'0791:419C': 120}
+wave_mid.rs  T52 assign_start_posts: the record's player word +0xD                  differing cases {'0791:419C': 118}
+wave_mid.rs  T52 assign_start_posts: the posts table at DS:079E                     differing cases {'0791:419C': 120}
+wave_mid.rs  T52 assign_start_posts: a post within 4 moves sideways                 differing cases {'0791:419C': 0}
+wave_mid.rs  T52 assign_start_posts: 3 added                                        differing cases {'0791:419C': 99}
+wave_mid.rs  T52 assign_start_posts: 3 taken off the other record                   differing cases {'0791:419C': 99}
+wave_mid.rs  T52 assign_start_posts: the direction byte by the sign                 differing cases {'0791:419C': 0}
+wave_mid.rs  T52 assign_start_posts: 3 times the direction                          differing cases {'0791:419C': 74}
+wave_mid.rs  T52 assign_start_posts: not for the first slot of a side               differing cases {'0791:419C': 96}
+wave_mid.rs  T52 set_player_tactics: a hardness below 4                             differing cases {'1771:3431': 23}
+wave_mid.rs  T52 set_player_tactics: the return address of 33CD (345D)              differing cases {'1771:3431': 63}
+wave_mid.rs  T52 set_player_tactics: the set at CS:3411                             differing cases {'1771:3431': 120}
+wave_mid.rs  T52 set_player_tactics: element 5 for a member                         differing cases {'1771:3431': 56}
+wave_mid.rs  T52 set_player_tactics: element 1 for a member                         differing cases {'1771:3431': 56}
+wave_mid.rs  T52 set_player_tactics: element 5 for a byte +5 below 0xE              differing cases {'1771:3431': 4}
+wave_mid.rs  T52 set_player_tactics: position 2                                     differing cases {'1771:3431': 32}
+wave_mid.rs  T52 set_player_tactics: element 6 for position 2                       differing cases {'1771:3431': 23}
+wave_mid.rs  T52 set_player_tactics: the position byte +6                           differing cases {'1771:3431': 120}
+wave_mid.rs  T52 set_player_tactics: the tactics byte +0xF                          differing cases {'1771:3431': 79}
+wave_mid.rs  T52 set_player_tactics: the variant is ignored                         differing cases {'1771:3431 (variant:tactic-element-2-for-1)': 26}
+wave_mid.rs  T52 sys_str_copy: an index of 0 raised to 1                            differing cases {'23E4:0676': 21}
+wave_mid.rs  T52 sys_str_copy: the copy starts at the index                         differing cases {'23E4:0676': 120}
+wave_mid.rs  T52 sys_str_copy: an index past the end gives nothing                  differing cases {'23E4:0676': 18}
+wave_mid.rs  T52 sys_str_copy: what remains from the index                          differing cases {'23E4:0676': 33}
+wave_mid.rs  T52 sys_str_copy: a negative count is 0                                differing cases {'23E4:0676': 0}
+wave_mid.rs  T52 sys_str_copy: the count limits the copy                            differing cases {'23E4:0676': 0}
+wave_mid.rs  T52 sys_str_copy: the instruction named by the length store (06AD)     differing cases {'23E4:0676': 120}
+wave_mid.rs  T52 sys_str_copy: the characters follow the length byte                differing cases {'23E4:0676': 120}
+wave_mid.rs  T52 sys_str_copy: CX 0 after the copy                                  differing cases {'23E4:0676': 120}
+VIOLATION wave_mid.rs: not labelled EQUIVALENT but caught in no case: T52 retirement_news_choice: DI = 0x5447
+VIOLATION wave_mid.rs: not labelled EQUIVALENT but caught in no case: T52 assign_start_posts: a post within 4 moves sideways
+VIOLATION wave_mid.rs: not labelled EQUIVALENT but caught in no case: T52 assign_start_posts: the direction byte by the sign
+VIOLATION wave_mid.rs: not labelled EQUIVALENT but caught in no case: T52 sys_str_copy: a negative count is 0
+VIOLATION wave_mid.rs: not labelled EQUIVALENT but caught in no case: T52 sys_str_copy: the count limits the copy

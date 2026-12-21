@@ -637,7 +637,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY:       # T46 to T51 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID:       # T46 to T52 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -1711,6 +1711,185 @@ class T51Tiny(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T52Mid(unittest.TestCase):
+    """T52: fourteen routines of 25 to 50 lines (seven of which call the guest): where they are registered, what the steering puts in the cases (the walk of 1771:55FC to its end
+    and its early exits, the search of 0791:6B65 at slot 1, 11 and none, the equal sums of 0791:BD03, the two variants of 000E:544D, the clip of 214B:009C, the pointers read back),
+    the variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:0441': 'WHISTLE_MEMORY', '1771:32EB': 'COMPUTE_ABILITY', '0791:4DA9': 'CHALLENGER_WOULD_FOUL', '1771:1289': 'LIVE_LINE_PERFORMANCE_MEMORY',
+              '0791:6B65': 'TAKER_SQUAD_INDEX', '1771:55FC': 'FIND_NEXT_MANAGED_FIXTURE', '1771:56FF': 'BUILD_DRAW_ORDER', '000E:544D': 'RETIREMENT_NEWS_CHOICE',
+              '0791:BD03': 'TEAM_STRENGTH_GREATER', '0791:CB7D': 'RESTORE_MATCH_PLAYER_STATE', '214B:009C': 'UPCASE_STRING', '0791:419C': 'ASSIGN_START_POSTS',
+              '1771:3431': 'SET_PLAYER_TACTICS', '23E4:0676': 'SYS_STR_COPY'}
+    VARIANTS = {'0791:0441': ('omit-0791-0441',), '1771:1289': ('omit-1771-1289',), '1771:55FC': ('next-write-omitted',), '0791:CB7D': ('restore-energy-omitted',),
+                '000E:544D': ('news-draw-dropped', 'news-order-swapped'), '1771:3431': ('tactic-element-2-for-1',)}
+    GUEST = ('0791:0441', '0791:4DA9', '1771:1289', '1771:56FF', '000E:544D', '0791:BD03', '1771:3431')
+
+    def image(self, routine, seed, sp=0x2000):
+        lines = cases.mid_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image, lines
+
+    def word_at(self, image, lin):
+        return image.get(lin, 0) | image.get(lin + 1, 0) << 8
+
+    def arg(self, image, routine, k, sp=0x2000):
+        return self.word_at(image, cases.SS * 16 + sp + (4 if cases.MID[routine][1] else 2) + 2 * k)
+
+    def script(self, lines):
+        return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+
+    def test_the_fourteen_are_registered_everywhere_and_seven_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.MID), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.MID[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address in self.GUEST, address)
+            self.assertGreaterEqual(case_rs.count('wave_mid::' + const), 2, const)
+        self.assertEqual(sorted(cases.MID_GUEST), sorted(self.GUEST))
+
+    def test_the_variants_are_run_by_the_rows_and_a_row_with_two_runs_both(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+        chosen = [l.split()[1] for t in run_all.case_texts('000E:544D', False, 8, False, self.VARIANTS['000E:544D']) for l in t.splitlines() if l.startswith('variant ')]
+        self.assertEqual(chosen, ['news-draw-dropped', 'news-order-swapped', 'news-draw-dropped', 'news-order-swapped'])
+
+    def test_a_pointer_laid_for_the_routine_is_read_back_from_the_case(self):
+        laid = {'0791:0441': {0xA923: 0x8800}, '1771:32EB': {0xA91B: 0x8C00}, '1771:1289': {0xA917: 0x8900, 0xA91B: 0x8C00}, '0791:CB7D': {0xA917: 0x8900, 0xA91B: 0x8C00},
+                '1771:55FC': {0xA923: 0x8800, 0xA91F: 0x9600, 0xA92F: 0x9000, 0xA92B: 0x9E00}, '1771:56FF': {0xA923: 0x8800, 0xA917: 0x8900}, '0791:419C': {0xA91B: 0x8C00},
+                '0791:BD03': {0xA917: 0x8900}, '1771:3431': {0xA91B: 0x8C00}, '0791:6B65': {0xA917: 0x8900}}
+        for routine, pointers in laid.items():
+            for seed in range(5):
+                image, _ = self.image(routine, seed)
+                for at, base in pointers.items():
+                    want = ((cases.DS_LINEAR + base) & 0xF) | ((cases.DS_LINEAR + base) >> 4) << 16
+                    got = self.word_at(image, cases.DS_LINEAR + at) | self.word_at(image, cases.DS_LINEAR + at + 2) << 16
+                    self.assertEqual(got, want, (routine, seed, hex(at)))
+
+    def test_the_walk_of_the_next_fixture_runs_to_its_end_and_stops_early(self):
+        full = early = 0
+        for s in range(300):
+            image, _ = self.image('1771:55FC', s)
+            date = self.word_at(image, cases.DS_LINEAR + 0x8800 + 0x26)
+            words = [self.word_at(image, cases.DS_LINEAR + 0x9000 + 2 * i) for i in range(4 * 0x24)]
+            states = [image.get(cases.DS_LINEAR + 0x9E00 + i, 0) for i in range(0x100)]
+            if all(w >= date for w in words) and all(x >= 0xFE for x in states):
+                full += 1
+            elif any(w < date for w in words):
+                early += 1
+        self.assertGreaterEqual(full, 60)
+        self.assertGreaterEqual(early, 60)
+
+    def test_the_search_for_the_taker_meets_slot_one_eleven_and_none(self):
+        found = set()
+        for s in range(400):
+            image, _ = self.image('0791:6B65', s)
+            role, raw = self.arg(image, '0791:6B65', 0), self.arg(image, '0791:6B65', 1)
+            side = raw & 0xFF
+            signed = side - 256 if side >= 128 else side
+            index = 2 + signed
+            if not 0 <= index < 16:
+                continue
+            country = self.word_at(image, cases.DS_LINEAR + 0x9B30 + 2 * index)
+            squad = [self.word_at(image, cases.DS_LINEAR + 0x8900 + 0xBF * country + 2 * k) for k in range(11)]
+            pick = self.word_at(image, cases.DS_LINEAR + ((0x9976 + 10 * signed + 2 * role) & 0xFFFF))
+            found.add(squad.index(pick) + 1 if pick in squad else 12)
+        self.assertTrue({1, 2, 5, 11, 12} <= found, found)
+
+    def test_the_two_strengths_are_equal_often_enough_to_tell_greater_from_at_least(self):
+        equal = 0
+        for s in range(300):
+            script = self.script(self.image('0791:BD03', s)[1])
+            if len(script) >= 22 and sum(script[0:22:2]) % 65536 == sum(script[1:22:2]) % 65536:
+                equal += 1
+        self.assertGreaterEqual(equal, 40)
+
+    def test_the_news_draw_takes_all_three_choices_and_the_flag_both_values(self):
+        draws, flags = set(), set()
+        for s in range(200):
+            image, lines = self.image('000E:544D', s)
+            draws.add(self.script(lines)[0] & 0xFF)
+            parent = self.arg(image, '000E:544D', 0)
+            flags.add(image.get(cases.SS * 16 + ((parent - 0xC) & 0xFFFF)) != 0)
+        self.assertTrue({1, 2, 3} <= draws and {True, False} == flags, (draws, flags))
+
+    def test_the_strings_meet_the_clip_and_the_edges_of_copy(self):
+        lengths = set()
+        for s in range(300):
+            image, _ = self.image('214B:009C', s)
+            lin = self.arg(image, '214B:009C', 1, ) * 16 + self.arg(image, '214B:009C', 0)
+            lengths.add(image.get(lin, 0))
+        self.assertTrue({0, 0x4F, 0x50, 0x51, 0xFF} <= lengths, lengths)
+        counts, indexes = set(), set()
+        for s in range(300):
+            image, _ = self.image('23E4:0676', s)
+            counts.add(self.arg(image, '23E4:0676', 0))
+            indexes.add(self.arg(image, '23E4:0676', 1))
+        self.assertTrue({0, 0x8000, 0xFFFF, 0x7FFF} <= counts and {0, 1, 0x8000, 0xFFFF} <= indexes, (counts, indexes))
+
+    def test_the_mutants_cover_every_routine_and_the_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T52 ') or m[4].startswith('EQUIVALENT: T52')]
+        self.assertEqual(len(mine), 130)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 5, address)
+        for address in ('1771:1289', '0791:4DA9', '1771:3431', '23E4:0676'):
+            self.assertGreaterEqual(named[address], 8, address)
+        variant_mutants = sorted(m[3][0][1] for m in mine if any(not isinstance(r, str) for r in m[3]))
+        self.assertEqual(variant_mutants, sorted('variant:' + v for vs in self.VARIANTS.values() for v in vs))
+        source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_mid.rs').read_text()
+        for _, old, _, _, what in mine:
+            self.assertEqual(source.count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T52'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.MID_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.MID[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = sorted(r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(len(uncaught), 5, uncaught)              # the first run, kept: four mutants that turned out equivalent and a post at distance 4 the table lacked
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 130)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 4)
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 7)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        coverage = json.loads((out / 'coverage-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(coverage)
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 10)
+        self.assertEqual([k.split('|')[1] + '|' + k.split('|')[2][:4] for k, _, _ in uncovered if k.startswith('body')], ['restarts.py:taker_squad_index|J338'])      # the first test of a loop that starts at 1
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -1911,6 +2090,18 @@ class WithOracleAndCore(unittest.TestCase):
         for address, const in T51Tiny.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_tiny::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_mid_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T52Mid.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_mid::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
             self.assertIsNotNone(m, const)
             self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)

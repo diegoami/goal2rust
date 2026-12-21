@@ -1142,3 +1142,68 @@ replaced (said above and in its README). The imported-helper measure counts the 
 
 **Input for the owner.** T46 to T51 put 125 routines in the core (17, 19, 24, 22, 21, 22). About 101 of the routines eligible at the start of T51 remain (the ranking next in line: `1771:32EB` `compute_ability` and `1771:53E8` `pool_quicksort`, 39 lines each; then `0791:2B28` and the commentary family, `0791:4DA9`, `1771:1289`, with the eleven hidden-helper families still unscheduled). Whether to continue by true size, to take the screen
 unpacker family and the listings, or to stop and review the six batches is the owner's; and whether there was a reason the four tiny routines were left out of T50.
+
+## Fifteenth sample (T52, fourteen routines of 25 to 50 lines: seven of them calling the guest)
+
+[confirmed: measured 2026-12-21 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T52/` (README there); task: [T52](tasks/T52.md).] The seventh batch, chosen by true size among the 112 routines not yet in the core whose callees all are, with the routines that need no new idiom and no unbounded loop first: the whole-match loops of `frame`, `000E:045D`, the news family with 41 to 55 hidden helper lines,
+`1771:53E8` `pool_quicksort` (an index that wraps at 0xFFFF never ends on a pool laid carelessly) and the geometry routines that call helpers through `invoke` are left for later. Seven leaves and seven that call the guest, in four idioms (`Regs`, `attributes`, the `positioning` forms, the `runtime.py` library forms); 12 modules.
+
+### What was translated
+
+`crates/core/src/wave_mid.rs`: 1,020 Rust lines for 582 Python lines (424 in the routines, 158 in the 36 distinct same-module helpers they call, T46's measure; 680 with the imported helpers, 56 functions): **1.75 Rust per Python line** (T51 1.69, T50 2.11, T49 1.65, T48 2.82, T47 1.94, T46 3.46); 1.50 with the imported helpers. The longest routine is 44 lines of its own, 30.3 on average (T51's 16.5, T50's 23.5): the batch is the heaviest so far
+and has the same cost per Python line. The routine-specific helper lines (the shared basics excluded) are at most 38 (median 8): no routine hides a family.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **10,500 of 10,500**: 14 main rows and 7 chain rows, every tap, write, call, final register, flag and changed byte; no error case |
+| Equal at the first run | **21 of 21 rows** (60 cases each, before any gate): T50 and T51 each had translation faults at their first run; this batch had none |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | every line, arc and jump outcome of the 14 bodies **except one jump of `taker_squad_index`** (the first test of `while k < 0xC`, with k starting at 1); 10 items in all not reached, all classified (`uncovered-classification-v1.json`: 3 forms no caller here uses, 4 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **126 of 130 mutants caught** (7 to 120 of 120) and **4 labelled EQUIVALENT**; at least 5 for every routine, 7 on the port variants |
+| The first gate run (`gate-first-run.txt`, kept) | 125 of 130 caught; five uncaught (below) |
+
+### What the first runs, the gate and the tests taught
+
+- **No translation fault, for the first time.** All 21 rows were equal at the first 60-case run. The T50 and T51 faults were of two kinds (a count of SS taps in a far-pointer read, a copied line read at the wrong offset); both were checked for while writing, by reading each Python helper's taps before the Rust line.
+- **The gate's five misses were four equivalents and one hole.** Four of the mutants cannot differ: a dead write (`r.di = 0x5447` before a far pointer load that sets DI again), two idempotent assignments in `sys_str_copy` (`< 0` for `<= 0` of a count of 0; `>` for `>=` of two equal values), and `x > 0` for `x >= 0` in a branch taken only for |x| > 4. The fifth was a **hole in the table, not in the test**: no start post at distance 4 in `assign_start_posts`; the table now has the values 4, 5, -4 and -5.
+- **A field read through an index the case never set.** `find_next_managed_fixture` reads the sacked byte at `game + manager + 0x47`, an array indexed by the manager; the case set the byte at +0x47 only, so the sacked test saw 0 for every manager but the first and the walk's mutants were caught in 2 to 4 of 120 cases. Reading the Python line (`dsfar; r.al = rb(1); dsfar; r.di += r.ax; sacked = rb(0x47)`) showed the index; the case now sets 16 bytes.
+  The same shape as T46's and T47's holes (a field the generic fill leaves as the case did not set it), found here by the thin catches and not by a miss.
+- **Steering for the draws and the flags** was strengthened a second time for three routines whose thinnest catches were 4 to 7 of 120 (`set_player_tactics`, `retirement_news_choice`, `compute_ability`); the thinnest catch of the receipt is 7. The generator of `find_next_managed_fixture` gained the states 0x7F and 0x80, which reach the signed-overflow branch of the shared `sub_flags`, and its row, coverage and mutants were run again.
+- **The gate was run once in full and re-run by routine.** Three rounds of partial runs (65 of the 130 rows replaced, the receipt's log and README say which) saved two full runs of about 100 minutes each; the cost is a receipt that is not one run. The first run is kept as it was.
+- No tool had to be fixed; the harness gained no directive.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-21 16:45 to 20:03; written while working; the reading of the 14 sources and the ranking are before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, `wave_mid.rs`, wiring, the steering, first equal run | 9.1 min |
+| The 130 mutants written | 2.3 min |
+| Gate, first run, its analysis and the first partial runs (reach at 200 cases ran beside them) | 118.6 min (almost all waiting) |
+| The second steering round and its partial run; the 500-case receipt started | 25.2 min (waiting) |
+| The 500-case receipt, coverage at 500 cases beside it, the re-run of `55FC` | about 43 min (waiting) |
+| **Total to the receipts** | **about 198 min (3.3 h)**, of which about 180 min waiting for a background run (estimate), about 18 min working |
+
+(The tests, their mutation checks and the docs after the receipts are after the last stamp.) Per 100 Python lines (582 lines; T51 to T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T52 | T51 | T50 | T49 | T48 | T47 | T46 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Everything to the receipts, without the waiting | 0.052 | 0.048 | 0.119 | 0.035 | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.567 | 0.347 | 0.756 | 0.339 | 0.51 | 0.495 | 0.84 |
+
+Per routine (14): 0.021 h of working time, 0.236 h wall.
+
+### What this says, and what it does not
+
+- **The working cost stayed in the range of T48, T49 and T51** (0.052 hours per 100 Python lines) on the heaviest routines so far; **the wall clock rose** (0.567 against T51's 0.347) because the batch needed three rounds of the gate: the first run was 130 mutants (about 100 minutes with the reach measured beside it), and each routine that needed steering was run again by itself.
+  The routines are longer, and a mutant's rebuild (about 30 seconds) is paid by each of the 130.
+- **Thin catches are the signal worth reading.** The first run's thinnest catches (2 to 4 of 120) pointed at one wrong assumption about a field (the sacked byte's index), which a miss would not have shown. A generator that makes every mutant differ at least a few times per hundred cases has been the best test of whether it reaches what the routine reads.
+- **Gate cost is the next thing to cut**: 130 mutants for 14 routines is nine each; T51's six was enough to find the same kinds of holes.
+
+Limits, in full. Fourteen routines of 12 modules, the longest of 44 lines of their own; the sample is the smallest routines that needed no new idiom, and the larger ones left out (the loops of `frame`, the sort, the `invoke` chains) are not shown to be as easy. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the waiting is my estimate. The records the cases lay out are synthetic and small;
+the mutants are mine, written from the same reading as the steering; the first run's five misses are kept, none dropped. The receipt of the gate is a first full run with 65 rows replaced (said above and in its README); the row and the coverage of `55FC` are re-runs of that routine alone.
+
+**Input for the owner.** T46 to T52 put 139 routines in the core (17, 19, 24, 22, 21, 22, 14). About 98 of the routines eligible at the start of T52 remain; next in line by size are the `invoke`-chained geometry routines (`0791:29B3`, `0791:2B28`, `0791:28B2`, `0791:2AD4`), `0791:9ED3`, `000E:5E6C`, `1771:5D02`, then the whole-match loops of `frame`, which need a bound on their guest calls
+before they can be given to the harness. Whether to continue by true size, to take the screen unpackers, or to stop and review the seven batches is the owner's; I will continue by true size unless told otherwise.
