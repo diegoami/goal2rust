@@ -1,0 +1,21 @@
+0791:0441 whistle_memory             500/500 equal  sequences   2  guest calls per case {0: 343, 1: 157}
+1771:32EB compute_ability            500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:4DA9 challenger_would_foul      500/500 equal  sequences   3  guest calls per case {3: 32, 6: 386, 7: 82}
+1771:1289 live_line_performance_memory 500/500 equal  sequences   2  guest calls per case {0: 250, 13: 250}
+0791:6B65 taker_squad_index          500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:55FC find_next_managed_fixture  500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:56FF build_draw_order           500/500 equal  sequences   2  guest calls per case {0: 303, 1: 197}
+000E:544D retirement_news_choice     500/500 equal  sequences   4  guest calls per case {0: 62, 1: 215, 2: 223}
+0791:BD03 team_strength_greater      500/500 equal  sequences   1  guest calls per case {22: 500}
+0791:CB7D restore_match_player_state 500/500 equal  sequences   1  guest calls per case {0: 500}
+214B:009C upcase_string              500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:419C assign_start_posts         500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:3431 set_player_tactics         500/500 equal  sequences   6  guest calls per case {2: 54, 3: 70, 4: 129, 5: 216, 6: 31}
+23E4:0676 sys_str_copy               500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:0441 whistle_memory             chain 500/500 equal  sequences   2  guest calls per case {0: 197, 1: 303}  ends {'not-returned': 37, 'stopped': 32}
+0791:4DA9 challenger_would_foul      chain 500/500 equal  sequences   9  guest calls per case {1: 123, 2: 133, 3: 72, 4: 52, 6: 110, 7: 10}  ends {'not-returned': 208, 'stopped': 224}
+1771:1289 live_line_performance_memory chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+1771:56FF build_draw_order           chain 500/500 equal  sequences   2  guest calls per case {0: 303, 1: 197}  ends {'not-returned': 30, 'stopped': 24}
+000E:544D retirement_news_choice     chain 500/500 equal  sequences   3  guest calls per case {0: 62, 1: 205, 2: 233}  ends {'not-returned': 95, 'stopped': 97}
+0791:BD03 team_strength_greater      chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+1771:3431 set_player_tactics         chain 500/500 equal  sequences  10  guest calls per case {1: 123, 2: 155, 3: 88, 4: 74, 5: 54, 6: 6}  ends {'not-returned': 175, 'stopped': 181}
