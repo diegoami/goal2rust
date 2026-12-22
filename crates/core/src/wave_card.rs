@@ -505,7 +505,7 @@ async fn template<H: Machine>(cx: &Cx<H>, mut r: Regs, off: u32, ret: &str) -> R
     tguest(cx, r, "214B:0329", 0, &[ds, src, ds, di], ret, true).await
 }
 /// takers.copy_screen: 4000 words between the screen buffers of the far pointers DS:`source` and DS:`dest` (23E4:025D).
-async fn copy_screen<H: Machine>(cx: &Cx<H>, mut r: Regs, source: u32, dest: u32, ret: &str) -> Res<Regs, H> {
+pub(crate) async fn copy_screen<H: Machine>(cx: &Cx<H>, mut r: Regs, source: u32, dest: u32, ret: &str) -> Res<Regs, H> {
     let (es, di, des, ddi, a) = cx.with(|h| -> Res<(u32, u32, u32, u32, u32), H> {
         let (d, e) = (ds16(h, source)?, ds16(h, source + 2)?);
         di_es(&mut r, d, e);
@@ -518,7 +518,7 @@ async fn copy_screen<H: Machine>(cx: &Cx<H>, mut r: Regs, source: u32, dest: u32
     tguest(cx, r, "23E4:025D", 0, &[es, di, des, ddi, a], ret, true).await
 }
 /// takers.site: the registers stored, the kit's hooks at 0791:`at`, the registers read again.
-fn site<H: Machine>(h: &mut H, r: &mut Regs, at: &str) -> Res<(), H> {
+pub(crate) fn site<H: Machine>(h: &mut H, r: &mut Regs, at: &str) -> Res<(), H> {
     r.store(h, true)?;
     h.site(&format!("0791:{at}"))?;
     *r = Regs::new(true);

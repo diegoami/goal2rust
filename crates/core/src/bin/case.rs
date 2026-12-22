@@ -23,6 +23,7 @@ use goal2_core::wave_tak;
 use goal2_core::wave_card;
 use goal2_core::wave_shoot;
 use goal2_core::wave_unpack;
+use goal2_core::wave_prompt;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -68,6 +69,8 @@ struct Case {
     zf: Vec<u32>,
     /// T46: the scripted callee adds 1 to the byte at this linear address after each call (a string producer that grows the text)
     bump: Option<u32>,
+    /// T59: (return address, linear address, values): each time a call with that return address returns, the next value is written to that byte
+    pokes: Vec<((u16, u16), u32, Vec<u8>)>,
 }
 
 /// T46: guest calls answered per case, at most (the same constant in harness/oracle.py)
@@ -263,6 +266,7 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_unpack::UNPACK_SCREEN_RLE | wave_unpack::UNPACK_SCREEN_TO_BUFFER => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_unpack::UNPACK_SCREEN_796A_TO_BACK => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
         wave_unpack::UNPACK_SCREEN_ROW_RECORD => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_prompt::CHOOSE_CAPTAIN_OR_TAKER => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::IN_ATTACK_ZONE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::RESTART_SETUP => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::SHOOTOUT_KICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
@@ -483,6 +487,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_prompt::CHOOSE_CAPTAIN_OR_TAKER => Box::pin(wave_prompt::choose_captain_or_taker(cx, variant)),
         wave_unpack::UNPACK_SCREEN_RLE => Box::pin(wave_unpack::unpack_screen_rle(cx)),
         wave_unpack::UNPACK_SCREEN_TO_BUFFER => Box::pin(wave_unpack::unpack_screen_to_buffer(cx)),
         wave_unpack::UNPACK_SCREEN_796A_TO_BACK => Box::pin(wave_unpack::unpack_screen_796a_to_back(cx)),
@@ -526,7 +531,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![] };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -554,6 +559,11 @@ fn main() {
             "stop" => case.stop = Some(num(t[1]) as usize),
             "zf" => case.zf = t[1..].iter().map(|x| num(x) as u32).collect(),
             "bump" => case.bump = Some(num(t[1]) as u32),
+            "poke" => {
+                let (seg, off) = t[1].split_once(':').expect("a return address");
+                let hex = |s: &str| u16::from_str_radix(s, 16).expect("hex");
+                case.pokes.push(((hex(seg), hex(off)), num(t[2]) as u32, t[3..].iter().map(|x| num(x) as u8).collect()));
+            }
             "badret" => case.badret = Some(num(t[1]) as usize),
             _ => {}
         }
@@ -597,6 +607,7 @@ fn main() {
             let mut frame = PortFrame::new(&cx, &case.routine, entry, fut)?;
             let mut step = frame.start()?;
             let mut n = 0usize;
+            let mut poked = vec![0usize; case.pokes.len()];
             loop {
                 match step {
                     Step::Done(v) => return Ok(v),
@@ -629,6 +640,12 @@ fn main() {
                             h.regs[7] = (esp & 0xFFFF_0000) | sp;
                             if let Some(b) = case.bump {
                                 h.memory[b as usize] = h.memory[b as usize].wrapping_add(1);
+                            }
+                            for (i, (at, lin, values)) in case.pokes.iter().enumerate() {
+                                if *at == (c.ret_to.0, c.ret_to.1) {
+                                    h.memory[*lin as usize] = values[poked[i] % values.len()];
+                                    poked[i] += 1;
+                                }
                             }
                             h.regs[9] = h.seg(c.ret_to.0) as u32; // the callee's `ret` puts CS:IP back at the return
                             h.regs[13] = c.ret_to.1 as u32;
