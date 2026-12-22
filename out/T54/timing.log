@@ -1,1 +1,2 @@
 2026-12-22T00:47:57Z T54 start: 89 routines not yet in the core with every callee in it (every address constant counted as a callee); the 12 chosen are 9ED3 (owner), the three T53 opened (7FB1, DB38, 5D94) and eight of 15 to 47 lines; sources read; spec written
+2026-12-22T01:00:08Z wave_ord.rs written (12 routines, all call the guest) and compiling clean with -D warnings; harness (ORD table, ord_lines, rows, 12 chain rows, 6 variant rows) added; all 12 main rows and 12 chain rows equal at the first 60-case run (no translation fault)
