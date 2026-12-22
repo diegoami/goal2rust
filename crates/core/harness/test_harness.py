@@ -637,7 +637,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID:       # T46 to T52 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO:       # T46 to T53 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -1890,6 +1890,170 @@ class T52Mid(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T53Geo(unittest.TestCase):
+    """T53: the invoke-chained geometry routines and the smallest of the rest (12 routines, 11 of which call the guest): where they are registered, what the steering puts in the
+    cases (the pitch records at the bounds, the equal heights, the quarter of cases where every record is in the state, the draw and the tour test of 000E:5E6C at their positions
+    in the script, the pointers read back), the variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'1771:7E4A': 'ADVANCE_PLAYER_AGE', '0791:DAF8': 'NEXT_FIXTURE_IS_TOUR', '000E:070B': 'NEWS_HEADING', '1771:34E7': 'RESET_OWN_TACTICS',
+              '0791:BBFF': 'SET_TEAM_TACTICS', '0791:2B28': 'COMMENTARY_FOR_RECORD', '0791:29B3': 'BALL_HOLDER_FARTHER_FLAG', '0791:28B2': 'ALL_PLAYERS_IN_STATE',
+              '000E:5E6C': 'FAILED_QUALIFICATION_NEWS', '1771:5D02': 'APPEND_COUNTRY_FIXTURE', '0791:2AD4': 'COMMENTARY_WITH_BOTH_SLOTS', '0791:2AA3': 'COMMENTARY_WITH_BALL_SLOT'}
+    VARIANTS = {'1771:7E4A': ('age-increment-dropped',), '0791:2B28': ('slot-side-12',), '0791:2AD4': ('slot-side-12',), '0791:2AA3': ('slot-side-12',),
+                '000E:5E6C': ('stage-news-draw-dropped',), '1771:5D02': ('list-not-shifted', 'kind-not-raised')}
+
+    def image(self, routine, seed, sp=0x2000):
+        lines = cases.geo_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image, lines
+
+    def word_at(self, image, lin):
+        return image.get(lin, 0) | image.get(lin + 1, 0) << 8
+
+    def arg(self, image, routine, k, sp=0x2000):
+        return self.word_at(image, cases.SS * 16 + sp + (4 if cases.GEO[routine][1] else 2) + 2 * k)
+
+    def script(self, lines):
+        return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+
+    def test_the_twelve_are_registered_everywhere_and_eleven_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.GEO), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.GEO[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address != '0791:29B3', address)
+            self.assertGreaterEqual(case_rs.count('wave_geo::' + const), 2, const)
+        self.assertEqual(len(cases.GEO_GUEST), 11)
+
+    def test_the_variants_are_run_by_the_rows_and_a_row_with_two_runs_both(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+        chosen = [l.split()[1] for t in run_all.case_texts('1771:5D02', False, 8, False, self.VARIANTS['1771:5D02']) for l in t.splitlines() if l.startswith('variant ')]
+        self.assertEqual(chosen, ['list-not-shifted', 'kind-not-raised', 'list-not-shifted', 'kind-not-raised'])
+
+    def test_the_answers_of_the_two_callees_of_next_fixture_is_tour_reach_the_sign_bit(self):
+        firsts, seconds = set(), set()
+        for seed in range(200):
+            _, lines = self.image('0791:DAF8', seed)
+            script = self.script(lines)
+            firsts.add(script[0] & 0xFF)
+            seconds.add(script[1] & 0xFF)
+        for answers in (firsts, seconds):
+            self.assertTrue({0x80, 0xFF} <= answers, answers)      # the sign flag of the test of AL (sub_flags(al, 0, 8)) needs AL at or above 0x80
+            self.assertTrue({0, 1, 5} <= answers, answers)
+
+    def test_a_pointer_laid_for_the_routine_is_read_back_from_the_case(self):
+        laid = {'1771:7E4A': {0xA91B: 0x8C00}, '0791:DAF8': {0xA92B: 0x9E00}, '1771:34E7': {0xA917: 0x8900, 0xA91B: 0x8C00}, '0791:BBFF': {0xA917: 0x8900},
+                '000E:5E6C': {0xA917: 0x8900, 0xA923: 0x8800}, '1771:5D02': {0xA917: 0x8900, 0xA923: 0x8800, 0xA92F: 0x9000}}
+        for routine, pointers in laid.items():
+            for seed in range(5):
+                image, _ = self.image(routine, seed)
+                for at, base in pointers.items():
+                    want = ((cases.DS_LINEAR + base) & 0xF) | ((cases.DS_LINEAR + base) >> 4) << 16
+                    got = self.word_at(image, cases.DS_LINEAR + at) | self.word_at(image, cases.DS_LINEAR + at + 2) << 16
+                    self.assertEqual(got, want, (routine, seed, hex(at)))
+
+    def test_the_pitch_records_meet_the_slot_bounds_and_equal_heights(self):
+        slots, ties = set(), 0
+        for s in range(300):
+            image, _ = self.image('0791:2AD4', s)
+            for slot in range(24):
+                slots.add(image.get(cases.DS_LINEAR + 0x80E8 + slot * 0x16 + 6))
+        self.assertTrue({0xA, 0xB, 0xC, 0xD} <= slots, slots)
+        for s in range(300):
+            image, _ = self.image('0791:29B3', s)
+            heights = [image.get(cases.DS_LINEAR + 0x80E9 + slot * 0x16) for slot in range(24)]
+            ties += any(abs(((a ^ 0x80) - 0x80)) == abs(((b ^ 0x80) - 0x80)) and a is not None for a in heights for b in heights[:3])
+        self.assertGreaterEqual(ties, 100)
+
+    def test_a_quarter_of_the_state_checks_have_every_record_in_the_state(self):
+        full = 0
+        for s in range(300):
+            image, _ = self.image('0791:28B2', s)
+            state = self.arg(image, '0791:28B2', 0) & 0xFF
+            if all(image.get(cases.DS_LINEAR + 0x80E8 + slot * 0x16 + 0x12) == state for slot in range(1, 23)):
+                full += 1
+        self.assertGreaterEqual(full, 50)
+
+    def test_the_qualification_news_gets_every_draw_the_kinds_and_both_tour_answers(self):
+        draws, ranges, tours, tour_values = set(), set(), set(), set()
+        for s in range(300):
+            image, lines = self.image('000E:5E6C', s)
+            script = self.script(lines)
+            draws.add(script[2])
+            choice = script[2] in (1, 2, 3)
+            tours.add(script[7 if choice else 6] & 0xFF == 0)
+            tour_values.add(script[7 if choice else 6])
+            parent = self.arg(image, '000E:5E6C', 0)
+            kind = self.word_at(image, cases.SS * 16 + ((parent - 0x21) & 0xFFFF))
+            ranges.add('high' if 25 <= kind <= 32 else 'mid' if 17 <= kind <= 24 else 'low')
+        self.assertTrue({0, 1, 2, 3, 4} <= draws, draws)
+        self.assertEqual(ranges, {'high', 'mid', 'low'})
+        self.assertEqual(tours, {True, False})
+        self.assertEqual(tour_values, {0, 1, 0x100, 0x101})      # the slot of the tour answer holds nothing but the four answers the generator chooses for it (the other slots hold 2, 3, 0xFF and 5 as well)
+
+    def test_the_mutants_cover_every_routine_and_the_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T53 ') or m[4].startswith('EQUIVALENT: T53')]
+        self.assertEqual(len(mine), 102)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 5, address)
+        for address in ('0791:28B2', '000E:5E6C', '1771:5D02', '000E:070B'):
+            self.assertGreaterEqual(named[address], 9, address)
+        variant_mutants = sorted(m[3][0][1] if len(m[3]) == 1 else '|'.join(sorted(r[1] for r in m[3])) for m in mine if any(not isinstance(r, str) for r in m[3]))
+        self.assertEqual(len(variant_mutants), 5)                    # five mutants: the variants of 7E4A, 5E6C, 5D02 (two) and the shared slot-side-12 (three rows)
+        source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_geo.rs').read_text()
+        for _, old, _, _, what in mine:
+            self.assertEqual(source.count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T53'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.GEO_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.GEO[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = sorted(r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(len(uncaught), 1, uncaught)              # the first run, kept: one mutant that turned out equivalent
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 102)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 1)
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 9)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        coverage = json.loads((out / 'coverage-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(coverage)
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 21)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])      # every line, branch and jump of the twelve bodies is covered
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 class Wave1(unittest.TestCase):
     """T36 (PR #82 review F13): the `zf` directive and the wave-1 steering. They need neither the oracle nor the Rust build."""
 
@@ -2102,6 +2266,18 @@ class WithOracleAndCore(unittest.TestCase):
         for address, const in T52Mid.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_mid::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_geo_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T53Geo.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_geo::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
             self.assertIsNotNone(m, const)
             self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)

@@ -45,6 +45,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.TINY.items()],
     # T52: fourteen routines of 25 to 50 lines (cases.MID)
     *[(a, far, name) for a, (name, far) in cases.MID.items()],
+    # T53: the invoke-chained geometry routines and the smallest of the rest (cases.GEO)
+    *[(a, far, name) for a, (name, far) in cases.GEO.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -68,6 +70,8 @@ CHAIN += list(cases.NEXT_GUEST)
 CHAIN += list(cases.TINY_GUEST)
 # T52: the 7 routines of the mid batch that call the guest
 CHAIN += list(cases.MID_GUEST)
+# T53: the 11 routines of the geometry batch that call the guest
+CHAIN += list(cases.GEO_GUEST)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -96,9 +100,14 @@ MID_VARIANTS = {'0791:0441': ('omit-0791-0441',), '1771:1289': ('omit-1771-1289'
                 '000E:544D': ('news-draw-dropped', 'news-order-swapped'), '1771:3431': ('tactic-element-2-for-1',)}
 
 
+# T53: the port variants of the geometry batch (a row with two runs both, by seed)
+GEO_VARIANTS = {'1771:7E4A': ('age-increment-dropped',), '0791:2B28': ('slot-side-12',), '0791:2AD4': ('slot-side-12',), '0791:2AA3': ('slot-side-12',),
+                '000E:5E6C': ('stage-news-draw-dropped',), '1771:5D02': ('list-not-shifted', 'kind-not-raised')}
+
+
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS}.get(address, ())
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS}.get(address, ())
 
 
 def case_texts(address, far, count, chain=False, variants=()):

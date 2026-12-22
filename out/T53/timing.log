@@ -1,0 +1,6 @@
+2026-12-21T21:13:33Z T53 start: 105 routines not yet in the core with every callee in it, ranked by own + routine-specific helper lines; the 12 chosen are the four newly eligible small ones, the five invoke-chained geometry routines and three of 25 to 50 lines (the news helper _result_call is ten lines); sources read; spec written
+2026-12-21T21:21:36Z wave_geo.rs written (12 routines, 11 call the guest) and compiling clean with -D warnings; harness (GEO table, geo_lines, rows, 11 chain rows, 6 variants) added; all 12 main rows and 11 chain rows equal at the first 60-case run (no translation fault); 102 mutants written; coverage 200 and the first gate run started
+2026-12-21T22:48:59Z first gate run: 101 of 102 caught (kept: gate-first-run.txt), the miss an equivalent (relabelled and re-run alone), thinnest catch 9 of 120, no steering change; the 500-case receipt and coverage 500 started
+2026-12-21T23:22:31Z 500-case receipt done: 12 main + 11 chain rows 500/500 equal; coverage 500 still running
+2026-12-21T23:53:49Z DAF8 steered (callee answers 0x80/0xFF: the sign flag of the test of AL), its receipt rows, coverage and 8 mutants re-run
+2026-12-21T23:58:57Z tests (seven mutation checks), docs, CI entry written; ready to commit and open the PR

@@ -1207,3 +1207,65 @@ the mutants are mine, written from the same reading as the steering; the first r
 
 **Input for the owner.** T46 to T52 put 139 routines in the core (17, 19, 24, 22, 21, 22, 14). About 98 of the routines eligible at the start of T52 remain; next in line by size are the `invoke`-chained geometry routines (`0791:29B3`, `0791:2B28`, `0791:28B2`, `0791:2AD4`), `0791:9ED3`, `000E:5E6C`, `1771:5D02`, then the whole-match loops of `frame`, which need a bound on their guest calls
 before they can be given to the harness. Whether to continue by true size, to take the screen unpackers, or to stop and review the seven batches is the owner's; I will continue by true size unless told otherwise.
+
+## Sixteenth sample (T53, twelve routines: the invoke-chained geometry routines and the smallest of the rest; eleven of them calling the guest)
+
+[confirmed: measured 2026-12-21 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T53/` (README there); task: [T53](tasks/T53.md).] The eighth batch: the four small routines the last batches could not take because they call routines translated in T50 to T52 (`1771:7E4A`, `0791:DAF8`, `000E:070B`, `1771:34E7`), the five geometry routines that call their helpers through `invoke` (`0791:29B3`, `0791:2B28`, `0791:28B2`, `0791:2AD4`, `0791:2AA3`),
+and three of 25 to 50 lines (`0791:BBFF`, `000E:5E6C` with the ten-line `news._result_call`, `1771:5D02`). Left out as before: `000E:045D`, `23E4:11D7`, `1771:53E8` `pool_quicksort`, the whole-match loops of `frame`, the news family `000E:062F`, `000E:075F`, `000E:4DB7`, and `0791:9ED3` `computer_order` (its guest wrapper reads earlier pushed words by a table and sets bytes through `Regs._put`). Seven modules.
+
+### What was translated
+
+`crates/core/src/wave_geo.rs`: 818 Rust lines for 421 Python lines (337 in the routines, 84 in the 25 distinct same-module helpers they call, T46's measure; 561 with the imported helpers, 75 functions): **1.94 Rust per Python line** (T52 1.75, T51 1.69, T50 2.11, T49 1.65, T48 2.82, T47 1.94, T46 3.46); 1.46 with the imported helpers. The longest routine is 49 lines of its own, 28.1 on average (T52's 30.3): the routine-specific helper lines (the shared basics excluded) are at most 33 (median 10),
+so no routine hides a family. The five `invoke` routines are written over four small cores (`2996`, `2974`, `2BB1`, `2A6D`) that call nothing: the executor needed no new form.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **11,500 of 11,500**: 12 main rows and 11 chain rows, every tap, write, call, final register, flag and changed byte; no error case |
+| Equal at the first run | **23 of 23 rows** (60 cases each, before any gate): no translation fault, as in T52 |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | **every line, arc and jump outcome of the 12 bodies**; 21 items of helpers not reached, all classified (`uncovered-classification-v1.json`: 14 structural, 4 forms no caller here uses, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **101 of 102 mutants caught** (9 to 120 of 120) and **1 labelled EQUIVALENT**; at least 5 for every routine, 9 or more for the four larger ones, 5 on the port variants |
+| The first gate run (`gate-first-run.txt`, kept) | 101 of 102 caught; the one miss an equivalent |
+
+### What the first runs, the gate and the tests taught
+
+- **No translation fault again.** The method that gave T52 its clean first run held: each Python helper's taps are read before the Rust line is written, and the order of `r.es, r.di = a, b` is kept.
+- **The one miss was an equivalent.** The sign test of the absolute value of a height in `29B3` read as bit 0x4000 for 0x8000: the height is a sign-extended byte, so bit 0x4000 is set exactly when bit 0x8000 is. It was relabelled and run again alone.
+- **A flag the answers could not reach.** Coverage at 500 cases left the sign flag of `sub_flags(al, 0, 8)` (the test of AL after the callee of `0791:DAF8`) unreached, because the scripted answers of the callees were 0, 1, 5 and the like. They now include 0x80 and 0xFF; the two rows, the coverage part and the 8 mutants of that routine were run again. The three other flags of that call (borrow, half-borrow, overflow) cannot be set when the subtrahend is zero and are classified.
+- **Steering that was wanted before the gate and held at the first run**: the pitch records at the bounds of their slot byte (0xA to 0xD, 0xFF) and with equal heights, the quarter of `28B2` cases in which every record is in the state, the draw and the tour answer of `5E6C` at their positions in the script, the pointers laid after the arrays that cover them (read back by a test). The thinnest catch of the gate is 9 of 120 (`5D02`'s raising of the kind only when below it).
+- **The tests found one gap in themselves**: the test of the tour answer's position in `5E6C` repeated the generator's own rule and passed with the answer moved; it now also checks that the slot holds nothing but the four values the generator chooses for it.
+- No tool had to be fixed; the harness gained no directive.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-21 21:13 to 23:53; written while working; the reading of the sources and the ranking are before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, `wave_geo.rs`, wiring, the steering, first equal run, 102 mutants written | 8.1 min |
+| Gate, first run, with the reach at 200 cases beside it | 87.4 min (almost all waiting) |
+| The 500-case receipt, coverage at 500 cases beside it | 33.6 min (waiting) |
+| The steering of `DAF8`, its rows, coverage and 8 mutants re-run | 31.3 min (waiting) |
+| **Total to the receipts** | **about 160 min (2.7 h)**, of which about 140 min waiting for a background run (estimate), about 20 min working |
+
+(The tests, their mutation checks and the docs after the receipts are after the last stamp.) Per 100 Python lines (421 lines; T52 to T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T53 | T52 | T51 | T50 | T49 | T48 | T47 | T46 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Everything to the receipts, without the waiting | 0.079 | 0.052 | 0.048 | 0.119 | 0.035 | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.635 | 0.567 | 0.347 | 0.756 | 0.339 | 0.51 | 0.495 | 0.84 |
+
+Per routine (12): 0.028 h of working time, 0.223 h wall.
+
+### What this says, and what it does not
+
+- **Working cost inside the break-even range** (0.079), a little above T52's: the five `invoke` routines needed four cores and a steering design for the pitch records, but no new executor form.
+- **The gate was run in full once and the receipt is one run but for nine rows** (one relabelled mutant, eight re-run after the steering): the cost of the gate (102 mutants, about 87 minutes) is again most of the wall clock.
+- **A reach item that is reachable only through the scripted callee's answer** is easy to miss in a generator that fills memory carefully and leaves answers small; coverage found it, the gate did not.
+
+Limits, in full. Twelve routines of seven modules, the longest of 49 lines of their own; the sample is again the smallest routines that needed no new idiom, and the larger ones left out are not shown to be as easy. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the waiting is my estimate. The records the cases lay out are synthetic and small; the mutants are mine, written from the same reading as the steering. The receipt of the gate is a first full run with nine rows replaced (said above and in its README); the two rows and the coverage part of `0791:DAF8` are re-runs of that routine alone.
+
+**Input for the owner.** T46 to T53 put 151 routines in the core (17, 19, 24, 22, 21, 22, 14, 12). About 86 of the routines eligible at the start of T53 remain; next in line by size are `0791:9ED3` `computer_order` (a wrapper that reads earlier pushed words by a table and sets bytes through `Regs._put`: a new idiom), then the whole-match loops of `frame`, which need a bound on their guest calls before they can be given to the harness,
+`1771:53E8` `pool_quicksort`, and the news family. Whether to continue by true size, to take the screen unpackers, or to stop and review the eight batches is the owner's; I will continue by true size unless told otherwise.
+

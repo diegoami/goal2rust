@@ -1,0 +1,13 @@
+# T53 receipts: twelve routines (the invoke-chained geometry routines and the smallest of the rest; eleven calling the guest)
+
+Counts, parameters and digests of synthetic cases only (no private data); the oracle is goal2 `10fe5feb`, `PYTHONHASHSEED=0`, Python 3.12. Task: [T53](../../docs/tasks/T53.md); report: [m0-result.md](../../docs/m0-result.md), "Sixteenth sample".
+
+- `m2-results-v1.json` (+ `.log`): `run_all.py 500` over the 12 main rows and the 11 chain rows (`meta.partial`, the rows named): 11,500 of 11,500 equal, with the sha256 of the cases of each row (`case_digest`). **The two rows of `0791:DAF8` are a re-run of that routine alone** after the answers of its two callees gained the values 0x80 and 0xFF (the sign flag of the test of AL); the `.log` is the first run of all rows (the two DAF8 rows of the `.log` are the earlier cases).
+- `coverage-200-v1.json`: `oracle_coverage.py 200` on the first generator. `coverage-v1.json`: `oracle_coverage.py 500` on the final generator (the part of `0791:DAF8` re-run alone, like its rows): every line, arc and jump outcome of the 12 bodies. `uncovered-classification-v1.json`: the 21 items of helpers not reached (none of a body), each with its class and reason.
+- `m3-mutants-v1.json` (+ `.log`): the 102 mutants over the first 120 cases (101 caught, 1 labelled equivalent), the gate CI runs with `mutants.py --check`. **It is the first full run with the row of one mutant replaced (the relabelled equivalent, run alone) and the 8 mutants of `next_fixture_is_tour` replaced by re-runs after the steering above** (the `.log` says so); `gate-first-run-v1.json` and `gate-first-run.txt`: the first run as it was (101 of 102, the one miss an equivalent), kept; it is not in CI's list.
+- `timing.log`: stamps written during the work. `sha256.txt`: every JSON receipt.
+
+Replay: `PYTHONHASHSEED=0 PYTHONPATH=.cache/goal2-oracle/goal2/engine ROWS=<addresses> python crates/core/harness/run_all.py 500 OUT.json` (the rows are `cases.GEO`; the chain rows `cases.GEO_GUEST`).
+
+Leaf: `0791:29B3` `ball_holder_farther_flag`;
+calling the guest: `1771:7E4A` `advance_player_age` (`age-increment-dropped`), `0791:DAF8` `next_fixture_is_tour`, `000E:070B` `news_heading`, `1771:34E7` `reset_own_tactics`, `0791:BBFF` `set_team_tactics`, `0791:2B28` `commentary_for_record` (`slot-side-12`), `0791:28B2` `all_players_in_state`, `000E:5E6C` `failed_qualification_news` (`stage-news-draw-dropped`), `1771:5D02` `append_country_fixture` (`list-not-shifted`, `kind-not-raised`), `0791:2AD4` `commentary_with_both_slots` (`slot-side-12`), `0791:2AA3` `commentary_with_ball_slot` (`slot-side-12`).
