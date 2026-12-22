@@ -637,7 +637,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO:       # T46 to T53 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD:       # T46 to T54 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2283,6 +2283,18 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_ord_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T54Ord.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_ord::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -2388,6 +2400,224 @@ class T45Receipts(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted(p.name for p in self.OUT.glob('*.json')))
         for name, digest in listed.items():
             self.assertEqual(hashlib.sha256((self.OUT / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T54Ord(unittest.TestCase):
+    """T54: `computer_order` and eleven routines of 10 to 50 lines (12 routines, all calling the guest): where they are registered, what the steering puts in the cases (the parent
+    frame, side byte and order array of 9ED3, the return word of 7FB1, the nested routines' far pointers and flags, the marked fixtures of DB38, the counts and managed bytes of 5D94,
+    the performance words of CAB0, the pointers read back), the variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:9ED3': 'COMPUTER_ORDER', '1771:7FB1': 'AGE_ONE_PLAYER', '1771:4D8A': 'SQUAD_LIST_MEMORY', '0791:7FCF': 'TIMED_NOTICE',
+              '0791:C50C': 'SUBSTITUTION_NOTICE_MEMORY', '0791:5A33': 'SAVED_LINE', '0791:593B': 'WOODWORK_BOUNCE', '0791:DB38': 'ON_TOUR',
+              '1771:5D94': 'ADD_FIXTURE', '0791:798D': 'BOOKING', '0791:AC67': 'BENCH_BEST_FOR_POSITION', '0791:CAB0': 'SELECT_MAN_OF_THE_MATCH'}
+    VARIANTS = {'1771:7FB1': ('pool-scorer-write-dropped',), '1771:4D8A': ('omit-1771-4d8a',), '0791:C50C': ('omit-0791-c50c',),
+                '1771:5D94': ('group-not-written', 'managed-not-marked'), '0791:AC67': ('bench-tie-replaces',),
+                '0791:CAB0': ('man-best-reversed', 'man-tie-replaces')}
+
+    def image(self, routine, seed, sp=0x2000):
+        lines = cases.ord_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image, lines
+
+    def word_at(self, image, lin):
+        return image.get(lin, 0) | image.get(lin + 1, 0) << 8
+
+    def arg(self, image, routine, k, sp=0x2000):
+        return self.word_at(image, cases.SS * 16 + sp + (4 if cases.ORD[routine][1] else 2) + 2 * k)
+
+    def script(self, lines):
+        return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+
+    def test_the_twelve_are_registered_everywhere_and_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.ORD), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.ORD[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count('wave_ord::' + const), 2, const)
+        self.assertEqual(len(cases.ORD_GUEST), 12)
+
+    def test_the_variants_are_run_by_the_rows_and_a_row_with_two_runs_both(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+        for address, variants in (('1771:5D94', self.VARIANTS['1771:5D94']), ('0791:CAB0', self.VARIANTS['0791:CAB0'])):
+            chosen = [l.split()[1] for t in run_all.case_texts(address, False, 8, False, variants) for l in t.splitlines() if l.startswith('variant ')]
+            self.assertEqual(chosen, [variants[0], variants[1], variants[0], variants[1]], address)
+
+    def test_a_pointer_laid_for_the_routine_is_read_back_from_the_case(self):
+        laid = {'1771:7FB1': {0xA91B: 0x8C00}, '1771:4D8A': {0xA917: 0x8900}, '0791:C50C': {0xA91B: 0x8C00}, '0791:DB38': {0xA92F: 0x9000, 0xA92B: 0x9E00},
+                '1771:5D94': {0xA917: 0x8900, 0xA923: 0x8800, 0xA92B: 0x9E00, 0xA92F: 0x9000}, '0791:798D': {0xA923: 0x8800, 0xA91B: 0x8C00},
+                '0791:AC67': {0xA917: 0x8900, 0xA91B: 0x8C00}, '0791:CAB0': {0xA917: 0x8900, 0xA91B: 0x8C00}}
+        for routine, pointers in laid.items():
+            for seed in range(5):
+                image, _ = self.image(routine, seed)
+                for at, base in pointers.items():
+                    want = ((cases.DS_LINEAR + base) & 0xF) | ((cases.DS_LINEAR + base) >> 4) << 16
+                    got = self.word_at(image, cases.DS_LINEAR + at) | self.word_at(image, cases.DS_LINEAR + at + 2) << 16
+                    self.assertEqual(got, want, (routine, seed, hex(at)))
+
+    def test_the_order_array_lies_above_the_frame_and_the_keys_reach_the_sign_bit(self):
+        sides, high, longest = set(), 0, 0
+        for s in range(300):
+            image, lines = self.image('0791:9ED3', s)
+            parent = self.arg(image, '0791:9ED3', 0)
+            self.assertGreaterEqual(parent, 0x2000 + 0x800, s)       # above the routine's own frame, whatever the side
+            sides.add(image[cases.SS * 16 + parent - 31])
+            script = self.script(lines)
+            longest = max(longest, len(script))
+            high += any(k >= 0x8000 for k in script)
+        self.assertTrue({0, 1, 2, 0xFF, 0xFE, 0x80} <= sides, sides)
+        self.assertGreaterEqual(high, 50)
+        self.assertGreaterEqual(longest, 165)                         # 110 keys and up to 55 swaps' answers
+
+    def test_the_pool_scorer_return_word_is_there_half_the_time(self):
+        scorer = sum(self.word_at(self.image('1771:7FB1', s)[0], cases.SS * 16 + 0x2000) == 0x8073 for s in range(300))
+        self.assertGreaterEqual(scorer, 150)
+        self.assertLess(scorer, 300)
+
+    def test_the_timed_notice_has_every_keeper_and_side_byte(self):
+        keepers, sides = set(), set()
+        for s in range(300):
+            image, _ = self.image('0791:7FCF', s)
+            sides.add(self.arg(image, '0791:7FCF', 0) & 0xFF)
+            keepers.add(self.arg(image, '0791:7FCF', 1) & 0xFF)
+        self.assertTrue({0, 1, 2, 0xFF, 0x80} <= keepers, keepers)
+        self.assertTrue({0, 1, 2, 0xFF, 0x80} <= sides, sides)
+
+    def test_the_nested_routines_get_a_record_at_the_parents_pointer_and_every_flag(self):
+        for routine in ('0791:5A33', '0791:593B'):
+            slots, templates, plays, fives = set(), 0, [0, 0], 0
+            for s in range(300):
+                image, _ = self.image(routine, s)
+                parent = self.arg(image, routine, 0)
+                off, seg = self.word_at(image, cases.SS * 16 + parent + 6), self.word_at(image, cases.SS * 16 + parent + 8)
+                slots.add(image[seg * 16 + off + 6])
+                templates += self.arg(image, routine, 1) == 0x1B
+                plays[image[cases.DS_LINEAR + 0x8326] != 0] += 1
+                fives += image[cases.DS_LINEAR + 0x8327] == 5
+            self.assertTrue({0xB, 0xC, 0, 0xFF} <= slots, (routine, slots))
+            self.assertGreaterEqual(templates, 60, routine)
+            self.assertGreaterEqual(plays[0], 150, routine)
+            self.assertGreaterEqual(plays[1], 30, routine)
+            self.assertGreaterEqual(fives, 40, routine)
+
+    def test_the_timed_notice_has_its_table_of_waits_and_the_woodwork_gets_a_first_answer_that_goes_on(self):
+        for s in range(100):
+            image, _ = self.image('0791:7FCF', s)
+            self.assertGreaterEqual(sum(1 for lin in range(cases.DS_LINEAR + 0x87A, cases.DS_LINEAR + 0x882) if image.get(lin)), 4, s)      # the waits around DS:87C are not zero
+        goes, second = 0, set()
+        for s in range(300):
+            _, lines = self.image('0791:593B', s)
+            script = self.script(lines)
+            goes += script[0] & 0xFF != 0
+            second.add(script[1] & 0xFF)
+        self.assertGreaterEqual(goes, 200)
+        self.assertEqual(second, {0, 1})
+
+    def test_the_bench_strengths_tie_in_two_cases_of_five_and_the_best_man_can_start_from_a_small_value(self):
+        ties = sum((lambda sc: sc[1] == sc[2])(self.script(self.image('0791:AC67', s)[1])) for s in range(300))
+        self.assertGreaterEqual(ties, 100)
+        small = set()
+        for s in range(300):
+            image, _ = self.image('0791:CAB0', s)
+            small |= {self.word_at(image, cases.DS_LINEAR + 0x8C00 + p * 0x14 + 0x12) for p in range(60)}
+        self.assertTrue({1, 2, 3} <= small, small)
+
+    def test_a_quarter_of_the_tour_checks_have_every_fixture_marked(self):
+        marked = 0
+        for s in range(300):
+            image, _ = self.image('0791:DB38', s)
+            marked += all(image[cases.DS_LINEAR + 0x9E00 + n * 8] >= 0xFE for n in range(48))
+        self.assertGreaterEqual(marked, 40)
+        self.assertLess(marked, 150)
+
+    def test_a_marked_table_is_searched_to_index_zero_only_through_words_one_to_forty(self):
+        walked = 0
+        for s in range(300):
+            image, _ = self.image('0791:DB38', s)
+            if all(image[cases.DS_LINEAR + 0x9E00 + n * 8] >= 0xFE for n in range(48)):
+                words = [self.word_at(image, cases.DS_LINEAR + 0x9000 + 2 * i) for i in range(4 * 36)]
+                walked += all(1 <= w <= 40 for w in words)
+        self.assertGreaterEqual(walked, 40)
+
+    def test_the_added_fixture_gets_the_managed_bytes_and_counts_at_the_boundaries(self):
+        managed, counts = set(), set()
+        for s in range(300):
+            image, _ = self.image('1771:5D94', s)
+            managed |= {image[cases.DS_LINEAR + 0x8900 + c * 0xBF + 0x2E] for c in range(4)}
+            counts.add(self.word_at(image, cases.DS_LINEAR + 0x8800 + 0x28))
+        self.assertTrue({0, 0x7F, 0x80, 0x81, 0xFF} <= managed, managed)
+        self.assertTrue({0, 1, 5, 17, 40, 0x7FF} <= counts, counts)
+
+    def test_the_man_of_the_match_gets_performances_at_the_thresholds(self):
+        values = set()
+        for s in range(300):
+            image, _ = self.image('0791:CAB0', s)
+            values |= {self.word_at(image, cases.DS_LINEAR + 0x8C00 + p * 0x14 + 0x12) for p in range(60)}
+        self.assertTrue({0x7FFF, 0, 4999, 5000, 5001, 0x8000, 0xFFFF, 10000, 15000} <= values, values)
+
+    def test_the_mutants_cover_every_routine_and_the_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T54 ') or m[4].startswith('EQUIVALENT: T54')]
+        self.assertEqual(len(mine), 141)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 5, address)
+        for address in ('0791:9ED3', '0791:798D', '0791:AC67', '0791:CAB0', '1771:5D94', '0791:593B'):
+            self.assertGreaterEqual(named[address], 9, address)
+        variant_mutants = [m for m in mine if any(not isinstance(r, str) for r in m[3])]
+        self.assertEqual(len(variant_mutants), 9)                    # the variants of 7FB1 (two), 4D8A, C50C, 5D94 (two), AC67, CAB0 (two)
+        source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_ord.rs').read_text()
+        for _, old, _, _, what in mine:
+            self.assertEqual(source.count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T54'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.ORD_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.ORD[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        first = json.loads((out / 'gate-first-run-v1.json').read_text())
+        uncaught = sorted(r['what'] for r in first if not r['equivalent'] and not any(r['routines'].values()))
+        self.assertEqual(len(uncaught), 3, uncaught)              # the first run, kept: one equivalent and two holes in the generator (the marked lists, the table of waits)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual(len(final), 141)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 1)
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 15)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        coverage = json.loads((out / 'coverage-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(coverage)
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 17)
+        self.assertEqual(sorted(k.split('|')[2][:4] for k, _, _ in uncovered if k.startswith('body')), ['A286', 'J286'])      # the false arm of `if r.ax <= 11`, structural
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
 if __name__ == '__main__':

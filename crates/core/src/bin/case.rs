@@ -18,6 +18,7 @@ use goal2_core::wave_next;
 use goal2_core::wave_tiny;
 use goal2_core::wave_mid;
 use goal2_core::wave_geo;
+use goal2_core::wave_ord;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -230,6 +231,18 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_geo::APPEND_COUNTRY_FIXTURE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_geo::COMMENTARY_WITH_BOTH_SLOTS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_geo::COMMENTARY_WITH_BALL_SLOT => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_ord::COMPUTER_ORDER => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_ord::AGE_ONE_PLAYER => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::SQUAD_LIST_MEMORY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_ord::TIMED_NOTICE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::SUBSTITUTION_NOTICE_MEMORY => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::SAVED_LINE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::WOODWORK_BOUNCE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::ON_TOUR => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_ord::ADD_FIXTURE => EntryInfo { far: false, pop: 8, return_stack_delta: 0, long: false },
+        wave_ord::BOOKING => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::BENCH_BEST_FOR_POSITION => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ord::SELECT_MAN_OF_THE_MATCH => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -413,6 +426,18 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_geo::APPEND_COUNTRY_FIXTURE => Box::pin(wave_geo::append_country_fixture(cx, variant)),
         wave_geo::COMMENTARY_WITH_BOTH_SLOTS => Box::pin(wave_geo::commentary_with_both_slots(cx, variant)),
         wave_geo::COMMENTARY_WITH_BALL_SLOT => Box::pin(wave_geo::commentary_with_ball_slot(cx, variant)),
+        wave_ord::COMPUTER_ORDER => Box::pin(wave_ord::computer_order(cx)),
+        wave_ord::AGE_ONE_PLAYER => Box::pin(wave_ord::age_one_player(cx, variant)),
+        wave_ord::SQUAD_LIST_MEMORY => Box::pin(wave_ord::squad_list_memory(cx, variant)),
+        wave_ord::TIMED_NOTICE => Box::pin(wave_ord::timed_notice(cx)),
+        wave_ord::SUBSTITUTION_NOTICE_MEMORY => Box::pin(wave_ord::substitution_notice_memory(cx, variant)),
+        wave_ord::SAVED_LINE => Box::pin(wave_ord::saved_line(cx)),
+        wave_ord::WOODWORK_BOUNCE => Box::pin(wave_ord::woodwork_bounce(cx)),
+        wave_ord::ON_TOUR => Box::pin(wave_ord::on_tour(cx)),
+        wave_ord::ADD_FIXTURE => Box::pin(wave_ord::add_fixture(cx, variant)),
+        wave_ord::BOOKING => Box::pin(wave_ord::booking(cx)),
+        wave_ord::BENCH_BEST_FOR_POSITION => Box::pin(wave_ord::bench_best_for_position(cx, variant)),
+        wave_ord::SELECT_MAN_OF_THE_MATCH => Box::pin(wave_ord::select_man_of_the_match(cx, variant)),
         wave_more::RUN_STAGE => Box::pin(wave_more::run_stage(cx, variant)),
         wave_more::LINE_STRENGTH_BARS_MEMORY => Box::pin(wave_more::line_strength_bars_memory(cx, variant)),
         wave_more::DIGIT_SEGMENTS_MEMORY => Box::pin(wave_more::digit_segments_memory(cx, variant)),

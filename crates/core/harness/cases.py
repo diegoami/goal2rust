@@ -107,6 +107,13 @@ GEO = {'1771:7E4A': ('advance_player_age', False), '0791:DAF8': ('next_fixture_i
        '1771:5D02': ('append_country_fixture', False), '0791:2AD4': ('commentary_with_both_slots', False), '0791:2AA3': ('commentary_with_ball_slot', False)}
 GEO_GUEST = tuple(a for a in GEO if a != '0791:29B3')      # the 11 that call the guest: they get chain rows
 ENTRIES.update({a: far for a, (_, far) in GEO.items()})
+# T54: computer_order and eleven routines of 10 to 50 lines (address: (name, far)); all call the guest
+ORD = {'0791:9ED3': ('computer_order', False), '1771:7FB1': ('age_one_player', False), '1771:4D8A': ('squad_list_memory', True),
+       '0791:7FCF': ('timed_notice', False), '0791:C50C': ('substitution_notice_memory', False), '0791:5A33': ('saved_line', False),
+       '0791:593B': ('woodwork_bounce', False), '0791:DB38': ('on_tour', True), '1771:5D94': ('add_fixture', False),
+       '0791:798D': ('booking', True), '0791:AC67': ('bench_best_for_position', False), '0791:CAB0': ('select_man_of_the_match', False)}
+ORD_GUEST = tuple(ORD)      # all twelve call the guest: they get chain rows
+ENTRIES.update({a: far for a, (_, far) in ORD.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -249,6 +256,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(mid_lines(routine, seed, sp))
     if routine in GEO and hand:
         lines.extend(geo_lines(routine, seed, sp))
+    if routine in ORD and hand:
+        lines.extend(ord_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -1670,6 +1679,179 @@ def geo_lines(routine, seed, sp):
         link(0xA917, COUNTRIES)
         link(0xA923, 0x8800)
         link(0xA92F, 0x9000)
+    out.append('script ' + ' '.join(str(a) for a in (script if script is not None else answers)))
+    return out
+
+
+def ord_lines(routine, seed, sp):
+    """T54: extra case lines for `computer_order` and the eleven routines of 10 to 50 lines, in a stream of their own: the parent frames of the nested ones (the side byte and the
+    order array of 9ED3, the far pointer to the record of 5A33, the country of AC67), the countries, squads, players, fixtures and game record they read, the pitch records for the
+    chained callees, and scripts of answers (the keys of 278A for the sort, the draws, the strengths). Pointers are laid after the arrays that could cover them."""
+    rng = random.Random(seed * 12011 + 54)
+    far = ORD[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    stack = lambda off, v: out.append(f'mem {SS * 16 + (off & 0xFFFF):#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    region = lambda: rng.randrange(0x34A40, 0x37000)
+    small = [0, 1, 2, 3, 0x100, 0x101, 0xFF, 5]
+    COUNTRIES, PLAYERS, FIXTURES, GAMEREC, LISTS = 0x8900, 0x8C00, 0x9E00, 0x8800, 0x9000
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100, 0xFFF])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def pointer(k):
+        lin = region()
+        seg, off = pair(lin)
+        put(k, off)
+        put(k + 1, seg)
+        return lin
+
+    def link(at, off):
+        out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+
+    def squads(values=60, zero=False):
+        data = bytearray()
+        for _ in range(4):
+            data += b''.join((0 if zero and rng.random() < 0.2 else rng.randrange(values)).to_bytes(2, 'little') for _ in range(20))
+            data += bytes(rng.randrange(256) for _ in range(0xBF - 40))
+        return data
+
+    def players(fields=None):
+        data = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
+        for p in range(60):
+            for off, values in (fields or {}).items():
+                data[p * 0x14 + off] = rng.choice(values)
+        blob(ds(PLAYERS), data)
+        link(0xA91B, PLAYERS)
+
+    def pitch():
+        data = bytearray(rng.randrange(256) for _ in range(0x16 * 24))
+        for slot in range(24):
+            data[slot * 0x16 + 6] = rng.choice([0, 1, 0xA, 0xB, 0xB, 0xC, 0xC, 0xD, 0x14, 0x16, 0xFF])
+            data[slot * 0x16 + 1] = rng.choice([0, 1, 5, 0xFB, 3, 0xFD, 0x7F, 0x80, 0xFF, 0x81])
+            data[slot * 0x16 + 0x12] = rng.choice([0, 1, 2, 3])
+        blob(ds(0x80E8), data)
+
+    def frame_link(low=0x40):                                       # a parent frame above the routine's own
+        return (sp + low + 2 * rng.randrange(0x60)) & 0xFFFF
+
+    answers = [rng.choice(small if rng.random() < 0.6 else small + [0x7FFF, 0x8000, 0xFFFE, 0xFFFF, 12]) for _ in range(40)]
+    script = None
+    if routine == '0791:9ED3':                                      # the parent's frame (arg 0): the side byte at -31, the order array at 12 * side - 26; DS:668 + side; the keys of 278A
+        parent = frame_link(0x800)
+        put(0, parent)
+        byte(SS * 16 + parent - 31, rng.choice([0, 0, 1, 1, 2, 0xFF, 0xFE, 0x80]))
+        out.append(f'mem {ds(0x668):#x} {rng.choice([0, 0, 1, 11, 0xF8, rng.randrange(256)]):02x}{rng.choice([0, 11, 12, 0xF5, rng.randrange(256)]):02x}{rng.choice([0, 22, rng.randrange(256)]):02x}')
+        keys = [0, 1, 2, 3, 0x7FFF, 0x8000, 0xFFFF] if rng.random() < 0.3 else [0, 1, 2, 3]
+        script = [rng.choice(keys) for _ in range(260)]
+    elif routine == '1771:7FB1':                                    # the player word (arg 1); the return word 0x8073 in half of the cases; the players' array
+        put(1, rng.choice([0, 1, 5, 17, 59, 60, 0x100, rng.randrange(1 << 16)]))
+        stack(sp, rng.choice([0x8073, 0x8073, rng.randrange(1 << 16)]))
+        players()
+    elif routine == '1771:4D8A':                                    # the country (arg 0): the squads
+        put(0, rng.choice([0, 1, 2, 3, 3, rng.randrange(4), 0x100]))
+        blob(ds(COUNTRIES), squads(0x10000 if rng.random() < 0.2 else 60, zero=True))
+        link(0xA917, COUNTRIES)
+    elif routine == '0791:7FCF':                                    # the side (arg 0) and the keeper (arg 1), as bytes
+        put(0, rng.choice([0, 1, 2, 0xFF, 0x80, 0x100, rng.randrange(1 << 16)]))
+        put(1, rng.choice([0, 1, 1, 2, 0xFF, 0x80, 0x100, 0x101, rng.randrange(1 << 16)]))
+        out.append(f'mem {ds(0x77C):#x} ' + ''.join(f'{rng.randrange(256):02x}' for _ in range(0x120)))      # the waits DS:87C + 2 * keeper (the keeper as a signed byte)
+    elif routine == '0791:C50C':                                    # the two player words (args 0 and 1): the players' array
+        put(0, rng.choice([0, 1, 5, 59, 0x100, rng.randrange(60)]))
+        put(1, rng.choice([0, 1, 5, 59, 0x100, rng.randrange(60)]))
+        players({6: [0, 1, 5, 0xA, 0xFF]})
+    elif routine in ('0791:5A33', '0791:593B'):                     # the parent's frame (arg 0): the far pointer to the record at +6, a byte at -2; the template (arg 1); the flags DS:8324 to 8327
+        parent = frame_link()
+        put(0, parent)
+        put(1, rng.choice([0, 1, 0x1B, 0x1B, 0x1B, 0x100, rng.randrange(1 << 16)]))
+        lin = region()
+        seg, off = pair(lin)
+        stack(parent + 6, off)
+        stack(parent + 8, seg)
+        byte(lin + 6, rng.choice([0, 1, 5, 0xA, 0xB, 0xB, 0xC, 0xC, 0xD, 0x16, 0xFF]))
+        byte(SS * 16 + parent - 2, rng.choice([0, 1, 5, 0xA, 0xB, 0xC, 0x16, 0xFF]))
+        out.append(f'mem {ds(0x8324):#x} {rng.choice([0, 0, 1, 2, 0x80, 0xFF]):02x}')
+        out.append(f'mem {ds(0x8326):#x} {rng.choice([0, 0, 0, 1, 5]):02x}{rng.choice([0, 1, 5, 5, 6]):02x}')
+        out.append(f'mem {ds(0x82FC):#x} ' + ''.join(word(rng.choice([0, 1, 4, 5, 7, 0x7FFF, 0x8000, 0xFFFF, rng.randrange(1 << 16)])) for _ in range(3)))
+        out.append(f'mem {ds(0x7FC):#x} ' + ''.join(f'{rng.choice([0, 0, 1, 2, rng.randrange(256)]):02x}' for _ in range(256 if rng.random() < 0.3 else 8)))
+        pitch()
+        if routine == '0791:593B':                                  # 06D0 must answer non-zero to go on, then 06FA either way
+            script = [rng.choice([1, 1, 0x101, 5, 0xFF, 0]), rng.choice([0, 1, 0x100, 0x101])] + answers[:8]
+    elif routine == '0791:DB38':                                    # the country (arg 0): the lists at DS:A92F (36 fixture words a country), the fixtures table at DS:A92B (8 bytes each, byte +0 marked 0xFE or 0xFF)
+        put(0, rng.choice([0, 1, 2, 3, 3, rng.randrange(4)]))
+        marked = rng.random() < 0.25
+        lists = bytearray()
+        for _ in range(4):
+            lists += b''.join((rng.randrange(1, 41) if marked else rng.choice([0, rng.randrange(1, 41), rng.randrange(1, 41), 41])).to_bytes(2, 'little') for _ in range(36))      # a marked table is searched down to index 0 only through words 1 to 40
+        blob(ds(LISTS), lists)
+        fixtures = bytearray(rng.randrange(256) for _ in range(8 * 48))
+        for n in range(48):
+            fixtures[n * 8] = rng.choice([0xFE, 0xFF] if marked else [0xFE, 0xFF, 0xFD, 0, 5, 0x7F, 0xFE])
+        blob(ds(FIXTURES), fixtures)
+        link(0xA92F, LISTS)
+        link(0xA92B, FIXTURES)
+        script = [rng.choice([0, 1, 0x100, 0x101, 5, 0x80, 0xFF]) for _ in range(2)] + answers[:4]
+    elif routine == '1771:5D94':                                    # the group, the kind, A and B (args 0 to 3); the game record and its count +0x28; the fixtures at DS:A92B; the countries' bytes +0x2E and +0x3B; the lists
+        put(0, rng.choice([0, 1, 5, 0xFF, 0x105]))
+        put(1, rng.choice([0, 1, 2, 3, 5, 0x105, 0xFF]))
+        put(2, rng.choice([0, 1, 2, 3, 3, rng.randrange(4)]))
+        put(3, rng.choice([0, 1, 2, 3, 3, rng.randrange(4)]))
+        data = bytearray(rng.randrange(256) for _ in range(4 * 0xBF))
+        for c in range(4):
+            data[c * 0xBF + 0x2E] = rng.choice([0, 0x7F, 0x80, 0x81, 0xFF, 0x80, rng.randrange(256)])
+            data[c * 0xBF + 0x3B] = rng.choice([0, 1, 2, 3, 4, 5, 6])
+        blob(ds(COUNTRIES), data)
+        game = bytearray(rng.randrange(256) for _ in range(0x60))
+        game[0x28:0x2A] = rng.choice([0, 1, 5, 17, 40, 0x7FF, rng.randrange(1 << 16)]).to_bytes(2, 'little')
+        blob(ds(GAMEREC), game)
+        blob(ds(FIXTURES), bytes(rng.randrange(256) for _ in range(8 * 48)))
+        blob(ds(LISTS), bytes(rng.randrange(256) for _ in range(0x60)))
+        link(0xA917, COUNTRIES)
+        link(0xA923, GAMEREC)
+        link(0xA92B, FIXTURES)
+        link(0xA92F, LISTS)
+    elif routine == '0791:798D':                                    # the pitch record's far pointer (args 0 and 1): the player word at +0xD, the slot byte +6; the game record's byte +0x3F; the counters; the players
+        lin = pointer(0)
+        byte(lin + 6, rng.choice([0, 1, 5, 0xA, 0xB, 0xC, 0xD, 0x16, 0xFF]))
+        blob(lin + 0xD, rng.choice([0, 1, 5, 59, 0x100, rng.randrange(60)]).to_bytes(2, 'little'))
+        game = bytearray(rng.randrange(256) for _ in range(0x60))
+        game[0x3F] = rng.choice([0, 1, 5, 0x7F, 0x80, 0xFF, rng.randrange(256)])
+        blob(ds(GAMEREC), game)
+        link(0xA923, GAMEREC)
+        out.append(f'mem {ds(0x8321):#x} {word(rng.choice([0, 1, 4, 4, 5, 5, 6, 0xFFFF]))}')
+        out.append(f'mem {ds(0x7B85):#x} ' + ''.join(f'{rng.choice([0, 1, 0xFF, 0xFE, rng.randrange(256)]):02x}' for _ in range(20)))
+        out.append(f'mem {ds(0x830B):#x} {rng.choice([0, 1, 5, 0xA, 0xB, 0xC, 0xD, 0x16]):02x}{rng.choice([0, 1, 0xA, 0xB, 0xC, 0xD, 0x15, 0x16]):02x}')
+        players({0: [0, 1, 2, 0x80, 0xFF]})
+        pitch()
+    elif routine == '0791:AC67':                                    # the parent's frame (arg 0): the country word at +6; the bench slot k (arg 1); the squads; the players' byte +7; the bench table DS:99A2
+        parent = frame_link()
+        put(0, parent)
+        put(1, rng.choice([1, 2, 5, 11, 12, 19, 20, 0, 21, rng.randrange(1, 21)]))
+        stack(parent + 6, rng.choice([0, 1, 2, 3, 3, rng.randrange(4)]))
+        blob(ds(COUNTRIES), squads(60, zero=True))
+        link(0xA917, COUNTRIES)
+        players({7: [0, 1, 2, 3, 4, 5, 11, 12, rng.randrange(256)]})
+        out.append(f'mem {ds(0x99A2):#x} ' + ''.join(f'{rng.choice([0, 0, 1, 2, 5, 11, 20, 21, rng.randrange(256)]):02x}' for _ in range(0x20)))
+        strength = rng.choice([0, 1, 2, 3])
+        script = [rng.choice([0, 0, 0, 1, 0x100, 0x101]), strength, strength if rng.random() < 0.4 else rng.choice([0, 1, 2, 3])] + answers[:8]      # the two strengths equal in two cases of five
+    elif routine == '0791:CAB0':                                    # the sides' countries DS:9B34; the squads; the players' bytes +0x10 and the performance word +0x12; the answers of 0C57 for the reserves
+        out.append(f'mem {ds(0x9B34):#x} {word(rng.choice([0, 1, 2, 3]))}{word(rng.choice([0, 1, 2, 3]))}')
+        blob(ds(COUNTRIES), squads(60, zero=True))
+        link(0xA917, COUNTRIES)
+        perf = [0x7FFF, 0, 1, 2, 2, 3, 100, 100, 4999, 5000, 5001, 0x7FFE, 0x8000, 0xFFFF, 10000, 15000, 5001]
+        data = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
+        for p in range(60):
+            data[p * 0x14 + 0x12:p * 0x14 + 0x14] = rng.choice(perf + [rng.randrange(1 << 16)]).to_bytes(2, 'little')
+        blob(ds(PLAYERS), data)
+        link(0xA91B, PLAYERS)
+        script = [rng.choice([0, 1, 0x100, 0x101]) for _ in range(30)]
     out.append('script ' + ' '.join(str(a) for a in (script if script is not None else answers)))
     return out
 

@@ -1,0 +1,24 @@
+0791:9ED3 computer_order             500/500 equal  sequences 500  guest calls per case {119: 1, 122: 2, 123: 1, 124: 6, 125: 16, 126: 21, 127: 30, 128: 42, 129: 50, 130: 48, 131: 54, 132: 53, 133: 45, 134: 41, 135: 22, 136: 22, 137: 18, 138: 10, 139: 7, 140: 6, 141: 2, 142: 3}
+1771:7FB1 age_one_player             500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:4D8A squad_list_memory          500/500 equal  sequences   2  guest calls per case {0: 250, 22: 250}
+0791:7FCF timed_notice               500/500 equal  sequences   4  guest calls per case {6: 24, 7: 183, 8: 293}
+0791:C50C substitution_notice_memory 500/500 equal  sequences   3  guest calls per case {0: 250, 10: 56, 11: 194}
+0791:5A33 saved_line                 500/500 equal  sequences   2  guest calls per case {1: 201, 2: 299}
+0791:593B woodwork_bounce            500/500 equal  sequences   4  guest calls per case {1: 251, 2: 45, 3: 134, 4: 70}
+0791:DB38 on_tour                    500/500 equal  sequences   2  guest calls per case {1: 217, 2: 283}
+1771:5D94 add_fixture                500/500 equal  sequences   1  guest calls per case {2: 500}
+0791:798D booking                    500/500 equal  sequences   2  guest calls per case {7: 376, 8: 124}
+0791:AC67 bench_best_for_position    500/500 equal  sequences   2  guest calls per case {1: 243, 3: 257}
+0791:CAB0 select_man_of_the_match    500/500 equal  sequences   1  guest calls per case {18: 500}
+0791:9ED3 computer_order             chain 500/500 equal  sequences  19  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+1771:7FB1 age_one_player             chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:4D8A squad_list_memory          chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:7FCF timed_notice               chain 500/500 equal  sequences  12  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 29, 8: 36}  ends {'not-returned': 208, 'stopped': 227}
+0791:C50C substitution_notice_memory chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:5A33 saved_line                 chain 500/500 equal  sequences   2  guest calls per case {1: 278, 2: 222}  ends {'not-returned': 103, 'stopped': 96}
+0791:593B woodwork_bounce            chain 500/500 equal  sequences   6  guest calls per case {1: 309, 2: 87, 3: 74, 4: 30}  ends {'not-returned': 106, 'stopped': 109}
+0791:DB38 on_tour                    chain 500/500 equal  sequences   2  guest calls per case {1: 287, 2: 213}  ends {'not-returned': 93, 'stopped': 97}
+1771:5D94 add_fixture                chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+0791:798D booking                    chain 500/500 equal  sequences   7  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 50, 8: 15}  ends {'not-returned': 208, 'stopped': 227}
+0791:AC67 bench_best_for_position    chain 500/500 equal  sequences   3  guest calls per case {1: 307, 2: 70, 3: 123}  ends {'not-returned': 119, 'stopped': 106}
+0791:CAB0 select_man_of_the_match    chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
