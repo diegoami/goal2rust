@@ -1396,3 +1396,60 @@ Limits, in full. Eleven routines of seven modules, the longest of 73 lines of th
 **Input for the owner.** T46 to T55 put 174 routines in the core (17, 19, 24, 22, 21, 22, 14, 12, 12, 11). The rest of the takers family, in the order its callees allow: T56 `1771:42BC` `player_card_memory` (128 lines, needs `3BD3` and `09DA`, both now in the core), `0791:9B93` `managed_order`; `0791:CC7B` needs a decision on the screen unpackers; T57 `0791:6BF1` `restart_setup` with `0791:2F28`, `0791:2A15`, then `0791:A006`, `0791:A841` (needs `0712`, in the core), `0791:A10A`; `9B0C` and `9B5B` need a bound on `0791:983F`.
 Whether to continue down that order, to take the screen unpackers, or to stop and review the ten batches is the owner's; I will continue by the takers order (T56) unless told otherwise.
 
+## Nineteenth sample (T56, the player card and the computer-managed order screen)
+
+[confirmed: measured 2026-12-22 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T56/` (README there); task: [T56](tasks/T56.md).] The next step of the takers order: `1771:42BC` `player_card_memory` (128 lines; its callees, `3BD3` and `09DA`, came in with T55) and `0791:9B93` `managed_order` (68 lines). Two routines, the longest yet taken; `0791:CC7B`, which also needs `42BC`, waits for the screen unpacker.
+
+### A new executor form
+
+`managed_order` reaches `0791:9D67` through the kit's site hook (`mem.site`): the registers are stored, the kit's handlers at that address run, and the registers are read again. The core had no such thing. **T56 adds `Host::site(at)`**: its default is an error ("this host has no kit hooks"), so an implementor that does not provide it cannot run the routine with the hook skipped; `engine/` is unchanged. The case runner logs `site <address>`, and the oracle harness records `mem.site` the same way, so the two are compared (a mutant of the address is caught, and a test fails if either side stops logging).
+A host that runs the game for real will have to implement it: **this is the one thing in this batch the owner may want to look at.**
+
+### What was translated
+
+`crates/core/src/wave_card.rs`: 822 Rust lines for 248 Python lines (196 in the routines, 52 in the 14 distinct same-module helpers they call, T46's measure; 321 with the imported helpers): **3.31 Rust per Python line** (T55 2.21, T54 2.12, T53 1.94, T52 1.75, T51 1.69, T50 2.11, T49 1.65, T48 2.82, T47 1.94, T46 3.46); 2.56 with the imported helpers. The ratio is the highest since T46: long straight-line routines with many guest calls, each call a closure and an `await`.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **2,000 of 2,000**: 2 main rows and 2 chain rows, every tap, write, call, site, final register, flag and changed byte; no error case |
+| Equal at the first run | **4 of 4 rows** (60 cases each, before any gate): no translation fault, for the fifth batch running |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | **every line, arc and jump outcome of the 2 bodies**; 24 items of helpers not reached, all classified (18 forms no caller here uses, 3 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **108 of 108 mutants caught** (4 to 120 of 120) at the first run, none equivalent |
+
+### What the first runs, the gate and the tests taught
+
+- **Writing the steering from the path paid.** The card's status line is reached only when three trait tests, then the element 8, then three more tests answer zero in that order: the generator computes the positions of those calls from the record it lays (`free`, `none`, `eight`, `injured`, `first`, `second`, `third`), and a test recomputes them. The coverage of the first 200 cases was complete.
+- **The order screen's loop needs its count**: it ends when the order array's first byte equals the number of fit players, which the generator computes from the answers of the eleven availability tests. 30 of the 500 main cases still end at the harness's 4,000-call cap (the cursor loop draws from a script of answers that does not always stop it); they are compared like any other, call for call.
+- **The gate passed at the first run.** The thinnest catches were 4 (the squad's first eleven rows) and 5 (the row count's bound) of 120, above the threshold of one; they were left, so there is no second round.
+- **A slow stretch of the gate**: about one mutant a minute, against 45 seconds in T54 and T55, because `9B93`'s capped cases each run 4,000 calls on both sides.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 10:25 to 12:09; written while working; the reading of the sources is before the first stamp):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, `Host::site`, `wave_card.rs`, wiring, the steering, first equal run | 4.5 min |
+| Coverage at 200 cases and the 108 mutants written | 6.3 min |
+| Gate, first and only run | 84.4 min (waiting) |
+| The 500-case receipt and coverage at 500 cases | 8.0 min (waiting) |
+| **Total to the receipts** | **about 103 min (1.7 h)**, of which about 93 min waiting for a background run (estimate), about 10 min working |
+
+(The tests, their mutation checks and the docs after the receipts are after the last stamp.) Per 100 Python lines (248 lines; T55 to T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T56 | T55 | T54 | T53 | T52 | T51 | T50 | T49 | T48 | T47 | T46 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Everything to the receipts, without the waiting | 0.067 | 0.058 | 0.102 | 0.079 | 0.052 | 0.048 | 0.119 | 0.035 | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.692 | 0.339 | 0.727 | 0.635 | 0.567 | 0.347 | 0.756 | 0.339 | 0.51 | 0.495 | 0.84 |
+
+### What this says, and what it does not
+
+- **A long routine costs about what the short ones did per line** (0.067 working), with the gate the whole of the wall clock. `9B93`, with its loops and keys, was not harder to translate than the straight card; it was harder to steer.
+- **The takers order goes on**: `0791:6BF1` `restart_setup` with `0791:2F28`, `0791:2A15`, then `0791:A006`, `0791:A841`, `0791:A10A`.
+
+Limits, in full. Two routines; the sample is not shown to be typical of long routines. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the waiting is my estimate. The records the cases lay out are synthetic; the chain rows end by design at a planted stop or bad return within the first nine guest calls, so they test how a suspended call ends and not the whole routine. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** T46 to T56 put 176 routines in the core; about 91 eligible remain. Three things are yours: whether `Host::site` is the form you want for the kit's hooks; the screen unpacker family (`0791:CC7B`); and a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`). I will continue by the takers order (T57: `6BF1` and `A006`, `A841`, `A10A`) unless told otherwise.
+
