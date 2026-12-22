@@ -637,7 +637,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD:       # T46 to T56 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT:       # T46 to T57 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2332,6 +2332,18 @@ class WithOracleAndCore(unittest.TestCase):
             got = compare.rust(path).splitlines()
         self.assertEqual(got.count(site), expected.count(site))  # and the core asks its host for the same hook as often
 
+    def test_the_shoot_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T57Shoot.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_shoot::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -3014,6 +3026,140 @@ class T56Card(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
         for name, digest in listed.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+class T57Shoot(unittest.TestCase):
+    """T57: the restart set-up and the shoot-out (6 routines): where they are registered, what the steering puts in the cases (the zone limits, the ball slot and its
+    answers, the restart kinds, the ways A006's and A10A's loops end), the variant, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:2A15': 'ADVANCE_UNAVAILABLE_BALL_SLOT', '0791:2F28': 'IN_ATTACK_ZONE', '0791:6BF1': 'RESTART_SETUP',
+              '0791:A006': 'SHOOTOUT_KICK', '0791:A841': 'SETUP_SCREEN', '0791:A10A': 'SHOOTOUT'}
+
+    def case(self, routine, seed, sp=0x2000):
+        lines = cases.shoot_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image, lines
+
+    def ds(self, image, off):
+        return image.get(cases.DS_LINEAR + off)
+
+    def directive(self, lines, name):
+        got = [l.split()[1:] for l in lines if l.startswith(name + ' ')]
+        return got[-1] if got else None
+
+    def test_the_six_are_registered_everywhere_and_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.SHOOT), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.SHOOT[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count('wave_shoot::' + const), 2, const)
+
+    def test_only_the_attack_zone_has_a_variant_and_the_rows_run_it(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            want = ('own-half-zero',) if address == '0791:2F28' else ()
+            self.assertEqual(run_all.row_variants(address), want, address)
+            self.assertEqual(oracle_coverage.variants_of(address), want, address)
+
+    def test_the_zone_cases_sit_below_at_and_above_both_limits(self):
+        below, at, above, inside, outside = 0, 0, 0, 0, 0
+        for s in range(400):
+            image, _ = self.case('0791:2F28', s)
+            word = lambda lin: image.get(lin, 0) | image.get(lin + 1, 0) << 8
+            off, seg = word(cases.SS * 16 + 0x2004), word(cases.SS * 16 + 0x2006)
+            record = seg * 16 + off
+            who = word(record + 0xD)
+            threshold = image[cases.DS_LINEAR + 0x8C00 + who * 0x14 + 6] + 0xC
+            magnitude = lambda b: 256 - b if b & 0x80 else b
+            y, x = magnitude(image[record + 1]), magnitude(image[record])
+            below += y == threshold - 1
+            at += y == threshold
+            above += y == threshold + 1
+            limit = image[cases.DS_LINEAR + 0x776 + (y > 0x1C)]
+            inside += x == limit
+            outside += x == limit + 1
+        for count in (below, at, above, inside, outside):
+            self.assertGreaterEqual(count, 15, (below, at, above, inside, outside))
+
+    def test_the_ball_slot_cases_hold_the_boundaries_and_every_run_of_answers_ends(self):
+        slots, runs = set(), set()
+        for s in range(300):
+            image, lines = self.case('0791:2A15', s)
+            slots.add(self.ds(image, 0x830B))
+            script = [int(x) for x in self.directive(lines, 'script')]
+            run = next(i for i, a in enumerate(script) if not a & 0xFF)
+            runs.add(run)
+        self.assertTrue({0, 1, 2, 10, 11, 12, 13, 21, 22} <= slots, slots)
+        self.assertTrue({0, 1, 2, 3, 26} <= runs, runs)
+
+    def test_the_restart_cases_hold_every_kind_and_both_flags_of_the_set_test(self):
+        kinds, flags = {}, set()
+        for s in range(400):
+            image, lines = self.case('0791:6BF1', s)
+            kind = image[cases.SS * 16 + 0x2002]
+            kinds[kind] = kinds.get(kind, 0) + 1
+            flags.add(self.directive(lines, 'zf')[2])                  # the third call is the set test
+        for kind in (7, 8, 9, 0xA, 0xB):
+            self.assertGreaterEqual(kinds.get(kind, 0), 20, kinds)
+        self.assertGreaterEqual(sum(n for k, n in kinds.items() if k not in (7, 8, 9, 0xA, 0xB)), 60)
+        self.assertEqual(flags, {'0', '1'})
+
+    def test_the_kick_cases_end_their_engine_loop_by_a_bump_or_a_stop(self):
+        bumps, stops, unfit = 0, 0, set()
+        for s in range(300):
+            image, lines = self.case('0791:A006', s)
+            bump, stop = self.directive(lines, 'bump'), self.directive(lines, 'stop')
+            self.assertTrue((bump is None) != (stop is None), s)
+            if bump:
+                self.assertEqual(int(bump[0], 16), cases.DS_LINEAR + 0x8324)
+                bumps += 1
+            else:
+                stops += 1
+            script = [int(x) for x in self.directive(lines, 'script')]
+            unfit.add(next(k for k in range(14) if not script[3 + 2 * k] & 0xFF))
+        self.assertGreaterEqual(bumps, 120)
+        self.assertGreaterEqual(stops, 80)
+        self.assertEqual(unfit, {0, 1, 2, 4})
+
+    def test_the_shoot_out_cases_start_close_enough_to_kick_and_some_reach_sudden_death(self):
+        near, level, modes = 0, 0, set()
+        for s in range(400):
+            image, lines = self.case('0791:A10A', s)
+            a, b = self.ds(image, 0x9B3C), self.ds(image, 0x9B3D)
+            bump, stop = self.directive(lines, 'bump'), self.directive(lines, 'stop')
+            self.assertTrue((bump is None) != (stop is None), s)
+            if bump:
+                which = int(bump[0], 16) - cases.DS_LINEAR - 0x9B3C
+                modes.add(which)
+                before = 10 + (self.ds(image, 0x80FD) != 0)
+                lead = ((a, b)[which] + before) - (a, b)[1 - which]
+                near += -5 <= lead <= 5
+            else:
+                level += a == b and int(stop[0]) >= 20
+        self.assertEqual(modes, {0, 1})
+        self.assertGreaterEqual(near, 120)
+        self.assertGreaterEqual(level, 25)
+
+    def test_the_mutants_cover_the_six_and_the_variant(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T57 ') or m[4].startswith('EQUIVALENT: T57')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if what.startswith('EQUIVALENT:'):
+                continue
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                real[address] = real.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), 12 if address == '0791:2F28' else 20, address)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 2)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':
