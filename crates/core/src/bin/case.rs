@@ -24,6 +24,7 @@ use goal2_core::wave_card;
 use goal2_core::wave_shoot;
 use goal2_core::wave_unpack;
 use goal2_core::wave_prompt;
+use goal2_core::wave_stop;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -71,6 +72,9 @@ struct Case {
     bump: Option<u32>,
     /// T59: (return address, linear address, values): each time a call with that return address returns, the next value is written to that byte
     pokes: Vec<((u16, u16), u32, Vec<u8>)>,
+    /// T60: the kit's answers to a key poll and to a key read, in turn
+    polls: Vec<u32>,
+    kitkeys: Vec<u32>,
 }
 
 /// T46: guest calls answered per case, at most (the same constant in harness/oracle.py)
@@ -267,6 +271,13 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_unpack::UNPACK_SCREEN_796A_TO_BACK => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
         wave_unpack::UNPACK_SCREEN_ROW_RECORD => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_prompt::CHOOSE_CAPTAIN_OR_TAKER => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_stop::PICK_DEAD_BALL_TAKER => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_stop::BALL_OVER_GOAL_LINE | wave_stop::FOUL_WHISTLE | wave_stop::WALK_PLAYER_OFF | wave_stop::SIDE_MAY_LOSE_A_PLAYER => {
+            EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false }
+        }
+        wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_shoot::IN_ATTACK_ZONE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::RESTART_SETUP => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::SHOOTOUT_KICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
@@ -487,6 +498,14 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_stop::PICK_DEAD_BALL_TAKER => Box::pin(wave_stop::pick_dead_ball_taker(cx)),
+        wave_stop::BALL_OVER_GOAL_LINE => Box::pin(wave_stop::ball_over_goal_line(cx)),
+        wave_stop::OFFSIDE => Box::pin(wave_stop::offside(cx, variant)),
+        wave_stop::FOUL_WHISTLE => Box::pin(wave_stop::foul_whistle(cx)),
+        wave_stop::MOVE_REFEREE => Box::pin(wave_stop::move_referee(cx, variant)),
+        wave_stop::WALK_PLAYER_OFF => Box::pin(wave_stop::walk_player_off(cx)),
+        wave_stop::SIDE_MAY_LOSE_A_PLAYER => Box::pin(wave_stop::side_may_lose_a_player(cx)),
+        wave_stop::ADJUST_PLAYER_FORM => Box::pin(wave_stop::adjust_player_form(cx, variant)),
         wave_prompt::CHOOSE_CAPTAIN_OR_TAKER => Box::pin(wave_prompt::choose_captain_or_taker(cx, variant)),
         wave_unpack::UNPACK_SCREEN_RLE => Box::pin(wave_unpack::unpack_screen_rle(cx)),
         wave_unpack::UNPACK_SCREEN_TO_BUFFER => Box::pin(wave_unpack::unpack_screen_to_buffer(cx)),
@@ -531,7 +550,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![] };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![] };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -559,6 +578,8 @@ fn main() {
             "stop" => case.stop = Some(num(t[1]) as usize),
             "zf" => case.zf = t[1..].iter().map(|x| num(x) as u32).collect(),
             "bump" => case.bump = Some(num(t[1]) as u32),
+            "polls" => case.polls = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "kitkeys" => case.kitkeys = t[1..].iter().map(|x| num(x) as u32).collect(),
             "poke" => {
                 let (seg, off) = t[1].split_once(':').expect("a return address");
                 let hex = |s: &str| u16::from_str_radix(s, 16).expect("hex");
@@ -569,6 +590,8 @@ fn main() {
         }
     }
     host.load = case.load;
+    host.polls = case.polls.clone();
+    host.kitkeys = case.kitkeys.clone();
     for (at, len, seed, mode) in &fills {
         let mut next = xorshift(*seed);
         for i in 0..*len {

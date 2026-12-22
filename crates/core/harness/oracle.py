@@ -38,7 +38,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[])
+                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[])
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -67,6 +67,8 @@ def parse(text):
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
         elif t[0] == 'bump':
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
+        elif t[0] in ('polls', 'kitkeys'):
+            case[t[0]] = [int(x, 0) for x in t[1:]]   # T60: the kit's answers to a key poll / a key read, in turn
         elif t[0] == 'poke':
             # T59: each time a call with return address t[1] returns, the next value of the list is written to the byte at t[2]
             case['pokes'].append((t[1], int(t[2], 0), [int(x, 0) for x in t[3:]]))
@@ -148,6 +150,26 @@ def probes():
 CALL_CAP = 4000      # T46: guest calls answered per case, at most; the same constant in crates/core/src/bin/case.rs
 
 
+class CaseKeys:
+    """T60: the kit's key services as a case gives them: each poll (214B:0723) and read (214B:08DD) takes the next answer of its line (0 when there is none)
+    and is logged with the return address it was made at, as the core's host logs it."""
+
+    def __init__(self, case, log):
+        self.polls, self.kitkeys, self.log, self.polled, self.keyed = case['polls'], case['kitkeys'], log, 0, 0
+
+    def keypressed(self, site):
+        self.log.append(f'poll {site}')
+        v = self.polls[self.polled % len(self.polls)] if self.polls else 0
+        self.polled += 1
+        return v != 0
+
+    def key(self, site):
+        self.log.append(f'key {site}')
+        v = self.kitkeys[self.keyed % len(self.kitkeys)] if self.kitkeys else 0
+        self.keyed += 1
+        return v & 0xFF
+
+
 def build(case, module_path='original_match.port'):
     from original_match.port import load as load_ports
     from original_match.port.engine import PortMachine
@@ -177,6 +199,7 @@ def run(case):
     m._registers['esp'] = sp
     initial = bytes(m._memory)
     log = []
+    mem.keys = CaseKeys(case, log)
     inside = [0]
 
     def io(kind, at, value):

@@ -12,6 +12,11 @@ pub struct PlainHost {
     pub regs: [u32; 14],
     pub entries: Vec<(u32, bool)>,
     pub log: Vec<String>,
+    /// T60: the answers of the kit's key poll and key read, in turn (the case lines `polls` and `kitkeys`), and how many of each were taken
+    pub polls: Vec<u32>,
+    pub kitkeys: Vec<u32>,
+    pub polled: usize,
+    pub keyed: usize,
 }
 
 const EAX: usize = 0;
@@ -58,7 +63,7 @@ impl PlainHost {
     pub fn new(load: u16) -> PlainHost {
         let mut regs = [0u32; 14];
         regs[EFLAGS] = 2;
-        PlainHost { memory: vec![0; MEM_SIZE as usize], load, regs, entries: vec![], log: vec![] }
+        PlainHost { memory: vec![0; MEM_SIZE as usize], load, regs, entries: vec![], log: vec![], polls: vec![], kitkeys: vec![], polled: 0, keyed: 0 }
     }
 
     fn bounds(&self, linear: u32, n: usize) -> Result<(), String> {
@@ -130,6 +135,18 @@ impl Host for PlainHost {
         let lin = self.seg(u16::from_str_radix(seg, 16).unwrap()) as u32 * 16 + u32::from_str_radix(off, 16).unwrap();
         self.log.push(format!("site {lin}"));
         Ok(())
+    }
+    fn keypressed(&mut self, at: &str) -> Result<bool, String> {
+        self.log.push(format!("poll {at}"));
+        let v = if self.polls.is_empty() { 0 } else { self.polls[self.polled % self.polls.len()] };
+        self.polled += 1;
+        Ok(v != 0)
+    }
+    fn read_key(&mut self, at: &str) -> Result<u8, String> {
+        self.log.push(format!("key {at}"));
+        let v = if self.kitkeys.is_empty() { 0 } else { self.kitkeys[self.keyed % self.kitkeys.len()] };
+        self.keyed += 1;
+        Ok(v as u8)
     }
 }
 
