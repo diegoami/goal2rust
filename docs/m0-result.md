@@ -1453,3 +1453,50 @@ Limits, in full. Two routines; the sample is not shown to be typical of long rou
 
 **Input for the owner.** T46 to T56 put 176 routines in the core; about 91 eligible remain. Three things are yours: whether `Host::site` is the form you want for the kit's hooks; the screen unpacker family (`0791:CC7B`); and a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`). I will continue by the takers order (T57: `6BF1` and `A006`, `A841`, `A10A`) unless told otherwise.
 
+## Twentieth sample (T57, the restart set-up and the shoot-out)
+
+[confirmed: measured 2026-12-22 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T57/` (README there); task: [T57](tasks/T57.md).] The next step of the takers order: `0791:6BF1` `restart_setup` with `0791:2A15` and `0791:2F28`, then the shoot-out's kick `0791:A006`, its screen `0791:A841` and the shoot-out `0791:A10A`.
+
+### What was translated
+
+`crates/core/src/wave_shoot.rs`: 730 Rust lines for 402 Python lines (325 in the routines, 77 in 22 distinct same-module helpers, T46's measure; 588 with the imported helpers): **1.82 Rust per Python line** (T56 3.31, T55 2.21, T54 2.12), 1.24 with the imported helpers. `2A15` runs `2996`'s and `214B:1D6F`'s bodies in line and `2F28` runs `2C54`'s, as the Python does; the three existing bodies were factored so that both their old entries and the in-line use call the same code (`214B:1C86` and `1D6F` re-run at 500 cases: equal; `2C54` is the engine's, checked by the `engine` CI job).
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **6,000 of 6,000**: 6 main rows and 6 chain rows, every tap, write, call, final register, flag and changed byte |
+| Equal at the first run | **12 of 12 rows** (60 cases each, before any gate): no translation fault |
+| Reach (`coverage-v1.json`, 500 cases) | **every line, arc and jump outcome of the 6 bodies**; 52 items of helpers not reached, all classified (43 forms no caller here uses, 6 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **149 of 149 real mutants caught** (3 to 120 of 120); 4 equivalent |
+
+### What the first runs and the gate taught
+
+- **A loop that ends only when the callee writes memory needs the harness's `bump`.** `A006` runs the engine until it clears `DS:8324`, and `A10A` kicks until a goal count puts one side out of reach. The first steering of `A10A` bumped a count after every call, so by the loop's first test one side was already ahead and almost no case kicked. All rows were equal all the same: the call counts per row showed it, not the comparison. The counts now start behind by the number of calls before the first kick.
+- **Four equivalents, all in `2A15`**, each a value the Python itself never lets out: a `DI` overwritten before any store, two return-address words that the next push covers before the stack is flushed, and an `SP` set after the last store. Three were dropped on inspection before the run; these four got past the inspection and the gate found them.
+- **The thinnest catch is 3 of 120** (`A006`'s second engine loop reading only the low byte of `DS:8300`).
+
+### One correction to T56
+
+T56 said `1771:42BC`'s callees were all in the core. It also calls `214B:0329` `unpack_screen_to_buffer`, which has no Rust body (as `A841` does here). The ranking tool this session used counted any quoted address as translated, including one only named as a call target. A recount that asks for a body (a static count of address constants in calls) gives: 311 of 566 ports have a Rust body, and **32 routines without one are called by routines that have one**, `214B:0329` by 11 of them. The equality proofs are not affected: a guest call is scripted on both sides. The composition of the core into a running whole is, and will need these.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 12:56 to 15:25):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, `wave_shoot.rs`, wiring, steering, first equal run | 9 min |
+| Coverage at 200 cases and the mutants written | 6 min |
+| Gate, first run (the 500-case receipt and coverage at 500 beside it) | 125.5 min (waiting) |
+| Gate, the second run, the merge, the tests and their mutation checks | 8.5 min |
+| **Total** | **about 149 min (2.5 h)**, of which about 130 min waiting for the gate (estimate), about 19 min working |
+
+Per 100 Python lines (402): **0.079** working (T56 0.067, T55 0.058, T54 0.102), 0.62 wall clock. The break-even range of T38 is 0.04 to 0.14. The two totals are not quite T56's measure: T57's includes the tests and their checks.
+
+### What this says, and what it does not
+
+Limits, in full. Six routines of one family. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the split into waiting and working is my estimate. The records the cases lay out are synthetic. The chain rows end by design at a planted stop or bad return, so they test how a suspended call ends and not the whole routine; `2F28` calls no guest, so its chain row only repeats the main path. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** T46 to T57 put 182 routines in the core. Yours to decide: the screen unpacker family (`214B:0329`, and `0791:CC7B` behind `214B:05F0`); a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`); and whether the next batch should close the 32 gaps rather than take new routines.
+
