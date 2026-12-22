@@ -1605,7 +1605,7 @@ def geo_lines(routine, seed, sp):
         put(0, rng.randrange(4))
         out.append(f'mem {ds(0x9B43):#x} {word(rng.choice([0, 1, 5, 17, 0x7FF, rng.randrange(1 << 16)]))}')
         link(0xA92B, FIXTURES)
-        script = [rng.choice([0, 1, 0x100, 0x101, 5]), rng.choice([0, 1, 0x100, 0x101, 5])] + answers[:4]
+        script = [rng.choice([0, 1, 0x100, 0x101, 5, 0x80, 0xFF]), rng.choice([0, 1, 0x100, 0x101, 5, 0x80, 0xFF])] + answers[:4]     # AL 0x80 and above sets SF in the test of AL
     elif routine == '000E:070B':                                    # the heading text's pointer (args 0 and 1), the row (arg 2)
         pointer(0)
         put(2, rng.choice([0, 1, 5, 0xFFF8, rng.randrange(1 << 16)]))

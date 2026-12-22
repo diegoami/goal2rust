@@ -1,0 +1,23 @@
+1771:7E4A advance_player_age         500/500 equal  sequences   2  guest calls per case {0: 203, 1: 297}
+0791:DAF8 next_fixture_is_tour       500/500 equal  sequences   2  guest calls per case {1: 189, 2: 311}
+000E:070B news_heading               500/500 equal  sequences   1  guest calls per case {4: 500}
+1771:34E7 reset_own_tactics          500/500 equal  sequences  11  guest calls per case {10: 2, 11: 5, 12: 19, 13: 29, 14: 63, 15: 104, 16: 114, 17: 87, 18: 54, 19: 20, 20: 3}
+0791:BBFF set_team_tactics           500/500 equal  sequences  10  guest calls per case {11: 7, 12: 15, 13: 30, 14: 77, 15: 95, 16: 99, 17: 102, 18: 50, 19: 20, 20: 5}
+0791:2B28 commentary_for_record      500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:29B3 ball_holder_farther_flag   500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:28B2 all_players_in_state       500/500 equal  sequences  15  guest calls per case {0: 123, 9: 1, 10: 1, 11: 2, 12: 10, 13: 14, 14: 41, 15: 58, 16: 52, 17: 59, 18: 41, 19: 12, 20: 21, 21: 52, 22: 13}
+000E:5E6C failed_qualification_news  500/500 equal  sequences   6  guest calls per case {7: 224, 8: 88, 9: 100, 10: 88}
+1771:5D02 append_country_fixture     500/500 equal  sequences   2  guest calls per case {0: 125, 1: 375}
+0791:2AD4 commentary_with_both_slots 500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:2AA3 commentary_with_ball_slot  500/500 equal  sequences   1  guest calls per case {1: 500}
+1771:7E4A advance_player_age         chain 500/500 equal  sequences   2  guest calls per case {0: 203, 1: 297}  ends {'not-returned': 47, 'stopped': 31}
+0791:DAF8 next_fixture_is_tour       chain 500/500 equal  sequences   2  guest calls per case {1: 259, 2: 241}  ends {'not-returned': 100, 'stopped': 100}
+000E:070B news_heading               chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+1771:34E7 reset_own_tactics          chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:BBFF set_team_tactics           chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:2B28 commentary_for_record      chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:28B2 all_players_in_state       chain 500/500 equal  sequences   7  guest calls per case {0: 123, 1: 90, 2: 106, 3: 47, 4: 40, 6: 45, 9: 49}  ends {'not-returned': 181, 'stopped': 196}
+000E:5E6C failed_qualification_news  chain 500/500 equal  sequences  11  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 16, 8: 17, 9: 32}  ends {'not-returned': 219, 'stopped': 248}
+1771:5D02 append_country_fixture     chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:2AD4 commentary_with_both_slots chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:2AA3 commentary_with_ball_slot  chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}

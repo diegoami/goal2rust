@@ -1,0 +1,1246 @@
+[
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: none for the word 0",
+  "routines": {
+   "1771:7E4A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A": "9996240a3515eee18e97b7c5d38dc70d6d97a8dd7c1d759d6275ed4ef92ee14b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: one year",
+  "routines": {
+   "1771:7E4A": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A": "9996240a3515eee18e97b7c5d38dc70d6d97a8dd7c1d759d6275ed4ef92ee14b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: the age byte +1",
+  "routines": {
+   "1771:7E4A": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A": "9996240a3515eee18e97b7c5d38dc70d6d97a8dd7c1d759d6275ed4ef92ee14b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: the return address of the ability call (7E7A)",
+  "routines": {
+   "1771:7E4A": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A": "9996240a3515eee18e97b7c5d38dc70d6d97a8dd7c1d759d6275ed4ef92ee14b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: the player pointer kept at BP-4",
+  "routines": {
+   "1771:7E4A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A": "9996240a3515eee18e97b7c5d38dc70d6d97a8dd7c1d759d6275ed4ef92ee14b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 advance_player_age: the variant is ignored",
+  "routines": {
+   "1771:7E4A (variant:age-increment-dropped)": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:7E4A (variant:age-increment-dropped)": "c655674eeb05ffe1ad3d241d52a1d70e00d4c47f1860e566dad87f47313858d4"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: 8 bytes a fixture",
+  "routines": {
+   "0791:DAF8": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the fixture before",
+  "routines": {
+   "0791:DAF8": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the next fixture DS:9B43",
+  "routines": {
+   "0791:DAF8": 84
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the country argument",
+  "routines": {
+   "0791:DAF8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the pointer passed to 5A38",
+  "routines": {
+   "0791:DAF8": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the return address of 55FC (DB03)",
+  "routines": {
+   "0791:DAF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: the fixtures table at DS:A92B",
+  "routines": {
+   "0791:DAF8": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 next_fixture_is_tour: only when there is a next fixture",
+  "routines": {
+   "0791:DAF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DAF8": "b3043a36e78a0243e37ba12c16a69ce53cafa6b8d576cac5496310eef6b84575"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the text buffer at BP - 0x15",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: 20 characters copied",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the colour 0x17",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the result buffer at BP - 0x215",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the temporary at BP - 0x115",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the centring routine 000E:03C4",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the pointer the callee left, offset popped first",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the row is the argument + 8",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the column 0x1F",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the row and the column passed to 02C8",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 news_heading: the text buffer DS:A96E",
+  "routines": {
+   "000E:070B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:070B": "b58770a21292a195310e5398512fa257f7afd0d3d346f82247bcceb205a39bb3"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: twenty slots",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: the squad word of a slot is at 2 slot - 2",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: 20 bytes a player",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: the tactics byte cleared",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: the instruction named by the clear (3535)",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: the return address of 3431 (354C)",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: an empty slot is skipped",
+  "routines": {
+   "1771:34E7": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: the players at DS:A91B",
+  "routines": {
+   "1771:34E7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 reset_own_tactics: 0xBF bytes a country",
+  "routines": {
+   "1771:34E7": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:34E7": "63d6a00fcead511af27ae11d9c7fb7add584eaa91302b518fcee21bdf4b8287d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: the tactics byte +0x2D",
+  "routines": {
+   "0791:BBFF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: twenty squad words",
+  "routines": {
+   "0791:BBFF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: the return address of 3431 (BC51)",
+  "routines": {
+   "0791:BBFF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: the tactics byte argument",
+  "routines": {
+   "0791:BBFF": 106
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: the word passed to 3431 is word k",
+  "routines": {
+   "0791:BBFF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 set_team_tactics: an empty squad slot is skipped",
+  "routines": {
+   "0791:BBFF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:BBFF": "6fd576c5748d031d9551866c75b1f103e30a3338029f1a1bb012051ab7eaa03d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_for_record: the record's slot below 0xC (2974)",
+  "routines": {
+   "0791:2B28": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 slot_in_side (2BB1): slots above 0xB",
+  "routines": {
+   "0791:2B28": 24,
+   "0791:2AD4": 34,
+   "0791:2AA3": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084",
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 slot_in_side (2BB1): 0xB taken off",
+  "routines": {
+   "0791:2B28": 55,
+   "0791:2AD4": 90,
+   "0791:2AA3": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084",
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_for_record: the first two words of the call",
+  "routines": {
+   "0791:2B28": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_for_record: the return address of 1EB5 (2B4B)",
+  "routines": {
+   "0791:2B28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_for_record: the low byte of the code",
+  "routines": {
+   "0791:2B28": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_for_record: the third word pushed is 0",
+  "routines": {
+   "0791:2B28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28": "4f1f1785e3872514f54e136fda056abfed102da56038b3b2f0fbd96039c50084"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 slot_in_side (2BB1): the slot-side-12 variant is ignored",
+  "routines": {
+   "0791:2B28 (variant:slot-side-12)": 10,
+   "0791:2AD4 (variant:slot-side-12)": 12,
+   "0791:2AA3 (variant:slot-side-12)": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2B28 (variant:slot-side-12)": "524b36d2d49a419131597eb4c6e364c5a3969c7b7c0ceba50128a3c03989fa38",
+   "0791:2AD4 (variant:slot-side-12)": "7bf78bb7eb2dc0112eaa9557f23003949de64d659ff0eb2d218c9ac8d6d7df58",
+   "0791:2AA3 (variant:slot-side-12)": "abcfe54170b7ff9e78714bba1b6e1bd2bad80daeee6105a4739a260b35b63635"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 pitch_slot_side (2996): the ball slot below 0xC",
+  "routines": {
+   "0791:29B3": 12,
+   "0791:2AA3": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the other side",
+  "routines": {
+   "0791:29B3": 50
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the sides' bases at DS:0668",
+  "routines": {
+   "0791:29B3": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the first slot of the other side",
+  "routines": {
+   "0791:29B3": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the height byte +1 of the other side's record",
+  "routines": {
+   "0791:29B3": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: at least as far",
+  "routines": {
+   "0791:29B3": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "EQUIVALENT: T53 ball_holder_farther_flag: the sign test of the absolute value read as bit 0x4000 instead of 0x8000: the height is a sign-extended byte (cbw), so it is 0 to 0x7F or 0xFF80 to 0xFFFF, and bit 0x4000 is set exactly when bit 0x8000 is",
+  "routines": {
+   "0791:29B3": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the flag byte DS:80FB",
+  "routines": {
+   "0791:29B3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_holder_farther_flag: the ball holder's slot DS:830B",
+  "routines": {
+   "0791:29B3": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:29B3": "120f76a26cac3591fee2ccd96ab6ccd67db69b84e10547f7c36c4a9fec6a1033"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: 22 records",
+  "routines": {
+   "0791:28B2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: all 22 counted",
+  "routines": {
+   "0791:28B2": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the state byte +0x12",
+  "routines": {
+   "0791:28B2": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: a record in the state counts",
+  "routines": {
+   "0791:28B2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the ball slot counts",
+  "routines": {
+   "0791:28B2": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the second slot counts",
+  "routines": {
+   "0791:28B2": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the return address of 2956 (2904)",
+  "routines": {
+   "0791:28B2": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: an unavailable player counts",
+  "routines": {
+   "0791:28B2": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the pitch records at DS:80E8",
+  "routines": {
+   "0791:28B2": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 all_players_in_state: the state is a byte",
+  "routines": {
+   "0791:28B2": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:28B2": "ca6956df61a905fdb61daea820499ae6eb1955004bfb562bf87d46cde318a8cf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the return address of 5978 (5EAF)",
+  "routines": {
+   "000E:5E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the text of choice 1",
+  "routines": {
+   "000E:5E6C": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the return address of choice 2",
+  "routines": {
+   "000E:5E6C": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the text of choice 3",
+  "routines": {
+   "000E:5E6C": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: 0xBF bytes a country",
+  "routines": {
+   "000E:5E6C": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the kind 25 to 32",
+  "routines": {
+   "000E:5E6C": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the kind 17 to 24",
+  "routines": {
+   "000E:5E6C": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the stage's kind at -0x21",
+  "routines": {
+   "000E:5E6C": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: 16 bytes a club name",
+  "routines": {
+   "000E:5E6C": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the club table at DS:9B68",
+  "routines": {
+   "000E:5E6C": 64
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the return address of the tour test (5FA0)",
+  "routines": {
+   "000E:5E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the second part when the tour test fails",
+  "routines": {
+   "000E:5E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: five words of the first copy",
+  "routines": {
+   "000E:5E6C": 79
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C": "278e5ffc34e3610ebe240fe68cff6d8538da3192af5956ab244cf52acd12bf85"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 failed_qualification_news: the variant is ignored",
+  "routines": {
+   "000E:5E6C (variant:stage-news-draw-dropped)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "000E:5E6C (variant:stage-news-draw-dropped)": "4988790f12b3aa6bb10b3e03d977b658daeaaa4a12d3861b87a54b04fbdfd8bf"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the list shifted from its second word",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: 0x46 bytes shifted",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the fixture number goes last (+0x46)",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the country's byte +0x3B",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: raised only when below the kind",
+  "routines": {
+   "1771:5D02": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the parent's kind byte +6",
+  "routines": {
+   "1771:5D02": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the byte raised",
+  "routines": {
+   "1771:5D02": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the game record's word +0x28",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the source and destination of the shift",
+  "routines": {
+   "1771:5D02": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02": "1c05a27387c87eca34c481624cf69d2cf393cf5b30426ef881def1b224f5069d"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the list-not-shifted variant is ignored",
+  "routines": {
+   "1771:5D02 (variant:list-not-shifted)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02 (variant:list-not-shifted)": "3821d60b8d04ab7caaa7c7b4a968ad687289948b3d2cf4aad2beca2be4f62a9b"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 append_country_fixture: the kind-not-raised variant is ignored",
+  "routines": {
+   "1771:5D02 (variant:kind-not-raised)": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5D02 (variant:kind-not-raised)": "39eb147a086b1990d6dea4e62ac94691f8e17c0c1f8ab2f64efa57c75ba95c82"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_both_slots: DS:830C below 0xC",
+  "routines": {
+   "0791:2AD4": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_both_slots: the first two words of the call",
+  "routines": {
+   "0791:2AD4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_both_slots: the return address of 1EB5 (2B09)",
+  "routines": {
+   "0791:2AD4": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_both_slots: the low byte of the code",
+  "routines": {
+   "0791:2AD4": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_ball_slot: the last two words of the call",
+  "routines": {
+   "0791:2AA3": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_ball_slot: the return address of 1EB5 (2ACE)",
+  "routines": {
+   "0791:2AA3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 commentary_with_ball_slot: the low byte of the code",
+  "routines": {
+   "0791:2AA3": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 slot_in_side of the second slot (2A6D): the pitch records at DS:80E8",
+  "routines": {
+   "0791:2AD4": 105,
+   "0791:2AA3": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 slot_in_side of the second slot (2A6D): none for slot 0",
+  "routines": {
+   "0791:2AD4": 31,
+   "0791:2AA3": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ },
+ {
+  "file": "wave_geo.rs",
+  "what": "T53 ball_record: the ball slot's pitch record",
+  "routines": {
+   "0791:2AD4": 120,
+   "0791:2AA3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2AD4": "e69c8906a59317ba6524a4360b3cc3ab247ee8b13cc4511e338a5282d36ceed7",
+   "0791:2AA3": "9497db8ceb4b8a767c37ee54612ff523608a2e3b0825113249027ca15938495a"
+  }
+ }
+]

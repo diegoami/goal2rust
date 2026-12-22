@@ -1,0 +1,111 @@
+{
+ "cases": 500,
+ "coverage": "out/T53/coverage-v1.json",
+ "items": {
+  "helper|contests.py:guest|J31:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-structure",
+   "reason": "the arm of `target if \":\" in target else f\"0791:{target}\"` for a target without a segment. set_team_tactics's only guest call is `guest(mem, r, \"1771:3431\", ...)`, which always has one, so the bare-target arm is never taken from this routine (the other arm is covered).",
+   "source": "T53"
+  },
+  "helper|news.py:_result_call|J418:POP_JUMP_IF_FALSE@92:jump": {
+   "class": "unreachable-structure",
+   "reason": "the arm of `variant == \"result-draw-dropped\" and target == \"214B:06B1\"` where the variant matches but the target is another. failed_qualification_news passes the mutation only to the one call of 214B:06B1 (`_news_call(..., variant)` at 5EB3); its other calls pass none, so the first test ends the conjunction. The covered arms are the shortcut and every call without the variant.",
+   "source": "T53"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`_end(r, value=True)` returns AX: none of the 19 routines returns a value.",
+   "source": "T47 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:sub_flags|A257->258": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|A261->262": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|A267->268": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J257:POP_JUMP_IF_FALSE@82:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J261:POP_JUMP_IF_FALSE@210:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J267:POP_JUMP_IF_FALSE@312:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L258": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L262": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L268": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "`target if \":\" in target else f\"0791:{target}\"`: the target without a segment; every guest call of the routines here that go through `setup.guest` names its callee as `SSSS:OOOO`.",
+   "source": "T52"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w16` caller here (`add_placement_bonus`) names it as `1771:600B`.",
+   "source": "T50"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w8` caller here (`move_byte_wrap`) names it as `214B:XXXX`.",
+   "source": "T51"
+  }
+ }
+}
