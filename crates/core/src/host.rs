@@ -62,6 +62,11 @@ pub trait Host {
     fn store_order(&mut self, inserted: &[Reg]) -> Result<Vec<Reg>, Self::Err>;
     /// The error raised for a routine's own refusal (PortError).
     fn port_error(&self, what: String) -> Self::Err;
+    /// `mem.site(address)` (port/mem.py): the listing reaches `address` (`SSSS:OOOO`) inside the routine and the kit's handlers there run. A host
+    /// without kit hooks refuses, so that a routine that needs them is never run with the hook skipped.
+    fn site(&mut self, at: &str) -> Result<(), Self::Err> {
+        Err(self.port_error(format!("site {at}: this host has no kit hooks")))
+    }
 }
 
 /// `args(mem, n)` (port/runtime.py): the first n argument words, one read from SS:(entry SP + 4 or 2).

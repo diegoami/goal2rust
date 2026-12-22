@@ -213,6 +213,14 @@ def run(case):
         finally:
             inside[0] -= 1
     PortFrame._issue = issue
+    from original_match.port.mem import MachineMem
+    original_site = MachineMem.site
+
+    def site(self, address):
+        if inside[0]:
+            log.append(f'site {self.lin(address)}')      # T56: the kit's hooks would fire here; the harness has none, the point is compared
+        return original_site(self, address)
+    MachineMem.site = site
     error = None
     done = []
     try:
@@ -254,6 +262,7 @@ def run(case):
         error = f'{type(e).__name__}: {e}'
     finally:
         PortFrame._issue = original_issue
+        MachineMem.site = original_site
         for name, fn in restore:
             setattr(PortFrame, name, fn)
     out = list(log)

@@ -20,6 +20,7 @@ use goal2_core::wave_mid;
 use goal2_core::wave_geo;
 use goal2_core::wave_ord;
 use goal2_core::wave_tak;
+use goal2_core::wave_card;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -255,6 +256,8 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_tak::PITCH_SLOT_OF_PLAYER => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_tak::PICK_MARKER_BY_SKILL => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
         wave_tak::TACTICS_PANEL_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_card::PLAYER_CARD_MEMORY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_card::MANAGED_ORDER => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -461,6 +464,8 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_tak::PITCH_SLOT_OF_PLAYER => Box::pin(async move { wave_tak::pitch_slot_of_player(&mut *cx.h()) }),
         wave_tak::PICK_MARKER_BY_SKILL => Box::pin(wave_tak::pick_marker_by_skill(cx)),
         wave_tak::TACTICS_PANEL_MEMORY => Box::pin(wave_tak::tactics_panel_memory(cx, variant)),
+        wave_card::PLAYER_CARD_MEMORY => Box::pin(wave_card::player_card_memory(cx, variant)),
+        wave_card::MANAGED_ORDER => Box::pin(wave_card::managed_order(cx, variant)),
         wave_more::RUN_STAGE => Box::pin(wave_more::run_stage(cx, variant)),
         wave_more::LINE_STRENGTH_BARS_MEMORY => Box::pin(wave_more::line_strength_bars_memory(cx, variant)),
         wave_more::DIGIT_SEGMENTS_MEMORY => Box::pin(wave_more::digit_segments_memory(cx, variant)),

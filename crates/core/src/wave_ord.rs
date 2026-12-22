@@ -65,7 +65,7 @@ fn ord_parent<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     get(h, r, Reg::Di)
 }
 /// takers.side: `r.al = ss8(parent - 31); cbw`.
-fn ord_side<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
+pub(crate) fn ord_side<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     let p = ord_parent(h, r)?;
     let v = ss8(h, r, p.wrapping_sub(31) & M)?;
     set_al(h, r, v)?;
@@ -73,7 +73,7 @@ fn ord_side<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     get(h, r, Reg::Ax)
 }
 /// takers.order_base: the parent's order array of the side, less 26.
-fn ord_base<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
+pub(crate) fn ord_base<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     ord_side(h, r)?;
     r.set(Reg::Dx, 12);
     let dx = get(h, r, Reg::Dx)?;
@@ -85,7 +85,7 @@ fn ord_base<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     Ok(di.wrapping_sub(26) & M)
 }
 /// takers.order_entry: the byte of the order array at `index`, in AX.
-fn ord_entry<H: Machine>(h: &mut H, r: &mut Regs, index: u32) -> Res<u32, H> {
+pub(crate) fn ord_entry<H: Machine>(h: &mut H, r: &mut Regs, index: u32) -> Res<u32, H> {
     r.set(Reg::Cx, index);
     let off = ord_base(h, r)?;
     let (di, cx) = (get(h, r, Reg::Di)?, get(h, r, Reg::Cx)?);
@@ -97,7 +97,7 @@ fn ord_entry<H: Machine>(h: &mut H, r: &mut Regs, index: u32) -> Res<u32, H> {
     get(h, r, Reg::Ax)
 }
 /// takers.pitch_of: the pitch record of a slot, in DI.
-fn pitch_of<H: Machine>(h: &mut H, r: &mut Regs, slot: u32) -> Res<u32, H> {
+pub(crate) fn pitch_of<H: Machine>(h: &mut H, r: &mut Regs, slot: u32) -> Res<u32, H> {
     r.set(Reg::Ax, slot);
     r.set(Reg::Dx, 22);
     let dx = get(h, r, Reg::Dx)?;
@@ -107,7 +107,7 @@ fn pitch_of<H: Machine>(h: &mut H, r: &mut Regs, slot: u32) -> Res<u32, H> {
     get(h, r, Reg::Di)
 }
 /// `takers.guest`: the `n` words an earlier push left (read from the stack, lowest address last) are dropped and become the first arguments.
-async fn tguest<H: Machine>(cx: &Cx<H>, mut r: Regs, target: &str, n: u32, args: &[u32], ret: &str, far: bool) -> Res<Regs, H> {
+pub(crate) async fn tguest<H: Machine>(cx: &Cx<H>, mut r: Regs, target: &str, n: u32, args: &[u32], ret: &str, far: bool) -> Res<Regs, H> {
     let all = cx.with(|h| -> Res<Vec<u32>, H> {
         let mut all = Vec::new();
         for i in (0..n).rev() {
