@@ -121,6 +121,10 @@ TAK = {'23E4:06E3': ('sys_str_pos', True), '214B:0350': ('message_line_memory', 
        '0791:1FDD': ('pick_marker_by_skill', False), '1771:3BD3': ('tactics_panel_memory', False)}
 TAK_GUEST = tuple(a for a in TAK if a not in ('23E4:06E3', '214B:09DA', '0791:A920'))      # the eight that call the guest: they get chain rows
 ENTRIES.update({a: far for a, (_, far) in TAK.items()})
+# T56: the player card and the computer-managed order screen (address: (name, far)); both call the guest
+CARD = {'1771:42BC': ('player_card_memory', True), '0791:9B93': ('managed_order', False)}
+CARD_GUEST = tuple(CARD)
+ENTRIES.update({a: far for a, (_, far) in CARD.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -267,6 +271,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(ord_lines(routine, seed, sp))
     if routine in TAK and hand:
         lines.extend(tak_lines(routine, seed, sp))
+    if routine in CARD and hand:
+        lines.extend(card_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -2051,6 +2057,102 @@ def tak_lines(routine, seed, sp):
         out.append(f'mem {ds(0xAAB2):#x} {rng.randrange(256):02x}')
         script = [rng.choice(small + [11, 1, 4]) for _ in range(40)]
     out.append('script ' + ' '.join(str(a) for a in (script if script is not None else answers)))
+    return out
+
+
+def card_lines(routine, seed, sp):
+    """T56: extra case lines for the player card and the order screen, in a stream of their own: the player's record fields and the label tables of 42BC, the parent's order
+    frame, squads, pitch records and keys of 9B93, and scripts whose positions follow the path of each (the answers of the set tests on the card, and the fit-player counts that
+    end the order screen's loop). Pointers are laid after the arrays that could cover them."""
+    rng = random.Random(seed * 12911 + 56)
+    far = CARD[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    COUNTRIES, PLAYERS = 0x8900, 0x8C00
+
+    def link(at, off):
+        out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+
+    def players():
+        data = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
+        for p in range(60):
+            base = p * 0x14
+            data[base] = rng.choice([0, 1, 2, 3])
+            data[base + 6] = rng.choice([0, 1, 2, 5])
+            data[base + 7] = rng.choice([0, 1, 2, 5])
+            data[base + 12] = rng.choice([0, 1, 16, 31, 32, 33, 0x40, 0x7F, 0x80, 0xFF])
+            data[base + 14] = rng.choice([0, 1, 5, 0x1F, 0x20, 0xFF])
+            data[base + 16] = rng.choice([0, 1, 2, 3, 0x10, 0x80, 0xFF])
+        blob(ds(PLAYERS), data)
+        link(0xA91B, PLAYERS)
+        return data
+
+    if routine == '1771:42BC':
+        w = rng.choice([0, 1, 5, 17, 33, 59, rng.randrange(60), rng.randrange(60)])
+        put(0, w)
+        data = players()
+        out.append(f'mem {ds(0x7880):#x} ' + ''.join(f'{rng.choice([0, 1, 2, 3, 5, 9, 15]):02x}' for _ in range(0xB0)))      # the label tables DS:78A3, 78C4, 78D5, 78F6, 7917
+        out.append(f'mem {ds(0xC1E):#x} {rng.choice([0, 1, 5]):02x}')
+        script = [rng.choice([0, 1, 2, 3, 5, 11, 12, 13, 0x100, 0x101, 0xFF, 0x8000]) for _ in range(64)]
+        mode = rng.choice(['free', 'free', 'none', 'none', 'eight', 'injured', 'first', 'second', 'third'])
+        if w and mode != 'free':
+            rec = data[w * 0x14: w * 0x14 + 0x14] if w < 60 else None
+            if rec is not None:
+                rec14 = 0 if mode == 'injured' else rng.choice([1, 5, 0x1F, 0x20, 0xFF])
+                byte(ds(PLAYERS) + w * 0x14 + 14, rec14)
+                first_line = rng.choice([1, 0x100])                              # 3041's answer: the nation or the club line
+                script[14] = first_line
+                base = 16 if first_line & 0xFF else 17
+                bar = 1 if ((rec[12] ^ 0x80) - 0x80) < 32 else 0
+                eight = base + 10 + bar + (1 if rec14 else 0) + 1 + 6 + 3
+                for k in range(eight - 3, eight):                                # the three trait tests: none set
+                    script[k] = rng.choice([0, 0x100])
+                script[eight] = 1 if mode == 'eight' else rng.choice([0, 0x100])
+                status = eight + 1
+                for k in range(3):
+                    script[status + k] = rng.choice([0, 0x100])
+                if mode in ('first', 'second', 'third'):
+                    script[status + ('first', 'second', 'third').index(mode)] = rng.choice([1, 0x101])
+                script[status + 3] = rng.choice([0, 1, 5, 11, 12, 13, 0x100])  # 3A82: in the eleven or not
+                script[status + 4] = rng.choice([1, 5, 11, 12, 13, 0x100])
+    else:                                                            # 0791:9B93
+        parent = (sp + 0x80 + 2 * rng.randrange(0x60)) & 0xFFFF
+        put(0, parent)
+        side = rng.choice([0, 1])
+        byte(SS * 16 + parent - 31, side)
+        data = bytearray()
+        for _ in range(4):
+            data += b''.join((0 if rng.random() < 0.1 else rng.randrange(1, 60)).to_bytes(2, 'little') for _ in range(20))
+            data += bytes(rng.randrange(256) for _ in range(0xBF - 40))
+        blob(ds(COUNTRIES), data)
+        link(0xA917, COUNTRIES)
+        out.append(f'mem {ds(0x9B34):#x} {word(rng.choice([0, 1, 2, 3]))}{word(rng.choice([0, 1, 2, 3]))}')
+        players()
+        pitch = bytearray(rng.randrange(256) for _ in range(0x16 * 24))
+        for slot in range(24):
+            pitch[slot * 0x16 + 0xD:slot * 0x16 + 0xF] = rng.randrange(60).to_bytes(2, 'little')
+        blob(ds(0x80E8), pitch)
+        link(0x7C16, 0xC000)
+        link(0x7C22, 0xC800)
+        out.append(f'mem {ds(0x668):#x} {rng.choice([0, 0, 11]):02x}{rng.choice([0, 11, 11]):02x}')
+        out.append(f'mem {ds(0x7920):#x} {rng.choice([0, 1, 0xFF, 0x80]):02x}{rng.choice([0, 1, 0xFF, 2]):02x}')
+        key = rng.choice([13, 13, 27, 27, 0, 0xB1, 0xB1, 5])
+        out.append(f'mem {ds(0xA976):#x} {key:02x}')
+        none = rng.random() < 0.08
+        script = [rng.choice([0, 0, 0, 1, 2, 3, 5, 0x8000, 0xFFFF, 0x100, 0x101]) for _ in range(61)]
+        for k in range(1, 12):                                       # the eleven availability tests after the screen copy
+            script[k] = rng.choice([1, 0x101]) if none else rng.choice([0, 0, 0, 0x100, 1])
+        fit = 11 - sum(1 for k in range(1, 12) if script[k] & 0xFF)
+        start = fit + (rng.choice([0, 1, 1, 2]) if key == 27 else 0)       # the count byte that ends the loop: equal at once, or after one or two undo keys
+        order = bytes([start if not none else 0] + [rng.randrange(23) for _ in range(11)])
+        blob(SS * 16 + ((parent + 12 * side - 26) & 0xFFFF), order)
+    out.append('script ' + ' '.join(str(a) for a in script))
     return out
 
 

@@ -1,0 +1,108 @@
+wave_card.rs T56 player_card_memory: the screen buffer DS:A96E                      differing cases {'1771:42BC': 120}
+wave_card.rs T56 player_card_memory: the template at DS:486E                        differing cases {'1771:42BC': 120}
+wave_card.rs T56 player_card_memory: the player word argument at BP + 6             differing cases {'1771:42BC': 115}
+wave_card.rs T56 player_card_memory: no player ends after the template              differing cases {'1771:42BC': 28}
+wave_card.rs T56 player_card_memory: the player pointer kept at BP - 8              differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the number at row 8, column 2                  differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the first counter is the byte +1               differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the second counter is the word +8              differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the third counter in column 30                 differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the counters on row 8                          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the held words of a counter                    differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: CX is the divisor 12                           differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the feet are the height over 12                differing cases {'1771:42BC': 56}
+wave_card.rs T56 player_card_memory: the inches are the remainder                   differing cases {'1771:42BC': 109}
+wave_card.rs T56 player_card_memory: the writer of the first height figure          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the first height figure in column 33           differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the club line at 1771:425D                     differing cases {'1771:42BC': 58}
+wave_card.rs T56 player_card_memory: the nation names of 6 bytes at DS:F2C          differing cases {'1771:42BC': 52}
+wave_card.rs T56 player_card_memory: the first position byte +6                     differing cases {'1771:42BC': 108}
+wave_card.rs T56 player_card_memory: the second position name in column 21          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: 19 bytes a position name                       differing cases {'1771:42BC': 102}
+wave_card.rs T56 player_card_memory: a label table is indexed by the value          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: 16 bytes a label at DS:6EB4                    differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the labels in column 48                        differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: AH cleared before the first label              differing cases {'1771:42BC': 95}
+wave_card.rs T56 player_card_memory: the first label table DS:78C4                  differing cases {'1771:42BC': 94}
+wave_card.rs T56 player_card_memory: injured when the byte +14 is 0                 differing cases {'1771:42BC': 46}
+wave_card.rs T56 player_card_memory: the injured show the byte +14, the fit the byte +13 differing cases {'1771:42BC': 93}
+wave_card.rs T56 player_card_memory: the return addresses of the second label       differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the signed word of +12 is sign-extended into DX differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the long divide by 32                          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the fitness bar only below 32                  differing cases {'1771:42BC': 10}
+wave_card.rs T56 player_card_memory: the fitness bar on row 22                      differing cases {'1771:42BC': 63}
+wave_card.rs T56 player_card_memory: the form bar only for the fit                  differing cases {'1771:42BC': 46}
+wave_card.rs T56 player_card_memory: a bar is 14 times the value over 32            differing cases {'1771:42BC': 89}
+wave_card.rs T56 player_card_memory: the third bar is 48 wide                       differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the skill bar is over 16                       differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the leadership bar is over 7                   differing cases {'1771:42BC': 73}
+wave_card.rs T56 player_card_memory: the pushed row 23 of the leadership bar        differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the tactics panel is a near call               differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the argument 11 of 3947                        differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the first trait is the element 4               differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the third trait in colour 4                    differing cases {'1771:42BC': 21}
+wave_card.rs T56 player_card_memory: the trait mark at 1771:4268                    differing cases {'1771:42BC': 28}
+wave_card.rs T56 player_card_memory: the set element 8 is in the byte +16           differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the status text of the element 8               differing cases {'1771:42BC': 32}
+wave_card.rs T56 player_card_memory: the injured status line                        differing cases {'1771:42BC': 35}
+wave_card.rs T56 player_card_memory: the injured text at 1771:4274                  differing cases {'1771:42BC': 15}
+wave_card.rs T56 player_card_memory: the second set text at 1771:4283               differing cases {'1771:42BC': 6}
+wave_card.rs T56 player_card_memory: the third set element 3                        differing cases {'1771:42BC': 45}
+wave_card.rs T56 player_card_memory: the first set element found ends the tests     differing cases {'1771:42BC': 18}
+wave_card.rs T56 player_card_memory: the attribute 15 set in DS:AAB2                differing cases {'1771:42BC': 31}
+wave_card.rs T56 player_card_memory: the first eleven rows of the squad             differing cases {'1771:42BC': 4}
+wave_card.rs T56 player_card_memory: the text when DS:C1E is zero                   differing cases {'1771:42BC': 13}
+wave_card.rs T56 player_card_memory: the flag DS:C1E                                differing cases {'1771:42BC': 29}
+wave_card.rs T56 player_card_memory: a line only for a player in the squad order    differing cases {'1771:42BC': 31}
+wave_card.rs T56 player_card_memory: the name at column 60                          differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the name writer is a near call                 differing cases {'1771:42BC': 110}
+wave_card.rs T56 player_card_memory: the omit variant is ignored                    differing cases {'1771:42BC (variant:omit-1771-42bc)': 60}
+wave_card.rs T56 managed_order: the frame of 0x20A bytes                            differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the side's country at DS:9B34                       differing cases {'0791:9B93': 104}
+wave_card.rs T56 managed_order: the panel is saved from 7C16 to 7C22                differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: 4000 words a screen                                 differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: eleven fit players to start with                    differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: an unavailable player lowers the count by one       differing cases {'0791:9B93': 112}
+wave_card.rs T56 managed_order: the eleven availability tests                       differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the column 25 of the heading                        differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the first template at DS:4780                       differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the second template at DS:245E                      differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the card template at DS:5FC4                        differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the return address of the card (9C61)               differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the card is the cursor's player                     differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the squad pointer at BP - 10                        differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: squad word k at 2 k - 2                             differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the order character is DS:668 + side + index        differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the side's first slot DS:668                        differing cases {'0791:9B93': 65}
+wave_card.rs T56 managed_order: the string at BP - 0x10A                            differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the order array is searched for the string          differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: only a player not yet in the order gets a row       differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the row of a squad player is k + 1                  differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the squad rows in column 65                         differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the attribute 13 of the cursor bar                  differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the rows run up to the count                        differing cases {'0791:9B93': 5}
+wave_card.rs T56 managed_order: the count kept at BP - 12                           differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the pitch record's player word +13                  differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the chosen rows start at k + 13                     differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the pitch record pointer at BP - 16                 differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the pitch record offset kept at BP - 16             differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the chosen rows end at the count                    differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the cursor runs over eleven                         differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the kit hook at 0791:9D67                           differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: a position of 0 is not found                        differing cases {'0791:9B93': 99}
+wave_card.rs T56 managed_order: a position with the sign bit is not found           differing cases {'0791:9B93': 25}
+wave_card.rs T56 managed_order: an available player not in the order stops the cursor differing cases {'0791:9B93': 120}
+wave_card.rs T56 managed_order: the cursor's lower bound 1                          differing cases {'0791:9B93': 97}
+wave_card.rs T56 managed_order: the key 0xB1 moves down                             differing cases {'0791:9B93': 25}
+wave_card.rs T56 managed_order: the cursor step table DS:7920                       differing cases {'0791:9B93': 83}
+wave_card.rs T56 managed_order: the key 13 accepts                                  differing cases {'0791:9B93': 35}
+wave_card.rs T56 managed_order: the old order kept at BP - 0x20A                    differing cases {'0791:9B93': 35}
+wave_card.rs T56 managed_order: the order is at most eleven                         differing cases {'0791:9B93': 35}
+wave_card.rs T56 managed_order: the four pushed words dropped                       differing cases {'0791:9B93': 35}
+wave_card.rs T56 managed_order: the Down key is pushed back after a selection       differing cases {'0791:9B93': 35}
+wave_card.rs T56 managed_order: the key 27 removes                                  differing cases {'0791:9B93': 28}
+wave_card.rs T56 managed_order: the key 27 lowers the count by one                  differing cases {'0791:9B93': 26}
+wave_card.rs T56 managed_order: nothing to remove from an empty order               differing cases {'0791:9B93': 7}
+wave_card.rs T56 managed_order: the screen ends when the count equals the fit players differing cases {'0791:9B93': 9}
+wave_card.rs T56 managed_order: the panel is restored                               differing cases {'0791:9B93': 115}
+wave_card.rs T56 managed_order: the order-no-pushback variant is ignored            differing cases {'0791:9B93 (variant:order-no-pushback)': 18}

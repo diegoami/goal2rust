@@ -1,0 +1,1298 @@
+[
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the screen buffer DS:A96E",
+  "routines": {
+   "1771:42BC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the template at DS:486E",
+  "routines": {
+   "1771:42BC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the player word argument at BP + 6",
+  "routines": {
+   "1771:42BC": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: no player ends after the template",
+  "routines": {
+   "1771:42BC": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the player pointer kept at BP - 8",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the number at row 8, column 2",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first counter is the byte +1",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the second counter is the word +8",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the third counter in column 30",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the counters on row 8",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the held words of a counter",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: CX is the divisor 12",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the feet are the height over 12",
+  "routines": {
+   "1771:42BC": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the inches are the remainder",
+  "routines": {
+   "1771:42BC": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the writer of the first height figure",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first height figure in column 33",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the club line at 1771:425D",
+  "routines": {
+   "1771:42BC": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the nation names of 6 bytes at DS:F2C",
+  "routines": {
+   "1771:42BC": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first position byte +6",
+  "routines": {
+   "1771:42BC": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the second position name in column 21",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: 19 bytes a position name",
+  "routines": {
+   "1771:42BC": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: a label table is indexed by the value",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: 16 bytes a label at DS:6EB4",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the labels in column 48",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: AH cleared before the first label",
+  "routines": {
+   "1771:42BC": 95
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first label table DS:78C4",
+  "routines": {
+   "1771:42BC": 94
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: injured when the byte +14 is 0",
+  "routines": {
+   "1771:42BC": 46
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the injured show the byte +14, the fit the byte +13",
+  "routines": {
+   "1771:42BC": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the return addresses of the second label",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the signed word of +12 is sign-extended into DX",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the long divide by 32",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the fitness bar only below 32",
+  "routines": {
+   "1771:42BC": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the fitness bar on row 22",
+  "routines": {
+   "1771:42BC": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the form bar only for the fit",
+  "routines": {
+   "1771:42BC": 46
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: a bar is 14 times the value over 32",
+  "routines": {
+   "1771:42BC": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the third bar is 48 wide",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the skill bar is over 16",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the leadership bar is over 7",
+  "routines": {
+   "1771:42BC": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the pushed row 23 of the leadership bar",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the tactics panel is a near call",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the argument 11 of 3947",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first trait is the element 4",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the third trait in colour 4",
+  "routines": {
+   "1771:42BC": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the trait mark at 1771:4268",
+  "routines": {
+   "1771:42BC": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the set element 8 is in the byte +16",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the status text of the element 8",
+  "routines": {
+   "1771:42BC": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the injured status line",
+  "routines": {
+   "1771:42BC": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the injured text at 1771:4274",
+  "routines": {
+   "1771:42BC": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the second set text at 1771:4283",
+  "routines": {
+   "1771:42BC": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the third set element 3",
+  "routines": {
+   "1771:42BC": 45
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first set element found ends the tests",
+  "routines": {
+   "1771:42BC": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the attribute 15 set in DS:AAB2",
+  "routines": {
+   "1771:42BC": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the first eleven rows of the squad",
+  "routines": {
+   "1771:42BC": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the text when DS:C1E is zero",
+  "routines": {
+   "1771:42BC": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the flag DS:C1E",
+  "routines": {
+   "1771:42BC": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: a line only for a player in the squad order",
+  "routines": {
+   "1771:42BC": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the name at column 60",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the name writer is a near call",
+  "routines": {
+   "1771:42BC": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC": "2191478bd7deb141159a8f05e02ed8cf4d59f04685d88348240162560a13d188"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 player_card_memory: the omit variant is ignored",
+  "routines": {
+   "1771:42BC (variant:omit-1771-42bc)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:42BC (variant:omit-1771-42bc)": "211b04e75297a93d5ae99fadd6443d6e1a31d9d32d4ff9256ae1118ca6bab621"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the frame of 0x20A bytes",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the side's country at DS:9B34",
+  "routines": {
+   "0791:9B93": 104
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the panel is saved from 7C16 to 7C22",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: 4000 words a screen",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: eleven fit players to start with",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: an unavailable player lowers the count by one",
+  "routines": {
+   "0791:9B93": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the eleven availability tests",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the column 25 of the heading",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the first template at DS:4780",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the second template at DS:245E",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the card template at DS:5FC4",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the return address of the card (9C61)",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the card is the cursor's player",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the squad pointer at BP - 10",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: squad word k at 2 k - 2",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the order character is DS:668 + side + index",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the side's first slot DS:668",
+  "routines": {
+   "0791:9B93": 65
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the string at BP - 0x10A",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the order array is searched for the string",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: only a player not yet in the order gets a row",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the row of a squad player is k + 1",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the squad rows in column 65",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the attribute 13 of the cursor bar",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the rows run up to the count",
+  "routines": {
+   "0791:9B93": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the count kept at BP - 12",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the pitch record's player word +13",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the chosen rows start at k + 13",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the pitch record pointer at BP - 16",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the pitch record offset kept at BP - 16",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the chosen rows end at the count",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the cursor runs over eleven",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the kit hook at 0791:9D67",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: a position of 0 is not found",
+  "routines": {
+   "0791:9B93": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: a position with the sign bit is not found",
+  "routines": {
+   "0791:9B93": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: an available player not in the order stops the cursor",
+  "routines": {
+   "0791:9B93": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the cursor's lower bound 1",
+  "routines": {
+   "0791:9B93": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the key 0xB1 moves down",
+  "routines": {
+   "0791:9B93": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the cursor step table DS:7920",
+  "routines": {
+   "0791:9B93": 83
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the key 13 accepts",
+  "routines": {
+   "0791:9B93": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the old order kept at BP - 0x20A",
+  "routines": {
+   "0791:9B93": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the order is at most eleven",
+  "routines": {
+   "0791:9B93": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the four pushed words dropped",
+  "routines": {
+   "0791:9B93": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the Down key is pushed back after a selection",
+  "routines": {
+   "0791:9B93": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the key 27 removes",
+  "routines": {
+   "0791:9B93": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the key 27 lowers the count by one",
+  "routines": {
+   "0791:9B93": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: nothing to remove from an empty order",
+  "routines": {
+   "0791:9B93": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the screen ends when the count equals the fit players",
+  "routines": {
+   "0791:9B93": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the panel is restored",
+  "routines": {
+   "0791:9B93": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93": "7f9a5b6a09b58c1a11028c4b144639e4dafec8b4e7de78c984cb99d496d1110b"
+  }
+ },
+ {
+  "file": "wave_card.rs",
+  "what": "T56 managed_order: the order-no-pushback variant is ignored",
+  "routines": {
+   "0791:9B93 (variant:order-no-pushback)": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:9B93 (variant:order-no-pushback)": "48abd0131a221b0db9620cc98ea196113342b32a3d681f4b4c16a2834aeb9dbc"
+  }
+ }
+]

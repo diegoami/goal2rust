@@ -52,6 +52,7 @@ pub mod floor;
 pub mod wave_rt;
 pub mod wave_ui;
 pub mod wave_attr;
+pub mod wave_card;
 pub mod wave_news;
 pub mod wave_small;
 pub mod wave_mix;

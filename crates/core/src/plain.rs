@@ -125,6 +125,12 @@ impl Host for PlainHost {
     fn port_error(&self, what: String) -> String {
         what
     }
+    fn site(&mut self, at: &str) -> Result<(), String> {
+        let (seg, off) = at.split_once(':').expect("a site is SSSS:OOOO");
+        let lin = self.seg(u16::from_str_radix(seg, 16).unwrap()) as u32 * 16 + u32::from_str_radix(off, 16).unwrap();
+        self.log.push(format!("site {lin}"));
+        Ok(())
+    }
 }
 
 impl Machine for PlainHost {

@@ -637,7 +637,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK:       # T46 to T55 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD:       # T46 to T56 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2307,6 +2307,31 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_card_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T56Card.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_card::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_oracle_and_the_core_both_log_the_kit_site_managed_order_reaches(self):
+        import compare
+        import oracle
+        text = cases.case_text('0791:9B93', False, 2, chain=[])
+        expected = oracle.run(oracle.parse(text)).splitlines()
+        site = 'site %d' % (((0x823 + 0x791) & 0xFFFF) * 16 + 0x9D67)
+        self.assertIn(site, expected)                             # the harness records `mem.site`
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'case'
+            path.write_text(text)
+            got = compare.rust(path).splitlines()
+        self.assertEqual(got.count(site), expected.count(site))  # and the core asks its host for the same hook as often
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -2827,6 +2852,161 @@ class T55Tak(unittest.TestCase):
         self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
         self.assertEqual(len(classification['items']), 42)
         self.assertEqual(sorted(k.split('|')[2][:5] for k, _, _ in uncovered if k.startswith('body')), ['J1271', 'J1289'])      # the first test of the two `while cx` loops of Pos, structural
+        listed = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            listed[name] = digest
+        self.assertEqual(sorted(listed), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T56Card(unittest.TestCase):
+    """T56: the player card and the computer-managed order screen (2 routines, both calling the guest): where they are registered, what the steering puts in the cases (the card's
+    record fields and label tables, the positions of the set tests' answers, the order frame, its count byte and keys), the variants, the mutants, and the receipts. They need
+    neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'1771:42BC': 'PLAYER_CARD_MEMORY', '0791:9B93': 'MANAGED_ORDER'}
+    VARIANTS = {'1771:42BC': ('omit-1771-42bc',), '0791:9B93': ('order-no-pushback',)}
+
+    def image(self, routine, seed, sp=0x2000):
+        lines = cases.card_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image, lines
+
+    def word_at(self, image, lin):
+        return image.get(lin, 0) | image.get(lin + 1, 0) << 8
+
+    def arg(self, image, routine, sp=0x2000):
+        return self.word_at(image, cases.SS * 16 + sp + (4 if cases.CARD[routine][1] else 2))
+
+    def script(self, lines):
+        return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
+
+    def test_the_two_are_registered_everywhere_and_get_chain_rows(self):
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.CARD), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.CARD[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count('wave_card::' + const), 2, const)
+
+    def test_the_variants_are_run_by_the_rows(self):
+        import oracle_coverage
+        for address in self.CONSTS:
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS[address], address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS[address], address)
+
+    def test_the_card_has_no_player_and_the_injured_and_the_fit_and_every_trait(self):
+        empty, injured, traits = 0, [0, 0], set()
+        for s in range(300):
+            image, _ = self.image('1771:42BC', s)
+            word = self.arg(image, '1771:42BC')
+            if not word:
+                empty += 1
+                continue
+            base = cases.DS_LINEAR + 0x8C00 + word * 0x14
+            if word < 60:
+                injured[image[base + 14] == 0] += 1
+                traits.add(image[base + 16])
+        self.assertGreaterEqual(empty, 20)
+        self.assertGreaterEqual(min(injured), 30)
+        self.assertTrue({0, 0x10, 0x80, 0xFF} <= traits, traits)
+        for s in range(5):
+            image, _ = self.image('1771:42BC', s)
+            want = ((cases.DS_LINEAR + 0x8C00) & 0xF) | ((cases.DS_LINEAR + 0x8C00) >> 4) << 16
+            self.assertEqual(self.word_at(image, cases.DS_LINEAR + 0xA91B) | self.word_at(image, cases.DS_LINEAR + 0xA91D) << 16, want)
+
+    def test_the_card_scripts_place_the_set_tests_where_the_path_reaches_them(self):
+        """For the cases that steer the status line, the trait answers and the element 8 sit at the call positions the card's path gives them: all zero but the one the mode names."""
+        chosen = {'first': 0, 'second': 0, 'third': 0, 'none': 0}
+        for s in range(600):
+            image, lines = self.image('1771:42BC', s)
+            script = self.script(lines)
+            word = self.arg(image, '1771:42BC')
+            if not word or word >= 60:
+                continue
+            base = cases.DS_LINEAR + 0x8C00 + word * 0x14
+            fit, bar = image[base + 14] != 0, 1 if ((image[base + 12] ^ 0x80) - 0x80) < 32 else 0
+            if not fit:
+                continue
+            first = 16 if script[14] & 0xFF else 17
+            eight = first + 10 + bar + 1 + 1 + 6 + 3
+            status = [script[eight + 1 + k] & 0xFF != 0 for k in range(3)]
+            if script[eight] & 0xFF == 0 and all(script[eight - 3 + k] & 0xFF == 0 for k in range(3)):
+                if status.count(True) == 0:
+                    chosen['none'] += 1
+                elif status.count(True) == 1:
+                    chosen[('first', 'second', 'third')[status.index(True)]] += 1
+        self.assertGreaterEqual(min(chosen.values()), 15, chosen)
+
+    def test_the_order_frame_holds_the_count_that_ends_the_screen_and_every_key(self):
+        keys, exact, undo, empty = set(), 0, 0, 0
+        for s in range(300):
+            image, lines = self.image('0791:9B93', s)
+            script = self.script(lines)
+            parent = self.arg(image, '0791:9B93')
+            self.assertGreaterEqual(parent, 0x2000 + 0x80)
+            side = image[cases.SS * 16 + parent - 31]
+            count = image[cases.SS * 16 + parent + 12 * side - 26]
+            fit = 11 - sum(1 for k in range(1, 12) if script[k] & 0xFF)
+            key = image[cases.DS_LINEAR + 0xA976]
+            keys.add(key)
+            exact += count == fit
+            undo += key == 27 and count in (fit + 1, fit + 2)
+            empty += count == 0
+        self.assertTrue({13, 27, 0, 0xB1} <= keys, keys)
+        self.assertGreaterEqual(exact, 150)
+        self.assertGreaterEqual(undo, 20)
+        self.assertGreaterEqual(empty, 10)
+
+    def test_the_mutants_cover_both_routines_and_the_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T56 ') or m[4].startswith('EQUIVALENT: T56')]
+        self.assertEqual(len(mine), 108)
+        named = {}
+        for _, _, _, rows, _ in mine:
+            for r in rows:
+                address = r if isinstance(r, str) else r[0]
+                named[address] = named.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(named.get(address, 0), 20, address)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 2)
+        source = (self.ROOT / 'crates' / 'core' / 'src' / 'wave_card.rs').read_text()
+        for _, old, _, _, what in mine:
+            self.assertEqual(source.count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T56'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual(sorted(receipt['routines']), rows)
+        self.assertEqual(sorted(receipt['chain']), sorted(cases.CARD_GUEST))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.CARD[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())      # the one run of the gate: nothing was steered after it
+        self.assertEqual(len(final), 108)
+        self.assertEqual(sum(1 for r in final if r['equivalent']), 0)
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final), 4)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        coverage = json.loads((out / 'coverage-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(coverage)
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 24)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])                # every line, arc and jump of both bodies is covered
         listed = {}
         for line in (out / 'sha256.txt').read_text().splitlines():
             digest, name = line.split()

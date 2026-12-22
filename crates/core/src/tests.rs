@@ -154,3 +154,12 @@ fn every_named_register_can_be_read_and_set_through_regs() {
         assert_eq!(r.get(&mut h, reg).unwrap(), 0xABCD, "{reg:?}");
     }
 }
+
+#[test]
+fn a_host_without_kit_hooks_refuses_a_site_and_the_plain_host_logs_it() {
+    let mut h = host();
+    assert!(crate::host::Host::site(&mut h, "0791:9D67").is_err(), "a host without kit hooks must not skip them");
+    let mut p = crate::plain::PlainHost::new(0x823);
+    crate::host::Host::site(&mut p, "0791:9D67").unwrap();
+    assert_eq!(p.log.last().unwrap(), &format!("site {}", (0x823 + 0x791) * 16 + 0x9D67));
+}
