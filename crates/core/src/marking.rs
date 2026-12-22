@@ -149,14 +149,20 @@ pub(crate) fn c2be5<H:Host>(h:&mut H,r:&mut Regs,seg:u16,off:u16)->Result<(),H::
     let al=r.al(h)?;r.local8(h,-1,al)?;r.leave(h)
 }
 pub fn in_own_half<H:Host>(h:&mut H,mutant:bool)->Result<(),H::Err>{
-    let a=args(h,2)?;let (off,seg)=(a[0],a[1]);let mut r=Regs::new(false);r.enter(h,2)?;
-    r.set(Reg::Es,seg as u32);r.set(Reg::Di,off as u32);
-    invoke(h,&mut r,Some(0x791),0x2c63,&[seg as u32,off as u32],|h,r|c2be5(h,r,seg,off))?;
-    cbw(h,&mut r)?;let ax=r.get(h,Reg::Ax)?;r.set(Reg::Dx,ax as u32);
-    r.set(Reg::Es,seg as u32);r.set(Reg::Di,off as u32);let y=h.u8(lin(seg,off.wrapping_add(1)))?;r.set_al(h,y)?;cbw(h,&mut r)?;
-    let ax=r.get(h,Reg::Ax)?;let dx=r.get(h,Reg::Dx)?;let p=ax as i16 as i32*dx as i16 as i32;r.set(Reg::Ax,p as u32&65535);r.set(Reg::Dx,((p>>16) as u32)&65535);
-    let ax=r.get(h,Reg::Ax)?;r.set_al(h,u8::from(ax&0x8000!=0))?;let al=r.al(h)?;r.local8(h,-1,al)?;r.leave(h)?;r.store(h,false)?;
+    let a=args(h,2)?;let (off,seg)=(a[0],a[1]);let mut r=Regs::new(false);
+    c2c54(h,&mut r,seg,off,false)?;r.store(h,false)?;
     if mutant{corrupt(h)?;}Ok(())
+}
+/// geometry.c2c54, from its `enter` to its `leave` (2F28 runs it in line, T57); `zero_is_own` is the variant `own-half-zero`.
+pub(crate) fn c2c54<H:Host>(h:&mut H,r:&mut Regs,seg:u16,off:u16,zero_is_own:bool)->Result<(),H::Err>{
+    r.enter(h,2)?;
+    r.set(Reg::Es,seg as u32);r.set(Reg::Di,off as u32);
+    invoke(h,r,Some(0x791),0x2c63,&[seg as u32,off as u32],|h,r|c2be5(h,r,seg,off))?;
+    cbw(h,r)?;let ax=r.get(h,Reg::Ax)?;r.set(Reg::Dx,ax as u32);
+    r.set(Reg::Es,seg as u32);r.set(Reg::Di,off as u32);let y=h.u8(lin(seg,off.wrapping_add(1)))?;r.set_al(h,y)?;cbw(h,r)?;
+    let ax=r.get(h,Reg::Ax)?;let dx=r.get(h,Reg::Dx)?;let p=ax as i16 as i32*dx as i16 as i32;r.set(Reg::Ax,p as u32&65535);r.set(Reg::Dx,((p>>16) as u32)&65535);
+    let ax=r.get(h,Reg::Ax)?;let own=if zero_is_own{(ax as i16)<=0}else{ax&0x8000!=0};
+    r.set_al(h,u8::from(own))?;let al=r.al(h)?;r.local8(h,-1,al)?;r.leave(h)
 }
 fn add_flags(a:u16)->u32{let b=1;let result=a.wrapping_add(b);let mut f=0;
     if a==65535{f|=CF;}if (result as u8).count_ones()%2==0{f|=PF;}if (a^b^result)&16!=0{f|=AF;}

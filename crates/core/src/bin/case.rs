@@ -21,6 +21,7 @@ use goal2_core::wave_geo;
 use goal2_core::wave_ord;
 use goal2_core::wave_tak;
 use goal2_core::wave_card;
+use goal2_core::wave_shoot;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -258,6 +259,12 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_tak::TACTICS_PANEL_MEMORY => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_card::PLAYER_CARD_MEMORY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_card::MANAGED_ORDER => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_shoot::IN_ATTACK_ZONE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_shoot::RESTART_SETUP => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_shoot::SHOOTOUT_KICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_shoot::ADVANCE_UNAVAILABLE_BALL_SLOT | wave_shoot::SETUP_SCREEN | wave_shoot::SHOOTOUT => {
+            EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false }
+        }
         probe::PROBE_LONG => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: true },
         probe::PROBE_DELTA => EntryInfo { far: false, pop: 4, return_stack_delta: 2, long: false },
         probe::PROBE_STRINGS | probe::PROBE_STORES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
@@ -466,6 +473,12 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_tak::TACTICS_PANEL_MEMORY => Box::pin(wave_tak::tactics_panel_memory(cx, variant)),
         wave_card::PLAYER_CARD_MEMORY => Box::pin(wave_card::player_card_memory(cx, variant)),
         wave_card::MANAGED_ORDER => Box::pin(wave_card::managed_order(cx, variant)),
+        wave_shoot::ADVANCE_UNAVAILABLE_BALL_SLOT => Box::pin(wave_shoot::advance_unavailable_ball_slot(cx)),
+        wave_shoot::IN_ATTACK_ZONE => Box::pin(wave_shoot::in_attack_zone(cx, variant)),
+        wave_shoot::RESTART_SETUP => Box::pin(wave_shoot::restart_setup(cx)),
+        wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
+        wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
+        wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
         wave_more::RUN_STAGE => Box::pin(wave_more::run_stage(cx, variant)),
         wave_more::LINE_STRENGTH_BARS_MEMORY => Box::pin(wave_more::line_strength_bars_memory(cx, variant)),
         wave_more::DIGIT_SEGMENTS_MEMORY => Box::pin(wave_more::digit_segments_memory(cx, variant)),

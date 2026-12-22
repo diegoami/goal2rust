@@ -1,0 +1,1838 @@
+[
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: no ball slot ends at once",
+  "routines": {
+   "0791:2A15": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the record stride 0x16",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the pitch records at DS:80E8",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the return address of the 2956 call",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: an available player stops",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "EQUIVALENT: T57 advance_unavailable_ball_slot: the ball slot word pushed (the DI that 2A39 sets is overwritten by `mov di, ax` before any register store, so no state carries it)",
+  "routines": {
+   "0791:2A15": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "EQUIVALENT: T57 advance_unavailable_ball_slot: the first 2996 return address (the return word is only ever a pending stack word: the low bound is pushed to the same address before any flush, as in the port, so memory never holds it)",
+  "routines": {
+   "0791:2A15": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "EQUIVALENT: T57 advance_unavailable_ball_slot: the second 2996 return address (the return word is only ever a pending stack word: the high bound is pushed to the same address before any flush, as in the port, so memory never holds it)",
+  "routines": {
+   "0791:2A15": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the low bound base + 2",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the high bound base + 0xB",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the sides' bases at DS:668",
+  "routines": {
+   "0791:2A15": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the step 1",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the bounds in order",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the pushed delta word",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the far return address of 1D6F",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the pushed code segment",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "EQUIVALENT: T57 advance_unavailable_ball_slot: SP back to the frame (the register cache is the only thing set: no later store writes SP from it, and the cache is dropped at the next guest call, as the port's `R.sp = sp_frame` before a resumed `Regs`)",
+  "routines": {
+   "0791:2A15": 0
+  },
+  "cases": 120,
+  "equivalent": true,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the byte wrap inclusive high",
+  "routines": {
+   "0791:2A15": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the bound added to the base",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the arguments offset then segment",
+  "routines": {
+   "0791:2F28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the frame of 2 bytes",
+  "routines": {
+   "0791:2F28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the return address of the 2C54 call",
+  "routines": {
+   "0791:2F28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the own-half-zero variant is ignored",
+  "routines": {
+   "0791:2F28 (variant:own-half-zero)": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28 (variant:own-half-zero)": "2e15323d1ea3b23ca578c05d57c1aab73dbed57656d4899f38617586de0334ec"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the own half answers no",
+  "routines": {
+   "0791:2F28": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the player word at +0xD",
+  "routines": {
+   "0791:2F28": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the player record size 0x14",
+  "routines": {
+   "0791:2F28": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the player table pointer DS:A91B",
+  "routines": {
+   "0791:2F28": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the player's byte +6",
+  "routines": {
+   "0791:2F28": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the limit +6 + 0xC",
+  "routines": {
+   "0791:2F28": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: |y| below the limit is outside",
+  "routines": {
+   "0791:2F28": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the far zone above 0x1C",
+  "routines": {
+   "0791:2F28": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the zone limits at DS:776",
+  "routines": {
+   "0791:2F28": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: |x| at most the limit",
+  "routines": {
+   "0791:2F28": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: x is the byte +0",
+  "routines": {
+   "0791:2F28": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the magnitude of a negative",
+  "routines": {
+   "0791:2F28": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 in_attack_zone: the answer kept at BP - 1",
+  "routines": {
+   "0791:2F28": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28": "e18e6361f37249e5683ad599e7235f195511ca421eeea90d8222458177938161"
+  }
+ },
+ {
+  "file": "marking.rs",
+  "what": "T57 in_attack_zone: the variant counts zero as the own half",
+  "routines": {
+   "0791:2F28 (variant:own-half-zero)": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2F28 (variant:own-half-zero)": "2e15323d1ea3b23ca578c05d57c1aab73dbed57656d4899f38617586de0334ec"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the slot argument at BP + 6",
+  "routines": {
+   "0791:6BF1": 116
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the slot written to the ball slot",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the return address of the 2A15 call",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: DS:830C cleared",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: DS:830D cleared",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: DS:8302 set",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the word DS:8300 cleared",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the kind argument at BP + 4",
+  "routines": {
+   "0791:6BF1": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the set at 0791:6BD1",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: DS:9B55 set for a kind in the set",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: DS:9B55 takes 1",
+  "routines": {
+   "0791:6BF1": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the record kept at BP - 4",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the penalty kind 0xA",
+  "routines": {
+   "0791:6BF1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the penalty x is 0",
+  "routines": {
+   "0791:6BF1": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the penalty spot 0x1C",
+  "routines": {
+   "0791:6BF1": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the goal kick line -0x21",
+  "routines": {
+   "0791:6BF1": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the goal kick x doubled",
+  "routines": {
+   "0791:6BF1": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the direction returns for 2BE5",
+  "routines": {
+   "0791:6BF1": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the corner x times eight",
+  "routines": {
+   "0791:6BF1": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the sign of a byte is strict",
+  "routines": {
+   "0791:6BF1": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the sign table DS:7920",
+  "routines": {
+   "0791:6BF1": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the corner line 0x24",
+  "routines": {
+   "0791:6BF1": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the corner y from DS:82F7",
+  "routines": {
+   "0791:6BF1": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: kind 0xB keeps the ball point",
+  "routines": {
+   "0791:6BF1": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the throw-in y is DS:82F7",
+  "routines": {
+   "0791:6BF1": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: kind 7 is the throw-in",
+  "routines": {
+   "0791:6BF1": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the other kinds take the record point",
+  "routines": {
+   "0791:6BF1": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the record's destination at +7",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the ball takes the point",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the return address of the 2F28 call",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: ten times the 2F28 answer",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: AH cleared after 2F28",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: ten added to the draw",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the sum of the draw and the pushed word",
+  "routines": {
+   "0791:6BF1": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 restart_setup: the countdown at +0x10",
+  "routines": {
+   "0791:6BF1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6BF1": "b09f8008b4c57e1190bd039924f1a0b0335a2903a649a21367349f843709ca63"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the word DS:831D pushed",
+  "routines": {
+   "0791:A006": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the kit colour of the side",
+  "routines": {
+   "0791:A006": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the one earlier word of 054C",
+  "routines": {
+   "0791:A006": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the side byte at parent - 31",
+  "routines": {
+   "0791:A006": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the side negated",
+  "routines": {
+   "0791:A006": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: DS:8319 takes the side",
+  "routines": {
+   "0791:A006": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the kicker's index at parent - 30",
+  "routines": {
+   "0791:A006": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the restart kind 10",
+  "routines": {
+   "0791:A006": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the return address of the 6BF1 call",
+  "routines": {
+   "0791:A006": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the index's far pointer at parent - 30 + side",
+  "routines": {
+   "0791:A006": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the wrap bounds 1 and 11",
+  "routines": {
+   "0791:A006": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the wrap step 1",
+  "routines": {
+   "0791:A006": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the four earlier words of 1D6F",
+  "routines": {
+   "0791:A006": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: an available kicker ends the search",
+  "routines": {
+   "0791:A006": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: DS:8324 set",
+  "routines": {
+   "0791:A006": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: DS:8325 cleared",
+  "routines": {
+   "0791:A006": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the engine runs until DS:8324 is 0",
+  "routines": {
+   "0791:A006": 95
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the flag watched is DS:8324",
+  "routines": {
+   "0791:A006": 95
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the state 0 given to every slot",
+  "routines": {
+   "0791:A006": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the engine runs until the word DS:8300 is 0",
+  "routines": {
+   "0791:A006": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout_kick: the last engine call",
+  "routines": {
+   "0791:A006": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A006": "4ff56cac61ecc5f02c35c8dc96602ef009e90306b02dc758e62ece37b9eb0426"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the frame of 0x202 bytes",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the first template",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the second template",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the third template",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the buffer pointer at DS:A96E",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the kit colour at DS:832E",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the name at BP - 0x101",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the countries at DS:9B34",
+  "routines": {
+   "0791:A841": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: CL takes 4",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the name records are 16 bytes",
+  "routines": {
+   "0791:A841": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the name table at DS:9B68",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the column of the side",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the names at row 0xE",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the earlier words of the name draw dropped",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: two sides",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the title in colour 5",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the title and kind places",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the fixture record at DS:7C2A",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the fixture's byte +2",
+  "routines": {
+   "0791:A841": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the words of the kind title dropped",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the title at column 1",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the title at row 0x21",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the score into the buffer",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: the pitch picture at DS:7C1E",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 setup_screen: 0xFA0 bytes copied",
+  "routines": {
+   "0791:A841": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A841": "578e8cc2e68340a364eea87d1ee98ee0251de380440e6e18193e4b49e83c6544"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the frame of 34 bytes",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the speed byte +0x3F saved",
+  "routines": {
+   "0791:A10A": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: DS:80FD shows the message",
+  "routines": {
+   "0791:A10A": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the message at 0791:A0F8",
+  "routines": {
+   "0791:A10A": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: DS:9A3E cleared",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: 24 bytes of order filled",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the order at BP - 26",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the initial marks and five kicks each",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the first kicker index 1",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: a managed side takes the order screen",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the second side ends the orders",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: DS:831D starts at 1",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the first kicking side DS:831A",
+  "routines": {
+   "0791:A10A": 97
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the screen copy 4000 bytes",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the screen saved to DS:7C16",
+  "routines": {
+   "0791:A10A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the commentary line 61",
+  "routines": {
+   "0791:A10A": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: a side that cannot be caught ends it",
+  "routines": {
+   "0791:A10A": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the second test's counts",
+  "routines": {
+   "0791:A10A": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the first test's counts",
+  "routines": {
+   "0791:A10A": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: one kick fewer for the kicking side",
+  "routines": {
+   "0791:A10A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: no kick left is not counted down",
+  "routines": {
+   "0791:A10A": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: sudden death after the second side",
+  "routines": {
+   "0791:A10A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: sudden death when no kick is left",
+  "routines": {
+   "0791:A10A": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: one more kick for the other side",
+  "routines": {
+   "0791:A10A": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the round counted after the second side",
+  "routines": {
+   "0791:A10A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the round counter DS:831D",
+  "routines": {
+   "0791:A10A": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the sides alternate",
+  "routines": {
+   "0791:A10A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: the speed byte restored",
+  "routines": {
+   "0791:A10A": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 shootout: DS:9A3E restored from DS:9A3F",
+  "routines": {
+   "0791:A10A": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A10A": "7dda6736fa239dbeb13dff6e098db94600e45668f21f95ae225a1e8df9c8a7ed"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the base of the holder side",
+  "routines": {
+   "0791:2A15": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the pushed data segment word",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the pushed address of the ball slot",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the bound word left on the stack",
+  "routines": {
+   "0791:2A15": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the ball slot read in the loop",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ },
+ {
+  "file": "wave_shoot.rs",
+  "what": "T57 advance_unavailable_ball_slot: the 2956 call is far",
+  "routines": {
+   "0791:2A15": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:2A15": "71b934ea6944b994d6c8b702e74557cce28acf825914505cc0cb3185b961f425"
+  }
+ }
+]

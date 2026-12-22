@@ -59,7 +59,7 @@ fn add_di<H: Machine>(h: &mut H, r: &mut Regs, n: u32) -> Res<(), H> {
 // -- 0791:9ED3 ---------------------------------------------------------------------------------------------------------------------------
 
 /// takers.parent: `r.di = word(bp + 4)`, the parent's frame.
-fn ord_parent<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
+pub(crate) fn ord_parent<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     let w = word_at(h, r, 4)?;
     r.set(Reg::Di, w);
     get(h, r, Reg::Di)

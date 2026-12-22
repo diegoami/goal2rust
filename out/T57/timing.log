@@ -1,0 +1,6 @@
+2026-12-22T12:56:10Z T57 start: the restart set-up and the shoot-out (6 routines); sources read; callee closure checked (214B:0329 stays a guest call); spec
+2026-12-22T13:05:01Z wave_shoot.rs written (6 routines; 2C54, 2996 and 1D6F bodies factored for in-line use) and compiling clean with -D warnings; harness (SHOOT table, shoot_lines, rows, chain rows, variant) added; 6 main and 6 chain rows equal at the first 60-case run (no translation fault); A10A's steering then fixed (the bump ended its loop before the first kick), rows equal again
+2026-12-22T13:10:57Z coverage 200: every line, arc and jump of the six bodies; 148 mutants written; first gate run started
+2026-12-22T14:15:19Z 500-case receipt done 13:51:51Z (6 main + 6 chain rows 500/500 equal), coverage 500 done 14:07:05Z (every line, arc and jump of the six; 52 helper items classified), both run from an export of 55dd145 while the gate had the main tree
+2026-12-22T15:16:24Z first gate run: 144 of 148 caught (3 to 120 of 120); the 4 misses (all 2A15) are equivalent and were labelled; second run of the 4 relabelled and the 5 added mutants started
+2026-12-22T15:25:01Z second gate run: 4 equivalents unchanged, 5 added mutants caught; merged receipt 153 mutants, 149 caught, 4 equivalent, 0 violations; tests written and mutation-checked (12 breaks, each fails its test)

@@ -195,6 +195,14 @@ pub fn wrap_add_in_range_byte<H: Host>(h: &mut H, variant: Variant) -> Res<Value
     let a = args(h, 5)?;
     let (delta, hi, lo, off, seg) = (a[0] as u32, a[1] as u32, a[2] as u32, a[3] as u32, a[4] as u32);
     let mut r = Regs::new(false);
+    wrap_add_byte(h, &mut r, off, seg, lo, hi, delta, variant)?;
+    r.store(h, false)?;
+    Ok(None)
+}
+
+/// `runtime.wrap_add_byte(mem, R, off, seg, lo, hi, delta, variant)`: 214B:1D6F from its `push bp` to its `leave` (2A15 runs it in line, T57).
+pub(crate) fn wrap_add_byte<H: Host>(h: &mut H, r: &mut Regs, off: u32, seg: u32, lo: u32, hi: u32, delta: u32, variant: Variant)
+    -> Res<(), H> {
     r.enter(h, 2)?;
     let v = h.u8(seg * 16 + off)? as u32;
     r.set(Reg::Es, seg);
@@ -202,22 +210,20 @@ pub fn wrap_add_in_range_byte<H: Host>(h: &mut H, variant: Variant) -> Res<Value
     r.set(Reg::Ax, v);
     r.local16(h, -2, v)?;
     let ss = r.ss(h)? as u32;
-    let bp = get(h, &mut r, Reg::Bp)?;
+    let bp = get(h, r, Reg::Bp)?;
     let local = bp.wrapping_sub(2) & M16;
-    invoke(h, &mut r, Some(0x214B), 0x1D98, &[ss, local, lo & 0xFF, hi & 0xFF, delta], |h, r| {
+    invoke(h, r, Some(0x214B), 0x1D98, &[ss, local, lo & 0xFF, hi & 0xFF, delta], |h, r| {
         wrap_add_core(h, r, local, ss, lo & 0xFF, hi & 0xFF, delta, variant)
     })?;
     let at = h.ss_lin(local)?;
     let new = h.u16(at)? as u32;
-    let a = get(h, &mut r, Reg::Ax)?;
+    let a = get(h, r, Reg::Ax)?;
     r.set(Reg::Ax, (a & 0xFF00) | (new & 0xFF));
     r.set(Reg::Es, seg);
     r.set(Reg::Di, off);
     let at = code_at(h, "214B:1D9E");
     h.write(seg * 16 + off, &[(new & 0xFF) as u8], at)?;
-    r.leave(h)?;
-    r.store(h, false)?;
-    Ok(None)
+    r.leave(h)
 }
 
 #[cfg(test)]

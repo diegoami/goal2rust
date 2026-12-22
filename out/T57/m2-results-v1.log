@@ -1,0 +1,12 @@
+0791:2A15 advance_unavailable_ball_slot 500/500 equal  sequences   8  guest calls per case {0: 27, 1: 56, 2: 127, 3: 60, 4: 54, 6: 66, 13: 60, 27: 50}
+0791:2F28 in_attack_zone             500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:6BF1 restart_setup              500/500 equal  sequences   2  guest calls per case {5: 356, 6: 144}
+0791:A006 shootout_kick              500/500 equal  sequences  42  guest calls per case {1: 17, 2: 17, 3: 13, 4: 14, 5: 12, 6: 11, 7: 19, 8: 13, 9: 18, 11: 25, 14: 15, 20: 20, 40: 10, 261: 114, 263: 40, 265: 49, 269: 56, 4001: 37}
+0791:A841 setup_screen               500/500 equal  sequences   1  guest calls per case {12: 500}
+0791:A10A shootout                   500/500 equal  sequences 118  guest calls per case {10: 48, 11: 71, 12: 33, 13: 37, 14: 60, 15: 30, 16: 36, 17: 27, 18: 37, 19: 32, 20: 22, 21: 18, 22: 7, 23: 8, 26: 7, 30: 4, 36: 15, 44: 8}
+0791:2A15 advance_unavailable_ball_slot chain 500/500 equal  sequences   7  guest calls per case {0: 27, 1: 163, 2: 173, 3: 51, 4: 44, 6: 24, 9: 18}  ends {'not-returned': 158, 'stopped': 171}
+0791:2F28 in_attack_zone             chain 500/500 equal  sequences   1  guest calls per case {0: 500}  ends {}
+0791:6BF1 restart_setup              chain 500/500 equal  sequences   7  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 96, 6: 32}  ends {'not-returned': 191, 'stopped': 195}
+0791:A006 shootout_kick              chain 500/500 equal  sequences  12  guest calls per case {1: 133, 2: 128, 3: 62, 4: 53, 5: 1, 6: 62, 7: 1, 9: 60}  ends {'not-returned': 213, 'stopped': 287}
+0791:A841 setup_screen               chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:A10A shootout                   chain 500/500 equal  sequences  18  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}

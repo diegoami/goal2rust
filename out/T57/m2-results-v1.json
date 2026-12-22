@@ -1,0 +1,254 @@
+{
+ "chain": {
+  "0791:2A15": {
+   "case_digest": "c2237c19fbad10c1123520d18132a4f89a880e5ba49a23fa9fe2938247ff4f9e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 158,
+    "stopped": 171
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 27,
+    "1": 163,
+    "2": 173,
+    "3": 51,
+    "4": 44,
+    "6": 24,
+    "9": 18
+   },
+   "name": "advance_unavailable_ball_slot",
+   "same": 500
+  },
+  "0791:2F28": {
+   "case_digest": "903d78c2f75e757a456ddbf84a50669a199b3e82bd1f7fe1996f57b7d4c0666c",
+   "cases": 500,
+   "chain_ends": {},
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "in_attack_zone",
+   "same": 500
+  },
+  "0791:6BF1": {
+   "case_digest": "c1047dc148914b99eff7e9fa5410c49e15a88e2c32bc28d0a68910ce87db7930",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 191,
+    "stopped": 195
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "5": 96,
+    "6": 32
+   },
+   "name": "restart_setup",
+   "same": 500
+  },
+  "0791:A006": {
+   "case_digest": "7d771cf45dd83e0f2cd27a345862623bc480ba1d1eab46716441295c4e6e99e9",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 213,
+    "stopped": 287
+   },
+   "differences": [],
+   "distinct_call_sequences": 12,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 133,
+    "2": 128,
+    "3": 62,
+    "4": 53,
+    "5": 1,
+    "6": 62,
+    "7": 1,
+    "9": 60
+   },
+   "name": "shootout_kick",
+   "same": 500
+  },
+  "0791:A10A": {
+   "case_digest": "b5f68f0c2f77075c5158cc641271d7b8bc15342a500e7181fe05818ec2a5bb19",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 18,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "shootout",
+   "same": 500
+  },
+  "0791:A841": {
+   "case_digest": "3ced024ae6bb3e573e4892a659fc2f68ac4a7c1d6d94cd0bdc8f92b8e52c7b8e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "setup_screen",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:2A15",
+   "0791:2F28",
+   "0791:6BF1",
+   "0791:A006",
+   "0791:A10A",
+   "0791:A841"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:2A15": {
+   "case_digest": "a242f4eb1c07fb0e0c7057f56fc4ccd15fb81acac6146ed30195a48aadf354b9",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 27,
+    "1": 56,
+    "2": 127,
+    "3": 60,
+    "4": 54,
+    "6": 66,
+    "13": 60,
+    "27": 50
+   },
+   "name": "advance_unavailable_ball_slot",
+   "same": 500
+  },
+  "0791:2F28": {
+   "case_digest": "0a8226ddfdb54e0ba8fbd0eee2e5c5547c7813ad747a9ef5db1194b55ed5f6a8",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "in_attack_zone",
+   "same": 500
+  },
+  "0791:6BF1": {
+   "case_digest": "c2810c9d9fe97a27f6716ce39eec973cd899dbcf3ea767c6c17c1b79adc8b123",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "5": 356,
+    "6": 144
+   },
+   "name": "restart_setup",
+   "same": 500
+  },
+  "0791:A006": {
+   "case_digest": "e2e816a701d4f3ac3cc4dfbdad059d71f13217ab90218aa7c5f198e3953d54aa",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 42,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 17,
+    "2": 17,
+    "3": 13,
+    "4": 14,
+    "5": 12,
+    "6": 11,
+    "7": 19,
+    "8": 13,
+    "9": 18,
+    "11": 25,
+    "14": 15,
+    "20": 20,
+    "40": 10,
+    "261": 114,
+    "263": 40,
+    "265": 49,
+    "269": 56,
+    "4001": 37
+   },
+   "name": "shootout_kick",
+   "same": 500
+  },
+  "0791:A10A": {
+   "case_digest": "447e1dfbe7c9e5150ef1878d23c0c1137ca831dcf5a71afd73bed707104607da",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 118,
+   "errors": {},
+   "guest_calls_per_case": {
+    "10": 48,
+    "11": 71,
+    "12": 33,
+    "13": 37,
+    "14": 60,
+    "15": 30,
+    "16": 36,
+    "17": 27,
+    "18": 37,
+    "19": 32,
+    "20": 22,
+    "21": 18,
+    "22": 7,
+    "23": 8,
+    "26": 7,
+    "30": 4,
+    "36": 15,
+    "44": 8
+   },
+   "name": "shootout",
+   "same": 500
+  },
+  "0791:A841": {
+   "case_digest": "a97027f7782dea8b8ecc05bd89360354bf837735978b3e78362ec1281233dbf9",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "12": 500
+   },
+   "name": "setup_screen",
+   "same": 500
+  }
+ }
+}
