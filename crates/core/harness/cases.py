@@ -2464,7 +2464,8 @@ def shoot_lines(routine, seed, sp):
 def unpack_lines(routine, seed, sp):
     """T58: extra case lines for the screen unpackers, in a stream of their own: a made-up packed screen (header word, rows, columns, then cells, attribute
     changes and runs that fill each row exactly, so the decoder ends), the pointers to it and to the buffer, and the row of 05F0. A run that passed the end
-    of its row would make the decoder wrap its segment reading zeroes for ever, so none does."""
+    of its row would make the decoder wrap its segment, so none does; the source segment is filled with random bytes behind the stream, so that a decoder
+    that reads past the stream (a mutant of the gate) comes round to its row's end and stops instead of reading zeroes for ever."""
     rng = random.Random(seed * 13591 + 58)
     first = (sp + 4) & 0xFFFF
     arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
@@ -2511,29 +2512,34 @@ def unpack_lines(routine, seed, sp):
     def header():
         return rng.choice([1, 2, 81, 161, 0, rng.randrange(1, 2001), 0x8000])
 
+    def behind(lin):                                                  # the whole segment from `lin`, before the stream is laid in it
+        out.append(f'fill {lin:#x} 0x10000 {rng.randrange(1, 1 << 30)} full')
+
     def record(lin, rows, cols):
         blob(lin, header().to_bytes(2, 'little') + bytes([rows, cols]) + stream(rows, cols))
 
     if routine in ('214B:0147', '214B:0329'):
         rows, cols = shape()
         if rng.random() < 0.12:                                       # a source near the top of its segment: SI wraps
-            sseg, soff = 0x3600, rng.choice([0xFFF9, 0xFFFB, 0xFFFD, 0xFF00])
+            sseg, soff = 0x7800, rng.choice([0xFFF9, 0xFFFB, 0xFFFD, 0xFF00])
+            behind(sseg * 16)
             data = header().to_bytes(2, 'little') + bytes([rows, cols]) + stream(rows, cols)
             over = 0x10000 - soff
             blob(sseg * 16 + soff, data[:over])
             if len(data) > over:
                 blob(sseg * 16, data[over:])
         else:
-            lin = rng.randrange(0x50000, 0x58000)
+            lin = rng.randrange(0x60000, 0x68000)
             j = rng.choice([0, 0, 1, 7, 0x100])
             sseg, soff = (lin >> 4) - j, (lin & 0xF) + 16 * j
+            behind(sseg * 16)
             record(lin, rows, cols)
         doff, dseg = pointer_to(start())
         if routine == '214B:0147':
             for k, v in enumerate((soff, sseg, doff, dseg)):
                 put(k, v)
         else:
-            cell = rng.randrange(0x59000, 0x5F000)
+            cell = rng.randrange(0x58000, 0x5F000)
             j = rng.choice([0, 0, 1, 9])
             vseg, voff = (cell >> 4) - j, (cell & 0xF) + 16 * j
             out.append(f'mem {cell:#x} {word(doff)}{word(dseg)}')
@@ -2543,6 +2549,7 @@ def unpack_lines(routine, seed, sp):
         doff, dseg = pointer_to(start())
         out.append(f'mem {ds(0xA96E):#x} {word(doff)}{word(dseg)}')
         rows, cols = shape()
+        behind(ds(0))                                                 # the pointer above and the stream below are laid over it
         if routine == '214B:05DB':
             record(ds(0x796A), rows, cols)
         else:
