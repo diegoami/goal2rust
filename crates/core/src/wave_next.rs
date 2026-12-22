@@ -772,7 +772,7 @@ pub async fn reset_offside_lines<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
 }
 
 /// `positioning.guest(mem, target, *args, at=, far=, ax=)`: AX set in the machine when given, the call, the answer's low word.
-async fn pguest<H: Machine>(cx: &Cx<H>, target: &str, a: &[u32], at: &str, far: bool, ax: Option<u32>) -> Res<u32, H> {
+pub(crate) async fn pguest<H: Machine>(cx: &Cx<H>, target: &str, a: &[u32], at: &str, far: bool, ax: Option<u32>) -> Res<u32, H> {
     if let Some(ax) = ax {
         cx.with(|h| h.set_reg(Reg::Ax, ax & M))?;
     }
@@ -861,7 +861,7 @@ pub async fn best_leader_available<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
     })
 }
 /// `Mem.frame(bp).u16(off)`.
-fn fu16<H: Machine>(h: &mut H, bp: u32, off: i32) -> Res<u32, H> {
+pub(crate) fn fu16<H: Machine>(h: &mut H, bp: u32, off: i32) -> Res<u32, H> {
     let lin = h.ss_lin((bp as i64 + off as i64) as u32 & M)?;
     Ok(h.u16(lin)? as u32)
 }
