@@ -1,0 +1,19 @@
+23E4:06E3 sys_str_pos                500/500 equal  sequences   1  guest calls per case {0: 500}
+214B:0350 message_line_memory        500/500 equal  sequences   5  guest calls per case {0: 250, 10: 19, 12: 112, 13: 12, 15: 107}
+0791:0B7C ask_do_you_want            500/500 equal  sequences   2  guest calls per case {9: 208, 11: 292}
+214B:09DA number_to_string           500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:054C big_digits_memory          500/500 equal  sequences   3  guest calls per case {0: 250, 4: 185, 5: 65}
+0791:0712 score_into_buffer          500/500 equal  sequences   2  guest calls per case {0: 250, 4: 250}
+1771:5E3A add_fixture_with_bonus     500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:DBFA squad_change_allowed       500/500 equal  sequences   2  guest calls per case {3: 327, 7: 173}
+0791:A920 pitch_slot_of_player       500/500 equal  sequences   1  guest calls per case {0: 500}
+0791:1FDD pick_marker_by_skill       500/500 equal  sequences 150  guest calls per case {0: 71, 1: 101, 2: 50, 3: 28, 5: 9, 6: 23, 8: 27, 9: 5, 11: 19, 13: 1, 14: 13, 16: 4, 17: 33, 19: 9, 20: 13, 22: 31, 23: 17, 25: 8, 26: 22, 28: 1, 29: 8, 31: 2, 32: 4, 34: 1}
+1771:3BD3 tactics_panel_memory       500/500 equal  sequences  66  guest calls per case {0: 250, 16: 2, 17: 6, 18: 17, 19: 17, 20: 43, 21: 22, 22: 46, 23: 26, 24: 12, 25: 32, 26: 11, 27: 6, 28: 1, 29: 9}
+214B:0350 message_line_memory        chain 500/500 equal  sequences   8  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:0B7C ask_do_you_want            chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:054C big_digits_memory          chain 500/500 equal  sequences   5  guest calls per case {1: 123, 2: 133, 3: 62, 4: 149, 5: 33}  ends {'not-returned': 183, 'stopped': 189}
+0791:0712 score_into_buffer          chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+1771:5E3A add_fixture_with_bonus     chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:DBFA squad_change_allowed       chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 182, 4: 13, 6: 23, 7: 26}  ends {'not-returned': 176, 'stopped': 178}
+0791:1FDD pick_marker_by_skill       chain 500/500 equal  sequences  21  guest calls per case {0: 71, 1: 187, 2: 124, 3: 41, 4: 28, 5: 3, 6: 27, 9: 19}  ends {'not-returned': 146, 'stopped': 154}
+1771:3BD3 tactics_panel_memory       chain 500/500 equal  sequences  20  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}

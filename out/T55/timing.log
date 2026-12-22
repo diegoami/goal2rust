@@ -1,0 +1,7 @@
+2026-12-22T07:36:40Z T55 start: none of the seven takers routines is eligible (22 routines, 1,563 lines in their closure, with the whole-match loop 983F); the 12 chosen are 0B7C with its callees, the display digits, the callees of CC7B and 9B93 and two small ones; sources read in part; spec written
+2026-12-22T07:46:13Z wave_tak.rs written (11 routines, 8 call the guest) and compiling clean with -D warnings; harness (TAK table, tak_lines, rows, 8 chain rows, 5 variant rows) added; all 11 main rows and 8 chain rows equal at the first 60-case run (no translation fault)
+2026-12-22T07:48:17Z 130 mutants written; coverage 200 and the first gate run started
+2026-12-22T09:05:04Z first gate run: 128 of 130 caught (kept: gate-first-run.txt), the two misses equivalents (dead register writes of number_to_string, relabelled); sys_str_pos steered (empty sub: 5 of 120); its 11 mutants re-run and coverage 500 started
+2026-12-22T09:16:41Z partial gate re-run done: 128 + 11 re-run, all 130 accounted: 128 caught, 2 equivalent, thinnest catch 12 of 120; the 500-case receipt started
+2026-12-22T09:34:13Z 500-case receipt done: 11 main + 8 chain rows 500/500 equal; coverage 500 done
+2026-12-22T09:37:16Z tests (ten mutation checks), docs, CI entry written; ready to commit and open the PR

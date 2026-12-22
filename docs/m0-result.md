@@ -1333,3 +1333,66 @@ Limits, in full. Twelve routines of ten modules, the longest of 50 lines of thei
 **Input for the owner.** T46 to T54 put 163 routines in the core (17, 19, 24, 22, 21, 22, 14, 12, 12). About 77 of the routines eligible at the start of T54 remain, under the stricter ranking; next in line by size are the whole-match loops of `frame` (which need a bound on their guest calls before they can be given to the harness), `1771:53E8` `pool_quicksort`, `0791:9E5B` and the rest of the `takers` family (which reuse the earlier-words idiom), and the news family.
 Whether to continue by true size, to take the screen unpackers, or to stop and review the nine batches is the owner's; I will continue by true size unless told otherwise.
 
+## Eighteenth sample (T55, the first subtree of the takers family: eleven routines, eight of them calling the guest)
+
+[confirmed: measured 2026-12-22 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T55/` (README there); task: [T55](tasks/T55.md).] **The takers family is not a batch.** None of its seven routines still in Python is eligible: each calls routines that are not in the core, and the closure of the seven is 22 routines of 1,563 lines, with `0791:983F` `run_one_half`, a whole-match loop of `frame` (which `9B0C` and `9B5B` call). The task took the first bounded subtrees instead, in the order that lets each later task find its callees in the core:
+`0791:0B7C` `ask_do_you_want` with `214B:0350` `message_line_memory` and `23E4:06E3` `sys_str_pos` under it; the display digits `214B:09DA` `number_to_string`, `0791:054C`, `0791:0712`; the callees of `0791:CC7B` and `0791:9B93` that are not the screen unpacker: `0791:A920`, `0791:1FDD`, `1771:3BD3`; and two small ones the closure rule lists with them, `1771:5E3A` and `0791:DBFA`. `214B:05F0` (the twelfth, in the spec) was left out: it calls the screen unpacker `unpack_to_buffer`, a family not scheduled, so `0791:CC7B` waits for that decision. Seven modules.
+
+### What was translated
+
+`crates/core/src/wave_tak.rs`: 1,280 Rust lines for 578 Python lines (411 in the routines, 167 in the 26 distinct same-module helpers they call, T46's measure; 668 with the imported helpers, 73 functions): **2.21 Rust per Python line** (T54 2.12, T53 1.94, T52 1.75, T51 1.69, T50 2.11, T49 1.65, T48 2.82, T47 1.94, T46 3.46); 1.92 with the imported helpers.
+The longest routine is 73 lines of its own (`tactics_panel_memory`), 37.4 on average (T54's 31.2): the heaviest batch so far. The routine-specific helper lines are at most 80 (median 3): the 80 are `number_to_string`'s, which carries a copy of the whole `Str(long)` pipeline of `23E4:12F6` (`str_of_long_core`, `digits_to_es_di`, `store_max_bytes`) and so opens that routine for a later batch.
+**The idioms were all met before**: two library routines that read their entry words with `args` and set the string flags (`Pos`, `Str`: the shapes of T52's `sys_str_copy` and T51's `sys_long_to_digits`), `takers.guest` with no earlier words (it still sets SP, which is observable: `r.sp = r.sp + 0` is a tap and an inserted register), and the positioning forms of `1FDD` (the sibling of T50's `1F3C`).
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **9,500 of 9,500**: 11 main rows and 8 chain rows, every tap, write, call, final register, flag and changed byte; no error case |
+| Equal at the first run | **19 of 19 rows** (60 cases each, before any gate): no translation fault, as in T52, T53 and T54 |
+| Reach (`coverage-v1.json`, 500 cases; `coverage-200-v1.json`, 200) | every line, arc and jump outcome of the 11 bodies **except the first test of the two `while cx` loops of `sys_str_pos`** (structural); 42 items in all not reached, all classified (`uncovered-classification-v1.json`: 14 structural, 25 forms no caller here uses, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **128 of 130 mutants caught** (12 to 120 of 120) and **2 labelled EQUIVALENT**; at least 5 for every routine, 9 or more for six |
+| The first gate run (`gate-first-run.txt`, kept) | 128 of 130 caught; the two misses are the equivalents |
+
+### What the first runs, the gate and the tests taught
+
+- **No translation fault for the fourth batch running.** The per-call order of `takers.guest` was the one place the code could have gone wrong (its `r.sp = r.sp + 0` comes after the arguments are evaluated and before the call, so it falls between the argument reads and the register store); it was written down per call before the Rust.
+- **The gate's two misses were dead writes**: the maximum length 0x14 in AX of `number_to_string` (set again to the string's length by `store_max_bytes`, the high byte 0 either way) and the digit left in AL by the digits routine (set again by the core and by `store_max_bytes` before the return). Both were labelled and run again alone.
+- **One generator limit, from a thin catch**: the empty substring of `Pos` was caught in 5 of 120 cases (the empty sub came from a 1-in-6 choice inside one of five modes); it has a mode of its own now (21 of 120), and the 9 mutants of `Pos` were run again.
+- **Coverage reached everything the gate asked for at once.** Unlike T54 (two holes found by the gate, one by coverage), the 200-case coverage left only the two structural jumps of `Pos`, and no steering was needed beyond the empty substring.
+- **The tests found no gap in themselves**: ten changes to the generator and the rows each failed at least one new test.
+- No tool had to be fixed; the harness gained no directive.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 07:37 to 09:34; written while working; the ranking, the closure of the takers family and the reading of the sources are before the first stamp and not in the totals):
+
+| Phase | Wall |
+| --- | --- |
+| The spec, `wave_tak.rs`, wiring, the steering, first equal run | 9.6 min |
+| The 130 mutants written | 2.1 min |
+| Gate, first run, with the reach at 200 cases beside it | 76.8 min (almost all waiting) |
+| The steering of `Pos`, the partial gate re-run, coverage at 500 cases beside it | 11.6 min (waiting) |
+| The 500-case receipt | 17.5 min (waiting) |
+| **Total to the receipts**, | **about 118 min (2.0 h)**, of which about 98 min waiting for a background run (estimate), about 20 min working |
+
+(The tests, their mutation checks and the docs after the receipts are after the last stamp.) Per 100 Python lines (578 lines; T54 to T46 beside them; the break-even range of T38 is 0.04 to 0.14):
+
+| What is counted | T55 | T54 | T53 | T52 | T51 | T50 | T49 | T48 | T47 | T46 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Everything to the receipts, without the waiting | 0.058 | 0.102 | 0.079 | 0.052 | 0.048 | 0.119 | 0.035 | 0.049 | 0.073 | 0.178 |
+| Everything to the receipts, wall clock | 0.339 | 0.727 | 0.635 | 0.567 | 0.347 | 0.756 | 0.339 | 0.51 | 0.495 | 0.84 |
+
+Per routine (11): 0.030 h of working time, 0.178 h wall.
+
+### What this says, and what it does not
+
+- **The cheapest batch per line since T49** (0.058 working, 0.339 wall) with the heaviest routines: no new idiom, no steering round beyond one table, and a gate trimmed to about twelve mutants a routine (130), which T54's experience said to do (76 minutes against T54's 111).
+- **The takers family is a call tree, not a routine count**: seven routines of 8 to 88 lines own a closure of 22 routines and 1,563 lines. Each batch of a tree opens the next (this one opened `42BC`'s callees `3BD3` and `09DA`, and with `09DA` the `Str` pipeline of `12F6`), but two items need an owner decision: the screen unpacker family (for `0791:CC7B`) and a bound on the guest calls of the whole-match loops of `frame` (for `9B0C`, `9B5B`).
+- **The ranking changes as the core grows**: 90 routines are eligible after this batch, 77 after T54's, because the display routines that wait for `09DA` and `A920` have become eligible.
+
+Limits, in full. Eleven routines of seven modules, the longest of 73 lines of their own; the sample is the routines that needed no new idiom, and the larger ones left out are not shown to be as easy. The author is a model with the oracle's source in context and the harness as its check; the hours are this session's wall clock and the waiting is my estimate. The records the cases lay out are synthetic and small; the mutants are mine, written from the same reading as the steering. The receipt of the gate is a first full run with 11 rows replaced (said above and in its README).
+
+**Input for the owner.** T46 to T55 put 174 routines in the core (17, 19, 24, 22, 21, 22, 14, 12, 12, 11). The rest of the takers family, in the order its callees allow: T56 `1771:42BC` `player_card_memory` (128 lines, needs `3BD3` and `09DA`, both now in the core), `0791:9B93` `managed_order`; `0791:CC7B` needs a decision on the screen unpackers; T57 `0791:6BF1` `restart_setup` with `0791:2F28`, `0791:2A15`, then `0791:A006`, `0791:A841` (needs `0712`, in the core), `0791:A10A`; `9B0C` and `9B5B` need a bound on `0791:983F`.
+Whether to continue down that order, to take the screen unpackers, or to stop and review the ten batches is the owner's; I will continue by the takers order (T56) unless told otherwise.
+
