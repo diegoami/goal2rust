@@ -1,0 +1,152 @@
+wave_shoot.rs T57 advance_unavailable_ball_slot: no ball slot ends at once           differing cases {'0791:2A15': 14}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the record stride 0x16              differing cases {'0791:2A15': 112}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the pitch records at DS:80E8        differing cases {'0791:2A15': 112}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the return address of the 2956 call differing cases {'0791:2A15': 112}
+wave_shoot.rs T57 advance_unavailable_ball_slot: an available player stops           differing cases {'0791:2A15': 112}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the ball slot word pushed           differing cases {'0791:2A15': 0}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the first 2996 return address       differing cases {'0791:2A15': 0}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the second 2996 return address      differing cases {'0791:2A15': 0}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the low bound base + 2              differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the high bound base + 0xB           differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the sides' bases at DS:668          differing cases {'0791:2A15': 85}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the step 1                          differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the bounds in order                 differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the pushed delta word               differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the far return address of 1D6F      differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the pushed code segment             differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 advance_unavailable_ball_slot: SP back to the frame                differing cases {'0791:2A15': 0}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the byte wrap inclusive high        differing cases {'0791:2A15': 13}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the bound added to the base         differing cases {'0791:2A15': 98}
+wave_shoot.rs T57 in_attack_zone: the arguments offset then segment                  differing cases {'0791:2F28': 120}
+wave_shoot.rs T57 in_attack_zone: the frame of 2 bytes                               differing cases {'0791:2F28': 120}
+wave_shoot.rs T57 in_attack_zone: the return address of the 2C54 call                differing cases {'0791:2F28': 120}
+wave_shoot.rs T57 in_attack_zone: the own-half-zero variant is ignored               differing cases {'0791:2F28 (variant:own-half-zero)': 12}
+wave_shoot.rs T57 in_attack_zone: the own half answers no                            differing cases {'0791:2F28': 61}
+wave_shoot.rs T57 in_attack_zone: the player word at +0xD                            differing cases {'0791:2F28': 18}
+wave_shoot.rs T57 in_attack_zone: the player record size 0x14                        differing cases {'0791:2F28': 40}
+wave_shoot.rs T57 in_attack_zone: the player table pointer DS:A91B                   differing cases {'0791:2F28': 23}
+wave_shoot.rs T57 in_attack_zone: the player's byte +6                               differing cases {'0791:2F28': 53}
+wave_shoot.rs T57 in_attack_zone: the limit +6 + 0xC                                 differing cases {'0791:2F28': 31}
+wave_shoot.rs T57 in_attack_zone: |y| below the limit is outside                     differing cases {'0791:2F28': 7}
+wave_shoot.rs T57 in_attack_zone: the far zone above 0x1C                            differing cases {'0791:2F28': 4}
+wave_shoot.rs T57 in_attack_zone: the zone limits at DS:776                          differing cases {'0791:2F28': 30}
+wave_shoot.rs T57 in_attack_zone: |x| at most the limit                              differing cases {'0791:2F28': 4}
+wave_shoot.rs T57 in_attack_zone: x is the byte +0                                   differing cases {'0791:2F28': 10}
+wave_shoot.rs T57 in_attack_zone: the magnitude of a negative                        differing cases {'0791:2F28': 5}
+wave_shoot.rs T57 in_attack_zone: the answer kept at BP - 1                          differing cases {'0791:2F28': 120}
+marking.rs   T57 in_attack_zone: the variant counts zero as the own half            differing cases {'0791:2F28 (variant:own-half-zero)': 12}
+wave_shoot.rs T57 restart_setup: the slot argument at BP + 6                         differing cases {'0791:6BF1': 116}
+wave_shoot.rs T57 restart_setup: the slot written to the ball slot                   differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the return address of the 2A15 call                 differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: DS:830C cleared                                     differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: DS:830D cleared                                     differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: DS:8302 set                                         differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the word DS:8300 cleared                            differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the kind argument at BP + 4                         differing cases {'0791:6BF1': 118}
+wave_shoot.rs T57 restart_setup: the set at 0791:6BD1                                differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: DS:9B55 set for a kind in the set                   differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: DS:9B55 takes 1                                     differing cases {'0791:6BF1': 56}
+wave_shoot.rs T57 restart_setup: the record kept at BP - 4                           differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the penalty kind 0xA                                differing cases {'0791:6BF1': 36}
+wave_shoot.rs T57 restart_setup: the penalty x is 0                                  differing cases {'0791:6BF1': 18}
+wave_shoot.rs T57 restart_setup: the penalty spot 0x1C                               differing cases {'0791:6BF1': 18}
+wave_shoot.rs T57 restart_setup: the goal kick line -0x21                            differing cases {'0791:6BF1': 14}
+wave_shoot.rs T57 restart_setup: the goal kick x doubled                             differing cases {'0791:6BF1': 9}
+wave_shoot.rs T57 restart_setup: the direction returns for 2BE5                      differing cases {'0791:6BF1': 18}
+wave_shoot.rs T57 restart_setup: the corner x times eight                            differing cases {'0791:6BF1': 23}
+wave_shoot.rs T57 restart_setup: the sign of a byte is strict                        differing cases {'0791:6BF1': 6}
+wave_shoot.rs T57 restart_setup: the sign table DS:7920                              differing cases {'0791:6BF1': 43}
+wave_shoot.rs T57 restart_setup: the corner line 0x24                                differing cases {'0791:6BF1': 18}
+wave_shoot.rs T57 restart_setup: the corner y from DS:82F7                           differing cases {'0791:6BF1': 5}
+wave_shoot.rs T57 restart_setup: kind 0xB keeps the ball point                       differing cases {'0791:6BF1': 27}
+wave_shoot.rs T57 restart_setup: the throw-in y is DS:82F7                           differing cases {'0791:6BF1': 14}
+wave_shoot.rs T57 restart_setup: kind 7 is the throw-in                              differing cases {'0791:6BF1': 17}
+wave_shoot.rs T57 restart_setup: the other kinds take the record point               differing cases {'0791:6BF1': 37}
+wave_shoot.rs T57 restart_setup: the record's destination at +7                      differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the ball takes the point                            differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the return address of the 2F28 call                 differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: ten times the 2F28 answer                           differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: AH cleared after 2F28                               differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: ten added to the draw                               differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 restart_setup: the sum of the draw and the pushed word             differing cases {'0791:6BF1': 105}
+wave_shoot.rs T57 restart_setup: the countdown at +0x10                              differing cases {'0791:6BF1': 120}
+wave_shoot.rs T57 shootout_kick: the word DS:831D pushed                             differing cases {'0791:A006': 115}
+wave_shoot.rs T57 shootout_kick: the kit colour of the side                          differing cases {'0791:A006': 115}
+wave_shoot.rs T57 shootout_kick: the one earlier word of 054C                        differing cases {'0791:A006': 120}
+wave_shoot.rs T57 shootout_kick: the side byte at parent - 31                        differing cases {'0791:A006': 92}
+wave_shoot.rs T57 shootout_kick: the side negated                                    differing cases {'0791:A006': 113}
+wave_shoot.rs T57 shootout_kick: DS:8319 takes the side                              differing cases {'0791:A006': 113}
+wave_shoot.rs T57 shootout_kick: the kicker's index at parent - 30                   differing cases {'0791:A006': 96}
+wave_shoot.rs T57 shootout_kick: the restart kind 10                                 differing cases {'0791:A006': 113}
+wave_shoot.rs T57 shootout_kick: the return address of the 6BF1 call                 differing cases {'0791:A006': 113}
+wave_shoot.rs T57 shootout_kick: the index's far pointer at parent - 30 + side       differing cases {'0791:A006': 109}
+wave_shoot.rs T57 shootout_kick: the wrap bounds 1 and 11                            differing cases {'0791:A006': 109}
+wave_shoot.rs T57 shootout_kick: the wrap step 1                                     differing cases {'0791:A006': 109}
+wave_shoot.rs T57 shootout_kick: the four earlier words of 1D6F                      differing cases {'0791:A006': 109}
+wave_shoot.rs T57 shootout_kick: an available kicker ends the search                 differing cases {'0791:A006': 100}
+wave_shoot.rs T57 shootout_kick: DS:8324 set                                         differing cases {'0791:A006': 97}
+wave_shoot.rs T57 shootout_kick: DS:8325 cleared                                     differing cases {'0791:A006': 97}
+wave_shoot.rs T57 shootout_kick: the engine runs until DS:8324 is 0                  differing cases {'0791:A006': 95}
+wave_shoot.rs T57 shootout_kick: the flag watched is DS:8324                         differing cases {'0791:A006': 95}
+wave_shoot.rs T57 shootout_kick: the state 0 given to every slot                     differing cases {'0791:A006': 75}
+wave_shoot.rs T57 shootout_kick: the engine runs until the word DS:8300 is 0         differing cases {'0791:A006': 3}
+wave_shoot.rs T57 shootout_kick: the last engine call                                differing cases {'0791:A006': 75}
+wave_shoot.rs T57 setup_screen: the frame of 0x202 bytes                             differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the first template                                   differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the second template                                  differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the third template                                   differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the buffer pointer at DS:A96E                        differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the kit colour at DS:832E                            differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the name at BP - 0x101                               differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the countries at DS:9B34                             differing cases {'0791:A841': 115}
+wave_shoot.rs T57 setup_screen: CL takes 4                                           differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the name records are 16 bytes                        differing cases {'0791:A841': 113}
+wave_shoot.rs T57 setup_screen: the name table at DS:9B68                            differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the column of the side                               differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the names at row 0xE                                 differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the earlier words of the name draw dropped           differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: two sides                                            differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the title in colour 5                                differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the title and kind places                            differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the fixture record at DS:7C2A                        differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the fixture's byte +2                                differing cases {'0791:A841': 110}
+wave_shoot.rs T57 setup_screen: the words of the kind title dropped                  differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the title at column 1                                differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the title at row 0x21                                differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the score into the buffer                            differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: the pitch picture at DS:7C1E                         differing cases {'0791:A841': 120}
+wave_shoot.rs T57 setup_screen: 0xFA0 bytes copied                                   differing cases {'0791:A841': 120}
+wave_shoot.rs T57 shootout: the frame of 34 bytes                                    differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the speed byte +0x3F saved                               differing cases {'0791:A10A': 107}
+wave_shoot.rs T57 shootout: DS:80FD shows the message                                differing cases {'0791:A10A': 25}
+wave_shoot.rs T57 shootout: the message at 0791:A0F8                                 differing cases {'0791:A10A': 52}
+wave_shoot.rs T57 shootout: DS:9A3E cleared                                          differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: 24 bytes of order filled                                 differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the order at BP - 26                                     differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the initial marks and five kicks each                    differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the first kicker index 1                                 differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: a managed side takes the order screen                    differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the second side ends the orders                          differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: DS:831D starts at 1                                      differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the first kicking side DS:831A                           differing cases {'0791:A10A': 97}
+wave_shoot.rs T57 shootout: the screen copy 4000 bytes                               differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the screen saved to DS:7C16                              differing cases {'0791:A10A': 120}
+wave_shoot.rs T57 shootout: the commentary line 61                                   differing cases {'0791:A10A': 118}
+wave_shoot.rs T57 shootout: a side that cannot be caught ends it                     differing cases {'0791:A10A': 62}
+wave_shoot.rs T57 shootout: the second test's counts                                 differing cases {'0791:A10A': 86}
+wave_shoot.rs T57 shootout: the first test's counts                                  differing cases {'0791:A10A': 24}
+wave_shoot.rs T57 shootout: one kick fewer for the kicking side                      differing cases {'0791:A10A': 92}
+wave_shoot.rs T57 shootout: no kick left is not counted down                         differing cases {'0791:A10A': 16}
+wave_shoot.rs T57 shootout: sudden death after the second side                       differing cases {'0791:A10A': 92}
+wave_shoot.rs T57 shootout: sudden death when no kick is left                        differing cases {'0791:A10A': 32}
+wave_shoot.rs T57 shootout: one more kick for the other side                         differing cases {'0791:A10A': 14}
+wave_shoot.rs T57 shootout: the round counted after the second side                  differing cases {'0791:A10A': 92}
+wave_shoot.rs T57 shootout: the round counter DS:831D                                differing cases {'0791:A10A': 82}
+wave_shoot.rs T57 shootout: the sides alternate                                      differing cases {'0791:A10A': 92}
+wave_shoot.rs T57 shootout: the speed byte restored                                  differing cases {'0791:A10A': 87}
+wave_shoot.rs T57 shootout: DS:9A3E restored from DS:9A3F                            differing cases {'0791:A10A': 87}
+wave_shoot.rs T57 advance_unavailable_ball_slot: the base of the holder side         differing cases {'0791:2A15': 85}
+VIOLATION wave_shoot.rs: not labelled EQUIVALENT but caught in no case: T57 advance_unavailable_ball_slot: the ball slot word pushed
+VIOLATION wave_shoot.rs: not labelled EQUIVALENT but caught in no case: T57 advance_unavailable_ball_slot: the first 2996 return address
+VIOLATION wave_shoot.rs: not labelled EQUIVALENT but caught in no case: T57 advance_unavailable_ball_slot: the second 2996 return address
+VIOLATION wave_shoot.rs: not labelled EQUIVALENT but caught in no case: T57 advance_unavailable_ball_slot: SP back to the frame
