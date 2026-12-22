@@ -130,6 +130,10 @@ SHOOT = {'0791:2A15': ('advance_unavailable_ball_slot', False), '0791:2F28': ('i
          '0791:A006': ('shootout_kick', False), '0791:A841': ('setup_screen', False), '0791:A10A': ('shootout', False)}
 SHOOT_GUEST = tuple(SHOOT)
 ENTRIES.update({a: far for a, (_, far) in SHOOT.items()})
+# T58: the screen unpackers; none calls the guest, so none has a chain row
+UNPACK = {'214B:0147': ('unpack_screen_rle', True), '214B:0329': ('unpack_screen_to_buffer', True),
+          '214B:05DB': ('unpack_screen_796a_to_back', True), '214B:05F0': ('unpack_screen_row_record', True)}
+ENTRIES.update({a: far for a, (_, far) in UNPACK.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -280,6 +284,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(card_lines(routine, seed, sp))
     if routine in SHOOT and hand:
         lines.extend(shoot_lines(routine, seed, sp))
+    if routine in UNPACK and hand:
+        lines.extend(unpack_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -2452,6 +2458,96 @@ def shoot_lines(routine, seed, sp):
             blob(ds(0x9B3C), [other, other] if rng.random() < 0.7 else [other + rng.choice([-1, 1]), other])
             out.append(f'stop {rng.choice([10, 11, 12, 13, 14, 16, 20, 21, 22, 23, 26, 30, 36, 44])}')
     out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def unpack_lines(routine, seed, sp):
+    """T58: extra case lines for the screen unpackers, in a stream of their own: a made-up packed screen (header word, rows, columns, then cells, attribute
+    changes and runs that fill each row exactly, so the decoder ends), the pointers to it and to the buffer, and the row of 05F0. A run that passed the end
+    of its row would make the decoder wrap its segment reading zeroes for ever, so none does."""
+    rng = random.Random(seed * 13591 + 58)
+    first = (sp + 4) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def shape():
+        rows = rng.choice([1, 1, 2, 2, 3, 5, 9])
+        cols = rng.choice([1, 2, 3, 7, 10, 40, 80, 80, 128, 255])
+        if rng.random() < 0.06:
+            rows, cols = rng.choice([(0, 0), (1, 0), (3, 0), (255, 0)])      # no column: no byte read, no cell written; 0 rows count down from 0xFFFF
+        return rows, cols
+
+    def stream(rows, cols):
+        data = bytearray()
+        attribute = lambda: rng.choice([0, 1, 7, 0x1F, 0x70, 0xFE, 0xFF, rng.randrange(256)])
+        for _ in range(rows if cols else 0):
+            left = cols
+            while left:
+                k = rng.random()
+                if k < 0.15:
+                    data += bytes([0xFF, attribute()])              # an attribute change, then a character follows
+                    continue
+                if k < 0.45:
+                    n = rng.choice([0, 1, 2, left, left, rng.randrange(left + 1)])
+                    n = min(n, left, 255)
+                    data += bytes([0, n])
+                    left -= n
+                else:
+                    data.append(rng.choice([1, 0x20, 0x41, 0x80, 0xFE, rng.randrange(1, 255)]))
+                    left -= 1
+        return bytes(data)
+
+    def pointer_to(off):
+        """A far pointer (offset, segment) into a free 64 KiB window from 0x40000; `off` steers where the writes start, near the top of the segment too."""
+        return off & 0xFFFF, rng.choice([0x4000, 0x4000, 0x4001, 0x4100])
+
+    def start():
+        return rng.choice([0, 2, 0x140, 0x1000, 0xF000, 0xFF00, 0xFFF0, 0xFFFE, rng.randrange(0x10000) & ~1])
+
+    def header():
+        return rng.choice([1, 2, 81, 161, 0, rng.randrange(1, 2001), 0x8000])
+
+    def record(lin, rows, cols):
+        blob(lin, header().to_bytes(2, 'little') + bytes([rows, cols]) + stream(rows, cols))
+
+    if routine in ('214B:0147', '214B:0329'):
+        rows, cols = shape()
+        if rng.random() < 0.12:                                       # a source near the top of its segment: SI wraps
+            sseg, soff = 0x3600, rng.choice([0xFFF9, 0xFFFB, 0xFFFD, 0xFF00])
+            data = header().to_bytes(2, 'little') + bytes([rows, cols]) + stream(rows, cols)
+            over = 0x10000 - soff
+            blob(sseg * 16 + soff, data[:over])
+            if len(data) > over:
+                blob(sseg * 16, data[over:])
+        else:
+            lin = rng.randrange(0x50000, 0x58000)
+            j = rng.choice([0, 0, 1, 7, 0x100])
+            sseg, soff = (lin >> 4) - j, (lin & 0xF) + 16 * j
+            record(lin, rows, cols)
+        doff, dseg = pointer_to(start())
+        if routine == '214B:0147':
+            for k, v in enumerate((soff, sseg, doff, dseg)):
+                put(k, v)
+        else:
+            cell = rng.randrange(0x59000, 0x5F000)
+            j = rng.choice([0, 0, 1, 9])
+            vseg, voff = (cell >> 4) - j, (cell & 0xF) + 16 * j
+            out.append(f'mem {cell:#x} {word(doff)}{word(dseg)}')
+            for k, v in enumerate((voff, vseg, soff, sseg)):
+                put(k, v)
+    else:
+        doff, dseg = pointer_to(start())
+        out.append(f'mem {ds(0xA96E):#x} {word(doff)}{word(dseg)}')
+        rows, cols = shape()
+        if routine == '214B:05DB':
+            record(ds(0x796A), rows, cols)
+        else:
+            put(0, rng.choice([1, 2, 6, 6, 25, 26, 0, 0x400, 0x667, 0x8000, 0xFFFF]))
+            blob(ds(0x79A6), bytes([rows, cols]) + stream(rows, cols))      # the header word at DS:79A4 is the routine's own
     return out
 
 
