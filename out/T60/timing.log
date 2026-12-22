@@ -1,2 +1,3 @@
 2026-12-22T22:35:39Z T60 start: the dead-ball and stoppage gaps (8 routines); closure of all gaps measured (121 routines); sources read; spec
 2026-12-22T22:42:33Z wave_stop.rs written (8 routines), Host::keypressed and read_key added, polls/kitkeys in both case readers; 16 rows equal at the first 60-case run (no translation fault)
+2026-12-22T22:49:46Z coverage 200: every line, branch and jump of the eight; 184 mutants; gate started as three parts on exports, 500-case receipt in the main tree
