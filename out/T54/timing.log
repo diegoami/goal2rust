@@ -1,2 +1,8 @@
 2026-12-22T00:47:57Z T54 start: 89 routines not yet in the core with every callee in it (every address constant counted as a callee); the 12 chosen are 9ED3 (owner), the three T53 opened (7FB1, DB38, 5D94) and eight of 15 to 47 lines; sources read; spec written
 2026-12-22T01:00:08Z wave_ord.rs written (12 routines, all call the guest) and compiling clean with -D warnings; harness (ORD table, ord_lines, rows, 12 chain rows, 6 variant rows) added; all 12 main rows and 12 chain rows equal at the first 60-case run (no translation fault)
+2026-12-22T01:02:51Z 141 mutants written; coverage 200 and the first gate run started
+2026-12-22T01:15:14Z coverage 200: every line of the 12 bodies but two arms of on_tour (a marked list never searched down to 0: the lists of that mode held 0 and 41) and one structural arm of computer_order; DB38 steered, to be re-run after the first gate run
+2026-12-22T02:54:14Z first gate run: 138 of 141 caught (kept: gate-first-run.txt): on_tour flags of the 0xFE compare equivalent (relabelled), on_tour index 0 (the marked lists held 0 and 41: steered) and the waits DS:87C of timed_notice (table never set: steered); thin catches steered for 593B, AC67, CAB0; partial gate re-run for 5 routines and coverage 500 started
+2026-12-22T03:52:41Z partial gate re-run done: 140 of 141 caught, 1 equivalent, thinnest catch 15 of 120; the 500-case receipt started
+2026-12-22T04:22:02Z 500-case receipt done: 12 main + 12 chain rows 500/500 equal; coverage 500 done
+2026-12-22T04:26:24Z tests (ten mutation checks), docs, CI entry written; ready to commit and open the PR

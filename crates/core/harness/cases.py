@@ -1762,6 +1762,7 @@ def ord_lines(routine, seed, sp):
     elif routine == '0791:7FCF':                                    # the side (arg 0) and the keeper (arg 1), as bytes
         put(0, rng.choice([0, 1, 2, 0xFF, 0x80, 0x100, rng.randrange(1 << 16)]))
         put(1, rng.choice([0, 1, 1, 2, 0xFF, 0x80, 0x100, 0x101, rng.randrange(1 << 16)]))
+        out.append(f'mem {ds(0x77C):#x} ' + ''.join(f'{rng.randrange(256):02x}' for _ in range(0x120)))      # the waits DS:87C + 2 * keeper (the keeper as a signed byte)
     elif routine == '0791:C50C':                                    # the two player words (args 0 and 1): the players' array
         put(0, rng.choice([0, 1, 5, 59, 0x100, rng.randrange(60)]))
         put(1, rng.choice([0, 1, 5, 59, 0x100, rng.randrange(60)]))
@@ -1781,12 +1782,14 @@ def ord_lines(routine, seed, sp):
         out.append(f'mem {ds(0x82FC):#x} ' + ''.join(word(rng.choice([0, 1, 4, 5, 7, 0x7FFF, 0x8000, 0xFFFF, rng.randrange(1 << 16)])) for _ in range(3)))
         out.append(f'mem {ds(0x7FC):#x} ' + ''.join(f'{rng.choice([0, 0, 1, 2, rng.randrange(256)]):02x}' for _ in range(256 if rng.random() < 0.3 else 8)))
         pitch()
+        if routine == '0791:593B':                                  # 06D0 must answer non-zero to go on, then 06FA either way
+            script = [rng.choice([1, 1, 0x101, 5, 0xFF, 0]), rng.choice([0, 1, 0x100, 0x101])] + answers[:8]
     elif routine == '0791:DB38':                                    # the country (arg 0): the lists at DS:A92F (36 fixture words a country), the fixtures table at DS:A92B (8 bytes each, byte +0 marked 0xFE or 0xFF)
         put(0, rng.choice([0, 1, 2, 3, 3, rng.randrange(4)]))
         marked = rng.random() < 0.25
         lists = bytearray()
         for _ in range(4):
-            lists += b''.join(rng.choice([0, rng.randrange(1, 41), rng.randrange(1, 41), 41]).to_bytes(2, 'little') for _ in range(36))
+            lists += b''.join((rng.randrange(1, 41) if marked else rng.choice([0, rng.randrange(1, 41), rng.randrange(1, 41), 41])).to_bytes(2, 'little') for _ in range(36))      # a marked table is searched down to index 0 only through words 1 to 40
         blob(ds(LISTS), lists)
         fixtures = bytearray(rng.randrange(256) for _ in range(8 * 48))
         for n in range(48):
@@ -1836,12 +1839,13 @@ def ord_lines(routine, seed, sp):
         link(0xA917, COUNTRIES)
         players({7: [0, 1, 2, 3, 4, 5, 11, 12, rng.randrange(256)]})
         out.append(f'mem {ds(0x99A2):#x} ' + ''.join(f'{rng.choice([0, 0, 1, 2, 5, 11, 20, 21, rng.randrange(256)]):02x}' for _ in range(0x20)))
-        script = [rng.choice([0, 0, 0, 1, 0x100, 0x101]), rng.choice([0, 1, 2, 3]), rng.choice([0, 1, 2, 3])] + answers[:8]
+        strength = rng.choice([0, 1, 2, 3])
+        script = [rng.choice([0, 0, 0, 1, 0x100, 0x101]), strength, strength if rng.random() < 0.4 else rng.choice([0, 1, 2, 3])] + answers[:8]      # the two strengths equal in two cases of five
     elif routine == '0791:CAB0':                                    # the sides' countries DS:9B34; the squads; the players' bytes +0x10 and the performance word +0x12; the answers of 0C57 for the reserves
         out.append(f'mem {ds(0x9B34):#x} {word(rng.choice([0, 1, 2, 3]))}{word(rng.choice([0, 1, 2, 3]))}')
         blob(ds(COUNTRIES), squads(60, zero=True))
         link(0xA917, COUNTRIES)
-        perf = [0x7FFF, 0, 1, 100, 100, 4999, 5000, 5001, 0x7FFE, 0x8000, 0xFFFF, 10000, 15000, 5001]
+        perf = [0x7FFF, 0, 1, 2, 2, 3, 100, 100, 4999, 5000, 5001, 0x7FFE, 0x8000, 0xFFFF, 10000, 15000, 5001]
         data = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
         for p in range(60):
             data[p * 0x14 + 0x12:p * 0x14 + 0x14] = rng.choice(perf + [rng.randrange(1 << 16)]).to_bytes(2, 'little')

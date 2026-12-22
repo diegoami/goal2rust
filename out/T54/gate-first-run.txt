@@ -1,0 +1,144 @@
+wave_ord.rs  T54 computer_order: the side bases at DS:668                           differing cases {'0791:9ED3': 82}
+wave_ord.rs  T54 computer_order: the side byte at the parent frame - 31             differing cases {'0791:9ED3': 86}
+wave_ord.rs  T54 computer_order: the order array 26 below its side base             differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: 12 bytes an order array                            differing cases {'0791:9ED3': 86}
+wave_ord.rs  T54 computer_order: 22 bytes a pitch record                            differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: a strictly larger key swaps                        differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: the return address of the first key (9F6D)         differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: the return address of the swap (9FEE)              differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: the swap pushes the later index first              differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: the order entry is DS:668 + side + index           differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 computer_order: the outer loop ends at 10                          differing cases {'0791:9ED3': 120}
+wave_ord.rs  T54 age_one_player: the player word argument                           differing cases {'1771:7FB1': 114}
+wave_ord.rs  T54 age_one_player: the return address of 7E4A (7FD1)                  differing cases {'1771:7FB1': 120}
+wave_ord.rs  T54 age_one_player: the byte +0x11                                     differing cases {'1771:7FB1': 120}
+wave_ord.rs  T54 age_one_player: cleared, not set                                   differing cases {'1771:7FB1': 120}
+wave_ord.rs  T54 age_one_player: the pointer kept at BP - 4                         differing cases {'1771:7FB1': 120}
+wave_ord.rs  T54 age_one_player: the return word 0x8073 of the pool scorer          differing cases {'1771:7FB1 (variant:pool-scorer-write-dropped)': 46}
+wave_ord.rs  T54 age_one_player: the variant is ignored                             differing cases {'1771:7FB1 (variant:pool-scorer-write-dropped)': 60}
+wave_ord.rs  T54 squad_list_memory: the template at DS:15A4                         differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the return address of 214B:0329 (4DB3)          differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the heading column 65                           differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the return address of 0F58 (4DC2)               differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the first eleven rows                           differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the gap before the reserves                     differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the return address of the reserves (4E16)       differing cases {'1771:4D8A': 120}
+wave_ord.rs  T54 squad_list_memory: the squad word of a slot is at 2 slot - 2       differing cases {'1771:4D8A': 107}
+wave_ord.rs  T54 squad_list_memory: the omit variant is ignored                     differing cases {'1771:4D8A (variant:omit-1771-4d8a)': 60}
+wave_ord.rs  T54 timed_notice: the keeper byte argument                             differing cases {'0791:7FCF': 81}
+wave_ord.rs  T54 timed_notice: the keeper's text DS:5B66                            differing cases {'0791:7FCF': 98}
+wave_ord.rs  T54 timed_notice: the other text DS:5B30                               differing cases {'0791:7FCF': 22}
+wave_ord.rs  T54 timed_notice: the side byte argument                               differing cases {'0791:7FCF': 82}
+wave_ord.rs  T54 timed_notice: the side words at DS:9B34                            differing cases {'0791:7FCF': 72}
+wave_ord.rs  T54 timed_notice: the row 25 of the name                               differing cases {'0791:7FCF': 98}
+wave_ord.rs  T54 timed_notice: the source buffer 0xF00 above DS:A96E                differing cases {'0791:7FCF': 120}
+wave_ord.rs  T54 timed_notice: the waits at DS:87C                                  differing cases {'0791:7FCF': 0}
+wave_ord.rs  T54 timed_notice: the key set without a key is 0x1B                    differing cases {'0791:7FCF': 37}
+wave_ord.rs  T54 timed_notice: a key pressed is read                                differing cases {'0791:7FCF': 120}
+wave_ord.rs  T54 timed_notice: the wait is a near call                              differing cases {'0791:7FCF': 120}
+wave_ord.rs  T54 substitution_notice_memory: the template at DS:5F8C                differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: the first name's column 29             differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: the second name's column 38            differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: the colour from the player's byte +6   differing cases {'0791:C50C': 113}
+wave_ord.rs  T54 substitution_notice_memory: 11 bytes a name                        differing cases {'0791:C50C': 116}
+wave_ord.rs  T54 substitution_notice_memory: the names at DS:9B6C                   differing cases {'0791:C50C': 79}
+wave_ord.rs  T54 substitution_notice_memory: the row 25                             differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: 160 rows copied                        differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: a key pressed is read                  differing cases {'0791:C50C': 120}
+wave_ord.rs  T54 substitution_notice_memory: the omit variant is ignored            differing cases {'0791:C50C (variant:omit-0791-c50c)': 60}
+wave_ord.rs  T54 saved_line: the record's slot byte +6                              differing cases {'0791:5A33': 107}
+wave_ord.rs  T54 saved_line: the ball slot DS:830B                                  differing cases {'0791:5A33': 120}
+wave_ord.rs  T54 saved_line: the template byte argument                             differing cases {'0791:5A33': 97}
+wave_ord.rs  T54 saved_line: the return address of 2AA3 (5A4B)                      differing cases {'0791:5A33': 120}
+wave_ord.rs  T54 saved_line: in play when DS:8326 is zero                           differing cases {'0791:5A33': 120}
+wave_ord.rs  T54 saved_line: the return address of 2974 (5A5F)                      differing cases {'0791:5A33': 63}
+wave_ord.rs  T54 saved_line: the saves counter read at DS:7B83 + 10 side            differing cases {'0791:5A33': 37}
+wave_ord.rs  T54 saved_line: outside play DS:830B is the parent's byte at BP - 2    differing cases {'0791:5A33': 52}
+wave_ord.rs  T54 saved_line: DS:8324 cleared                                        differing cases {'0791:5A33': 120}
+wave_ord.rs  T54 saved_line: DS:8327 cleared in play                                differing cases {'0791:5A33': 120}
+wave_ord.rs  T54 woodwork_bounce: the flag DS:8324 indexes the table                differing cases {'0791:593B': 99}
+wave_ord.rs  T54 woodwork_bounce: the table at DS:7FC                               differing cases {'0791:593B': 67}
+wave_ord.rs  T54 woodwork_bounce: the return address of 06D0 (5950)                 differing cases {'0791:593B': 120}
+wave_ord.rs  T54 woodwork_bounce: nothing when DS:8327 is 5                         differing cases {'0791:593B': 59}
+wave_ord.rs  T54 woodwork_bounce: the template 0x1B asks 06FA                       differing cases {'0791:593B': 15}
+wave_ord.rs  T54 woodwork_bounce: 06FA answering non-zero ends it                   differing cases {'0791:593B': 15}
+wave_ord.rs  T54 woodwork_bounce: the velocity DS:82FE negated                      differing cases {'0791:593B': 35}
+wave_ord.rs  T54 woodwork_bounce: the speed divided by 4                            differing cases {'0791:593B': 28}
+wave_ord.rs  T54 woodwork_bounce: the arguments of 214B:0D56                        differing cases {'0791:593B': 38}
+wave_ord.rs  T54 woodwork_bounce: the speed DS:8300 set                             differing cases {'0791:593B': 38}
+wave_ord.rs  T54 woodwork_bounce: the return address of 2AA3 (59A0)                 differing cases {'0791:593B': 38}
+wave_ord.rs  T54 woodwork_bounce: the parent's byte at BP - 1                       differing cases {'0791:593B': 38}
+wave_ord.rs  T54 woodwork_bounce: the parent's result set to 1                      differing cases {'0791:593B': 38}
+wave_ord.rs  T54 on_tour: the search starts at index 0x24                           differing cases {'0791:DB38': 92}
+wave_ord.rs  T54 on_tour: the search ends at index 0                                differing cases {'0791:DB38': 0}
+wave_ord.rs  T54 on_tour: the flags of the compare with 0xFE                        differing cases {'0791:DB38': 0}
+wave_ord.rs  T54 on_tour: a fixture below 0xFE ends the search                      differing cases {'0791:DB38': 28}
+wave_ord.rs  T54 on_tour: the index goes down by one                                differing cases {'0791:DB38': 36}
+wave_ord.rs  T54 on_tour: 0x48 bytes a country's list                               differing cases {'0791:DB38': 67}
+wave_ord.rs  T54 on_tour: the lists at DS:A92F                                      differing cases {'0791:DB38': 64}
+wave_ord.rs  T54 on_tour: 8 bytes a fixture                                         differing cases {'0791:DB38': 62}
+wave_ord.rs  T54 on_tour: the fixture before                                        differing cases {'0791:DB38': 92}
+wave_ord.rs  T54 on_tour: the return address of 5A38 (DBC5)                         differing cases {'0791:DB38': 92}
+wave_ord.rs  T54 on_tour: the return address of DAF8 (DB49)                         differing cases {'0791:DB38': 120}
+wave_ord.rs  T54 on_tour: the answer read back from BP - 1                          differing cases {'0791:DB38': 89}
+wave_ord.rs  T54 add_fixture: the game record's count +0x28                         differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: 8 bytes a fixture                                     differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the new fixture is 8 below the next                   differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: B at +6                                               differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: A at +4                                               differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the mark 0xFF                                         differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the group byte argument                               differing cases {'1771:5D94': 104}
+wave_ord.rs  T54 add_fixture: the group at +1                                       differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the sides in order A then B                           differing cases {'1771:5D94': 86}
+wave_ord.rs  T54 add_fixture: 0xBF bytes a country                                  differing cases {'1771:5D94': 60}
+wave_ord.rs  T54 add_fixture: managed when the byte +0x2E is above 0x80             differing cases {'1771:5D94': 44}
+wave_ord.rs  T54 add_fixture: the kind at +2                                        differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the count raised by one                               differing cases {'1771:5D94': 120}
+wave_ord.rs  T54 add_fixture: the group-not-written variant is ignored              differing cases {'1771:5D94 (variant:group-not-written)': 60}
+wave_ord.rs  T54 add_fixture: the managed-not-marked variant is ignored             differing cases {'1771:5D94 (variant:managed-not-marked)': 31}
+wave_ord.rs  T54 booking: the line 0x32                                             differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the message 0xEFE                                         differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the word DS:82EE                                          differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the speed setting +0x3F of the game record                differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: 200 times the speed                                       differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the player's status +0x10                                 differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the status element 5                                      differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: 10 bookings a side                                        differing cases {'0791:798D': 87}
+wave_ord.rs  T54 booking: the booking counted once                                  differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: DS:8321 counts up to 5                                    differing cases {'0791:798D': 29}
+wave_ord.rs  T54 booking: the player's byte +0 asks 1771:0B77                       differing cases {'0791:798D': 88}
+wave_ord.rs  T54 booking: only an unmanaged side loses the tactic                   differing cases {'0791:798D': 120}
+wave_ord.rs  T54 booking: the player word +0xD passed to 33CD                       differing cases {'0791:798D': 23}
+wave_ord.rs  T54 booking: the pitch record's player word +0xD                       differing cases {'0791:798D': 103}
+wave_ord.rs  T54 bench_best_for_position: the parent's country word +6              differing cases {'0791:AC67': 105}
+wave_ord.rs  T54 bench_best_for_position: the squad pointer kept at BP - 6          differing cases {'0791:AC67': 120}
+wave_ord.rs  T54 bench_best_for_position: the bench slot argument                   differing cases {'0791:AC67': 117}
+wave_ord.rs  T54 bench_best_for_position: the return address of 3216 (ACB2)         differing cases {'0791:AC67': 120}
+wave_ord.rs  T54 bench_best_for_position: an unavailable player ends it             differing cases {'0791:AC67': 120}
+wave_ord.rs  T54 bench_best_for_position: the player's byte +7 indexes the table    differing cases {'0791:AC67': 68}
+wave_ord.rs  T54 bench_best_for_position: the table at DS:99A2                      differing cases {'0791:AC67': 79}
+wave_ord.rs  T54 bench_best_for_position: the return address of 377E (ACE9)         differing cases {'0791:AC67': 66}
+wave_ord.rs  T54 bench_best_for_position: a tie does not replace                    differing cases {'0791:AC67': 21}
+wave_ord.rs  T54 bench_best_for_position: the slot stored is k                      differing cases {'0791:AC67': 41}
+wave_ord.rs  T54 bench_best_for_position: the table written at DS:99A2 + byte       differing cases {'0791:AC67': 41}
+wave_ord.rs  T54 bench_best_for_position: the variant is ignored                    differing cases {'0791:AC67 (variant:bench-tie-replaces)': 9}
+wave_ord.rs  T54 bench_best_for_position: the held player's strength pushed         differing cases {'0791:AC67': 66}
+wave_ord.rs  T54 select_man_of_the_match: the best starts at 1                      differing cases {'0791:CAB0': 3}
+wave_ord.rs  T54 select_man_of_the_match: two sides                                 differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: the sides' countries at DS:9B34           differing cases {'0791:CAB0': 117}
+wave_ord.rs  T54 select_man_of_the_match: twenty players a side                     differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: the reserve's byte +0x10                  differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: the set 3 of 0C57                         differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: a reserve not in the set is skipped       differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: 0x7FFF means no performance               differing cases {'0791:CAB0': 114}
+wave_ord.rs  T54 select_man_of_the_match: above 5000 is reduced by 10000            differing cases {'0791:CAB0': 73}
+wave_ord.rs  T54 select_man_of_the_match: the reduction 10000                       differing cases {'0791:CAB0': 120}
+wave_ord.rs  T54 select_man_of_the_match: a tie does not replace                    differing cases {'0791:CAB0': 102}
+wave_ord.rs  T54 select_man_of_the_match: the man at DS:7C3A                        differing cases {'0791:CAB0': 119}
+wave_ord.rs  T54 select_man_of_the_match: the man is squad word k                   differing cases {'0791:CAB0': 118}
+wave_ord.rs  T54 select_man_of_the_match: the best kept at BP - 5                   differing cases {'0791:CAB0': 119}
+wave_ord.rs  T54 select_man_of_the_match: the man-best-reversed variant is ignored  differing cases {'0791:CAB0 (variant:man-best-reversed)': 60}
+wave_ord.rs  T54 select_man_of_the_match: the man-tie-replaces variant is ignored   differing cases {'0791:CAB0 (variant:man-tie-replaces)': 49}
+VIOLATION wave_ord.rs: not labelled EQUIVALENT but caught in no case: T54 timed_notice: the waits at DS:87C
+VIOLATION wave_ord.rs: not labelled EQUIVALENT but caught in no case: T54 on_tour: the search ends at index 0
+VIOLATION wave_ord.rs: not labelled EQUIVALENT but caught in no case: T54 on_tour: the flags of the compare with 0xFE

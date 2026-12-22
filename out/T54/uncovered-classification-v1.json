@@ -1,0 +1,91 @@
+{
+ "cases": 500,
+ "coverage": "out/T54/coverage-v1.json",
+ "items": {
+  "body|takers.py:computer_order|A286->300": {
+   "class": "unreachable-structure",
+   "reason": "the false arm of `if r.ax <= 11` after `r.ax = word(-4) + 1`: the outer counter at BP - 4 runs 1 to 10 and the loop ends when it is 10, so r.ax is at most 11 and the test is always true (the other arm, the inner loop, is covered).",
+   "source": "T54"
+  },
+  "body|takers.py:computer_order|J286:POP_JUMP_IF_FALSE@776:jump": {
+   "class": "unreachable-structure",
+   "reason": "the false arm of `if r.ax <= 11` after `r.ax = word(-4) + 1`: the outer counter at BP - 4 runs 1 to 10 and the loop ends when it is 10, so r.ax is at most 11 and the test is always true (the other arm, the inner loop, is covered).",
+   "source": "T54"
+  },
+  "helper|contests.py:nested|A55->56": {
+   "class": "unreachable-caller",
+   "reason": "`nested(mem, r, levels)` goes up `levels - 1` further frames by `for _ in range(levels - 1)`; the only caller here, saved_line, asks for one level, so the loop body never runs (a caller with more levels is outside this batch).",
+   "source": "T54"
+  },
+  "helper|contests.py:nested|J55:FOR_ITER@92:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`nested(mem, r, levels)` goes up `levels - 1` further frames by `for _ in range(levels - 1)`; the only caller here, saved_line, asks for one level, so the loop body never runs (a caller with more levels is outside this batch).",
+   "source": "T54"
+  },
+  "helper|contests.py:nested|L56": {
+   "class": "unreachable-caller",
+   "reason": "`nested(mem, r, levels)` goes up `levels - 1` further frames by `for _ in range(levels - 1)`; the only caller here, saved_line, asks for one level, so the loop body never runs (a caller with more levels is outside this batch).",
+   "source": "T54"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`_end(r, value=True)` returns AX: none of the 19 routines returns a value.",
+   "source": "T47 (the same helper item, same reason)"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.leave|A134->135": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (`self._bps` not empty: no guest call since `enter`). All twelve routines of this batch call the guest before they leave, so the frame is always read back from memory (the else arm); the held-frame arm is covered by routines without a guest call, such as T53's 0791:29B3.",
+   "source": "T54"
+  },
+  "helper|runtime.py:Regs.leave|J134:POP_JUMP_IF_FALSE@58:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (`self._bps` not empty: no guest call since `enter`). All twelve routines of this batch call the guest before they leave, so the frame is always read back from memory (the else arm); the held-frame arm is covered by routines without a guest call, such as T53's 0791:29B3.",
+   "source": "T54"
+  },
+  "helper|runtime.py:Regs.leave|L135": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (`self._bps` not empty: no guest call since `enter`). All twelve routines of this batch call the guest before they leave, so the frame is always read back from memory (the else arm); the held-frame arm is covered by routines without a guest call, such as T53's 0791:29B3.",
+   "source": "T54"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w16` caller here (`add_placement_bonus`) names it as `1771:600B`.",
+   "source": "T50"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w8` caller here (`move_byte_wrap`) names it as `214B:XXXX`.",
+   "source": "T51"
+  }
+ }
+}
