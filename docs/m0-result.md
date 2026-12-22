@@ -1536,3 +1536,36 @@ Limits, in full. Four routines, one loop. The packed screens in the cases are ma
 
 **Input for the owner.** 186 routines since T46. A static count now gives 315 of 566 ports with a Rust body and **31** routines without one that translated routines call. `0791:CC7B` `choose_captain_or_taker` (88 lines) has none left among its callees, so it can be the next batch. Still yours to decide: a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`), and whether to close the 31 gaps before new routines.
 
+## Twenty-second sample (T59, the captain and set-piece taker prompt)
+
+[confirmed: measured 2026-12-22 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T59/` (README there); task: [T59](tasks/T59.md), chosen by the owner.] One routine, `0791:CC7B` `choose_captain_or_taker`: the prompt that looks up the current captain or taker, lets the computer choose for a player who cannot, then draws the list and reads keys until one accepts. It was waiting for the screen unpacker (T58).
+
+### What was translated
+
+`crates/core/src/wave_prompt.rs`: 399 Rust lines for 120 Python lines (88 in the routine, 32 in 9 same-module helpers, T46's measure; 168 with the imported helpers): **3.33 Rust per Python line**, as high as T56's: many guest calls, each a closure and an `await`.
+
+### A new harness directive
+
+The loop reads the pressed key from `DS:A976`, which the key routine writes. The scripted callee could set AX and ZF and add one to a byte, not write a chosen value. **T59 adds `poke RET ADDRESS v1 v2 ...`** to the case format, read by `oracle.py` and the case runner alike: each time a call with return address `RET` returns, the next value is written to the byte. No earlier case has the line, so no receipt changed. A test fails if either side stops applying it.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **1,000 of 1,000**: the main row and a chain row, every tap, write, call, site, final register, flag and changed byte |
+| Equal at the first run | **both rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | **every line, branch and jump of the body**; 19 items of helpers not reached, all classified (13 forms no caller here uses, 3 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **81 of 81 mutants caught** at the first run, none equivalent |
+
+**Two catches are thin:** moving the captain's "past the eleven" bound by one differs in 1 of 120 cases, and dropping one of the two leaving keys in 2. The gate asks for one. A change to the generator could lose them, and the gate would then say so.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 19:35 to 20:49): **about 74 min wall**, of which about 62 min waiting for the gate (estimate), about 12 min working. Per 100 Python lines (120): about **0.17** working, above the break-even range of T38 (0.04 to 0.14); as in T58, a one-routine batch pays the fixed costs over few lines.
+
+### What this says, and what it does not
+
+Limits, in full. One routine. The squads, tables, keys and answers in the cases are synthetic; the keys the port waits for are written by the `poke` directive, not by the key routine. The chain row ends by design at a planted stop or bad return. The hours are this session's wall clock and the split into waiting and working is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 187 routines since T46. A static count gives 316 of 566 ports with a Rust body and **31** routines without one that translated routines call. The takers order now waits only on the two whole-match loops (`9B0C`, `9B5B`), which need your decision on a bound for the guest calls of `frame`. The other direction open is closing the 31 gaps, the largest being the dead-ball and substitution calls (`0791:6D4E`, `0791:8062`) and the match-commentary news lines (`000E`).
+
