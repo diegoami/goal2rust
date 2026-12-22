@@ -80,7 +80,7 @@ fn cbw_r<H: Host>(h: &mut H, r: &mut Regs) -> Result<(), H::Err> {
 }
 
 /// geometry.c2996 (2996): 1 when the ball slot DS:830B is below 0xC.
-fn c2996<H: Host>(h: &mut H, r: &mut Regs) -> Result<(), H::Err> {
+pub(crate) fn c2996<H: Host>(h: &mut H, r: &mut Regs) -> Result<(), H::Err> {
     r.enter(h, 2)?;
     let v = if ds8(h, BALL_SLOT)? < 0xC { 1 } else { 0 };
     r.set_al(h, v)?;

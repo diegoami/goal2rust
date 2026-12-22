@@ -1,1 +1,2 @@
 2026-12-22T12:56:10Z T57 start: the restart set-up and the shoot-out (6 routines); sources read; callee closure checked (214B:0329 stays a guest call); spec
+2026-12-22T13:05:01Z wave_shoot.rs written (6 routines; 2C54, 2996 and 1D6F bodies factored for in-line use) and compiling clean with -D warnings; harness (SHOOT table, shoot_lines, rows, chain rows, variant) added; 6 main and 6 chain rows equal at the first 60-case run (no translation fault); A10A's steering then fixed (the bump ended its loop before the first kick), rows equal again
