@@ -2678,6 +2678,8 @@ def stop_lines(routine, seed, sp):
         out.append(f'mem {ds(0x8317):#x} {word(rng.randrange(1 << 16))}')
         blob(ds(0x7920), [rng.choice([1, 0xFF, 2, 0]), rng.choice([1, 0xFF, 2, 0])])
         answers[1] = rng.choice([0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x180])
+        if rng.random() < 0.3:                                       # the line's call rewrites DS:830E: what is read after it is DS:830C, not this
+            out.append(f'poke 0791:82FF {ds(0x830E):#x} {rng.randrange(256)}')
     elif routine == '0791:7E60':
         put(0, high() | rng.choice([0, 1, 1, 0xFF]))
         game()
@@ -2721,7 +2723,7 @@ def stop_lines(routine, seed, sp):
         out.append('kitkeys ' + ' '.join(str(rng.choice([13, 27, 32, 0x41, 0xB1])) for _ in range(3)))
         answers = [rng.choice([0, 0x100, 1, 1, 2, 0xFF]) for _ in range(61)]
         if rng.random() < 0.3:                                       # the quick flag set during the pictures: the loop ends without the arrival test
-            out.append(f'poke 0791:7940 {ds(0x9A3E):#x} ' + ' '.join(['0'] * rng.choice([5, 20, 21, 30]) + ['1'] * 40))
+            out.append(f'poke 0791:7940 {ds(0x9A3E):#x} ' + ' '.join(['0'] * rng.choice([5, 20, 21, 30]) + [str(rng.choice([1, 1, 2, 0xFF]))] * 40))
     elif routine == '0791:7A43':
         side = rng.choice([0, 0, 1, 1, 0xFF])
         put(0, high() | side)
