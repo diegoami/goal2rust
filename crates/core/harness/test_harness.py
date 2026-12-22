@@ -79,6 +79,28 @@ class RustHang(unittest.TestCase):
                 compare.CASE_BIN = saved
         self.assertTrue(problem.startswith('HANG'), problem)
 
+    def outcome(self, script):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / 'case'
+            fake.write_text(script)
+            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+            saved = compare.CASE_BIN
+            compare.CASE_BIN = fake
+            try:
+                return compare.compare(Path(tmp) / 'x.case', expected='line')
+            finally:
+                compare.CASE_BIN = saved
+
+    def test_a_core_that_dies_is_a_difference_not_a_stopped_run(self):
+        problem = self.outcome('#!/bin/sh\nkill -9 $$\n')
+        self.assertTrue(problem.startswith('CRASH'), problem)
+
+    @unittest.skipUnless(sys.platform == 'linux', 'the cap is set on Linux')
+    def test_a_core_that_asks_for_more_than_the_cap_dies_of_it(self):
+        more = compare.RUST_MEMORY_BYTES + (1 << 30)
+        problem = self.outcome(f'#!{sys.executable}\nbytearray({more})\n')
+        self.assertTrue(problem.startswith('CRASH'), problem)
+
 
 class CallerFrame(unittest.TestCase):
     def lines(self, routine, seed, **kw):
