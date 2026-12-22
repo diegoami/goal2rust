@@ -34,7 +34,7 @@ RUST_TIMEOUT_S = 30
 
 # T58: a routine that runs away writing is a difference too, and must not take the machine down first. The core keeps its log in memory, so its address space is
 # capped (a case takes megabytes; the longest correct logs seen are well under this).
-RUST_MEMORY_BYTES = 2 << 30
+RUST_MEMORY_BYTES = 512 << 20
 
 
 class RustHang(Exception):
