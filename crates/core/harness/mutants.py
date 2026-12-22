@@ -1463,7 +1463,7 @@ MUTANTS = [
     ('wave_unpack.rs', 'let bp = get(h, r, Reg::Bp)?;\n    r.push(h, bp)?;', 'let bp = get(h, r, Reg::Bp)?;\n    r.push(h, bp + 1)?;', ['214B:0147'], 'T58 unpack_screen_rle: the frame pointer pushed'),
     ('wave_unpack.rs', 'while di != end {', 'while di < end {', ['214B:0147'], 'T58 unpack_screen_rle: a row ends where DI meets its end'),
     ('wave_unpack.rs', 'if ax & 0xFF != 0xFF {', 'if ax & 0xFF != 0xFE {', ['214B:0147'], 'T58 unpack_screen_rle: the attribute marker 0xFF'),
-    ('wave_unpack.rs', 'ax = ((ax & 0xFF) << 8) | (ax & 0xFF);', 'ax = ((ax & 0xFF) << 8) | ((ax + 1) & 0xFF);', ['214B:0147'], 'T58 unpack_screen_rle: the attribute in AH and AL'),
+    ('wave_unpack.rs', 'ax = ((ax & 0xFF) << 8) | (ax & 0xFF);', 'ax = ((ax & 0xFF) << 8) | ((ax + 1) & 0xFF);', ['214B:0147'], 'EQUIVALENT: T58 unpack_screen_rle: the attribute in AH and AL (only AL is changed, and the next lodsb of 016D overwrites AL before anything reads it)'),
     ('wave_unpack.rs', 'if ax & 0xFF == 0 {', 'if ax & 0xFF == 1 {', ['214B:0147'], 'T58 unpack_screen_rle: the run marker 0'),
     ('wave_unpack.rs', 'r.push(h, cx)?;', 'r.push(h, cx + 1)?;', ['214B:0147'], 'T58 unpack_screen_rle: CX pushed around a run'),
     ('wave_unpack.rs', 'r.set(Reg::Sp, sp + 2);', 'r.set(Reg::Sp, sp + 4);', ['214B:0147'], 'T58 unpack_screen_rle: the pushed CX popped'),
@@ -1504,12 +1504,13 @@ MUTANTS = [
     ('wave_unpack.rs', 'r.local16(h, -2, ds)?;', 'r.local16(h, -2, ds + 1)?;', ['214B:05F0'], 'T58 unpack_screen_row_record: the record segment kept at BP - 2'),
     ('wave_unpack.rs', 'row.wrapping_sub(1) & M', 'row & M', ['214B:05F0'], 'T58 unpack_screen_row_record: rows count from 1'),
     ('wave_unpack.rs', '* 0x50;', '* 0x51;', ['214B:05F0'], 'T58 unpack_screen_row_record: a row is 0x50 cells'),
-    ('wave_unpack.rs', 'r.set(Reg::Dx, product >> 16);', 'r.set(Reg::Dx, product >> 17);', ['214B:05F0'], 'T58 unpack_screen_row_record: DX holds the high word'),
+    ('wave_unpack.rs', 'r.set(Reg::Dx, product >> 16);', 'r.set(Reg::Dx, product >> 17);', ['214B:05F0'], "EQUIVALENT: T58 unpack_screen_row_record: DX holds the high word (the decoder run in line sets DX to the last cell before the port's one store, so this DX never reaches the machine, in the port as here)"),
     ('wave_unpack.rs', 'r.set(Reg::Ax, (product & M) + 1);', 'r.set(Reg::Ax, (product & M) + 2);', ['214B:05F0'], 'T58 unpack_screen_row_record: the header is 1-based'),
     ('wave_unpack.rs', 'h.write(ds * 16 + 0x79A4,', 'h.write(ds * 16 + 0x79A5,', ['214B:05F0'], 'T58 unpack_screen_row_record: the header written at DS:79A4'),
     ('wave_unpack.rs', 'code_at(h, "214B:060E")', 'code_at(h, "214B:060F")', ['214B:05F0'], "T58 unpack_screen_row_record: the header's write site"),
     ('wave_unpack.rs', '0x061F', '0x0620', ['214B:05F0'], 'T58 unpack_screen_row_record: the return address of the call'),
     ('wave_unpack.rs', '0xA96E, ds, 0x79A4, ds))', '0xA96E, ds, 0x79A6, ds))', ['214B:05F0'], 'T58 unpack_screen_row_record: the source is the record'),
+    ('wave_unpack.rs', 'ax = ((ax & 0xFF) << 8)', 'ax = ((ax & 0x7F) << 8)', ['214B:0147'], 'T58 unpack_screen_rle: the attribute byte goes to AH'),
 ]
 
 

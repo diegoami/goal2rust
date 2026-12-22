@@ -3322,6 +3322,42 @@ class T58Unpack(unittest.TestCase):
         for name, old, _, _, what in mine:
             self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T58'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), receipt['chain']), (rows, {}))
+        for address, row in receipt['routines'].items():
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), address)
+            digest = hashlib.sha256()
+            for text in run_all.case_texts(address, True, row['cases'], False, ()):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], address)
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())      # the two runs merged: every mutant of the list once
+        listed = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T58 ', 'EQUIVALENT: T58'))]
+        self.assertEqual([r['what'] for r in final], listed)
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (61, 2))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 17)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())
+        missed = [r['what'] for r in first if not sum(r['routines'].values())]
+        self.assertEqual((len(first), sorted('EQUIVALENT: ' + w for w in missed)),
+                         (60, sorted(r['what'].split(' (')[0] for r in final if r['equivalent'])))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 30)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body') or 'unpack_screen' in k], [])      # the bodies and the decoder are covered
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,3 +4,5 @@
 2026-12-22T16:53:08Z 500-case receipt done 16:42:41Z (4 rows 500/500 equal), coverage 500 done 16:45:06Z (30 helper items classified, none in the decoder), from an export of 1a20021
 2026-12-22T17:04:02Z first gate run CRASHED after 5 mutants: a mutant reading a row count of 0 ran away and the case binary was killed at 12.8 GB; compare.py now counts a died core as a difference (CRASH) and caps it at 2 GB; gate restarted
 2026-12-22T17:14:24Z cap lowered to 512 MB (heaviest rows still equal); gate restarted (the second start wrote no receipt)
+2026-12-22T18:12:04Z first complete gate run: 58 of 60 caught (thinnest 17 of 120); the 2 misses are equivalent and labelled; second run of the 2 relabelled and 1 added
+2026-12-22T18:15:28Z second gate run done; merged receipt 61 mutants, 59 caught, 2 equivalent, 0 violations; tests written and mutation-checked
