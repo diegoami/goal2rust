@@ -1312,7 +1312,7 @@ MUTANTS = [
     ('wave_shoot.rs', 'r.set(Reg::Ax, 1);\n            r.push(h, 1)?;', 'r.set(Reg::Ax, 1);\n            r.push(h, 2)?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the pushed delta word'),
     ('wave_shoot.rs', 'r.push(h, 0x2A67)?;', 'r.push(h, 0x2A68)?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the far return address of 1D6F'),
     ('wave_shoot.rs', 'let cs = h.seg(0x0791) as u32;\n            r.push(h, cs)?;', 'let cs = h.seg(0x0791) as u32 + 1;\n            r.push(h, cs)?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the pushed code segment'),
-    ('wave_shoot.rs', 'r.set(Reg::Sp, sp_frame);', 'r.set(Reg::Sp, sp_frame + 2);', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: SP back to the frame'),
+    ('wave_shoot.rs', 'r.set(Reg::Sp, sp_frame);', 'r.set(Reg::Sp, sp_frame + 2);', ['0791:2A15'], "EQUIVALENT: T57 advance_unavailable_ball_slot: SP back to the frame (the register cache is the only thing set: no later store writes SP from it, and the cache is dropped at the next guest call, as the port's `R.sp = sp_frame` before a resumed `Regs`)"),
     ('wave_shoot.rs', 'bounds[0], bounds[1], 1, None)?;', 'bounds[0], bounds[1], 1, Some("wrap-high-inclusive"))?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the byte wrap inclusive high'),
     ('wave_shoot.rs', 'r.set(Reg::Ax, a + plus);', 'r.set(Reg::Ax, a + plus + 1);', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the bound added to the base'),
     ('wave_shoot.rs', 'let (off, seg) = (a[0] as u32, a[1] as u32);', 'let (off, seg) = (a[1] as u32, a[0] as u32);', ['0791:2F28'], 'T57 in_attack_zone: the arguments offset then segment'),
@@ -1447,6 +1447,8 @@ MUTANTS = [
     ('wave_shoot.rs', 'r.push(h, ds)?;\n            r.push(h, BALL_SLOT)?;', 'r.push(h, ds + 1)?;\n            r.push(h, BALL_SLOT)?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the pushed data segment word'),
     ('wave_shoot.rs', 'r.push(h, BALL_SLOT)?;\n            let mut bounds', 'r.push(h, BALL_SLOT + 1)?;\n            let mut bounds', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the pushed address of the ball slot'),
     ('wave_shoot.rs', 'r.push(h, bounds[i])?;', 'r.push(h, bounds[i] + 1)?;', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the bound word left on the stack'),
+    ('wave_shoot.rs', 'let v = ds8(h, BALL_SLOT)?;\n            r.set(Reg::Ax, v);', 'let v = ds8(h, BALL_SLOT + 1)?;\n            r.set(Reg::Ax, v);', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the ball slot read in the loop'),
+    ('wave_shoot.rs', '&[ds, di], "2A35", true)', '&[ds, di], "2A35", false)', ['0791:2A15'], 'T57 advance_unavailable_ball_slot: the 2956 call is far'),
 ]
 
 

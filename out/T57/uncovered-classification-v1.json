@@ -1,0 +1,266 @@
+{
+ "cases": 500,
+ "coverage": "out/T57/coverage-v1.json",
+ "items": {
+  "helper|geometry.py:c2be5|A145->146": {
+   "class": "unreachable-structure",
+   "reason": "the `jl` arm of the 32-bit compare of 0 (DX) with BX: BX is the sign extension of a sign-extended byte, so as a signed word it is 0 or -1, and 0 < BX never holds.",
+   "source": "T57"
+  },
+  "helper|geometry.py:c2be5|J145:POP_JUMP_IF_FALSE@428:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the `jl` arm of the 32-bit compare of 0 (DX) with BX: BX is the sign extension of a sign-extended byte, so as a signed word it is 0 or -1, and 0 < BX never holds.",
+   "source": "T57"
+  },
+  "helper|geometry.py:c2be5|L146": {
+   "class": "unreachable-structure",
+   "reason": "the `jl` arm of the 32-bit compare of 0 (DX) with BX: BX is the sign extension of a sign-extended byte, so as a signed word it is 0 or -1, and 0 < BX never holds.",
+   "source": "T57"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`_end(r, value=True)` returns AX: no routine of this batch returns a value.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.store|A204->205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|L205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|L206": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|L207": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:Regs.store|L208": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`4 if far else 2`, the near arm: the one routine of this batch that reads its arguments with `args` is 2F28, a far entry.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A930->943": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A931->932": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A933->934": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A935->936": {
+   "class": "unreachable-caller",
+   "reason": "the `wrap-high-inclusive` arm: 2A15 passes no variant to the byte wrap, as the port does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A943->944": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A943->945": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A945->946": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A945->948": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A949->950": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|A949->951": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J930:POP_JUMP_IF_FALSE@100:jump": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J931:POP_JUMP_IF_FALSE@146:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J933:POP_JUMP_IF_FALSE@198:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J935:POP_JUMP_IF_FALSE@214:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the `wrap-high-inclusive` arm: 2A15 passes no variant to the byte wrap, as the port does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J943:POP_JUMP_IF_FALSE@420:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J943:POP_JUMP_IF_FALSE@420:jump": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J945:POP_JUMP_IF_FALSE@472:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J945:POP_JUMP_IF_FALSE@472:jump": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J949:POP_JUMP_IF_TRUE@492:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|J949:POP_JUMP_IF_TRUE@492:jump": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L932": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L934": {
+   "class": "unreachable-caller",
+   "reason": "the arms for a sum with a non-zero high word: 2A15, the one caller, adds 1 to a byte, so the high word of the sum is 0.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L936": {
+   "class": "unreachable-caller",
+   "reason": "the `wrap-high-inclusive` arm: 2A15 passes no variant to the byte wrap, as the port does.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L943": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L944": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L945": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L946": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L948": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L949": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L950": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L951": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|runtime.py:wrap_add|L952": {
+   "class": "unreachable-caller",
+   "reason": "`wrap_add` with delta <= 0: the one caller in this batch is 2A15, which passes delta 1.",
+   "source": "T57"
+  },
+  "helper|setup.py:guest|J57:POP_JUMP_IF_FALSE@86:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`ret if \":\" in ret else f\"0791:{ret}\"`, the arm for a return address that names its segment: every guest call of this batch through it passes a bare 0791 offset.",
+   "source": "T57"
+  },
+  "helper|setup.py:w8|J87:POP_JUMP_IF_FALSE@118:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`, the arm for a site that names its segment: the one `w8` of this batch (A10A at A252) passes a bare 0791 offset.",
+   "source": "T57"
+  }
+ }
+}
