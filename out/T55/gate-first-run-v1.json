@@ -1,0 +1,1562 @@
+[
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the length byte of s",
+  "routines": {
+   "23E4:06E3": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the scan starts at the second byte of s",
+  "routines": {
+   "23E4:06E3": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: an empty sub is found at 1",
+  "routines": {
+   "23E4:06E3": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: a one-byte sub is found at the byte before DI",
+  "routines": {
+   "23E4:06E3": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the number of positions is the length difference plus one",
+  "routines": {
+   "23E4:06E3": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the match starts a sub's length before DI",
+  "routines": {
+   "23E4:06E3": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the scan moves one byte on after a miss",
+  "routines": {
+   "23E4:06E3": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the last position is tried",
+  "routines": {
+   "23E4:06E3": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 sys_str_pos: the index is counted from the length byte",
+  "routines": {
+   "23E4:06E3": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "23E4:06E3": "029c2b511d89a6d1b3165a693d787f066c2c2dde2f5b71ac27ca3aa34353f21d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the local string at BP - 0x15",
+  "routines": {
+   "214B:09DA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the value pushed high word first",
+  "routines": {
+   "214B:09DA": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the maximum length 0x14 in AX",
+  "routines": {
+   "214B:09DA": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the return address of 12F6 (09F7)",
+  "routines": {
+   "214B:09DA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the pad is the width less the digits",
+  "routines": {
+   "214B:09DA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: the length byte of the local string",
+  "routines": {
+   "214B:09DA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: AL is the last digit",
+  "routines": {
+   "214B:09DA": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 number_to_string: a negative value negated",
+  "routines": {
+   "214B:09DA": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:09DA": "9dfde456689124e0e84a0bf30862d30a557bc98b977c36e804b3e06b41a0e19c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the text pointer at BP + 10",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the line buffer at BP - 0x51",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the return address of the first copy (036A)",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: a line not starting with a space gets the prefix",
+  "routines": {
+   "214B:0350": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the expression buffer at BP - 0x159",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: half the free columns",
+  "routines": {
+   "214B:0350": 74
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the centre column",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the line length 80",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the first marker at DS:345",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the colour 0x82 of a marked line",
+  "routines": {
+   "214B:0350": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the row argument",
+  "routines": {
+   "214B:0350": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the return addresses of the line written",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the second marker at DS:348",
+  "routines": {
+   "214B:0350": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the first cell offset +3",
+  "routines": {
+   "214B:0350": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350": "69e4dc60e6d0a15080866836a9039e1f9367b6bde38b55d95d1d1732a9a4ac8e"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 message_line_memory: the omit variant is ignored",
+  "routines": {
+   "214B:0350 (variant:omit-214b-0350)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:0350 (variant:omit-214b-0350)": "da818503b77aa15476248826e2155732a0e45469397f6a76269a114c7a0d029b"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the text shortened to 40",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the row 25",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the suffix at 0791:B74",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the three pushed words dropped",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the wait of 600",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the wait is a near call",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: a key pressed is read",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: Y answers yes",
+  "routines": {
+   "0791:0B7C": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the key at DS:A976",
+  "routines": {
+   "0791:0B7C": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the answer starts as no",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the return address of the line writer (0BD0)",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 ask_do_you_want: the answer read back from BP - 1",
+  "routines": {
+   "0791:0B7C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0B7C": "ed5805c386639ead7542c6e6ccf0fe24b0b8eeec9891f13ba2e462884da3066d"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the screen pointer kept at BP - 10",
+  "routines": {
+   "0791:054C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the first argument shifted by 8",
+  "routines": {
+   "0791:054C": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the template at DS:613E",
+  "routines": {
+   "0791:054C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the expression buffer at BP - 0x10B",
+  "routines": {
+   "0791:054C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the line at BP - 6",
+  "routines": {
+   "0791:054C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the text shortened to 5",
+  "routines": {
+   "0791:054C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: two digits draw the first one",
+  "routines": {
+   "0791:054C": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the first digit is the first character",
+  "routines": {
+   "0791:054C": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the first digit at 0x45",
+  "routines": {
+   "0791:054C": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the last digit is the last character",
+  "routines": {
+   "0791:054C": 116
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C": "2a7b1155ab133b4fbdffc8bab5e1c5b4159855b99d7cdd0d2873da8141cbc571"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 big_digits_memory: the omit variant is ignored",
+  "routines": {
+   "0791:054C (variant:omit-0791-054c)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:054C (variant:omit-0791-054c)": "d998b559d8bbe42d1175cb03637d6b7d0f21e699e0473a0dee3cf185ab7e78e2"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the pointer argument",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the colour 0x70",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the text buffer at BP - 0x104",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the first score at DS:9B3D",
+  "routines": {
+   "0791:0712": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the first row 2",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the column 0x1F",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the pointer kept at BP - 4",
+  "routines": {
+   "0791:0712": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712": "94c4b6047c393f6974ab8dc063f5d849c762a3c50cd4d326e710c73afa692f45"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 score_into_buffer: the omit variant is ignored",
+  "routines": {
+   "0791:0712 (variant:omit-0791-0712)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:0712 (variant:omit-0791-0712)": "9f4a486741568adeeeca0f6345c34e9d0d6cfc0fc9a5d82bda431b3a97ef0d3c"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: X is the word at BP + 0xA",
+  "routines": {
+   "1771:5E3A": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: Y is the word at BP + 0xC",
+  "routines": {
+   "1771:5E3A": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: P is the word at BP + 4",
+  "routines": {
+   "1771:5E3A": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: X second when X is P",
+  "routines": {
+   "1771:5E3A": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: no bonus for the kind 1",
+  "routines": {
+   "1771:5E3A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: 0xBF bytes a country",
+  "routines": {
+   "1771:5E3A": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: the bonus 200",
+  "routines": {
+   "1771:5E3A": 74
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A": "7d872850bdb1be8311d8fc790cd37295e121b27d62d40c4a5d417afe711bde37"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: the sides-not-swapped variant is ignored",
+  "routines": {
+   "1771:5E3A (variant:sides-not-swapped)": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A (variant:sides-not-swapped)": "3940e067b053d3e0c2d25c5f623111af41c6b365eab38d52bbe1ee0a599c5105"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 add_fixture_with_bonus: the bonus-on-every-kind variant is ignored",
+  "routines": {
+   "1771:5E3A (variant:bonus-on-every-kind)": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5E3A (variant:bonus-on-every-kind)": "f6c221896aa604a1cfffb413abe94718445ae0ccdf34af6580d27da2c04b78a6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the game record at DS:A923",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the record pointer kept at BP - 5",
+  "routines": {
+   "0791:DBFA": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the index byte +1",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the flag byte +0x13",
+  "routines": {
+   "0791:DBFA": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the first suffix at 0791:DBDB",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the second suffix at 0791:DBEA",
+  "routines": {
+   "0791:DBFA": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the return address of DB38 (DC48)",
+  "routines": {
+   "0791:DBFA": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the tour test only when not refused",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: allowed when the second message is not shown",
+  "routines": {
+   "0791:DBFA": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the three pushed words dropped",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 squad_change_allowed: the arguments of the message",
+  "routines": {
+   "0791:DBFA": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DBFA": "9a8a01e9df402b81b2ba58bda4d75c716f41b5ccaf2fc915c69c768ac6c440b9"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: 20 bytes a player",
+  "routines": {
+   "0791:A920": 91
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: 0xBF bytes a country",
+  "routines": {
+   "0791:A920": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the squad word k is at 2 k - 2",
+  "routines": {
+   "0791:A920": 95
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the eleven first words",
+  "routines": {
+   "0791:A920": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the word is the player's",
+  "routines": {
+   "0791:A920": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the second side's country DS:9B36",
+  "routines": {
+   "0791:A920": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the first-slot bytes at DS:668",
+  "routines": {
+   "0791:A920": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the index found is k",
+  "routines": {
+   "0791:A920": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pitch_slot_of_player: the slot is the index plus the first-slot byte",
+  "routines": {
+   "0791:A920": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A920": "28d4ef1928e53f4451bd92462f6a90760c3e8dfd4ca516c73cd0b8ae6da250ab"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the side is a signed byte",
+  "routines": {
+   "0791:1FDD": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: 10 words a side in the mark table",
+  "routines": {
+   "0791:1FDD": 101
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the second start byte for the slot 5",
+  "routines": {
+   "0791:1FDD": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: no candidates past 11",
+  "routines": {
+   "0791:1FDD": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the candidates run to 11",
+  "routines": {
+   "0791:1FDD": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the player word +0xD",
+  "routines": {
+   "0791:1FDD": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the return address of 3216 (2055)",
+  "routines": {
+   "0791:1FDD": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the return address of A920 (2092)",
+  "routines": {
+   "0791:1FDD": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the pushed element dropped",
+  "routines": {
+   "0791:1FDD": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the holder's pitch record",
+  "routines": {
+   "0791:1FDD": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the challenger's pitch record",
+  "routines": {
+   "0791:1FDD": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: a tie keeps the holder",
+  "routines": {
+   "0791:1FDD": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: the mark is the player word",
+  "routines": {
+   "0791:1FDD": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 pick_marker_by_skill: a holder is compared",
+  "routines": {
+   "0791:1FDD": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:1FDD": "436bc418be87c8546e7dee3e0a65261a323ebd8b59d0dd695884de24aba6fcd6"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the player pointer kept at BP - 0x10D",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: a keeper has the position byte 0",
+  "routines": {
+   "1771:3BD3": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the saved panel at BP - 0x108",
+  "routines": {
+   "1771:3BD3": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the first tactic name at DS:EA6",
+  "routines": {
+   "1771:3BD3": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: four tactic rows",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the own-tactic element is the tactic + 4",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the temporary text at BP - 0x20D",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the tactic text table at DS:6AA0 (an own tactic)",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the tactic text table at DS:6AA0 (the squad's)",
+  "routines": {
+   "1771:3BD3": 79
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the row of an own tactic",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the held words of an own tactic",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the flag DS:C1E",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the player is on side 1 when his country is DS:9B36",
+  "routines": {
+   "1771:3BD3": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the mark test reads DS:9A3E + 40 side + 2 slot",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the marked player word",
+  "routines": {
+   "1771:3BD3": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the column 43 of the card",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: 19 bytes a position name",
+  "routines": {
+   "1771:3BD3": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the position names at DS:69B6",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the attribute DS:AAB2",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the element 7 of the marker",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the text at 1771:3BD1",
+  "routines": {
+   "1771:3BD3": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the marker line only with the element",
+  "routines": {
+   "1771:3BD3": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the panel restored for a keeper",
+  "routines": {
+   "1771:3BD3": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3": "04b5e39021626139cb8dd200c911ee166010b5f76e427ba292d44ad8a8acd7fa"
+  }
+ },
+ {
+  "file": "wave_tak.rs",
+  "what": "T55 tactics_panel_memory: the omit variant is ignored",
+  "routines": {
+   "1771:3BD3 (variant:omit-1771-3bd3)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3BD3 (variant:omit-1771-3bd3)": "8071b7d98b32290b30fc1ad5bc4d48e1a42cfb4d756b9bfc771671e83362d3ea"
+  }
+ }
+]

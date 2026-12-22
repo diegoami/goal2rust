@@ -1,0 +1,216 @@
+{
+ "cases": 500,
+ "coverage": "out/T55/coverage-v1.json",
+ "items": {
+  "body|runtime.py:sys_str_pos|J1271:POP_JUMP_IF_FALSE@646:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while cx` test, which the compiler places before the loop: `cx` is the length of s, which is not 0 (the empty s returns earlier) for the scan of a one-byte sub, and the sub's length, which is 2 or more, for the compare; the loop-back test that ends each loop is the other jump instruction and is covered (a miss and a match both end them).",
+   "source": "T55"
+  },
+  "body|runtime.py:sys_str_pos|J1289:POP_JUMP_IF_FALSE@866:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while cx` test, which the compiler places before the loop: `cx` is the length of s, which is not 0 (the empty s returns earlier) for the scan of a one-byte sub, and the sub's length, which is 2 or more, for the compare; the loop-back test that ends each loop is the other jump instruction and is covered (a miss and a match both end them).",
+   "source": "T55"
+  },
+  "helper|positioning.py:guest|A93->94": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `positioning.guest` that sets AX or DX in the machine before the call (`ax=` / `dx=`): pick_marker_by_skill, the only routine of this batch that uses it, passes neither (the arm is covered by other batches' positioning routines, such as T50's 0791:4D3F).",
+   "source": "T55"
+  },
+  "helper|positioning.py:guest|A95->96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|positioning.py:guest|J93:POP_JUMP_IF_NONE@8:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `positioning.guest` that sets AX or DX in the machine before the call (`ax=` / `dx=`): pick_marker_by_skill, the only routine of this batch that uses it, passes neither (the arm is covered by other batches' positioning routines, such as T50's 0791:4D3F).",
+   "source": "T55"
+  },
+  "helper|positioning.py:guest|J95:POP_JUMP_IF_NONE@54:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|positioning.py:guest|L94": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `positioning.guest` that sets AX or DX in the machine before the call (`ax=` / `dx=`): pick_marker_by_skill, the only routine of this batch that uses it, passes neither (the arm is covered by other batches' positioning routines, such as T50's 0791:4D3F).",
+   "source": "T55"
+  },
+  "helper|positioning.py:guest|L96": {
+   "class": "unreachable-caller",
+   "reason": "`positioning.guest(mem, target, *args, at, far, ax=None, dx=None)`: the branch that sets DX before a call: `begin_chase` and `best_leader_available` set AX at most (`near(..., ax=...)`) and never DX.",
+   "source": "T50"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`4 if far else 2` in `args`: the near form of the entry; the two routines here that read their arguments through `args` (`upcase_string`, `sys_str_copy`) are both far.",
+   "source": "T52"
+  },
+  "helper|runtime.py:str_of_long|A661->662": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|A663->664": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|A665->667": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|J661:POP_JUMP_IF_FALSE@126:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|J663:POP_JUMP_IF_FALSE@140:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|J665:POP_JUMP_IF_FALSE@154:jump": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|L662": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long|L664": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|A713->714": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|A717->718": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|J713:POP_JUMP_IF_FALSE@520:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|J717:FOR_ITER@692:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|J721:POP_JUMP_IF_FALSE@900:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|L714": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|L715": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:str_of_long_core|L718": {
+   "class": "unreachable-caller",
+   "reason": "the padding arms of `Str(value:width, s)` (23E4:12F6): its only caller here, number_to_string, passes width 0 and the maximum 20, so the pad is always 0 (the digits are 11 at most, the width never exceeds the maximum and never the digits); the arms for a width above the digits belong to the routine 23E4:12F6 itself (sys_str_of_long), which is not in this batch.",
+   "source": "T55"
+  },
+  "helper|runtime.py:sub_flags|A257->258": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|A261->262": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|A267->268": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J257:POP_JUMP_IF_FALSE@82:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J261:POP_JUMP_IF_FALSE@210:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|J267:POP_JUMP_IF_FALSE@312:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L258": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L262": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|runtime.py:sub_flags|L268": {
+   "class": "unreachable-structure",
+   "reason": "`sub_flags(al, 0, 8)` of next_fixture_is_tour's test of AL subtracts zero, so r = a: the borrow `a < b` is never true, the half-borrow `(a ^ b ^ r) & 0x10` is a ^ 0 ^ a = 0, and the overflow `(a ^ b) & (a ^ r) & sign` has a ^ r = 0. Only the sign flag is reachable, and it is covered (callee answers 0x80 and 0xFF).",
+   "source": "T53"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "`at if \":\" in at else f\"0791:{at}\"`: the instruction without a segment; the only `w16` caller here (`add_placement_bonus`) names it as `1771:600B`.",
+   "source": "T50"
+  },
+  "helper|takers.py:guest|J29:FOR_ITER@98:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`takers.guest` drops the `EARLIER_ARGS` words of its return address: the three returns `wait_or_key` uses are not in the table, so the loop over earlier words is never entered.",
+   "source": "T49"
+  }
+ }
+}

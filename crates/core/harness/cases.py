@@ -1920,7 +1920,7 @@ def tak_lines(routine, seed, sp):
     if routine == '23E4:06E3':                                      # the string s (args 0, 1) and the substring (args 2, 3), Pascal strings over a small alphabet
         alphabet = rng.choice([b'ab', b'abc', b'abcd'])
         text = bytes(rng.choice(alphabet) for _ in range(rng.choice([0, 1, 2, 5, 12, 40, rng.randrange(60)])))
-        mode = rng.choice(['inside', 'inside', 'edge', 'free', 'long'])
+        mode = rng.choice(['inside', 'inside', 'edge', 'free', 'long', 'empty'])
         if mode == 'inside' and len(text) > 1:
             i = rng.randrange(len(text))
             sub = text[i:i + rng.choice([1, 2, 3, 5])]
@@ -1928,6 +1928,8 @@ def tak_lines(routine, seed, sp):
             sub = text[-rng.choice([1, 2, 3]):] if rng.random() < 0.5 else text[:rng.choice([1, 2, 3])]
         elif mode == 'long':
             sub = bytes(rng.choice(alphabet) for _ in range(len(text) + rng.choice([1, 2, 5])))
+        elif mode == 'empty':
+            sub = b''
         else:
             sub = bytes(rng.choice(alphabet) for _ in range(rng.choice([0, 1, 1, 2, 3, 5])))
         lin = region()

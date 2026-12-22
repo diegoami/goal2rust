@@ -1,0 +1,132 @@
+wave_tak.rs  T55 sys_str_pos: the length byte of s                                  differing cases {'23E4:06E3': 114}
+wave_tak.rs  T55 sys_str_pos: the scan starts at the second byte of s               differing cases {'23E4:06E3': 102}
+wave_tak.rs  T55 sys_str_pos: an empty sub is found at 1                            differing cases {'23E4:06E3': 5}
+wave_tak.rs  T55 sys_str_pos: a one-byte sub is found at the byte before DI         differing cases {'23E4:06E3': 21}
+wave_tak.rs  T55 sys_str_pos: the number of positions is the length difference plus one differing cases {'23E4:06E3': 41}
+wave_tak.rs  T55 sys_str_pos: the match starts a sub's length before DI             differing cases {'23E4:06E3': 34}
+wave_tak.rs  T55 sys_str_pos: the scan moves one byte on after a miss               differing cases {'23E4:06E3': 31}
+wave_tak.rs  T55 sys_str_pos: the last position is tried                            differing cases {'23E4:06E3': 15}
+wave_tak.rs  T55 sys_str_pos: the index is counted from the length byte             differing cases {'23E4:06E3': 60}
+wave_tak.rs  T55 number_to_string: the local string at BP - 0x15                    differing cases {'214B:09DA': 120}
+wave_tak.rs  T55 number_to_string: the value pushed high word first                 differing cases {'214B:09DA': 103}
+wave_tak.rs  T55 number_to_string: the maximum length 0x14 in AX                    differing cases {'214B:09DA': 0}
+wave_tak.rs  T55 number_to_string: the return address of 12F6 (09F7)                differing cases {'214B:09DA': 120}
+wave_tak.rs  T55 number_to_string: the pad is the width less the digits             differing cases {'214B:09DA': 120}
+wave_tak.rs  T55 number_to_string: the length byte of the local string              differing cases {'214B:09DA': 120}
+wave_tak.rs  T55 number_to_string: AL is the last digit                             differing cases {'214B:09DA': 0}
+wave_tak.rs  T55 number_to_string: a negative value negated                         differing cases {'214B:09DA': 30}
+wave_tak.rs  T55 message_line_memory: the text pointer at BP + 10                   differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the line buffer at BP - 0x51                  differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the return address of the first copy (036A)   differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: a line not starting with a space gets the prefix differing cases {'214B:0350': 68}
+wave_tak.rs  T55 message_line_memory: the expression buffer at BP - 0x159           differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: half the free columns                         differing cases {'214B:0350': 74}
+wave_tak.rs  T55 message_line_memory: the centre column                             differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the line length 80                            differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the first marker at DS:345                    differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the colour 0x82 of a marked line              differing cases {'214B:0350': 111}
+wave_tak.rs  T55 message_line_memory: the row argument                              differing cases {'214B:0350': 119}
+wave_tak.rs  T55 message_line_memory: the return addresses of the line written      differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the second marker at DS:348                   differing cases {'214B:0350': 120}
+wave_tak.rs  T55 message_line_memory: the first cell offset +3                      differing cases {'214B:0350': 103}
+wave_tak.rs  T55 message_line_memory: the omit variant is ignored                   differing cases {'214B:0350 (variant:omit-214b-0350)': 60}
+wave_tak.rs  T55 ask_do_you_want: the text shortened to 40                          differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the row 25                                        differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the suffix at 0791:B74                            differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the three pushed words dropped                    differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the wait of 600                                   differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the wait is a near call                           differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: a key pressed is read                             differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: Y answers yes                                     differing cases {'0791:0B7C': 25}
+wave_tak.rs  T55 ask_do_you_want: the key at DS:A976                                differing cases {'0791:0B7C': 54}
+wave_tak.rs  T55 ask_do_you_want: the answer starts as no                           differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the return address of the line writer (0BD0)      differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 ask_do_you_want: the answer read back from BP - 1                  differing cases {'0791:0B7C': 120}
+wave_tak.rs  T55 big_digits_memory: the screen pointer kept at BP - 10              differing cases {'0791:054C': 120}
+wave_tak.rs  T55 big_digits_memory: the first argument shifted by 8                 differing cases {'0791:054C': 103}
+wave_tak.rs  T55 big_digits_memory: the template at DS:613E                         differing cases {'0791:054C': 120}
+wave_tak.rs  T55 big_digits_memory: the expression buffer at BP - 0x10B             differing cases {'0791:054C': 120}
+wave_tak.rs  T55 big_digits_memory: the line at BP - 6                              differing cases {'0791:054C': 120}
+wave_tak.rs  T55 big_digits_memory: the text shortened to 5                         differing cases {'0791:054C': 120}
+wave_tak.rs  T55 big_digits_memory: two digits draw the first one                   differing cases {'0791:054C': 57}
+wave_tak.rs  T55 big_digits_memory: the first digit is the first character          differing cases {'0791:054C': 30}
+wave_tak.rs  T55 big_digits_memory: the first digit at 0x45                         differing cases {'0791:054C': 37}
+wave_tak.rs  T55 big_digits_memory: the last digit is the last character            differing cases {'0791:054C': 116}
+wave_tak.rs  T55 big_digits_memory: the omit variant is ignored                     differing cases {'0791:054C (variant:omit-0791-054c)': 60}
+wave_tak.rs  T55 score_into_buffer: the pointer argument                            differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the colour 0x70                                 differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the text buffer at BP - 0x104                   differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the first score at DS:9B3D                      differing cases {'0791:0712': 114}
+wave_tak.rs  T55 score_into_buffer: the first row 2                                 differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the column 0x1F                                 differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the pointer kept at BP - 4                      differing cases {'0791:0712': 120}
+wave_tak.rs  T55 score_into_buffer: the omit variant is ignored                     differing cases {'0791:0712 (variant:omit-0791-0712)': 60}
+wave_tak.rs  T55 add_fixture_with_bonus: X is the word at BP + 0xA                  differing cases {'1771:5E3A': 99}
+wave_tak.rs  T55 add_fixture_with_bonus: Y is the word at BP + 0xC                  differing cases {'1771:5E3A': 98}
+wave_tak.rs  T55 add_fixture_with_bonus: P is the word at BP + 4                    differing cases {'1771:5E3A': 66}
+wave_tak.rs  T55 add_fixture_with_bonus: X second when X is P                       differing cases {'1771:5E3A': 61}
+wave_tak.rs  T55 add_fixture_with_bonus: no bonus for the kind 1                    differing cases {'1771:5E3A': 120}
+wave_tak.rs  T55 add_fixture_with_bonus: 0xBF bytes a country                       differing cases {'1771:5E3A': 68}
+wave_tak.rs  T55 add_fixture_with_bonus: the bonus 200                              differing cases {'1771:5E3A': 74}
+wave_tak.rs  T55 add_fixture_with_bonus: the sides-not-swapped variant is ignored   differing cases {'1771:5E3A (variant:sides-not-swapped)': 33}
+wave_tak.rs  T55 add_fixture_with_bonus: the bonus-on-every-kind variant is ignored differing cases {'1771:5E3A (variant:bonus-on-every-kind)': 24}
+wave_tak.rs  T55 squad_change_allowed: the game record at DS:A923                   differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 squad_change_allowed: the record pointer kept at BP - 5            differing cases {'0791:DBFA': 90}
+wave_tak.rs  T55 squad_change_allowed: the index byte +1                            differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 squad_change_allowed: the flag byte +0x13                          differing cases {'0791:DBFA': 119}
+wave_tak.rs  T55 squad_change_allowed: the first suffix at 0791:DBDB                differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 squad_change_allowed: the second suffix at 0791:DBEA               differing cases {'0791:DBFA': 40}
+wave_tak.rs  T55 squad_change_allowed: the return address of DB38 (DC48)            differing cases {'0791:DBFA': 40}
+wave_tak.rs  T55 squad_change_allowed: the tour test only when not refused          differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 squad_change_allowed: allowed when the second message is not shown differing cases {'0791:DBFA': 40}
+wave_tak.rs  T55 squad_change_allowed: the three pushed words dropped               differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 squad_change_allowed: the arguments of the message                 differing cases {'0791:DBFA': 120}
+wave_tak.rs  T55 pitch_slot_of_player: 20 bytes a player                            differing cases {'0791:A920': 91}
+wave_tak.rs  T55 pitch_slot_of_player: 0xBF bytes a country                         differing cases {'0791:A920': 96}
+wave_tak.rs  T55 pitch_slot_of_player: the squad word k is at 2 k - 2               differing cases {'0791:A920': 95}
+wave_tak.rs  T55 pitch_slot_of_player: the eleven first words                       differing cases {'0791:A920': 120}
+wave_tak.rs  T55 pitch_slot_of_player: the word is the player's                     differing cases {'0791:A920': 120}
+wave_tak.rs  T55 pitch_slot_of_player: the second side's country DS:9B36            differing cases {'0791:A920': 57}
+wave_tak.rs  T55 pitch_slot_of_player: the first-slot bytes at DS:668               differing cases {'0791:A920': 63}
+wave_tak.rs  T55 pitch_slot_of_player: the index found is k                         differing cases {'0791:A920': 100}
+wave_tak.rs  T55 pitch_slot_of_player: the slot is the index plus the first-slot byte differing cases {'0791:A920': 100}
+wave_tak.rs  T55 pick_marker_by_skill: the side is a signed byte                    differing cases {'0791:1FDD': 41}
+wave_tak.rs  T55 pick_marker_by_skill: 10 words a side in the mark table            differing cases {'0791:1FDD': 101}
+wave_tak.rs  T55 pick_marker_by_skill: the second start byte for the slot 5         differing cases {'0791:1FDD': 38}
+wave_tak.rs  T55 pick_marker_by_skill: no candidates past 11                        differing cases {'0791:1FDD': 23}
+wave_tak.rs  T55 pick_marker_by_skill: the candidates run to 11                     differing cases {'0791:1FDD': 103}
+wave_tak.rs  T55 pick_marker_by_skill: the player word +0xD                         differing cases {'0791:1FDD': 103}
+wave_tak.rs  T55 pick_marker_by_skill: the return address of 3216 (2055)            differing cases {'0791:1FDD': 103}
+wave_tak.rs  T55 pick_marker_by_skill: the return address of A920 (2092)            differing cases {'0791:1FDD': 63}
+wave_tak.rs  T55 pick_marker_by_skill: the pushed element dropped                   differing cases {'0791:1FDD': 63}
+wave_tak.rs  T55 pick_marker_by_skill: the holder's pitch record                    differing cases {'0791:1FDD': 48}
+wave_tak.rs  T55 pick_marker_by_skill: the challenger's pitch record                differing cases {'0791:1FDD': 63}
+wave_tak.rs  T55 pick_marker_by_skill: a tie keeps the holder                       differing cases {'0791:1FDD': 28}
+wave_tak.rs  T55 pick_marker_by_skill: the mark is the player word                  differing cases {'0791:1FDD': 87}
+wave_tak.rs  T55 pick_marker_by_skill: a holder is compared                         differing cases {'0791:1FDD': 87}
+wave_tak.rs  T55 tactics_panel_memory: the player pointer kept at BP - 0x10D        differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: a keeper has the position byte 0             differing cases {'1771:3BD3': 56}
+wave_tak.rs  T55 tactics_panel_memory: the saved panel at BP - 0x108                differing cases {'1771:3BD3': 32}
+wave_tak.rs  T55 tactics_panel_memory: the first tactic name at DS:EA6              differing cases {'1771:3BD3': 32}
+wave_tak.rs  T55 tactics_panel_memory: four tactic rows                             differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the own-tactic element is the tactic + 4     differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the temporary text at BP - 0x20D             differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the tactic text table at DS:6AA0 (an own tactic) differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the tactic text table at DS:6AA0 (the squad's) differing cases {'1771:3BD3': 79}
+wave_tak.rs  T55 tactics_panel_memory: the row of an own tactic                     differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the held words of an own tactic              differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the flag DS:C1E                              differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the player is on side 1 when his country is DS:9B36 differing cases {'1771:3BD3': 20}
+wave_tak.rs  T55 tactics_panel_memory: the mark test reads DS:9A3E + 40 side + 2 slot differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: the marked player word                       differing cases {'1771:3BD3': 39}
+wave_tak.rs  T55 tactics_panel_memory: the column 43 of the card                    differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: 19 bytes a position name                     differing cases {'1771:3BD3': 22}
+wave_tak.rs  T55 tactics_panel_memory: the position names at DS:69B6                differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: the attribute DS:AAB2                        differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: the element 7 of the marker                  differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: the text at 1771:3BD1                        differing cases {'1771:3BD3': 29}
+wave_tak.rs  T55 tactics_panel_memory: the marker line only with the element        differing cases {'1771:3BD3': 40}
+wave_tak.rs  T55 tactics_panel_memory: the panel restored for a keeper              differing cases {'1771:3BD3': 120}
+wave_tak.rs  T55 tactics_panel_memory: the omit variant is ignored                  differing cases {'1771:3BD3 (variant:omit-1771-3bd3)': 60}
+VIOLATION wave_tak.rs: not labelled EQUIVALENT but caught in no case: T55 number_to_string: the maximum length 0x14 in AX
+VIOLATION wave_tak.rs: not labelled EQUIVALENT but caught in no case: T55 number_to_string: AL is the last digit
