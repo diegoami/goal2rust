@@ -3437,6 +3437,37 @@ class T59Prompt(unittest.TestCase):
         for name, old, _, _, what in mine:
             self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T59'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': ['0791:CC7B']})
+        self.assertEqual((list(receipt['routines']), list(receipt['chain'])), (['0791:CC7B'], ['0791:CC7B']))
+        for kind, chain in (('routines', False), ('chain', True)):
+            row = receipt[kind]['0791:CC7B']
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), kind)
+            digest = hashlib.sha256()
+            for text in run_all.case_texts('0791:CC7B', False, row['cases'], chain, run_all.row_variants('0791:CC7B') if not chain else ()):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], kind)
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())      # the one run of the gate: nothing was steered after it
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith('T59 ')])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (81, 0))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final), 1)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 19)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -2,3 +2,4 @@
 2026-12-22T19:36:19Z wave_prompt.rs written and compiling clean with -D warnings; poke directive added to both case readers; harness (PROMPT table, prompt_lines, rows, chain row, variant) added; main and chain row equal at the first 60-case run (no translation fault)
 2026-12-22T19:40:45Z coverage 200: every line, branch and jump of the body; 81 mutants written; first gate run and the 500-case receipt started
 2026-12-22T19:52:21Z 500-case receipt done 19:42:22Z (main + chain 500/500 equal), coverage 500 done 19:47:57Z (every line, branch and jump; 19 helper items classified), from an export of c23dc21
+2026-12-22T20:49:26Z gate run done: 81 of 81 caught at the first run, none equivalent (thinnest 1 and 2 of 120); tests written and mutation-checked

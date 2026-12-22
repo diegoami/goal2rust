@@ -1,0 +1,974 @@
+[
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: fourteen bytes of locals",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the country of the side at DS:9B34",
+  "routines": {
+   "0791:CC7B": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the side argument at BP + 6",
+  "routines": {
+   "0791:CC7B": 94
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the squad pointer offset at BP - 13",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the squad pointer segment at BP - 11",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the screen saved first",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: no choice at first",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: kind 1 is the captain",
+  "routines": {
+   "0791:CC7B": 77
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the captain's test return",
+  "routines": {
+   "0791:CC7B": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 6B65 is asked of position 1 for the captain",
+  "routines": {
+   "0791:CC7B": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: past the eleven for the captain",
+  "routines": {
+   "0791:CC7B": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: a captain who cannot is replaced",
+  "routines": {
+   "0791:CC7B": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the write site of the new captain",
+  "routines": {
+   "0791:CC7B": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 1F3C's answer at DS:9978",
+  "routines": {
+   "0791:CC7B": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 1F3C's table is ten bytes a side",
+  "routines": {
+   "0791:CC7B": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the chosen words' table at DS:9976",
+  "routines": {
+   "0791:CC7B": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: ten bytes a side in the table",
+  "routines": {
+   "0791:CC7B": 84
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: two bytes a kind in the table",
+  "routines": {
+   "0791:CC7B": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the second test is of the current one",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the current one past the eleven",
+  "routines": {
+   "0791:CC7B": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 6B65 is asked of the kind",
+  "routines": {
+   "0791:CC7B": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the computer chooses for a player who cannot",
+  "routines": {
+   "0791:CC7B": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the computer's table DS:764",
+  "routines": {
+   "0791:CC7B": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the two earlier words of 1FDD",
+  "routines": {
+   "0791:CC7B": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the search starts at the first row",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the current one is found by its word",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: a fit current one is highlighted",
+  "routines": {
+   "0791:CC7B": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the eleven rows",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the rows step by one",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the squad is counted from 1",
+  "routines": {
+   "0791:CC7B": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: two bytes a squad word",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the highlighted player kept at BP - 7",
+  "routines": {
+   "0791:CC7B": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: no current one: the first row",
+  "routines": {
+   "0791:CC7B": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: no current one: no player",
+  "routines": {
+   "0791:CC7B": 100
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the key is cleared before each drawing",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the pitch drawn under the panel",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: row 6 of the packed screens",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the panel template",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the second template is not the captain's",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the second template",
+  "routines": {
+   "0791:CC7B": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the title at column 23",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the title at row 65",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: a name on row n + 7",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the two earlier words of a name",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the card of the highlighted one",
+  "routines": {
+   "0791:CC7B": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the bar on row k + 7",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the bar attribute 13",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the colour 3 of the title of the kind",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the kind's title is eleven bytes",
+  "routines": {
+   "0791:CC7B": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the kind's titles at DS:A29",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the title's row and column",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the five earlier words of the title",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the captain's extra line",
+  "routines": {
+   "0791:CC7B": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the captain's line at 0791:CC73",
+  "routines": {
+   "0791:CC7B": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the captain's line in column 19",
+  "routines": {
+   "0791:CC7B": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the panel shown",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the wait of 1000",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: no key waiting accepts",
+  "routines": {
+   "0791:CC7B": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 13 and 27 leave the list",
+  "routines": {
+   "0791:CC7B": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: 13 leaves the list",
+  "routines": {
+   "0791:CC7B": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the space bar",
+  "routines": {
+   "0791:CC7B": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: space does nothing for the captain",
+  "routines": {
+   "0791:CC7B": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: space shows the saved screen",
+  "routines": {
+   "0791:CC7B": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: space's template on the visible screen",
+  "routines": {
+   "0791:CC7B": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: space waits for a key",
+  "routines": {
+   "0791:CC7B": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the key is upper-cased",
+  "routines": {
+   "0791:CC7B": 106
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: C lets the computer choose",
+  "routines": {
+   "0791:CC7B": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: C chooses the captain by 1F3C",
+  "routines": {
+   "0791:CC7B": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the computer's choice is taken",
+  "routines": {
+   "0791:CC7B": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: C leaves the list",
+  "routines": {
+   "0791:CC7B": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the key 13 takes the highlighted player",
+  "routines": {
+   "0791:CC7B": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: only a fit one is taken",
+  "routines": {
+   "0791:CC7B": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the enter-keeps-current variant is ignored",
+  "routines": {
+   "0791:CC7B (variant:enter-keeps-current)": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B (variant:enter-keeps-current)": "1f04c380c20809416fa7da85d1a1e78e7d84e0fc57c4b92f613b2b66c720fad1"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the cursor word at BP - 5",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: eleven rows of the cursor",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the two earlier words of the cursor",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the flag at BP - 3 ends the loop",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the screen restored at the end",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the answer is the highlighted player",
+  "routines": {
+   "0791:CC7B": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the answer kept at BP - 2",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ },
+ {
+  "file": "wave_prompt.rs",
+  "what": "T59 choose_captain_or_taker: the kit hook at 0791:D010",
+  "routines": {
+   "0791:CC7B": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:CC7B": "76aebb6e047156b2557b51009f832806cb1850de106a9b9dc401ab9f9df1dddb"
+  }
+ }
+]
