@@ -1,0 +1,1212 @@
+{
+ "cases": 500,
+ "routines": {
+  "214B:0147": {
+   "name": "unpack_screen_rle",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 0,
+      "branches_hit": 0,
+      "file": "runtime.py",
+      "first": 545,
+      "function": "unpack_screen_rle",
+      "jumps": {
+       "jumps": 0,
+       "missing": [],
+       "outcomes": 0,
+       "outcomes_hit": 0
+      },
+      "last": 550,
+      "lines": 4,
+      "lines_hit": 4,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.cld": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 178,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 180,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 9,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "150:POP_JUMP_IF_TRUE@28:fallthrough",
+         "154:POP_JUMP_IF_FALSE@124:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 16
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 21,
+       "missing_branches": [
+        "150->151",
+        "154->155",
+        "167->174"
+       ],
+       "missing_lines": [
+        151,
+        155,
+        156,
+        174
+       ],
+       "source": {
+        "150": "if not pend:",
+        "151": "return",
+        "154": "if len(pend) == 1:",
+        "155": "addr, data = pend[0]",
+        "156": "mem._write(addr, len(data), int.from_bytes(data, \"little\"), at)",
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 4,
+       "missing_branches": [
+        "134->137"
+       ],
+       "missing_lines": [
+        137,
+        138
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "137": "self.flush()",
+        "138": "self.bp = self._mem.u16(self._mem.ss_lin(self.sp))"
+       }
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@66:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:jump"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 10,
+       "missing_branches": [
+        "204->-196"
+       ],
+       "missing_lines": [],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [
+         "218:POP_JUMP_IF_FALSE@94:jump"
+        ],
+        "outcomes": 6,
+        "outcomes_hit": 5
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      },
+      "runtime.py:args": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 56,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "59:POP_JUMP_IF_FALSE@124:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:unpack_screen": {
+       "branches": 10,
+       "branches_hit": 10,
+       "first": 487,
+       "jumps": {
+        "jumps": 6,
+        "missing": [],
+        "outcomes": 12,
+        "outcomes_hit": 12
+       },
+       "last": 542,
+       "lines": 51,
+       "lines_hit": 51,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      }
+     }
+    }
+   }
+  },
+  "214B:0329": {
+   "name": "unpack_screen_to_buffer",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 0,
+      "branches_hit": 0,
+      "file": "runtime.py",
+      "first": 562,
+      "function": "unpack_screen_to_buffer",
+      "jumps": {
+       "jumps": 0,
+       "missing": [],
+       "outcomes": 0,
+       "outcomes_hit": 0
+      },
+      "last": 567,
+      "lines": 4,
+      "lines_hit": 4,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.cld": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 178,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 180,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 9,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "150:POP_JUMP_IF_TRUE@28:fallthrough",
+         "154:POP_JUMP_IF_FALSE@124:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 16
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 21,
+       "missing_branches": [
+        "150->151",
+        "154->155",
+        "167->174"
+       ],
+       "missing_lines": [
+        151,
+        155,
+        156,
+        174
+       ],
+       "source": {
+        "150": "if not pend:",
+        "151": "return",
+        "154": "if len(pend) == 1:",
+        "155": "addr, data = pend[0]",
+        "156": "mem._write(addr, len(data), int.from_bytes(data, \"little\"), at)",
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 4,
+       "missing_branches": [
+        "134->137"
+       ],
+       "missing_lines": [
+        137,
+        138
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "137": "self.flush()",
+        "138": "self.bp = self._mem.u16(self._mem.ss_lin(self.sp))"
+       }
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@66:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:jump"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 10,
+       "missing_branches": [
+        "204->-196"
+       ],
+       "missing_lines": [],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [
+         "218:POP_JUMP_IF_FALSE@94:jump"
+        ],
+        "outcomes": 6,
+        "outcomes_hit": 5
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      },
+      "runtime.py:args": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 56,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "59:POP_JUMP_IF_FALSE@124:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:invoke": {
+       "branches": 4,
+       "branches_hit": 3,
+       "first": 235,
+       "jumps": {
+        "jumps": 2,
+        "missing": [
+         "242:POP_JUMP_IF_NONE@76:jump"
+        ],
+        "outcomes": 4,
+        "outcomes_hit": 3
+       },
+       "last": 246,
+       "lines": 8,
+       "lines_hit": 8,
+       "missing_branches": [
+        "242->244"
+       ],
+       "missing_lines": [],
+       "source": {
+        "242": "if cs_paragraph is not None:"
+       }
+      },
+      "runtime.py:unpack_screen": {
+       "branches": 10,
+       "branches_hit": 10,
+       "first": 487,
+       "jumps": {
+        "jumps": 6,
+        "missing": [],
+        "outcomes": 12,
+        "outcomes_hit": 12
+       },
+       "last": 542,
+       "lines": 51,
+       "lines_hit": 51,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:unpack_to_buffer": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 553,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 559,
+       "lines": 4,
+       "lines_hit": 4,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      }
+     }
+    }
+   }
+  },
+  "214B:05DB": {
+   "name": "unpack_screen_796a_to_back",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 0,
+      "branches_hit": 0,
+      "file": "runtime.py",
+      "first": 570,
+      "function": "unpack_screen_796a_to_back",
+      "jumps": {
+       "jumps": 0,
+       "missing": [],
+       "outcomes": 0,
+       "outcomes_hit": 0
+      },
+      "last": 578,
+      "lines": 6,
+      "lines_hit": 6,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.cld": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 178,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 180,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 9,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "150:POP_JUMP_IF_TRUE@28:fallthrough",
+         "154:POP_JUMP_IF_FALSE@124:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 16
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 21,
+       "missing_branches": [
+        "150->151",
+        "154->155",
+        "167->174"
+       ],
+       "missing_lines": [
+        151,
+        155,
+        156,
+        174
+       ],
+       "source": {
+        "150": "if not pend:",
+        "151": "return",
+        "154": "if len(pend) == 1:",
+        "155": "addr, data = pend[0]",
+        "156": "mem._write(addr, len(data), int.from_bytes(data, \"little\"), at)",
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 4,
+       "missing_branches": [
+        "134->137"
+       ],
+       "missing_lines": [
+        137,
+        138
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "137": "self.flush()",
+        "138": "self.bp = self._mem.u16(self._mem.ss_lin(self.sp))"
+       }
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@66:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:jump"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 10,
+       "missing_branches": [
+        "204->-196"
+       ],
+       "missing_lines": [],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [
+         "218:POP_JUMP_IF_FALSE@94:jump"
+        ],
+        "outcomes": 6,
+        "outcomes_hit": 5
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      },
+      "runtime.py:invoke": {
+       "branches": 4,
+       "branches_hit": 3,
+       "first": 235,
+       "jumps": {
+        "jumps": 2,
+        "missing": [
+         "242:POP_JUMP_IF_NONE@76:jump"
+        ],
+        "outcomes": 4,
+        "outcomes_hit": 3
+       },
+       "last": 246,
+       "lines": 8,
+       "lines_hit": 8,
+       "missing_branches": [
+        "242->244"
+       ],
+       "missing_lines": [],
+       "source": {
+        "242": "if cs_paragraph is not None:"
+       }
+      },
+      "runtime.py:unpack_screen": {
+       "branches": 10,
+       "branches_hit": 10,
+       "first": 487,
+       "jumps": {
+        "jumps": 6,
+        "missing": [],
+        "outcomes": 12,
+        "outcomes_hit": 12
+       },
+       "last": 542,
+       "lines": 51,
+       "lines_hit": 51,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:unpack_to_buffer": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 553,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 559,
+       "lines": 4,
+       "lines_hit": 4,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      }
+     }
+    }
+   }
+  },
+  "214B:05F0": {
+   "name": "unpack_screen_row_record",
+   "rows": {
+    "main": {
+     "body": {
+      "branches": 0,
+      "branches_hit": 0,
+      "file": "runtime.py",
+      "first": 581,
+      "function": "unpack_screen_row_record",
+      "jumps": {
+       "jumps": 0,
+       "missing": [],
+       "outcomes": 0,
+       "outcomes_hit": 0
+      },
+      "last": 596,
+      "lines": 13,
+      "lines_hit": 13,
+      "missing_branches": [],
+      "missing_lines": [],
+      "source": {}
+     },
+     "helpers": {
+      "runtime.py:Regs.__init__": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 72,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 84,
+       "lines": 9,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.cld": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 178,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 180,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.enter": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 123,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 129,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.flush": {
+       "branches": 12,
+       "branches_hit": 9,
+       "first": 147,
+       "jumps": {
+        "jumps": 12,
+        "missing": [
+         "150:POP_JUMP_IF_TRUE@28:fallthrough",
+         "154:POP_JUMP_IF_FALSE@124:fallthrough",
+         "166:POP_JUMP_IF_FALSE@528:jump",
+         "166:POP_JUMP_IF_FALSE@718:fallthrough",
+         "167:POP_JUMP_IF_FALSE@538:jump",
+         "169:POP_JUMP_IF_FALSE@552:jump",
+         "169:POP_JUMP_IF_FALSE@562:jump",
+         "169:POP_JUMP_IF_FALSE@592:jump"
+        ],
+        "outcomes": 24,
+        "outcomes_hit": 16
+       },
+       "last": 175,
+       "lines": 25,
+       "lines_hit": 21,
+       "missing_branches": [
+        "150->151",
+        "154->155",
+        "167->174"
+       ],
+       "missing_lines": [
+        151,
+        155,
+        156,
+        174
+       ],
+       "source": {
+        "150": "if not pend:",
+        "151": "return",
+        "154": "if len(pend) == 1:",
+        "155": "addr, data = pend[0]",
+        "156": "mem._write(addr, len(data), int.from_bytes(data, \"little\"), at)",
+        "167": "if seen[i]:",
+        "174": "i += 1"
+       }
+      },
+      "runtime.py:Regs.leave": {
+       "branches": 2,
+       "branches_hit": 1,
+       "first": 131,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "134:POP_JUMP_IF_FALSE@58:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 139,
+       "lines": 6,
+       "lines_hit": 4,
+       "missing_branches": [
+        "134->137"
+       ],
+       "missing_lines": [
+        137,
+        138
+       ],
+       "source": {
+        "134": "if self._bps:",
+        "137": "self.flush()",
+        "138": "self.bp = self._mem.u16(self._mem.ss_lin(self.sp))"
+       }
+      },
+      "runtime.py:Regs.local16": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 144,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 145,
+       "lines": 1,
+       "lines_hit": 1,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.push": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 118,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 121,
+       "lines": 3,
+       "lines_hit": 3,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.ss": {
+       "branches": 2,
+       "branches_hit": 2,
+       "first": 106,
+       "jumps": {
+        "jumps": 1,
+        "missing": [],
+        "outcomes": 2,
+        "outcomes_hit": 2
+       },
+       "last": 112,
+       "lines": 5,
+       "lines_hit": 5,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:Regs.store": {
+       "branches": 6,
+       "branches_hit": 5,
+       "first": 196,
+       "jumps": {
+        "jumps": 6,
+        "missing": [
+         "201:POP_JUMP_IF_TRUE@66:jump",
+         "204:POP_JUMP_IF_TRUE@252:jump",
+         "204:POP_JUMP_IF_FALSE@276:jump"
+        ],
+        "outcomes": 12,
+        "outcomes_hit": 9
+       },
+       "last": 208,
+       "lines": 10,
+       "lines_hit": 10,
+       "missing_branches": [
+        "204->-196"
+       ],
+       "missing_lines": [],
+       "source": {
+        "204": "if self._flags_on or self._flags_off:"
+       }
+      },
+      "runtime.py:_register_property": {
+       "branches": 4,
+       "branches_hit": 4,
+       "first": 212,
+       "jumps": {
+        "jumps": 3,
+        "missing": [
+         "218:POP_JUMP_IF_FALSE@94:jump"
+        ],
+        "outcomes": 6,
+        "outcomes_hit": 5
+       },
+       "last": 228,
+       "lines": 12,
+       "lines_hit": 9,
+       "missing_branches": [],
+       "missing_lines": [
+        215,
+        225,
+        228
+       ],
+       "source": {
+        "215": "def get(self):",
+        "225": "def put(self, value):",
+        "228": "return property(get, put)"
+       }
+      },
+      "runtime.py:args": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 56,
+       "jumps": {
+        "jumps": 1,
+        "missing": [
+         "59:POP_JUMP_IF_FALSE@124:jump"
+        ],
+        "outcomes": 2,
+        "outcomes_hit": 1
+       },
+       "last": 59,
+       "lines": 2,
+       "lines_hit": 2,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:invoke": {
+       "branches": 4,
+       "branches_hit": 3,
+       "first": 235,
+       "jumps": {
+        "jumps": 2,
+        "missing": [
+         "242:POP_JUMP_IF_NONE@76:jump"
+        ],
+        "outcomes": 4,
+        "outcomes_hit": 3
+       },
+       "last": 246,
+       "lines": 8,
+       "lines_hit": 8,
+       "missing_branches": [
+        "242->244"
+       ],
+       "missing_lines": [],
+       "source": {
+        "242": "if cs_paragraph is not None:"
+       }
+      },
+      "runtime.py:unpack_screen": {
+       "branches": 10,
+       "branches_hit": 10,
+       "first": 487,
+       "jumps": {
+        "jumps": 6,
+        "missing": [],
+        "outcomes": 12,
+        "outcomes_hit": 12
+       },
+       "last": 542,
+       "lines": 51,
+       "lines_hit": 51,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      },
+      "runtime.py:unpack_to_buffer": {
+       "branches": 0,
+       "branches_hit": 0,
+       "first": 553,
+       "jumps": {
+        "jumps": 0,
+        "missing": [],
+        "outcomes": 0,
+        "outcomes_hit": 0
+       },
+       "last": 559,
+       "lines": 4,
+       "lines_hit": 4,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
+      }
+     }
+    }
+   }
+  }
+ },
+ "steering": true
+}

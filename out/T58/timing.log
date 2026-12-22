@@ -1,3 +1,4 @@
 2026-12-22T16:30:44Z T58 start: the screen unpacker family (4 leaf routines); sources read; spec
 2026-12-22T16:34:03Z wave_unpack.rs written (4 routines) and compiling clean with -D warnings; harness (UNPACK table, unpack_lines, rows) added; 4 rows equal at the first 60-case run (no translation fault)
 2026-12-22T16:37:05Z cases given a filled source segment (so an overshooting mutant stops); mutants written; first gate run started
+2026-12-22T16:53:08Z 500-case receipt done 16:42:41Z (4 rows 500/500 equal), coverage 500 done 16:45:06Z (30 helper items classified, none in the decoder), from an export of 1a20021
