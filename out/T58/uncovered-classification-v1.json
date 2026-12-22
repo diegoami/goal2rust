@@ -1,0 +1,156 @@
+{
+ "cases": 500,
+ "coverage": "out/T58/coverage-v1.json",
+ "items": {
+  "helper|runtime.py:Regs.flush|A150->151": {
+   "class": "unreachable-caller",
+   "reason": "`flush` with nothing pending: each routine of this batch flushes once, at its `store`, with its pushes still pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|A154->155": {
+   "class": "unreachable-caller",
+   "reason": "a flush of exactly one pending word: the decoder alone leaves the saved BP, DS and BP again pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|A167->174": {
+   "class": "unreachable-caller",
+   "reason": "a gap between the pending stack words: the frames and pushes of this batch follow one another down from one SP, so the pending bytes are one run.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|J150:POP_JUMP_IF_TRUE@28:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "`flush` with nothing pending: each routine of this batch flushes once, at its `store`, with its pushes still pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|J154:POP_JUMP_IF_FALSE@124:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "a flush of exactly one pending word: the decoder alone leaves the saved BP, DS and BP again pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@718:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "a gap between the pending stack words: the frames and pushes of this batch follow one another down from one SP, so the pending bytes are one run.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|J167:POP_JUMP_IF_FALSE@538:jump": {
+   "class": "unreachable-caller",
+   "reason": "a gap between the pending stack words: the frames and pushes of this batch follow one another down from one SP, so the pending bytes are one run.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@592:jump": {
+   "class": "unreachable-caller",
+   "reason": "a gap between the pending stack words: the frames and pushes of this batch follow one another down from one SP, so the pending bytes are one run.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|L151": {
+   "class": "unreachable-caller",
+   "reason": "`flush` with nothing pending: each routine of this batch flushes once, at its `store`, with its pushes still pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|L155": {
+   "class": "unreachable-caller",
+   "reason": "a flush of exactly one pending word: the decoder alone leaves the saved BP, DS and BP again pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|L156": {
+   "class": "unreachable-caller",
+   "reason": "a flush of exactly one pending word: the decoder alone leaves the saved BP, DS and BP again pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.flush|L174": {
+   "class": "unreachable-caller",
+   "reason": "a gap between the pending stack words: the frames and pushes of this batch follow one another down from one SP, so the pending bytes are one run.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.leave|A134->137": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame no longer held by the Regs (after a guest call): no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.leave|J134:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame no longer held by the Regs (after a guest call): no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.leave|L137": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame no longer held by the Regs (after a guest call): no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.leave|L138": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame no longer held by the Regs (after a guest call): no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.store|A204->-196": {
+   "class": "unreachable-caller",
+   "reason": "`store` with no flag to apply: every routine of this batch runs the `CLD` of 0147, so one is always pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@66:jump": {
+   "class": "unreachable-caller",
+   "reason": "`store(stack=True)`, the form used before a guest call: no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:jump": {
+   "class": "unreachable-caller",
+   "reason": "`store` with no flag to apply: every routine of this batch runs the `CLD` of 0147, so one is always pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "`store` with no flag to apply: every routine of this batch runs the `CLD` of 0147, so one is always pending.",
+   "source": "T58"
+  },
+  "helper|runtime.py:_register_property|J218:POP_JUMP_IF_FALSE@94:jump": {
+   "class": "unreachable-caller",
+   "reason": "the read of SP from the machine, in a `Regs` resumed after a guest call: no routine of this batch calls the guest.",
+   "source": "T58"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "`4 if far else 2`, the near arm: every routine of this batch is a far entry.",
+   "source": "T58"
+  },
+  "helper|runtime.py:invoke|A242->244": {
+   "class": "unreachable-caller",
+   "reason": "`invoke` of a near call, with no segment pushed: every in-line call of this batch is made after `push cs`.",
+   "source": "T58"
+  },
+  "helper|runtime.py:invoke|J242:POP_JUMP_IF_NONE@76:jump": {
+   "class": "unreachable-caller",
+   "reason": "`invoke` of a near call, with no segment pushed: every in-line call of this batch is made after `push cs`.",
+   "source": "T58"
+  }
+ }
+}

@@ -79,6 +79,28 @@ class RustHang(unittest.TestCase):
                 compare.CASE_BIN = saved
         self.assertTrue(problem.startswith('HANG'), problem)
 
+    def outcome(self, script):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / 'case'
+            fake.write_text(script)
+            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+            saved = compare.CASE_BIN
+            compare.CASE_BIN = fake
+            try:
+                return compare.compare(Path(tmp) / 'x.case', expected='line')
+            finally:
+                compare.CASE_BIN = saved
+
+    def test_a_core_that_dies_is_a_difference_not_a_stopped_run(self):
+        problem = self.outcome('#!/bin/sh\nkill -9 $$\n')
+        self.assertTrue(problem.startswith('CRASH'), problem)
+
+    @unittest.skipUnless(sys.platform == 'linux', 'the cap is set on Linux')
+    def test_a_core_that_asks_for_more_than_the_cap_dies_of_it(self):
+        more = compare.RUST_MEMORY_BYTES + (1 << 30)
+        problem = self.outcome(f'#!{sys.executable}\nbytearray({more})\n')
+        self.assertTrue(problem.startswith('CRASH'), problem)
+
 
 class CallerFrame(unittest.TestCase):
     def lines(self, routine, seed, **kw):
@@ -637,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT:       # T46 to T57 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK:       # T46 to T58 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2344,6 +2366,18 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_unpack_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T58Unpack.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_unpack::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -3193,6 +3227,129 @@ class T57Shoot(unittest.TestCase):
         self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
         self.assertEqual(len(classification['items']), 52)
         self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])                # every line, arc and jump of the six bodies is covered
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+class T58Unpack(unittest.TestCase):
+    """T58: the screen unpackers (4 leaf routines): where they are registered, what the generator lays out (packed screens that fill their rows exactly, over a
+    source segment filled with random bytes; sources and buffers that wrap their segments), the mutants, and the receipts. They need neither the oracle nor
+    the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'214B:0147': 'UNPACK_SCREEN_RLE', '214B:0329': 'UNPACK_SCREEN_TO_BUFFER', '214B:05DB': 'UNPACK_SCREEN_796A_TO_BACK',
+              '214B:05F0': 'UNPACK_SCREEN_ROW_RECORD'}
+
+    def screen(self, routine, seed, sp=0x2000):
+        """The case's packed screen read as the decoder reads it: (rows, cols, the source's (segment, offset), the buffer's (segment, offset), the fills)."""
+        lines = cases.unpack_lines(routine, seed, sp)
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        fills = [(int(l.split()[1], 16), int(l.split()[2], 16)) for l in lines if l.startswith('fill ')]
+        word = lambda lin: image[lin] | image[lin + 1] << 8
+        arg = lambda k: word(cases.SS * 16 + sp + 4 + 2 * k)
+        ds = cases.DS_LINEAR >> 4
+        if routine == '214B:0147':
+            source, buffer = (arg(1), arg(0)), (arg(3), arg(2))
+        elif routine == '214B:0329':
+            cell = arg(1) * 16 + arg(0)
+            source, buffer = (arg(3), arg(2)), (word(cell + 2), word(cell))
+        else:
+            cell = cases.DS_LINEAR + 0xA96E
+            source, buffer = (ds, 0x796A if routine == '214B:05DB' else 0x79A4), (word(cell + 2), word(cell))
+        read = lambda i: image[source[0] * 16 + ((source[1] + i) & 0xFFFF)]
+        rows, cols = read(2), read(3)
+        at = 4
+        for _ in range(rows if cols else 0):
+            left = cols
+            while left:
+                c = read(at)
+                at += 1
+                if c == 0xFF:
+                    at += 1
+                elif c == 0:
+                    left -= read(at)
+                    at += 1
+                else:
+                    left -= 1
+                self.assertGreaterEqual(left, 0, (routine, seed, 'a run passes the end of its row'))
+        return rows, cols, source, buffer, fills
+
+    def test_the_four_are_registered_and_have_no_chain_row_or_variant(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.UNPACK), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], True, address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertNotIn(address, run_all.CHAIN)
+            self.assertEqual(run_all.row_variants(address), ())
+            self.assertEqual(oracle_coverage.variants_of(address), ())
+            self.assertGreaterEqual(case_rs.count('wave_unpack::' + const), 2, const)
+
+    def test_every_packed_screen_fills_its_rows_exactly_over_a_filled_segment(self):
+        for address in self.CONSTS:
+            empty, no_rows, wraps_source, wraps_buffer = 0, 0, 0, 0
+            for s in range(300):
+                rows, cols, source, buffer, fills = self.screen(address, s)          # asserts the runs end with their rows
+                self.assertTrue(any(n == 0x10000 and at <= source[0] * 16 + source[1] < at + n for at, n in fills), (address, s))
+                empty += cols == 0
+                no_rows += rows == 0
+                wraps_source += source[1] > 0xFE00
+                wraps_buffer += buffer[1] >= 0xF000
+            self.assertGreaterEqual(empty, 5, address)
+            self.assertGreaterEqual(no_rows, 1, address)
+            self.assertGreaterEqual(wraps_buffer, 60, address)
+            if address in ('214B:0147', '214B:0329'):
+                self.assertGreaterEqual(wraps_source, 15, address)
+
+    def test_the_mutants_cover_the_four(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T58 ') or m[4].startswith('EQUIVALENT: T58')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    real[r] = real.get(r, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), 20 if address == '214B:0147' else 8, address)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T58'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), receipt['chain']), (rows, {}))
+        for address, row in receipt['routines'].items():
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), address)
+            digest = hashlib.sha256()
+            for text in run_all.case_texts(address, True, row['cases'], False, ()):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], address)
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())      # the two runs merged: every mutant of the list once
+        listed = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T58 ', 'EQUIVALENT: T58'))]
+        self.assertEqual([r['what'] for r in final], listed)
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (61, 2))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 17)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())
+        missed = [r['what'] for r in first if not sum(r['routines'].values())]
+        self.assertEqual((len(first), sorted('EQUIVALENT: ' + w for w in missed)),
+                         (60, sorted(r['what'].split(' (')[0] for r in final if r['equivalent'])))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 30)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body') or 'unpack_screen' in k], [])      # the bodies and the decoder are covered
         sums = {}
         for line in (out / 'sha256.txt').read_text().splitlines():
             digest, name = line.split()

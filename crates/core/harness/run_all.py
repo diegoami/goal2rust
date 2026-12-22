@@ -55,6 +55,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.CARD.items()],
     # T57: the restart set-up and the shoot-out (cases.SHOOT)
     *[(a, far, name) for a, (name, far) in cases.SHOOT.items()],
+    # T58: the screen unpackers (cases.UNPACK); leaves, no chain rows
+    *[(a, far, name) for a, (name, far) in cases.UNPACK.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)

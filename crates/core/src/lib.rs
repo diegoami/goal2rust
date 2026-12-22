@@ -63,6 +63,7 @@ pub mod wave_mid;
 pub mod wave_geo;
 pub mod wave_ord;
 pub mod wave_shoot;
+pub mod wave_unpack;
 pub mod wave_tak;
 
 pub mod strings;

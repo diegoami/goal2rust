@@ -1,0 +1,61 @@
+wave_unpack.rs T58 unpack_screen_rle: the frame has no locals                         differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: DS pushed                                       differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: CLD, not STD                                    differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: ES is the destination segment                   differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: the header word                                 differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: the header is two bytes                         differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: the first cell is 1-based                       differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: a cell is two bytes in the start offset         differing cases {'214B:0147': 101}
+wave_unpack.rs T58 unpack_screen_rle: the row count byte                              differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: two bytes a cell in the row width               differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: the frame pointer pushed                        differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: a row ends where DI meets its end               differing cases {'214B:0147': 17}
+wave_unpack.rs T58 unpack_screen_rle: the attribute marker 0xFF                       differing cases {'214B:0147': 95}
+wave_unpack.rs EQUIVALENT: T58 unpack_screen_rle: the attribute in AH and AL (only AL is changed, and the next lodsb of 016D overwrites AL before anything reads it) differing cases {'214B:0147': 0}
+wave_unpack.rs T58 unpack_screen_rle: the run marker 0                                differing cases {'214B:0147': 113}
+wave_unpack.rs T58 unpack_screen_rle: CX pushed around a run                          differing cases {'214B:0147': 111}
+wave_unpack.rs T58 unpack_screen_rle: the pushed CX popped                            differing cases {'214B:0147': 88}
+wave_unpack.rs T58 unpack_screen_rle: a run repeats the last cell                     differing cases {'214B:0147': 111}
+wave_unpack.rs T58 unpack_screen_rle: the run's write site                            differing cases {'214B:0147': 109}
+wave_unpack.rs T58 unpack_screen_rle: the literal's write site                        differing cases {'214B:0147': 108}
+wave_unpack.rs T58 unpack_screen_rle: a run steps one cell                            differing cases {'214B:0147': 109}
+wave_unpack.rs T58 unpack_screen_rle: the last cell kept in DX                        differing cases {'214B:0147': 64}
+wave_unpack.rs T58 unpack_screen_rle: the rows are counted down to 0                  differing cases {'214B:0147': 86}
+wave_unpack.rs T58 unpack_screen_rle: a row is 0xA0 bytes                             differing cases {'214B:0147': 86}
+wave_unpack.rs T58 unpack_screen_rle: the end of a row                                differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: BX ends with the row count                      differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: SI ends behind the stream                       differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: DI ends behind the last cell                    differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: lodsb steps one byte                            differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_rle: the arguments source before destination         differing cases {'214B:0147': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the frame has no locals                   differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the pointer's offset word                 differing cases {'214B:0329': 110}
+wave_unpack.rs T58 unpack_screen_to_buffer: the pointer's segment word                differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the call of 0147 is far                   differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the return address of the call            differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the pushed destination                    differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the pushed source                         differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the pointer argument offset then segment  differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_to_buffer: the source arguments                      differing cases {'214B:0329': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the frame has no locals                differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the call of 0329 is far                differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the return address of the call         differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the pushed segment of the source       differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the pushed source offset               differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the pushed buffer pointer              differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the buffer pointer at DS:A96E          differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the source at DS:796A                  differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_796a_to_back: the source segment                     differing cases {'214B:05DB': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the row argument                         differing cases {'214B:05F0': 104}
+wave_unpack.rs T58 unpack_screen_row_record: four bytes of locals                     differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the record offset kept at BP - 4         differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the record segment kept at BP - 2        differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: rows count from 1                        differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: a row is 0x50 cells                      differing cases {'214B:05F0': 107}
+wave_unpack.rs EQUIVALENT: T58 unpack_screen_row_record: DX holds the high word (the decoder run in line sets DX to the last cell before the port's one store, so this DX never reaches the machine, in the port as here) differing cases {'214B:05F0': 0}
+wave_unpack.rs T58 unpack_screen_row_record: the header is 1-based                    differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the header written at DS:79A4            differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the header's write site                  differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the return address of the call           differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_row_record: the source is the record                 differing cases {'214B:05F0': 120}
+wave_unpack.rs T58 unpack_screen_rle: the attribute byte goes to AH                   differing cases {'214B:0147': 35}

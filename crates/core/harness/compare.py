@@ -32,15 +32,32 @@ def normalise(lines):
 RUST_TIMEOUT_S = 30
 
 
+# T58: a routine that runs away writing is a difference too, and must not take the machine down first. The core keeps its log in memory, so its address space is
+# capped (a case takes megabytes; the longest correct logs seen are well under this).
+RUST_MEMORY_BYTES = 512 << 20
+
+
 class RustHang(Exception):
     pass
 
 
+class RustCrash(Exception):
+    pass
+
+
+def _capped():
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (RUST_MEMORY_BYTES, RUST_MEMORY_BYTES))
+
+
 def rust(path, timeout=RUST_TIMEOUT_S):
     try:
-        return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True, timeout=timeout).stdout
+        return subprocess.run([str(CASE_BIN), str(path)], capture_output=True, text=True, check=True, timeout=timeout,
+                              preexec_fn=_capped if sys.platform == 'linux' else None).stdout
     except subprocess.TimeoutExpired as exc:
         raise RustHang(f'the Rust core did not finish within {timeout} s') from exc
+    except subprocess.CalledProcessError as exc:
+        raise RustCrash(f'the Rust core exited with status {exc.returncode}: {(exc.stderr or "").strip()[-200:]}') from exc
 
 
 def compare(path, expected=None, timeout=RUST_TIMEOUT_S):
@@ -51,6 +68,8 @@ def compare(path, expected=None, timeout=RUST_TIMEOUT_S):
         got = rust(path, timeout).splitlines()
     except RustHang as exc:
         return f'HANG: {exc}'
+    except RustCrash as exc:
+        return f'CRASH: {exc}'
 
     a, b = normalise(expected), normalise(got)
     if a == b:

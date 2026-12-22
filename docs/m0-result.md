@@ -1500,3 +1500,39 @@ Limits, in full. Six routines of one family. The author is a model with the orac
 
 **Input for the owner.** T46 to T57 put 182 routines in the core. Yours to decide: the screen unpacker family (`214B:0329`, and `0791:CC7B` behind `214B:05F0`); a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`); and whether the next batch should close the 32 gaps rather than take new routines.
 
+## Twenty-first sample (T58, the screen unpackers)
+
+[confirmed: measured 2026-12-22 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T58/` (README there); task: [T58](tasks/T58.md), chosen by the owner.] Four leaf routines of `runtime.py`: the run-length screen decoder `214B:0147` and the three entries that run it in line, `0329`, `05DB` and `05F0`. `0329` was the most-called routine without a Rust body.
+
+### What was translated
+
+`crates/core/src/wave_unpack.rs`: 157 Rust lines for 112 Python lines (33 in the routines, 79 in 4 same-module helpers, T46's measure): **1.40 Rust per Python line**. No new executor form.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **2,000 of 2,000**: 4 rows, every tap, write, final register, flag and changed byte; no chain rows (leaves) |
+| Equal at the first run | **4 of 4 rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | every line of the 4 bodies and **every line, arc and jump of the decoder**; 30 items of shared register code not reached, all classified (24 forms no caller here uses, 3 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **59 of 59 real mutants caught** (17 to 120 of 120); 2 equivalent |
+
+### A change to the harness, made to run the gate
+
+The first gate run **crashed** after five mutants. A mutant that shifts the header parse can read a row count of 0, which the decoder counts as 65,536 rows; the case runner keeps its log in memory and was killed at 12.8 GB. `compare.py` counted a hang as a difference but not a died process. **T58 changes `compare.py`**: a core that exits or is killed is a difference (`CRASH`), and its address space is capped at 512 MB on Linux (a correct case's log is a few megabytes; the heaviest existing rows were re-run equal under the cap). Two new tests fail without it. It cannot turn a failing comparison into a passing one. Also in the cases: the source segment behind each packed screen is filled with random bytes, so that a mutant reading past the stream comes back to its row's end and stops.
+
+### What the first runs and the gate taught
+
+- **A decoder's mutants can be runaways.** Cheap to write and dear to run: the faults in the stream's parsing took about ten minutes each at the cap, against under one for the rest.
+- **Two equivalents**, both a value the port itself never lets out: `AL` after an attribute byte (the next load overwrites it) and `05F0`'s `DX` (the decoder sets `DX` again before the one store).
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 16:30 to 18:15): **about 105 min wall**, of which about 85 min waiting for the gate and its restarts (estimate), about 20 min working, of which about 10 on the crash. Per 100 Python lines (112): **0.30** working, **outside the break-even range** of T38 (0.04 to 0.14), and about 0.15 without the crash (estimate). A batch this small pays the fixed costs (spec, harness, gate, report) over very few lines.
+
+### What this says, and what it does not
+
+Limits, in full. Four routines, one loop. The packed screens in the cases are made up to the decoder's format as read from the port; no screen of the original game is used, so nothing here says the decoder was run on real data in Rust. The hours are this session's wall clock and the split into waiting and working is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 186 routines since T46. A static count now gives 315 of 566 ports with a Rust body and **31** routines without one that translated routines call. `0791:CC7B` `choose_captain_or_taker` (88 lines) has none left among its callees, so it can be the next batch. Still yours to decide: a bound on the guest calls of the whole-match loops of `frame` (`9B0C`, `9B5B`), and whether to close the 31 gaps before new routines.
+
