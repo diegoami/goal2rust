@@ -134,6 +134,10 @@ ENTRIES.update({a: far for a, (_, far) in SHOOT.items()})
 UNPACK = {'214B:0147': ('unpack_screen_rle', True), '214B:0329': ('unpack_screen_to_buffer', True),
           '214B:05DB': ('unpack_screen_796a_to_back', True), '214B:05F0': ('unpack_screen_row_record', True)}
 ENTRIES.update({a: far for a, (_, far) in UNPACK.items()})
+# T59: the captain and set-piece taker prompt
+PROMPT = {'0791:CC7B': ('choose_captain_or_taker', False)}
+PROMPT_GUEST = tuple(PROMPT)
+ENTRIES.update({a: far for a, (_, far) in PROMPT.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -286,6 +290,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(shoot_lines(routine, seed, sp))
     if routine in UNPACK and hand:
         lines.extend(unpack_lines(routine, seed, sp))
+    if routine in PROMPT and hand:
+        lines.extend(prompt_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -2555,6 +2561,57 @@ def unpack_lines(routine, seed, sp):
         else:
             put(0, rng.choice([1, 2, 6, 6, 25, 26, 0, 0x400, 0x667, 0x8000, 0xFFFF]))
             blob(ds(0x79A6), bytes([rows, cols]) + stream(rows, cols))      # the header word at DS:79A4 is the routine's own
+    return out
+
+
+def prompt_lines(routine, seed, sp):
+    """T59: extra case lines for the captain and taker prompt, in a stream of their own: the side and kind, the squads with the current choice in or out of the
+    eleven, the screen pointers, answers that take each test both ways, and pokes: the key the key routine leaves in DS:A976, and the cursor the list routine
+    leaves in the frame's word at BP - 5."""
+    rng = random.Random(seed * 14321 + 59)
+    first = (sp + 2) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def link(at, off):
+        out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+
+    kind = rng.choice([1, 1, 1, 0, 2, 2, 3, 4])
+    side = rng.choice([0, 0, 1, 1, 1, 0xFF])
+    put(0, rng.choice([0, 0x100, 0xAB00]) | kind)
+    put(1, rng.choice([0, 0x100, 0xCD00]) | side)
+    signed = side - 256 if side & 0x80 else side
+    countries = [rng.randrange(4), rng.randrange(4)]
+    squads = [[rng.randrange(1, 60) for _ in range(20)] for _ in range(4)]
+    data = bytearray()
+    for squad in squads:
+        data += b''.join(v.to_bytes(2, 'little') for v in squad) + bytes(rng.randrange(256) for _ in range(0xBF - 40))
+    blob(ds(0x8900), data)
+    link(0xA917, 0x8900)
+    out.append(f'mem {ds(0x9B34):#x} {word(countries[0])}{word(countries[1])}')
+    where = rng.choice(['first', 'last', 'middle', 'middle', 'twice', 'absent', 'bench', 'zero'])
+    squad = squads[countries[signed] if signed in (0, 1) else 0]
+    at = {'first': 0, 'last': 10, 'middle': rng.randrange(1, 10), 'twice': rng.randrange(0, 5), 'bench': rng.randrange(11, 20)}.get(where)
+    current = squad[at] if at is not None else (0 if where == 'zero' else rng.randrange(60, 200))
+    if where == 'twice':
+        lin = ds(0x8900) + (countries[signed] if signed in (0, 1) else 0) * 0xBF + 2 * rng.randrange(6, 11)
+        blob(lin, current.to_bytes(2, 'little'))
+    slot = (0x9976 + 10 * signed + 2 * kind) & 0xFFFF
+    out.append(f'mem {ds(slot):#x} {word(current)}')
+    blob(ds(0x764), [rng.randrange(256) for _ in range(8)])
+    for at_ in (0xA96A, 0xA972, 0xA96E):
+        out.append(f'mem {ds(at_):#x} {word(rng.randrange(1 << 16))}{word(rng.randrange(0x3000, 0x3800))}')
+    keys = lambda: [rng.choice([13, 13, 27, 32, 32, 32, 0, 0x43, 0x63, 5, 0xB1]) for _ in range(rng.choice([1, 2, 3, 5, 7]))]
+    out.append(f'poke 0791:CEDE {ds(0xA976):#x} ' + ' '.join(str(k) for k in keys()))
+    out.append(f'poke 0791:CEED {ds(0xA976):#x} ' + ' '.join(str(k) for k in keys()))
+    bp = (sp - 2) & 0xFFFF
+    out.append(f'poke 0791:CFE9 {SS * 16 + ((bp - 5) & 0xFFFF):#x} ' + ' '.join(str(rng.choice([1, 2, 11, rng.randrange(1, 12)])) for _ in range(3)))
+    answers = [rng.choice([0, 0, 0, 1, 1, 0x43, 0x43, 11, 12, 0x100, 0x101, 0xFF00, 0xFFFF]) for _ in range(64)]
+    out.append('script ' + ' '.join(str(a) for a in answers))
     return out
 
 

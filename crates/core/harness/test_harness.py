@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK:       # T46 to T58 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT:       # T46 to T59 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2378,6 +2378,33 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_prompt_entry_form_is_that_of_the_oracles_port_decorator(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        entry = entries['0791:CC7B']
+        m = re.search(r'wave_prompt::CHOOSE_CAPTAIN_OR_TAKER\s*=>\s*EntryInfo \{ far: (\w+), pop: (\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+        self.assertIsNotNone(m)
+        self.assertEqual((m.group(1) == 'true', int(m.group(2)), int(m.group(3)), m.group(4) == 'true'),
+                         (entry.far, entry.pop, entry.return_stack_delta, entry.long))
+        self.assertEqual(cases.ENTRIES['0791:CC7B'], entry.far)
+
+    def test_the_oracle_and_the_core_both_apply_a_poke(self):
+        import compare
+        import oracle
+        changed = 0
+        for seed in range(12):
+            text = cases.case_text('0791:CC7B', False, seed, chain=[])
+            bare = '\n'.join(l for l in text.splitlines() if not l.startswith('poke ')) + '\n'
+            self.assertNotEqual(text, bare)
+            poked = oracle.run(oracle.parse(text))
+            changed += poked != oracle.run(oracle.parse(bare))
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'case'
+                path.write_text(text)
+                self.assertIsNone(compare.compare(path, poked), seed)        # and the core writes the same bytes at the same returns
+        self.assertGreater(changed, 0)                                       # the oracle does write them
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -3350,6 +3377,89 @@ class T58Unpack(unittest.TestCase):
         self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
         self.assertEqual(len(classification['items']), 30)
         self.assertEqual([k for k, _, _ in uncovered if k.startswith('body') or 'unpack_screen' in k], [])      # the bodies and the decoder are covered
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+class T59Prompt(unittest.TestCase):
+    """T59: the captain and set-piece taker prompt: where it is registered, what the generator lays out (sides, kinds, the current choice in or out of the
+    eleven, the keys and the cursor the callees leave), the variant, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_it_is_registered_gets_a_chain_row_and_runs_its_variant(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(cases.ENTRIES['0791:CC7B'], False)
+        self.assertIn('0791:CC7B', [a for a, _, _ in run_all.ROUTINES])
+        self.assertIn('0791:CC7B', run_all.CHAIN)
+        self.assertGreaterEqual(case_rs.count('wave_prompt::CHOOSE_CAPTAIN_OR_TAKER'), 2)
+        self.assertEqual(run_all.row_variants('0791:CC7B'), ('enter-keeps-current',))
+        self.assertEqual(oracle_coverage.variants_of('0791:CC7B'), ('enter-keeps-current',))
+
+    def test_the_cases_hold_every_kind_and_place_of_the_current_one_and_every_key(self):
+        kinds, places, keys, cursors = {}, {'first': 0, 'last': 0, 'bench or absent': 0}, set(), set()
+        for seed in range(400):
+            lines = cases.prompt_lines('0791:CC7B', seed, 0x2000)
+            image = {}
+            for l in lines:
+                if l.startswith('mem '):
+                    lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                    for i, b in enumerate(data):
+                        image[lin + i] = b
+            word = lambda lin: image.get(lin, 0) | image.get(lin + 1, 0) << 8
+            kind, side = image[cases.SS * 16 + 0x2002], image[cases.SS * 16 + 0x2004]
+            kinds[kind] = kinds.get(kind, 0) + 1
+            if side in (0, 1):
+                country = word(cases.DS_LINEAR + 0x9B34 + 2 * side)
+                squad = [word(cases.DS_LINEAR + 0x8900 + country * 0xBF + 2 * k) for k in range(20)]
+                current = word(cases.DS_LINEAR + 0x9976 + 10 * side + 2 * kind)
+                places['first'] += squad[0] == current
+                places['last'] += squad[10] == current
+                places['bench or absent'] += current not in squad[:11]
+            for l in lines:
+                if l.startswith('poke '):
+                    ret, values = l.split()[1], [int(x) for x in l.split()[3:]]
+                    (cursors if ret == '0791:CFE9' else keys).update(values)
+        self.assertTrue({0, 1, 2, 3, 4} <= set(kinds), kinds)
+        self.assertGreaterEqual(kinds[1], 100)
+        self.assertGreaterEqual(min(places.values()), 25, places)
+        self.assertTrue({13, 27, 32, 0x43} <= keys, keys)
+        self.assertTrue({1, 11} <= cursors, cursors)
+
+    def test_the_mutants_cover_the_prompt_and_its_variant(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T59 ') or m[4].startswith('EQUIVALENT: T59')]
+        self.assertGreaterEqual(len([m for m in mine if not m[4].startswith('EQUIVALENT:')]), 60)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 1)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T59'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': ['0791:CC7B']})
+        self.assertEqual((list(receipt['routines']), list(receipt['chain'])), (['0791:CC7B'], ['0791:CC7B']))
+        for kind, chain in (('routines', False), ('chain', True)):
+            row = receipt[kind]['0791:CC7B']
+            self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), kind)
+            digest = hashlib.sha256()
+            for text in run_all.case_texts('0791:CC7B', False, row['cases'], chain, run_all.row_variants('0791:CC7B') if not chain else ()):
+                digest.update(text.encode())
+            self.assertEqual(digest.hexdigest(), row['case_digest'], kind)
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())      # the one run of the gate: nothing was steered after it
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith('T59 ')])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (81, 0))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final), 1)
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 19)
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])
         sums = {}
         for line in (out / 'sha256.txt').read_text().splitlines():
             digest, name = line.split()

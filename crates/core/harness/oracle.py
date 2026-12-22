@@ -38,7 +38,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[], bump=None)
+                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[])
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -67,6 +67,9 @@ def parse(text):
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
         elif t[0] == 'bump':
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
+        elif t[0] == 'poke':
+            # T59: each time a call with return address t[1] returns, the next value of the list is written to the byte at t[2]
+            case['pokes'].append((t[1], int(t[2], 0), [int(x, 0) for x in t[3:]]))
         elif t[0] == 'badret':
             case['badret'] = int(t[1], 0)  # T34: the K-th call returns with SP two bytes off
     return case
@@ -228,6 +231,7 @@ def run(case):
         script = list(case['script'])
         frame.start()
         step = 0
+        poked = [0] * len(case['pokes'])
         while not done:
             assert m.frames and m.frames[-1] is frame, 'frame is not waiting'
             if case['stop'] == step + 1:
@@ -251,6 +255,10 @@ def run(case):
                 m._registers['eflags'] = (m._registers['eflags'] & ~0x40) | (0x40 if case['zf'][(step - 1) % len(case['zf'])] else 0)
             if case['bump'] is not None:
                 m._memory[case['bump']] = (m._memory[case['bump']] + 1) & 0xFF
+            for i, (at, lin, values) in enumerate(case['pokes']):
+                if at == frame.waiting.ret_to:
+                    m._memory[lin] = values[poked[i] % len(values)] & 0xFF
+                    poked[i] += 1
             rseg, roff = (int(x, 16) for x in frame.waiting.ret_to.split(':'))
             m._registers['cs'] = m.seg(rseg)      # the callee's `ret` puts CS:IP back at the caller's return address
             m._registers['eip'] = roff
