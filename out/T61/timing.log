@@ -1,2 +1,4 @@
 2026-12-23T01:20:57Z T61 start: the shooting and passing gaps (9 routines); sources read; spec
 2026-12-23T01:26:01Z wave_kick.rs written (9 routines) and compiling clean with -D warnings; harness added; 18 rows equal at the first 60-case run (no translation fault), no errored or capped case in 120 seeds a routine
+2026-12-23T01:47:27Z coverage 200 running; 222 mutants; gate started as three parts
+2026-12-23T01:57:44Z coverage 200: one arm of the miscue unreached; steered (mostly-sideways kicks with height) and the gate's three parts restarted on the new cases (the first start, about ten minutes, discarded)

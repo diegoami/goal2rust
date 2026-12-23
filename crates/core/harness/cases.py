@@ -2823,6 +2823,11 @@ def kick_lines(routine, seed, sp):
             byte(ds(0x830C), (data[6] + rng.choice([1, 3])) & 0xFF)
             byte(ds(0x8323), rng.choice([0, 0, 0, 0, 1]))
             answers = [rng.choice([0, 0, 0, 0x100, 0x100, 1, 2, 5]) for _ in range(64)]
+            if rng.random() < 0.5:                                     # mostly sideways with height: the velocity up is one step, and dropped
+                dx = rng.choice([5, -5, 9, 20, -20, 40])
+                dy = rng.choice([1, -1]) * rng.randrange(abs(dx) // 2, abs(dx))
+                put(3, ((ball[1] + dy) & 0xFF) << 8 | ((ball[0] + dx) & 0xFF))
+                blob(ds(0x7920), [0xFF, 1])
     elif routine == '0791:3B15':
         record()
         blob(ds(0x78A), [rng.randrange(256), rng.randrange(256)])
