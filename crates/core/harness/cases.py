@@ -3608,6 +3608,11 @@ def goal_lines(routine, seed, sp):
         put(2, rng.choice([0, 1, 1, 0x100]))
     elif routine == '0791:C173':
         parent()
+        if rng.random() < 0.25:                                          # a callee levels the score after the gap was taken: neither side is ahead
+            mine = rng.choice([3, 5])
+            byte(ds(0x9B3C), mine)
+            byte(ds(0x9B3D), rng.choice([0, 1]))
+            out.append(f'poke 0791:C1A2 {ds(0x9B3D):#x} {mine}')
     elif routine == '0791:B3B7':
         put(0, competition_id)
         put(1, player)

@@ -3166,7 +3166,7 @@ MUTANTS = [
     ('wave_goal.rs', '                r = g(cx, r, "0791", "C0DF", &[a, bp], "C234", false).await?;', '                r = g(cx, r, "0791", "C01A", &[a, bp], "C234", false).await?;', ['0791:C173'], 'T66 update_computer_tactics: ahead defends'),
     ('wave_goal.rs', '                r = g(cx, r, "0791", "C01A", &[a, bp], "C23E", false).await?;', '                r = g(cx, r, "0791", "C0DF", &[a, bp], "C23E", false).await?;', ['0791:C173'], 'T66 update_computer_tactics: behind attacks'),
     ('wave_goal.rs', '            cx.with(|h| r.local8(h, -2, side as u8 + 1))?;', '            cx.with(|h| r.local8(h, -4, side as u8 + 1))?;', ['0791:C173'], 'T66 update_computer_tactics: the side kept'),
-    ('wave_goal.rs', '        if a & 0x8000 != 0 {', '        if a & 0x4000 != 0 {', ['0791:C173'], 'T66 gap: the absolute gap'),
+    ('wave_goal.rs', '        if a & 0x8000 != 0 {', '        if a & 0x4000 != 0 {', ['0791:C173'], 'EQUIVALENT: T66 gap: the absolute gap (AX is the sign extension of a byte, so its bits 14 and 15 are always equal)'),
     ('wave_goal.rs', '        Ok(a > (get(h, r, Reg::Dx)? & 0xFF))', '        Ok(a >= (get(h, r, Reg::Dx)? & 0xFF))', ['0791:C173'], 'T66 ahead: strictly ahead'),
     ('wave_goal.rs', '        r.local16(h, -2, 1)\n    })?;', '        r.local16(h, -2, 2)\n    })?;', ['0791:65A4'], 'T66 reset_pitch_states: the counter starts at 1'),
     ('wave_goal.rs', '            r.local16(h, -6, rec)?;', '            r.local16(h, -8, rec)?;', ['0791:65A4'], 'T66 reset_pitch_states: the record kept'),
