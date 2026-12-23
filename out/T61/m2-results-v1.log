@@ -1,0 +1,18 @@
+0791:34C1 launch_ball                500/500 equal  sequences  17  guest calls per case {8: 52, 9: 238, 10: 121, 11: 28, 12: 60, 14: 1}
+0791:3B15 long_ball_target           500/500 equal  sequences   1  guest calls per case {7: 500}
+0791:3B9E launch_to_slot_with_half_event 500/500 equal  sequences   1  guest calls per case {5: 500}
+0791:3C3F shot_or_header             500/500 equal  sequences  40  guest calls per case {3: 21, 4: 40, 5: 68, 6: 89, 7: 90, 8: 96, 9: 51, 10: 28, 11: 17}
+0791:3D38 find_cross_target          500/500 equal  sequences 248  guest calls per case {2: 41, 3: 35, 4: 18, 5: 61, 6: 24, 7: 24, 8: 19, 9: 16, 10: 26, 11: 27, 12: 33, 13: 29, 14: 27, 15: 23, 16: 27, 17: 24, 18: 21, 19: 7, 20: 5, 21: 3, 22: 3, 23: 1, 25: 1, 26: 1, 27: 1, 28: 1, 30: 1, 34: 1}
+0791:3DF6 cross_to_candidate_or_random_point 500/500 equal  sequences   2  guest calls per case {5: 200, 7: 300}
+0791:3EC5 take_shot                  500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:3EDF take_header                500/500 equal  sequences   1  guest calls per case {1: 500}
+0791:3EF8 long_kick_target           500/500 equal  sequences   1  guest calls per case {7: 500}
+0791:34C1 launch_ball                chain 500/500 equal  sequences  44  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 8: 4, 9: 61}  ends {'not-returned': 234, 'stopped': 262}
+0791:3B15 long_ball_target           chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 65}  ends {'not-returned': 208, 'stopped': 227}
+0791:3B9E launch_to_slot_with_half_event chain 500/500 equal  sequences   5  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 128}  ends {'not-returned': 183, 'stopped': 189}
+0791:3C3F shot_or_header             chain 500/500 equal  sequences  38  guest calls per case {1: 123, 2: 133, 3: 71, 4: 56, 5: 13, 6: 52, 7: 10, 8: 11, 9: 31}  ends {'not-returned': 216, 'stopped': 232}
+0791:3D38 find_cross_target          chain 500/500 equal  sequences  41  guest calls per case {1: 123, 2: 151, 3: 70, 4: 50, 5: 14, 6: 53, 7: 2, 8: 2, 9: 35}  ends {'not-returned': 207, 'stopped': 232}
+0791:3DF6 cross_to_candidate_or_random_point chain 500/500 equal  sequences  10  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 50, 6: 38, 7: 40}  ends {'not-returned': 199, 'stopped': 211}
+0791:3EC5 take_shot                  chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:3EDF take_header                chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+0791:3EF8 long_kick_target           chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 65}  ends {'not-returned': 208, 'stopped': 227}

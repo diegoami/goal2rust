@@ -1611,3 +1611,38 @@ Limits, in full. The records, tables, keys and callee answers in the cases are s
 
 **Input for the owner.** 195 routines since T46; a static count gives 324 of 566 ports with a Rust body. The gaps left are 113 routines. Next by size of tree are the shooting and passing routines (`34C1`, `3B15`, `3B9E`, `3C3F`, `3DF6`, `3EC5`, `3EDF`, `3EF8`, `3D38`, `3BEE`) and the small leaves (news lines, real log and exponential, pitch glyphs).
 
+## Twenty-fourth sample (T61, closing gaps: nine shooting and passing routines)
+
+[confirmed: measured 2026-12-23 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T61/` (README there); task: [T61](tasks/T61.md), within the owner's "Close the gaps".] The launch of the ball (`34C1`) and the eight routines around it: long ball, launch to a slot, shot or header, the cross (`3D38`, `3DF6`), shot, header and long kick.
+
+### What was translated
+
+`crates/core/src/wave_kick.rs`: 1,076 Rust lines for 757 Python lines (747 in the routines, 10 in 3 same-module helpers, T46's measure): **1.42 Rust per Python line**. No new executor form and no harness change.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **9,000 of 9,000**: 9 main rows and 9 chain rows, every tap, write, call, final register, flag and changed byte |
+| Equal at the first run | **18 of 18 rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | every line, arc and jump of the 9 bodies **but one compare that cannot fail** (in the arm that leads with y, `|x| <= |y|`); 18 items in all, classified (10 forms no caller here uses, 5 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **221 of 221 real mutants caught**, 1 equivalent; **216 at the first run** |
+
+One thing is not compared: `3EF8` with a zero divisor in its table (`DS:0798`), where the port raises a Python error. The core returns an error there.
+
+### What the first runs and the gate taught
+
+- **Blind spots are mostly values the steering never varied**: a flag that only held 0 or 1, a direction table with no 0, two side bases that never made a range of one, a far pointer whose offset word was always 0 (so reading the wrong word gave the same pointer), a table left blank. All five were in the cases, none in the code. Choosing flag and pointer values with more than the two obvious ones from the start would have saved the second run (about 45 minutes).
+- **An equivalent**: a remainder left in `DX` that the next line but one overwrites.
+- **Two thin catches**: 1 case of 120 each.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-23 01:20 to 04:14): **about 173 min wall**, of which about 150 min waiting for background runs (estimate), about 25 min working. Per 100 Python lines (757): **0.055** working, 0.38 wall clock.
+
+### What this says, and what it does not
+
+Limits, in full. The records, tables and callee answers in the cases are synthetic. The chain rows end by design at a planted stop or bad return. The hours are this session's wall clock and the split is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 204 routines since T46. By the static count, the gaps left are **104 routines, about 10,000 Python lines**, 19 of them called directly by translated ones. Next are the small leaves (news lines, real log and exponential, the pitch glyphs, the string delete) and the pass routines (`3111`, `384C`, `3323`, `3BEE`).
+
