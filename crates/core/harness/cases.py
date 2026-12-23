@@ -3492,6 +3492,8 @@ def foul_lines(routine, seed, sp):
         put(1, seg)
         number = rng.randrange(1, 64)
         put(2, number)
+        for _ in range(4):                                               # a role whose bench slot is 1: set, and the least a set one can be
+            byte(ds(0x99A2 + rng.randrange(14)), 1)
     elif routine == '0791:C5DC':
         if rng.random() < 0.3:                                           # the outgoing player already off the pitch: his point is the bench's
             words(ds(0x80E8 + 0x16 * slot + 2), point)
