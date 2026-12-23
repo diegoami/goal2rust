@@ -3174,6 +3174,8 @@ def leaf_lines(routine, seed, sp):
         if log and shape < 0.12:                                       # 1.0 exactly and its neighbours: a result too small to keep, the logarithm of a power of 2
             exponent, high, mid, low = rng.choice([(0x81, 0, 0, 0), (0x80, 0x7F, 0xFFFF, 0xFF), (0x81, 0, 0, 1), (rng.choice([1, 0x7F, 0x82, 0xFF]), 0, 0, 0)])
             dl = 0xFF if exponent == 0x80 else 0
+        elif log and shape < 0.3:                                      # 1 + about 2^-26: the logarithm sits at the exponent under which it is dropped
+            exponent, high, mid, dl = 0x81, 0, rng.randrange(0x20, 0x80), 0
         elif not log and shape < 0.25:                                 # tiny and near-integer arguments of the exponential, either sign
             exponent = rng.choice([1, 2, 0x20, 0x50, 0x60, 0x67, 0x68, 0x80, 0x81, 0x87])
             high = sign | rng.choice([0, 0x31, 0x7F])

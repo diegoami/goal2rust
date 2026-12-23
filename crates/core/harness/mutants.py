@@ -2444,7 +2444,7 @@ MUTANTS = [
     ('real.rs', '    q.set_dh(v as i64)?;\n    set_operand(&mut q, 0xD280, 0x17F7, 0x3172);', '    q.set_dh(v as i64)?;\n    set_operand(&mut q, 0xD280, 0x17F6, 0x3172);', ['23E4:0F10'], 'T63 real_exponential: divided by ln 2'),
     ('real.rs', '    if q.al()? >= 0x88 {', '    if q.al()? >= 0x89 {', ['23E4:0F10'], 'T63 real_exponential: too large is an error'),
     ('real.rs', '    push_dx_bx_ax(&mut q)?;\n    let al = q.al()?;\n    let v = q.inc(al, 8, 1);', '    push_dx_bx_ax(&mut q)?;\n    let al = q.al()?;\n    let v = q.inc(al, 8, -1);', ['23E4:0F10'], 'T63 real_exponential: twice before the split'),
-    ('real.rs', '    q.set_ch(0xFF)?;', '    q.set_ch(0xFE)?;', ['23E4:0F10'], 'T63 real_exponential: the split mode'),
+    ('real.rs', '    q.set_ch(0xFF)?;', '    q.set_ch(0xFE)?;', ['23E4:0F10'], 'EQUIVALENT: T63 real_exponential: the split mode (to_long tests CH only for being zero, FE as FF, and CX is popped again right after it)'),
     ('real.rs', '    if !q.zero_f() {\n        let al = q.al()?;\n        let v = q.inc(al, 8, -1);', '    if !q.zero_f() {\n        let al = q.al()?;\n        let v = q.inc(al, 8, 1);', ['23E4:0F10'], 'T63 real_exponential: half after the split'),
     ('real.rs', '    if !q.zero_f() {\n        let al = q.al()?;', '    if q.zero_f() {\n        let al = q.al()?;', ['23E4:0F10'], 'T63 real_exponential: a zero is not halved'),
     ('real.rs', '    q.set_di(0x0F83);', '    q.set_di(0x0F89);', ['23E4:0F10'], 'T63 real_exponential: the table at 0F83'),
