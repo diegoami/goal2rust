@@ -2821,13 +2821,15 @@ def kick_lines(routine, seed, sp):
             put(2, rng.choice([0, 1, 2, 3, 4, 5, 9, 10, 12]))
             zf = [1]
             byte(ds(0x830C), (data[6] + rng.choice([1, 3])) & 0xFF)
-            byte(ds(0x8323), rng.choice([0, 0, 0, 0, 1]))
+            byte(ds(0x8323), rng.choice([0, 0, 0, 0, 1, 2, 0xFF]))
             answers = [rng.choice([0, 0, 0, 0x100, 0x100, 1, 2, 5]) for _ in range(64)]
             if rng.random() < 0.5:                                     # mostly sideways with height: the velocity up is one step, and dropped
                 dx = rng.choice([5, -5, 9, 20, -20, 40])
                 dy = rng.choice([1, -1]) * rng.randrange(abs(dx) // 2, abs(dx))
                 put(3, ((ball[1] + dy) & 0xFF) << 8 | ((ball[0] + dx) & 0xFF))
                 blob(ds(0x7920), [0xFF, 1])
+            if rng.random() < 0.2:                                     # a direction of 0: the straight miscue's "y positive or not" is of a zero
+                blob(ds(0x7920), [rng.choice([0, 0xFF]), rng.choice([0, 1])])
     elif routine == '0791:3B15':
         record()
         blob(ds(0x78A), [rng.randrange(256), rng.randrange(256)])
@@ -2856,7 +2858,8 @@ def kick_lines(routine, seed, sp):
         seg, off = pair(out_at)
         put(1, off)
         put(2, seg)
-        blob(ds(0x668), rng.choice([[0, 11], [0, 11], [11, 0], [0, 0]]))
+        bases = rng.choice([[0, 11], [0, 11], [11, 0], [0, 0], [0, 9]])      # [0, 9] with two answers: the range is the one slot 11
+        blob(ds(0x668), bases)
         for slot in range(24):
             data = bytearray(rng.randrange(256) for _ in range(0x16))
             data[6] = slot if rng.random() < 0.8 else rng.choice([skip, skip, rng.randrange(23)])
@@ -2864,14 +2867,18 @@ def kick_lines(routine, seed, sp):
             blob(ds(0x80E8 + 0x16 * slot), data)
         players = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
         blob(ds(0x8C00), players)
-        link(0xA91B, 0x8C00)
+        j = rng.choice([1, 7, 0x100])                                     # an offset word that is not 0
+        out.append(f'mem {ds(0xA91B):#x} {word((ds(0x8C00) & 0xF) + 16 * j)}{word((ds(0x8C00) >> 4) - j)}')
         zf = [rng.randrange(2) for _ in range(rng.choice([5, 7, 11, 13]))]
         answers = [rng.choice([0, 0, 0, 1, 0x100, 0x101, 0xFF]) for _ in range(61)]
         answers[0] = answers[1] = rng.choice([0, 1])                   # the two 2996 answers: which side
         if rng.random() < 0.15:
             answers[1] = answers[0] ^ 1                                # the two answers differ: the first and last of the range cross over
+        if bases == [0, 9]:
+            answers[0], answers[1] = 0, 1
     elif routine == '0791:3DF6':
         record()
+        blob(ds(0x794), [rng.randrange(256) for _ in range(3)])                # the commentary by whether another player was set
         answers = [rng.choice([0, 1, 2, 3, 4, 5, 7, 8, 0x7F, 0x80, 0xFF, 0x100, 0x7FFF, 0x8000, 0xFFFC, 0xFFFD, 0xFFFF, rng.randrange(1 << 16)]) for _ in range(64)]
         if rng.random() < 0.4:                                         # 3D38 found a point: written to the local at BP - 2
             local = (sp - 2 - 2) & 0xFFFF

@@ -1948,7 +1948,7 @@ MUTANTS = [
     ('wave_kick.rs', 'if cx.with(|h| lw(h, &mut r, -2))? == 0 {', 'if cx.with(|h| lw(h, &mut r, -2))? != 1 {', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: a drawn point only with none'),
     ('wave_kick.rs', '&[], "3E1C", false)', '&[], "3E1D", false)', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: the draw return'),
     ('wave_kick.rs', 'let quotient = dividend / 4;', 'let quotient = dividend / 5;', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: a quarter'),
-    ('wave_kick.rs', 'r.set_i(Reg::Dx, (dividend - quotient * 4) as i64);', 'r.set_i(Reg::Dx, (dividend - quotient * 3) as i64);', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: the remainder'),
+    ('wave_kick.rs', 'r.set_i(Reg::Dx, (dividend - quotient * 4) as i64);', 'r.set_i(Reg::Dx, (dividend - quotient * 3) as i64);', ['0791:3DF6'], 'EQUIVALENT: T61 cross_to_candidate_or_random_point: the remainder (the remainder of the divide by 4 in DX is overwritten by `r.dx = r.ax` two lines on, before anything reads it)'),
     ('wave_kick.rs', 'r.set(Reg::Ax, a + 4);', 'r.set(Reg::Ax, a + 5);', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: plus 4'),
     ('wave_kick.rs', 'let test = u32::from(s8(rec_byte(h, seg, off, 0)?) < 0);', 'let test = u32::from(s8(rec_byte(h, seg, off, 0)?) <= 0);', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: the side of x'),
     ('wave_kick.rs', 'signed_part(h, &mut r, test, -2)?;', 'signed_part(h, &mut r, test, -3)?;', ['0791:3DF6'], 'T61 cross_to_candidate_or_random_point: the x written low'),

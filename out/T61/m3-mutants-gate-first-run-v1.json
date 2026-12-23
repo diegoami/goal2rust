@@ -1,0 +1,2666 @@
+[
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: six bytes of locals",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the event argument",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: state 5 on the record",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the record byte +0xF",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the target kept at BP - 2",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: DS:8302 set",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the holder is the launcher",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the launcher's slot byte",
+  "routines": {
+   "0791:34C1": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the offset from the ball",
+  "routines": {
+   "0791:34C1": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the ball y byte DS:82F7",
+  "routines": {
+   "0791:34C1": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the velocity x cleared",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the velocity y cleared",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: x leads only when longer",
+  "routines": {
+   "0791:34C1": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the launch-reverse-x variant is ignored",
+  "routines": {
+   "0791:34C1 (variant:launch-reverse-x)": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1 (variant:launch-reverse-x)": "173c838e966f1a8d89963ab85d42d92e2c5dec39cacec0d0f1e9f58eeec9d0f4"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the x-led velocity x",
+  "routines": {
+   "0791:34C1": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the x-led speed",
+  "routines": {
+   "0791:34C1": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: half the longer side",
+  "routines": {
+   "0791:34C1": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the minor side from half",
+  "routines": {
+   "0791:34C1": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: CX takes 2 for the half",
+  "routines": {
+   "0791:34C1": 108
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the x-led velocity y",
+  "routines": {
+   "0791:34C1": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the x-led speed adds y",
+  "routines": {
+   "0791:34C1": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y-led velocity y",
+  "routines": {
+   "0791:34C1": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y-led speed",
+  "routines": {
+   "0791:34C1": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: no x velocity without an x offset",
+  "routines": {
+   "0791:34C1": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y-led velocity x",
+  "routines": {
+   "0791:34C1": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y-led speed adds x",
+  "routines": {
+   "0791:34C1": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y velocity doubled",
+  "routines": {
+   "0791:34C1": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the step of a sign is strict",
+  "routines": {
+   "0791:34C1": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: event 6 is judged",
+  "routines": {
+   "0791:34C1": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: over 20 it is event 7",
+  "routines": {
+   "0791:34C1": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: event 7",
+  "routines": {
+   "0791:34C1": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the caller's event word",
+  "routines": {
+   "0791:34C1": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the keeper's event 8",
+  "routines": {
+   "0791:34C1": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the keeper test return",
+  "routines": {
+   "0791:34C1": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the goal test is of the ball",
+  "routines": {
+   "0791:34C1": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the event at DS:8327",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the first set 0791:3481",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the second set 0791:34A1",
+  "routines": {
+   "0791:34C1": 83
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: kind 2 of the second set",
+  "routines": {
+   "0791:34C1": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the bound is the speed plus 5",
+  "routines": {
+   "0791:34C1": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the skill of the event DS:779",
+  "routines": {
+   "0791:34C1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: kind 1 adds the record's +0x11",
+  "routines": {
+   "0791:34C1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a third of the skill",
+  "routines": {
+   "0791:34C1": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the held bound dropped",
+  "routines": {
+   "0791:34C1": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the lesser of bound and skill",
+  "routines": {
+   "0791:34C1": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the plain branch is not the header",
+  "routines": {
+   "0791:34C1": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a speed over 1",
+  "routines": {
+   "0791:34C1": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: only toward another",
+  "routines": {
+   "0791:34C1": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the miscue test's return",
+  "routines": {
+   "0791:34C1": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the miscue clears the other",
+  "routines": {
+   "0791:34C1": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a keeper has no miscue",
+  "routines": {
+   "0791:34C1": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: DS:8323 slows too",
+  "routines": {
+   "0791:34C1": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: straight only without x",
+  "routines": {
+   "0791:34C1": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the draw on half the speed",
+  "routines": {
+   "0791:34C1": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the speed less the draw",
+  "routines": {
+   "0791:34C1": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a drawn x direction",
+  "routines": {
+   "0791:34C1": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: y kept positive or not",
+  "routines": {
+   "0791:34C1": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: y grows by a step",
+  "routines": {
+   "0791:34C1": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a y of 1 is dropped",
+  "routines": {
+   "0791:34C1": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the dropped y is 0",
+  "routines": {
+   "0791:34C1": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: a drawn y direction",
+  "routines": {
+   "0791:34C1": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: DS:8323 cleared",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the long 2 pushed",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the sum of the two velocities",
+  "routines": {
+   "0791:34C1": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the operands of the long division",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the lesser of 2 and the quotient",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the speed written",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the ball point DS:8313",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the y move added to DS:8314",
+  "routines": {
+   "0791:34C1": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the x move added to DS:8313",
+  "routines": {
+   "0791:34C1": 69
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the move is y then x",
+  "routines": {
+   "0791:34C1": 106
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the sound of 10",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the offside candidate takes the frame",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_ball: the other copied to DS:830D",
+  "routines": {
+   "0791:34C1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:34C1": "5b793c156b0f95a73f56bbd72172727a3fc7359c406b9ffffa2236e407556fa7"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the floor of 30",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: skill 2",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: a quarter of the skill",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the draw return",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the floor popped low first",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the direction return",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the long multiply return",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the target y moved",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: no other player",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: event 10",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: DS:8303 set",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the commentary table DS:78A",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the commentary by the other",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the commentary return",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the other cleared",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: two bytes of locals",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_ball_target: the ball point kept",
+  "routines": {
+   "0791:3B15": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B15": "f85dfe03681d9182968cdbc829bc61aff96b607106d76f5df9df54ea7394c2eb"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: no locals",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the slot is the other",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the slot argument",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the record stride",
+  "routines": {
+   "0791:3B9E": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the slot's point",
+  "routines": {
+   "0791:3B9E": 67
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the half test return",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the event table DS:78C",
+  "routines": {
+   "0791:3B9E": 79
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: AH cleared on the event",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the launch order",
+  "routines": {
+   "0791:3B9E": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: commentary 3",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the commentary return",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the coin return",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the keeper coin kept",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the chase return",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the chase of the record",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 launch_to_slot_with_half_event: the launch is far",
+  "routines": {
+   "0791:3B9E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3B9E": "18e3c61e40f64117deadd83bbcf28411f7c3bc5ac0884f172c4839aa898aa86c"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the other cleared",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: a header is not jittered",
+  "routines": {
+   "0791:3C3F": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the shot-skip-jitter variant is ignored",
+  "routines": {
+   "0791:3C3F (variant:shot-skip-jitter)": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F (variant:shot-skip-jitter)": "a3a6c9e415235877735bd7bf73b3dbae7ce96f7f69cbdd8e64bb64e05063cecd"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the difference of two coins",
+  "routines": {
+   "0791:3C3F": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the jitter on the ball x",
+  "routines": {
+   "0791:3C3F": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the second coin return",
+  "routines": {
+   "0791:3C3F": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: no test while DS:8324",
+  "routines": {
+   "0791:3C3F": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: a header's skill row",
+  "routines": {
+   "0791:3C3F": 35
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the skill table DS:78E",
+  "routines": {
+   "0791:3C3F": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the draw of 4",
+  "routines": {
+   "0791:3C3F": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the third test return",
+  "routines": {
+   "0791:3C3F": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: a passed skill test skips the draws",
+  "routines": {
+   "0791:3C3F": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: on target kept at DS:80FB",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the goal mouth word DS:646",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the aim return",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the launch takes the aim",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the caller's commentary",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the commentary return",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: no statistic in a shoot-out",
+  "routines": {
+   "0791:3C3F": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the side test return",
+  "routines": {
+   "0791:3C3F": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: ten bytes a side",
+  "routines": {
+   "0791:3C3F": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the statistic DS:7B81",
+  "routines": {
+   "0791:3C3F": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: one more",
+  "routines": {
+   "0791:3C3F": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: a header always gives a chance",
+  "routines": {
+   "0791:3C3F": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the coin counts for event 4",
+  "routines": {
+   "0791:3C3F": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the draw of 3",
+  "routines": {
+   "0791:3C3F": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the chance kept at DS:8303",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 shot_or_header: the launch event",
+  "routines": {
+   "0791:3C3F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3C3F": "4fca8efdda786fbed93e6fe4e5fc5cf5ee06b5b341e9ec295e1e51574d6b3221"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: eight bytes of locals",
+  "routines": {
+   "0791:3D38": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the slot to skip",
+  "routines": {
+   "0791:3D38": 75
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the last is base + 11",
+  "routines": {
+   "0791:3D38": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the last kept at BP - 4",
+  "routines": {
+   "0791:3D38": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the first is base + 2",
+  "routines": {
+   "0791:3D38": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: an empty range is skipped",
+  "routines": {
+   "0791:3D38": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the sides' bases DS:668",
+  "routines": {
+   "0791:3D38": 76
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the record stride",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the pitch records",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the record segment kept",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the skipped slot",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the record's slot byte",
+  "routines": {
+   "0791:3D38": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the player word +0xD",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: twenty bytes a player",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the player table DS:A91B",
+  "routines": {
+   "0791:3D38": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the player's element",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the set at 0791:3D18",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: only a member",
+  "routines": {
+   "0791:3D38": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the availability return",
+  "routines": {
+   "0791:3D38": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: an available one",
+  "routines": {
+   "0791:3D38": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the marking test takes the point",
+  "routines": {
+   "0791:3D38": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: a clear one is chosen",
+  "routines": {
+   "0791:3D38": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the point written is the record's",
+  "routines": {
+   "0791:3D38": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: written through the argument",
+  "routines": {
+   "0791:3D38": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: the write site",
+  "routines": {
+   "0791:3D38": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: ends at the last",
+  "routines": {
+   "0791:3D38": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 find_cross_target: one at a time",
+  "routines": {
+   "0791:3D38": 104
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3D38": "9b877c4baf2dc17e7f26a19937696dca47b4dadcd894d05e7231859e36947dda"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: two bytes of locals",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the point starts empty",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the point at BP - 2",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the crosser is skipped",
+  "routines": {
+   "0791:3DF6": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: a drawn point only with none",
+  "routines": {
+   "0791:3DF6": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the draw return",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: a quarter",
+  "routines": {
+   "0791:3DF6": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the remainder",
+  "routines": {
+   "0791:3DF6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: plus 4",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the side of x",
+  "routines": {
+   "0791:3DF6": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the x written low",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: a draw of 10",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: plus 24",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the side of y",
+  "routines": {
+   "0791:3DF6": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the y written high",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the product",
+  "routines": {
+   "0791:3DF6": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: no other player",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: event 5",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the commentary table DS:794",
+  "routines": {
+   "0791:3DF6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the commentary return",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the other cleared",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: a draw of 8",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the chance unless the draw",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 cross_to_candidate_or_random_point: the chase return",
+  "routines": {
+   "0791:3DF6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3DF6": "fccfc145bce336e92d2f82e81c4a5e2fd73c0b96a250f7bc8944ec6624e55227"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: the commentary argument",
+  "routines": {
+   "0791:3EC5": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: no locals",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: AL is the commentary",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: event 1",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: AX takes 1",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: the record order",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: the return address",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: ES:DI at the record",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_shot: the call is far",
+  "routines": {
+   "0791:3EC5": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EC5": "aa930b7a98aa4fe504da9fca7d9be6ff06bad0551fd67467abe575953bef52b2"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: commentary 0x14",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: event 2",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: no locals",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: AX takes 2",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: the record order",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: the return address",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: ES:DI at the record",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 take_header: the call is far",
+  "routines": {
+   "0791:3EDF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EDF": "d0248816d03ec3ba70d3a8073b86e65510a69a0c91ef5af657030dd3e5d2d0b0"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: four bytes of locals",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the other cleared",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the mode of event 9",
+  "routines": {
+   "0791:3EF8": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the floor table DS:79C",
+  "routines": {
+   "0791:3EF8": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the divisor table DS:798",
+  "routines": {
+   "0791:3EF8": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the skill table DS:796",
+  "routines": {
+   "0791:3EF8": 109
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the quotient",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the skill return",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the floor order",
+  "routines": {
+   "0791:3EF8": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the direction return",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the long multiply return",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the distance added to y",
+  "routines": {
+   "0791:3EF8": 80
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the event table DS:79A",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the launch order",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: DS:8303 set",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: commentary 0x17 or 0x18",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the two return addresses",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the mode kept at BP - 3",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ },
+ {
+  "file": "wave_kick.rs",
+  "what": "T61 long_kick_target: the ball point kept",
+  "routines": {
+   "0791:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3EF8": "7eb7b00e77aa42e2dc5df6b39bb3eea134daa7614a5a1b546885d4dec07d51a6"
+  }
+ }
+]
