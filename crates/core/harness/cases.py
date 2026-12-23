@@ -3611,9 +3611,25 @@ def goal_lines(routine, seed, sp):
     elif routine == '0791:B3B7':
         put(0, competition_id)
         put(1, player)
+        if rng.random() < 0.25:                                          # 20 and 11 times this number both leave a word
+            big = 0x1746 + player
+            put(1, big)
+            for at in range(0xE, len(table), 0x10):
+                if table[at:at + 2] == player.to_bytes(2, 'little'):
+                    table[at:at + 2] = big.to_bytes(2, 'little')
+            blob(scorers - 0x60, table)
+            byte(players + ((0x14 * big + 0x11) & 0xFFFF), rng.choice([0, 1, 2, 3, 9]))
     elif routine in ('0791:C01A', '0791:C0DF'):
         parent()
         put(1, side)
+        country = None
+        if rng.random() < 0.25:                                          # 191 times this country number leaves a word
+            country = 344 + rng.randrange(3)
+            words(ds(0x9B34 + 2 * side), country)
+        data = bytearray(rng.randrange(256) for _ in range(0xBF))
+        data[0x10:0x12] = (rng.randrange(1, 64) if rng.random() < 0.7 else 0xCCD + rng.randrange(60)).to_bytes(2, 'little')     # large: 20 times it too
+        for k in ([country] if country else range(3)):
+            blob(countries + ((0xBF * k) & 0xFFFF), data)
     out.append('zf ' + ' '.join(map(str, zf)))
     out.append('script ' + ' '.join(str(a) for a in answers))
     return out

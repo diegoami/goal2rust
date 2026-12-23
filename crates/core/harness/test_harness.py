@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL:       # T46 to T65 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL:       # T46 to T66 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2498,6 +2498,24 @@ class WithOracleAndCore(unittest.TestCase):
             self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_goal_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T66Goal.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_converted_goal_listings_are_what_the_converter_writes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+        import listing_to_rust
+        written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_goal_listing.rs').read_text()
+        self.assertEqual(listing_to_rust.module(['0791:B3B7', '0791:C01A', '0791:C0DF']), written)
 
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
@@ -4365,6 +4383,100 @@ class T65Foul(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T66Goal(unittest.TestCase):
+    """T66: the goal and the computer's tactics (11): where they are registered, what the generator lays out on the paths that matter (the top scorers'
+    table behind a pointer B3B7 can take 0x70 from, goal counts near the players', the scorer in it, own goals and offsides), the variants, the
+    mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:6337': 'wave_goal::REPICK_KICKOFF_KEEPER', '0791:6443': 'wave_goal::RECORD_GOAL', '0791:65A4': 'wave_goal::RESET_PITCH_STATES',
+              '0791:65FE': 'wave_goal::AFTER_GOAL', '0791:67B6': 'wave_goal::GOAL_SCORED', '0791:BD83': 'wave_goal::COMPUTER_TACTIC_CHANGE',
+              '0791:BF6B': 'wave_goal::COMPUTER_TACTIC_SHIFT', '0791:C173': 'wave_goal::UPDATE_COMPUTER_TACTICS',
+              '0791:B3B7': 'wave_goal_listing::LISTING_B3B7', '0791:C01A': 'wave_goal_listing::LISTING_C01A', '0791:C0DF': 'wave_goal_listing::LISTING_C0DF'}
+    VARIANTS = {'0791:65FE': ('swing-reversed',), '0791:C173': ('tactics-gap-1',)}
+
+    def lines(self, routine, seed, sp=0x2000):
+        return cases.goal_lines(routine, seed, sp)
+
+    def image(self, lines):
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image
+
+    def test_the_eleven_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.GOAL), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.GOAL[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+
+    def test_the_top_scorers_table_can_be_read_and_holds_the_scorer_and_small_counts(self):
+        found, small = 0, 0
+        for s in range(200):
+            lines = self.lines('0791:B3B7', s)
+            image = self.image(lines)
+            word = lambda lin: image[lin] | image[lin + 1] << 8
+            off, seg = word(cases.DS_LINEAR + 0xA93F), word(cases.DS_LINEAR + 0xA941)
+            self.assertGreaterEqual(off, 0x70, s)
+            self.assertEqual(seg * 16 + off, 0x59000, s)
+            player = word(cases.SS * 16 + 0x2004)
+            comp = 5 if image[0x58000 + 0x40] else word(cases.SS * 16 + 0x2002)
+            entries = [0x59000 + 0x60 * comp + 16 * k - 0x70 + 0xE for k in range(1, 4)]
+            found += any(word(a) == player for a in entries)
+            small += all(word(0x59000 + 0x60 * comp + 16 * k - 0x70) <= 0x100 for k in range(1, 4))
+        self.assertGreaterEqual(found, 100)
+        self.assertEqual(small, 200)
+
+    def test_some_cases_hold_numbers_whose_products_leave_a_word(self):
+        big = {'0791:B3B7': 0, '0791:C01A': 0, '0791:C0DF': 0, 'the player of a country': 0}
+        for s in range(200):
+            image = self.image(self.lines('0791:B3B7', s))
+            big['0791:B3B7'] += 0x14 * (image[cases.SS * 16 + 0x2004] | image[cases.SS * 16 + 0x2005] << 8) > 0xFFFF
+            for address in ('0791:C01A', '0791:C0DF'):
+                image = self.image(self.lines(address, s))
+                side = image[cases.SS * 16 + 0x2004]
+                at = cases.DS_LINEAR + 0x9B34 + 2 * side
+                country = image[at] | image[at + 1] << 8
+                big[address] += 0xBF * country > 0xFFFF
+                if address == '0791:C01A':
+                    word = 0x50000 + ((0xBF * country) & 0xFFFF) + 0x10
+                    big['the player of a country'] += 0x14 * (image[word] | image[word + 1] << 8) > 0xFFFF
+        for name, count in big.items():
+            self.assertGreaterEqual(count, 25, big)
+
+    def test_the_goal_cases_hold_own_goals_offsides_and_shoot_outs(self):
+        seen = {'own': 0, 'offside': 0, 'shoot-out': 0, 'quick': 0, 'key': 0}
+        for s in range(300):
+            image = self.image(self.lines('0791:67B6', s))
+            for name, at in (('own', 0x7C39), ('offside', 0x830E), ('shoot-out', 0x8326), ('quick', 0x9A3E), ('key', 0x0C20)):
+                seen[name] += image[cases.DS_LINEAR + at] != 0
+        for name, count in seen.items():
+            self.assertTrue(40 <= count <= 200, seen)
+
+    def test_the_mutants_cover_the_eleven_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T66 ') or m[4].startswith('EQUIVALENT: T66')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), 18, address)
+        self.assertGreaterEqual(sum(real.values()), 250)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 2)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':
