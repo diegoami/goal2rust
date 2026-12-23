@@ -1,0 +1,22 @@
+0791:3111 pick_pass_target           500/500 equal  sequences 312  guest calls per case {6: 15, 7: 14, 8: 37, 9: 44, 10: 46, 11: 27, 12: 27, 13: 17, 14: 21, 15: 20, 16: 16, 17: 16, 18: 19, 19: 14, 20: 15, 21: 15, 22: 19, 23: 14, 24: 20, 25: 16, 26: 10, 27: 15, 28: 5, 29: 5, 262: 2, 264: 4, 265: 3, 266: 5, 269: 3, 270: 1, 272: 1, 273: 2, 276: 1, 277: 1, 279: 1, 280: 5, 281: 1, 282: 3}
+0791:3323 pass_to_selected_receiver  500/500 equal  sequences   1  guest calls per case {2: 500}
+0791:384C move_ball_to_slot          500/500 equal  sequences  46  guest calls per case {1: 155, 3: 17, 4: 10, 5: 46, 6: 45, 7: 59, 8: 40, 9: 12, 12: 7, 13: 26, 14: 26, 15: 47, 16: 10}
+0791:3BEE choose_pass_or_long_ball   500/500 equal  sequences   3  guest calls per case {1: 233, 2: 267}
+0791:3FAD clear_to_random_target     500/500 equal  sequences   2  guest calls per case {4: 395, 5: 105}
+0791:408E choose_clearance           500/500 equal  sequences   2  guest calls per case {2: 500}
+0791:5A8E write_save_line            500/500 equal  sequences   4  guest calls per case {3: 200, 4: 300}
+0791:5E41 deflect_from_record        500/500 equal  sequences   1  guest calls per case {6: 500}
+0791:5EAB loose_ball_to_nearest      500/500 equal  sequences   1  guest calls per case {5: 500}
+0791:5F06 deflection                 500/500 equal  sequences   3  guest calls per case {3: 170, 4: 190, 5: 140}
+0791:5F8A react_off_ball             500/500 equal  sequences  31  guest calls per case {1: 15, 2: 146, 3: 51, 4: 71, 5: 75, 6: 43, 7: 14, 8: 45, 9: 26, 10: 3, 11: 10, 12: 1}
+0791:3111 pick_pass_target           chain 500/500 equal  sequences  34  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 67, 7: 3, 8: 4, 9: 54}  ends {'not-returned': 233, 'stopped': 256}
+0791:3323 pass_to_selected_receiver  chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+0791:384C move_ball_to_slot          chain 500/500 equal  sequences  33  guest calls per case {1: 241, 2: 89, 3: 50, 4: 39, 5: 15, 6: 37, 7: 5, 8: 6, 9: 18}  ends {'not-returned': 168, 'stopped': 171}
+0791:3BEE choose_pass_or_long_ball   chain 500/500 equal  sequences   4  guest calls per case {1: 302, 2: 198}  ends {'not-returned': 92, 'stopped': 96}
+0791:3FAD clear_to_random_target     chain 500/500 equal  sequences   8  guest calls per case {1: 123, 2: 133, 3: 62, 4: 155, 5: 27}  ends {'not-returned': 183, 'stopped': 189}
+0791:408E choose_clearance           chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+0791:5A8E write_save_line            chain 500/500 equal  sequences   9  guest calls per case {1: 123, 2: 133, 3: 140, 4: 104}  ends {'not-returned': 174, 'stopped': 174}
+0791:5E41 deflect_from_record        chain 500/500 equal  sequences   5  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 128}  ends {'not-returned': 208, 'stopped': 227}
+0791:5EAB loose_ball_to_nearest      chain 500/500 equal  sequences   5  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 128}  ends {'not-returned': 183, 'stopped': 189}
+0791:5F06 deflection                 chain 500/500 equal  sequences   9  guest calls per case {1: 123, 2: 133, 3: 121, 4: 80, 5: 43}  ends {'not-returned': 171, 'stopped': 180}
+0791:5F8A react_off_ball             chain 500/500 equal  sequences  29  guest calls per case {1: 131, 2: 206, 3: 64, 4: 48, 5: 23, 6: 15, 8: 9, 9: 4}  ends {'not-returned': 170, 'stopped': 178}

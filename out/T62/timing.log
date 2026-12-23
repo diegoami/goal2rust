@@ -3,3 +3,4 @@
 2026-12-23T05:06:51Z 248 mutants; coverage 200 running; gate started as three parts
 2026-12-23T05:36:30Z coverage 200: the adjustment of a dribble in 384C unreached (nearly every case ended at the first call); gate stopped with no miss so far, cases steered, gate started again
 2026-12-23T07:13:27Z first gate run: 244 of 248; 4 misses, all 384C: the cases set bytes the routine overwrites (the slot's point is copied over BP - 2) and never a y speed of 0; steered; all 60 mutants of 384C run again, with the 500-case receipt and coverage
+2026-12-23T08:22:27Z second run: 60 mutants of 384C all caught; merged record 248 of 248; 500-case receipt 11,000 of 11,000; coverage at 200 and 500

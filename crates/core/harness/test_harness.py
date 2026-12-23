@@ -3842,6 +3842,21 @@ class T62Pass(unittest.TestCase):
         for kind, count in seen.items():
             self.assertGreaterEqual(count, 40, (kind, seen))
 
+    def test_the_move_cases_hold_the_values_the_first_gate_run_missed(self):
+        edge, landing, after_coin, after_skill = 0, 0, 0, 0
+        for s in range(400):
+            lines = self.lines('0791:384C', s)
+            image, script = self.image(lines), self.directive(lines, 'script')
+            slot = self.word(image, cases.SS * 16 + 0x2004 + 4) & 0xFF
+            y = image.get(cases.DS_LINEAR + 0x80E9 + 0x16 * slot, 0)
+            edge += abs(y - 256 * (y > 127)) == 25                          # the jitter at the bound of the short pass
+            x = (image[cases.DS_LINEAR + 0x82F6] + script[7]) & 0xFF
+            landing += abs(x - 256 * (x > 127)) == 9                        # the landing just past the bound of the x stop
+            after_coin += any(l.startswith('poke 0791:3997 ') for l in lines)    # a y speed of 0 where the port tests its sign
+            after_skill += any(l.startswith('poke 0791:39FC ') for l in lines)
+        for count, least in ((edge, 35), (landing, 100), (after_coin, 60), (after_skill, 140)):
+            self.assertGreaterEqual(count, least, (edge, landing, after_coin, after_skill))
+
     def test_the_nested_routines_frames_lead_to_a_record(self):
         for address, levels in self.NESTED.items():
             holders = 0
@@ -3880,6 +3895,41 @@ class T62Pass(unittest.TestCase):
         self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 3)
         for name, old, _, _, what in mine:
             self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T62'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.PASS[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith(('T62 ', 'EQUIVALENT: T62'))])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (248, 0))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final), 1)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the four misses
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (248, 4))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 18)
+        self.assertEqual([k.split('|')[2] for k, _, _ in uncovered if k.startswith('body')],
+                         ['A454->468', 'J454:POP_JUMP_IF_TRUE@1882:jump'])              # the second "not far" test, which cannot fail
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
 if __name__ == '__main__':
