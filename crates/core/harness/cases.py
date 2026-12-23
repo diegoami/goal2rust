@@ -2817,6 +2817,12 @@ def kick_lines(routine, seed, sp):
         byte(ds(0x8323), rng.choice([0, 0, 0, 1]))
         out.append(f'mem {ds(0x8300):#x} {word(rng.choice([0, 1, 2, 20, 0x100]))}')
         answers = [rng.choice([0, 0, 1, 1, 2, 4, 5, 13, 20, 21, 0x80, 0xFF, 0x100, 0x101, 0x7FFF, 0xFFFF]) for _ in range(64)]
+        if rng.random() < 0.4:                                         # the miscue: neither set holds the event, the test and the keeper answer no
+            put(2, rng.choice([0, 1, 2, 3, 4, 5, 9, 10, 12]))
+            zf = [1]
+            byte(ds(0x830C), (data[6] + rng.choice([1, 3])) & 0xFF)
+            byte(ds(0x8323), rng.choice([0, 0, 0, 0, 1]))
+            answers = [rng.choice([0, 0, 0, 0x100, 0x100, 1, 2, 5]) for _ in range(64)]
     elif routine == '0791:3B15':
         record()
         blob(ds(0x78A), [rng.randrange(256), rng.randrange(256)])
@@ -2857,6 +2863,8 @@ def kick_lines(routine, seed, sp):
         zf = [rng.randrange(2) for _ in range(rng.choice([5, 7, 11, 13]))]
         answers = [rng.choice([0, 0, 0, 1, 0x100, 0x101, 0xFF]) for _ in range(61)]
         answers[0] = answers[1] = rng.choice([0, 1])                   # the two 2996 answers: which side
+        if rng.random() < 0.15:
+            answers[1] = answers[0] ^ 1                                # the two answers differ: the first and last of the range cross over
     elif routine == '0791:3DF6':
         record()
         answers = [rng.choice([0, 1, 2, 3, 4, 5, 7, 8, 0x7F, 0x80, 0xFF, 0x100, 0x7FFF, 0x8000, 0xFFFC, 0xFFFD, 0xFFFF, rng.randrange(1 << 16)]) for _ in range(64)]
