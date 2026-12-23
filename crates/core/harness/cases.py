@@ -3300,8 +3300,10 @@ def swap_lines(routine, seed, sp):
     blob(players, squad)
 
     def country(lin):
-        """A country record's words: player numbers, a few of them repeated."""
-        blob(lin, b''.join((rng.randrange(1, 64) if rng.random() < 0.9 else rng.randrange(0xD00, 0x3000)).to_bytes(2, 'little') for _ in range(32)))
+        """A country record's words: player numbers, a few of them large (20 times one leaves a word)."""
+        numbers = [rng.randrange(1, 64) if rng.random() < 0.9 else rng.randrange(0xD00, 0x3000) for _ in range(32)]
+        blob(lin, b''.join(n.to_bytes(2, 'little') for n in numbers))
+        return numbers
 
     for k in range(3):
         country(countries + 0xBF * k)
@@ -3317,10 +3319,11 @@ def swap_lines(routine, seed, sp):
         frame = rng.randrange(0x9000, 0x9400) & ~1
         put(0, frame)
         lin = 0x54000
-        country(lin)
+        numbers = country(lin)
         seg, off = pair(lin)
         words(SS * 16 + ((frame + 6) & 0xFFFF), off)
         words(SS * 16 + ((frame + 8) & 0xFFFF), seg)
+        return numbers
 
     answers = [rng.choice([0, 0, 0, 1, 1, 0x100, 0x101, 2, 0xFF]) for _ in range(200)]
     zf = [rng.randrange(2) for _ in range(rng.choice([2, 3, 5]))]
@@ -3334,9 +3337,9 @@ def swap_lines(routine, seed, sp):
     elif routine == '0791:C48D':
         slot = rng.randrange(1, 23)
         put(0, slot)
-        number = rng.randrange(1, 64)
+        number = rng.randrange(1, 64) if rng.random() < 0.8 else rng.randrange(0xD00, 0x3000)      # large: 20 times it leaves a word
         words(ds(0x80F5 + 0x16 * slot), number)
-        byte(players + 0x14 * number + 6, rng.choice([0, 1, 2, 3, 4, 5, 12, 13]))
+        byte(players + ((0x14 * number + 6) & 0xFFFF), rng.choice([0, 1, 2, 3, 4, 5, 12, 13]))
         lin = 0x54000
         country(lin)
         seg, off = pair(lin)
@@ -3352,10 +3355,14 @@ def swap_lines(routine, seed, sp):
         put(0, off)
         put(1, seg)
     elif routine == '0791:C2A8':
-        parent()
+        numbers = parent()
         put(1, rng.choice([1, 2, 2, 3, 0x102]))
+        wanted = [rng.randrange(0, 14) for _ in range(6)]
+        for n in numbers:                                                # a large number stands in a position asked for, so that the swap takes him
+            if n >= 0xD00:
+                byte(players + ((0x14 * n + 6) & 0xFFFF), rng.choice(wanted))
         for k in range(1, 6):                                            # the position asked for k-th, and how many of it there must be more than
-            byte(ds(0xA29 + k), rng.randrange(0, 14))
+            byte(ds(0xA29 + k), wanted[k])
             byte(ds(0xA2E + k), rng.choice([0, 0, 1, 2, 3, 0xFF]))
         blob(SS * 16 + ((sp - 2 - 0x12) & 0xFFFF), [rng.choice([0, 0, 1, 2, 3, 4]) for _ in range(0x10)])     # the counts: its fill is a callee's
     else:                                                              # 0791:C24D, 0791:C406

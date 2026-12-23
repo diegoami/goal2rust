@@ -4163,7 +4163,7 @@ class T64Swap(unittest.TestCase):
             image = self.image(lines)
             slot = image[cases.SS * 16 + 0x2002] | image[cases.SS * 16 + 0x2003] << 8
             number = image[cases.DS_LINEAR + 0x80F5 + 0x16 * slot] | image[cases.DS_LINEAR + 0x80F6 + 0x16 * slot] << 8
-            kinds.add(image[0x52000 + 0x14 * number + 6])
+            kinds.add(image[0x52000 + ((0x14 * number + 6) & 0xFFFF)])
             lines = self.lines('0791:BEC7', s)
             image = self.image(lines)
             edge += 0x48 in self.directive(lines, 'script')
