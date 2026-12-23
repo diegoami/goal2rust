@@ -1,2 +1,4 @@
 2026-12-23T04:59:16Z T62 start: the passing, clearance and deflection gaps (11 routines); sources read; spec
 2026-12-23T05:05:17Z wave_pass.rs written and wired; all 22 rows equal at the first 60-case run
+2026-12-23T05:06:51Z 248 mutants; coverage 200 running; gate started as three parts
+2026-12-23T05:36:30Z coverage 200: the adjustment of a dribble in 384C unreached (nearly every case ended at the first call); gate stopped with no miss so far, cases steered, gate started again

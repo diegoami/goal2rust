@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK:       # T46 to T61 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS:       # T46 to T62 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2444,6 +2444,18 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_pass_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T62Pass.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])wave_pass::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -3755,6 +3767,118 @@ class T61Kick(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T62Pass(unittest.TestCase):
+    """T62: the passing, clearance and deflection routines (11): where they are registered, what the generator lays out on the paths that matter (the pass
+    target's long mode and its range, the dribble and the short pass, the frames of the nested routines), the variants, the mutants, and the receipts. They
+    need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:3111': 'PICK_PASS_TARGET', '0791:3323': 'PASS_TO_RECEIVER', '0791:384C': 'MOVE_BALL_TO_SLOT', '0791:3BEE': 'PASS_OR_LONG_BALL',
+              '0791:3FAD': 'CLEAR_TO_RANDOM', '0791:408E': 'CHOOSE_CLEARANCE', '0791:5A8E': 'WRITE_SAVE_LINE', '0791:5E41': 'DEFLECT_FROM_RECORD',
+              '0791:5EAB': 'LOOSE_BALL_TO_NEAREST', '0791:5F06': 'DEFLECTION', '0791:5F8A': 'REACT_OFF_BALL'}
+    VARIANTS = {'0791:3111': ('pass-always-replace',), '0791:5E41': ('deflect-step-3',), '0791:5F8A': ('loose-line-0x23',)}
+    NESTED = {'0791:5A8E': 1, '0791:5F06': 2, '0791:5F8A': 1}
+    LEAST = {'0791:3111': 40, '0791:384C': 40, '0791:3323': 8, '0791:3BEE': 8, '0791:408E': 8}
+
+    def lines(self, routine, seed, sp=0x2000):
+        return cases.pass_lines(routine, seed, sp)
+
+    def image(self, lines):
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image
+
+    def word(self, image, lin):
+        return image[lin] | image[lin + 1] << 8
+
+    def directive(self, lines, name):
+        return [int(x) for x in [l for l in lines if l.startswith(name + ' ')][-1].split()[1:]]
+
+    def test_the_eleven_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.PASS), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.PASS[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count('wave_pass::' + const), 2, const)
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+
+    def test_the_pass_target_cases_hold_both_modes_and_a_range_each_way(self):
+        outright, ordered, reversed_ = 0, 0, 0
+        for s in range(400):
+            script = self.directive(self.lines('0791:3111', s), 'script')
+            long_outright = bool(script[0] & 0xFF)
+            k = 2 + (not long_outright and bool(script[1] & 0xFF))        # 045D is asked only when 2C54 holds
+            low, high = script[k + 1], script[k + 2]
+            outright += long_outright
+            ordered += low <= high
+            reversed_ += low > high
+        self.assertGreaterEqual(outright, 80)
+        self.assertGreaterEqual(ordered, 300)
+        self.assertGreaterEqual(reversed_, 15)
+
+    def test_the_move_cases_hold_a_dribble_a_short_pass_and_a_whistle(self):
+        seen = {'dribble': 0, 'pass': 0, 'offside': 0, 'small': 0, 'large': 0, 'special': 0}
+        for s in range(400):
+            lines = self.lines('0791:384C', s)
+            image = self.image(lines)
+            args = cases.SS * 16 + 0x2004
+            record = self.word(image, args + 2) * 16 + self.word(image, args)
+            same = image[record + 6] == self.word(image, args + 4) & 0xFF and self.word(image, args + 4) < 0x100
+            seen['dribble' if same else 'pass'] += 1
+            seen['offside'] += image[cases.DS_LINEAR + 0x830E] > 0
+            jitter = image[cases.SS * 16 + 0x2000 - 3]
+            seen['small' if abs(jitter - 256 * (jitter > 127)) < 25 else 'large'] += 1
+            seen['special'] += image[cases.DS_LINEAR + 0x80FA] != 0
+        for kind, count in seen.items():
+            self.assertGreaterEqual(count, 40, (kind, seen))
+
+    def test_the_nested_routines_frames_lead_to_a_record(self):
+        for address, levels in self.NESTED.items():
+            holders = 0
+            for s in range(200):
+                lines = self.lines(address, s)
+                image = self.image(lines)
+                bp = self.word(image, cases.SS * 16 + 0x2002)
+                for _ in range(levels - 1):
+                    bp = self.word(image, cases.SS * 16 + bp + 4)
+                off, seg = self.word(image, cases.SS * 16 + bp + 6), self.word(image, cases.SS * 16 + bp + 8)
+                self.assertIn(seg * 16 + off + 6, image, (address, s))
+                holders += image[seg * 16 + off + 6] == image[cases.DS_LINEAR + 0x830B]
+            self.assertGreater(holders, 20, address)
+
+    def test_the_reaction_cases_seed_the_parents_byte_and_hold_a_moving_and_a_still_ball(self):
+        moving = 0
+        for s in range(300):
+            lines = self.lines('0791:5F8A', s)
+            image = self.image(lines)
+            bp = self.word(image, cases.SS * 16 + 0x2002)
+            self.assertIn(cases.SS * 16 + bp - 1, image, s)
+            moving += image[cases.DS_LINEAR + 0x8303] != 0
+        self.assertTrue(100 <= moving <= 200, moving)
+
+    def test_the_mutants_cover_the_eleven_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T62 ') or m[4].startswith('EQUIVALENT: T62')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), self.LEAST.get(address, 12), address)
+        self.assertGreaterEqual(sum(real.values()), 220)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 3)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':

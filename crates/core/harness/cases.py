@@ -3024,7 +3024,13 @@ def pass_lines(routine, seed, sp):
         byte(ds(0x8327), rng.choice([0, 1, 7, 7, 8, 8, 9]))
         byte(ds(0x8303), rng.choice([0, 1]))
         blob(ds(0x786), [rng.randrange(256) for _ in range(4)])
+        byte(ds(0x830E), rng.choice([0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0xFF]))      # offside ends the routine at once: rarely here
         answers = [rng.choice([0, 0, 0, 1, 1, 2, 5, 10, 11, 20, 21, 25, 0x100, 0x101, 0xFF, 0xFFFF]) for _ in range(64)]
+        if rng.random() < 0.8:                                          # 2EB8 of the slot's own point: held already in the rest
+            answers[0] = rng.choice([0, 0x100])
+        answers[4] = rng.choice([1, 1, 1, 0, 0x100])                    # a dribble's calls, in order: 06D0(3) chooses the adjustment,
+        answers[8] = rng.choice([0, 0, 0, 0x100, 1])                    # 2DCA finds the landing point outside,
+        answers[9] = rng.choice([1, 1, 1, 0])                           # and the skill test (287C) passes
     elif routine == '0791:3FAD':
         record()
         put(2, rng.choice([11, 11, 9, 8, 1, 0x10B, 12]))
