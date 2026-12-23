@@ -67,6 +67,14 @@ pub trait Host {
     fn site(&mut self, at: &str) -> Result<(), Self::Err> {
         Err(self.port_error(format!("site {at}: this host has no kit hooks")))
     }
+    /// `mem.keypressed(site)` (port/mem.py): 214B:0723 as the kit answers it at the return address `at`. A host without kit keys refuses.
+    fn keypressed(&mut self, at: &str) -> Result<bool, Self::Err> {
+        Err(self.port_error(format!("key poll at {at}: this host has no kit keys")))
+    }
+    /// `mem.read_key(site)`: the key the kit gives 214B:08DD at the return address `at`, as AL.
+    fn read_key(&mut self, at: &str) -> Result<u8, Self::Err> {
+        Err(self.port_error(format!("key read at {at}: this host has no kit keys")))
+    }
 }
 
 /// `args(mem, n)` (port/runtime.py): the first n argument words, one read from SS:(entry SP + 4 or 2).

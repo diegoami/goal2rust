@@ -163,3 +163,18 @@ fn a_host_without_kit_hooks_refuses_a_site_and_the_plain_host_logs_it() {
     crate::host::Host::site(&mut p, "0791:9D67").unwrap();
     assert_eq!(p.log.last().unwrap(), &format!("site {}", (0x823 + 0x791) * 16 + 0x9D67));
 }
+
+#[test]
+fn a_host_without_kit_keys_refuses_a_poll_and_a_read_and_the_plain_host_answers_in_turn() {
+    let mut h = host();
+    assert!(crate::host::Host::keypressed(&mut h, "0791:78F9").is_err(), "a host without kit keys must not answer a poll");
+    assert!(crate::host::Host::read_key(&mut h, "0791:7902").is_err(), "a host without kit keys must not answer a read");
+    let mut p = crate::plain::PlainHost::new(0x823);
+    p.polls = vec![1, 0];
+    p.kitkeys = vec![13, 0x1B];
+    let polls: Vec<bool> = (0..3).map(|_| crate::host::Host::keypressed(&mut p, "0791:78F9").unwrap()).collect();
+    let keys: Vec<u8> = (0..3).map(|_| crate::host::Host::read_key(&mut p, "0791:7902").unwrap()).collect();
+    assert_eq!((polls, keys), (vec![true, false, true], vec![13, 0x1B, 13]));
+    assert_eq!(p.log.first().unwrap(), "poll 0791:78F9");
+    assert_eq!(p.log.last().unwrap(), "key 0791:7902");
+}

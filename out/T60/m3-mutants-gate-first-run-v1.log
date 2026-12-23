@@ -1,0 +1,184 @@
+wave_stop.rs T60 pick_dead_ball_taker: two bytes of locals                          differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the side argument at BP + 8                  differing cases {'0791:6D4E': 85}
+wave_stop.rs T60 pick_dead_ball_taker: the role argument at BP + 6                  differing cases {'0791:6D4E': 114}
+wave_stop.rs T60 pick_dead_ball_taker: the kind argument at BP + 4                  differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: a managed side takes the prompt              differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the prompt's role byte                       differing cases {'0791:6D4E': 87}
+wave_stop.rs T60 pick_dead_ball_taker: the prompt is near                           differing cases {'0791:6D4E': 87}
+wave_stop.rs T60 pick_dead_ball_taker: two bytes a role in the table                differing cases {'0791:6D4E': 74}
+wave_stop.rs T60 pick_dead_ball_taker: ten bytes a side in the table                differing cases {'0791:6D4E': 47}
+wave_stop.rs T60 pick_dead_ball_taker: the table at DS:9976                         differing cases {'0791:6D4E': 87}
+wave_stop.rs T60 pick_dead_ball_taker: the computer's table DS:764                  differing cases {'0791:6D4E': 22}
+wave_stop.rs T60 pick_dead_ball_taker: 1FDD's three words                           differing cases {'0791:6D4E': 33}
+wave_stop.rs T60 pick_dead_ball_taker: 6B65's role                                  differing cases {'0791:6D4E': 106}
+wave_stop.rs T60 pick_dead_ball_taker: a pick past the eleven is none               differing cases {'0791:6D4E': 4}
+wave_stop.rs T60 pick_dead_ball_taker: the side's first slot DS:668                 differing cases {'0791:6D4E': 47}
+wave_stop.rs T60 pick_dead_ball_taker: the pick added to the first slot             differing cases {'0791:6D4E': 50}
+wave_stop.rs T60 pick_dead_ball_taker: with none, the side's nearest DS:8311        differing cases {'0791:6D4E': 67}
+wave_stop.rs T60 pick_dead_ball_taker: the slot kept at BP - 2                      differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the restart takes the kind                   differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the restart's return address                 differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 ball_over_goal_line: the sign of the ball y is strict              differing cases {'0791:6755': 18}
+wave_stop.rs T60 ball_over_goal_line: the direction table                           differing cases {'0791:6755': 97}
+wave_stop.rs T60 ball_over_goal_line: the goal line 0x27                            differing cases {'0791:6755': 120}
+wave_stop.rs T60 ball_over_goal_line: the ball y written                            differing cases {'0791:6755': 120}
+wave_stop.rs T60 ball_over_goal_line: the line by x = 0                             differing cases {'0791:6755': 69}
+wave_stop.rs T60 ball_over_goal_line: line 0x28                                     differing cases {'0791:6755': 55}
+wave_stop.rs T60 ball_over_goal_line: line 0x29                                     differing cases {'0791:6755': 65}
+wave_stop.rs T60 ball_over_goal_line: DS:832A takes 0x14                            differing cases {'0791:6755': 120}
+wave_stop.rs T60 ball_over_goal_line: offside when DS:830E holds a player           differing cases {'0791:6755': 60}
+wave_stop.rs T60 ball_over_goal_line: the other side's restart                      differing cases {'0791:6755': 37}
+wave_stop.rs T60 ball_over_goal_line: the restart kind 0                            differing cases {'0791:6755': 37}
+wave_stop.rs T60 ball_over_goal_line: the holder test return                        differing cases {'0791:6755': 37}
+wave_stop.rs T60 ball_over_goal_line: the goal kick return                          differing cases {'0791:6755': 37}
+wave_stop.rs T60 ball_over_goal_line: the offside is near                           differing cases {'0791:6755': 83}
+wave_stop.rs T60 ball_over_goal_line: no locals                                     differing cases {'0791:6755': 120}
+wave_stop.rs T60 offside: the offside player kept as holder                         differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: DS:830D cleared                                           differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: line 0x36                                                 differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the record of DS:830C                                     differing cases {'0791:82EB': 0}
+wave_stop.rs T60 offside: the direction is negative                                 differing cases {'0791:82EB': 28}
+wave_stop.rs T60 offside: the whistle without the flag                              differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the ball from DS:8317                                     differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the ball written                                          differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the side boundary 0xC                                     differing cases {'0791:82EB': 21}
+wave_stop.rs T60 offside: eleven slots a side                                       differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the other side of the same place                          differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the new holder                                            differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the nearest player then                                   differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the free kick then                                        differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the offside-same-side variant is ignored                  differing cases {'0791:82EB (variant:offside-same-side)': 40}
+wave_stop.rs T60 foul_whistle: the clock stops                                      differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: whistle 4                                            differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the whistle return                                   differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: ten passes                                           differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the count at BP - 2                                  differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the holder is drawn                                  differing cases {'0791:7E60': 115}
+wave_stop.rs T60 foul_whistle: the second player is drawn                           differing cases {'0791:7E60': 113}
+wave_stop.rs T60 foul_whistle: the picture is far                                   differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the speed byte +0x3F                                 differing cases {'0791:7E60': 99}
+wave_stop.rs T60 foul_whistle: four times the speed                                 differing cases {'0791:7E60': 82}
+wave_stop.rs T60 foul_whistle: the referee's flag at BP + 4                         differing cases {'0791:7E60': 91}
+wave_stop.rs T60 foul_whistle: the referee's record DS:82EE                         differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: then 26C2                                            differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: DS:830A cleared                                      differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the delay is near                                    differing cases {'0791:7E60': 120}
+wave_stop.rs T60 move_referee: no locals                                            differing cases {'0791:9119': 120}
+wave_stop.rs T60 move_referee: the flag byte at BP + 0xA                            differing cases {'0791:9119': 62}
+wave_stop.rs T60 move_referee: placed: the target row is the ball y                 differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: placed: one beyond the ball x                        differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: placed: a step in y                                  differing cases {'0791:9119': 7}
+wave_stop.rs T60 move_referee: placed: the character word +4                        differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: placed: on the pitch picture                         differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: the cell offset 0x90E                                differing cases {'0791:9119': 101}
+wave_stop.rs T60 move_referee: a row of 0xA0 bytes                                  differing cases {'0791:9119': 97}
+wave_stop.rs T60 move_referee: ahead when the ball y is positive                    differing cases {'0791:9119': 10}
+wave_stop.rs T60 move_referee: the draw of 2                                        differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: ahead: the line plus 0x1E                            differing cases {'0791:9119': 38}
+wave_stop.rs T60 move_referee: behind: the line -0x1E minus the draw                differing cases {'0791:9119': 39}
+wave_stop.rs T60 move_referee: the long words of the bounds                         differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the row is a quarter                                 differing cases {'0791:9119': 56}
+wave_stop.rs T60 move_referee: and one more                                         differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the clamp's bounds                                   differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: a step only while off target                         differing cases {'0791:9119': 8}
+wave_stop.rs T60 move_referee: the step in y when the rows differ                   differing cases {'0791:9119': 69}
+wave_stop.rs T60 move_referee: the blocking set DS:648                              differing cases {'0791:9119': 69}
+wave_stop.rs T60 move_referee: blocked: back to the old position                    differing cases {'0791:9119': 28}
+wave_stop.rs T60 move_referee: ZF set means blocked                                 differing cases {'0791:9119': 69}
+wave_stop.rs T60 move_referee: drawn at the end                                     differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the referee-still variant is ignored                 differing cases {'0791:9119 (variant:referee-still)': 32}
+wave_stop.rs T60 walk_player_off: eight bytes of locals                             differing cases {'0791:7881': 69}
+wave_stop.rs T60 walk_player_off: the slot argument                                 differing cases {'0791:7881': 113}
+wave_stop.rs T60 walk_player_off: the record offset kept                            differing cases {'0791:7881': 120}
+wave_stop.rs T60 walk_player_off: already off the pitch                             differing cases {'0791:7881': 120}
+wave_stop.rs T60 walk_player_off: state 0xC                                         differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the destination DS:642                            differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the clock flag kept at BP - 3                     differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the pause flag cleared                            differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: a quick match skips the walk                      differing cases {'0791:7881': 15}
+wave_stop.rs T60 walk_player_off: the engine's tick                                 differing cases {'0791:7881': 69}
+wave_stop.rs T60 walk_player_off: the return words of the poll                      differing cases {'0791:7881': 69}
+wave_stop.rs T60 walk_player_off: a pressed key is read                             differing cases {'0791:7881': 69}
+wave_stop.rs T60 walk_player_off: speed 0 waits 2                                   differing cases {'0791:7881': 23}
+wave_stop.rs T60 walk_player_off: speed 1 waits 1                                   differing cases {'0791:7881': 27}
+wave_stop.rs T60 walk_player_off: 22 pictures                                       differing cases {'0791:7881': 69}
+wave_stop.rs T60 walk_player_off: the quick flag ends the walk                      differing cases {'0791:7881': 0}
+wave_stop.rs T60 walk_player_off: arrival ends the walk                             differing cases {'0791:7881': 24}
+wave_stop.rs T60 walk_player_off: the pause flag put back                           differing cases {'0791:7881': 104}
+wave_stop.rs T60 walk_player_off: the clock flag put back                           differing cases {'0791:7881': 104}
+wave_stop.rs T60 walk_player_off: the point is off the pitch                        differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the last picture unless quick                     differing cases {'0791:7881': 15}
+wave_stop.rs T60 walk_player_off: state 0 at the end                                differing cases {'0791:7881': 105}
+wave_stop.rs T60 side_may_lose_a_player: ten bytes of locals                        differing cases {'0791:7A43': 120}
+wave_stop.rs T60 side_may_lose_a_player: the side argument                          differing cases {'0791:7A43': 96}
+wave_stop.rs T60 side_may_lose_a_player: the sendings off DS:7B86                   differing cases {'0791:7A43': 70}
+wave_stop.rs T60 side_may_lose_a_player: the injuries DS:7B87                       differing cases {'0791:7A43': 25}
+wave_stop.rs T60 side_may_lose_a_player: ten bytes a side                           differing cases {'0791:7A43': 52}
+wave_stop.rs T60 side_may_lose_a_player: fewer than 3                               differing cases {'0791:7A43': 15}
+wave_stop.rs T60 side_may_lose_a_player: the two counts added                       differing cases {'0791:7A43': 63}
+wave_stop.rs T60 side_may_lose_a_player: the count starts at 0                      differing cases {'0791:7A43': 73}
+wave_stop.rs T60 side_may_lose_a_player: the count at BP - 5                        differing cases {'0791:7A43': 60}
+wave_stop.rs T60 side_may_lose_a_player: squad words from 1                         differing cases {'0791:7A43': 62}
+wave_stop.rs T60 side_may_lose_a_player: the squad record 0xBF bytes                differing cases {'0791:7A43': 52}
+wave_stop.rs T60 side_may_lose_a_player: twenty squad words                         differing cases {'0791:7A43': 73}
+wave_stop.rs T60 side_may_lose_a_player: an available one is counted                differing cases {'0791:7A43': 73}
+wave_stop.rs T60 side_may_lose_a_player: more than 11                               differing cases {'0791:7A43': 10}
+wave_stop.rs T60 side_may_lose_a_player: the answer kept at BP - 1                  differing cases {'0791:7A43': 120}
+wave_stop.rs T60 side_may_lose_a_player: the managed test return                    differing cases {'0791:7A43': 120}
+wave_stop.rs T60 adjust_player_form: four bytes of locals                           differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: the form byte +0xC                             differing cases {'0791:7CC5': 119}
+wave_stop.rs T60 adjust_player_form: the delta argument                             differing cases {'0791:7CC5': 115}
+wave_stop.rs T60 adjust_player_form: the clamp bounds 1 and 0xFF                    differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: the clamped argument word                      differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: the new form written                           differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: no table write without the flag                differing cases {'0791:7CC5': 24}
+wave_stop.rs T60 adjust_player_form: at most 0x20                                   differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: the minimum's words                            differing cases {'0791:7CC5': 77}
+wave_stop.rs T60 adjust_player_form: the slot in its side                           differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: AH cleared before the push                     differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: twenty bytes a side                            differing cases {'0791:7CC5': 69}
+wave_stop.rs T60 adjust_player_form: the side's table at DS:9B07                    differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: the table write's site                         differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: the form-delta-doubled variant is ignored      differing cases {'0791:7CC5 (variant:form-delta-doubled)': 60}
+wave_stop.rs T60 pick_dead_ball_taker: the managed test return                      differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the choice kept from AX                      differing cases {'0791:6D4E': 87}
+wave_stop.rs T60 pick_dead_ball_taker: the choice's write site                      differing cases {'0791:6D4E': 87}
+wave_stop.rs T60 pick_dead_ball_taker: 6B65's return                                differing cases {'0791:6D4E': 120}
+wave_stop.rs T60 pick_dead_ball_taker: the country word of the side                 differing cases {'0791:6D4E': 64}
+wave_stop.rs T60 ball_over_goal_line: the side is sign-extended                     differing cases {'0791:6755': 120}
+wave_stop.rs T60 ball_over_goal_line: the line's call return                        differing cases {'0791:6755': 120}
+wave_stop.rs T60 offside: the line call return                                      differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the direction return                                      differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the whistle return                                        differing cases {'0791:82EB': 120}
+wave_stop.rs T60 offside: the holder's record stride                                differing cases {'0791:82EB': 105}
+wave_stop.rs T60 foul_whistle: two bytes of locals                                  differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the game record at DS:A923                           differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: CX takes 2                                           differing cases {'0791:7E60': 120}
+wave_stop.rs T60 foul_whistle: the referee's return                                 differing cases {'0791:7E60': 120}
+wave_stop.rs T60 move_referee: the step direction                                   differing cases {'0791:9119': 1}
+wave_stop.rs T60 move_referee: the step table DS:7920                               differing cases {'0791:9119': 107}
+wave_stop.rs T60 move_referee: placed: the step in x                                differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: placed: DX of the cell product                       differing cases {'0791:9119': 43}
+wave_stop.rs T60 move_referee: the pushed bound of the line                         differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the long popped                                      differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the target line written                              differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: CX of the divide                                     differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the clamped byte is +6                               differing cases {'0791:9119': 77}
+wave_stop.rs T60 move_referee: the step in x when the columns differ                differing cases {'0791:9119': 69}
+wave_stop.rs T60 move_referee: the background's character                           differing cases {'0791:9119': 62}
+wave_stop.rs T60 move_referee: the background picture DS:7C1E                       differing cases {'0791:9119': 60}
+wave_stop.rs T60 move_referee: the blocking test's return                           differing cases {'0791:9119': 69}
+wave_stop.rs T60 walk_player_off: the record stride                                 differing cases {'0791:7881': 100}
+wave_stop.rs T60 walk_player_off: the record segment kept                           differing cases {'0791:7881': 120}
+wave_stop.rs T60 walk_player_off: DS:8302 set                                       differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the destination at +7                             differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the pause flag kept at BP - 4                     differing cases {'0791:7881': 105}
+wave_stop.rs T60 walk_player_off: the picture's return                              differing cases {'0791:7881': 69}
+wave_stop.rs T60 side_may_lose_a_player: the availability test's return             differing cases {'0791:7A43': 73}
+wave_stop.rs T60 side_may_lose_a_player: the squad pointer kept                     differing cases {'0791:7A43': 73}
+wave_stop.rs T60 side_may_lose_a_player: the squads at DS:A917                      differing cases {'0791:7A43': 73}
+wave_stop.rs T60 adjust_player_form: the record pointer kept                        differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: the clamp's return                             differing cases {'0791:7CC5': 120}
+wave_stop.rs T60 adjust_player_form: the minimum's return                           differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: the side test's return                         differing cases {'0791:7CC5': 91}
+wave_stop.rs T60 adjust_player_form: the slot added to the side                     differing cases {'0791:7CC5': 91}

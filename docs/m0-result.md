@@ -1569,3 +1569,45 @@ Limits, in full. One routine. The squads, tables, keys and answers in the cases 
 
 **Input for the owner.** 187 routines since T46. A static count gives 316 of 566 ports with a Rust body and **31** routines without one that translated routines call. The takers order now waits only on the two whole-match loops (`9B0C`, `9B5B`), which need your decision on a bound for the guest calls of `frame`. The other direction open is closing the 31 gaps, the largest being the dead-ball and substitution calls (`0791:6D4E`, `0791:8062`) and the match-commentary news lines (`000E`).
 
+## Twenty-third sample (T60, closing gaps: eight dead-ball and stoppage routines)
+
+[confirmed: measured 2026-12-22 and 23 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T60/` (README there); task: [T60](tasks/T60.md), chosen by the owner.] The first batch against the gaps, the routines translated ones call but that had no Rust body: the dead-ball taker (`6D4E`), the ball over the goal line with its offside, whistle and referee (`6755`, `82EB`, `7E60`, `9119`), walking a player off (`7881`), losing a player (`7A43`) and player form (`7CC5`).
+
+### The size of the gaps
+
+The offer that started this said **31** routines without a body are called by translated ones. That counted only direct calls. Their callees include more: the whole was **121 routines, about 11,100 Python lines**; after T60 it is **113 and about 10,700**, with 26 called directly. Three are very large trees: `0791:8062` `check_substitutions` (65 routines, it reaches the in-match menu), `0791:6188` (90) and `0791:ED8A` (55).
+
+### What was translated
+
+`crates/core/src/wave_stop.rs`: 750 Rust lines for 495 Python lines (414 in the routines, 81 in 20 same-module helpers, T46's measure): **1.52 Rust per Python line**.
+
+### One new executor form
+
+`walk_player_off` polls the keyboard through the kit's hooks, not through a guest call. **T60 adds `Host::keypressed(at)` and `Host::read_key(at)`**, which refuse by default as `Host::site` does (T56), and are answered in the harness from the case lines `polls` and `kitkeys`; both sides log each poll and read. `engine/` is unchanged.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **8,000 of 8,000**: 8 main rows and 8 chain rows, every tap, write, call, poll, key, final register, flag and changed byte |
+| Equal at the first run | **16 of 16 rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | **every line, branch and jump of the 8 bodies**; 15 items of helpers not reached, all classified (9 forms no caller here uses, 3 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **184 of 184 mutants caught**, none equivalent; **182 at the first run** |
+
+### What the first runs and the gate taught
+
+- **Two blind spots of the cases, not of the code.** The offside's read of `DS:830C` right after copying `DS:830E` to it cannot be told from a read of `830E` unless a callee writes one of them; a quick-match flag that only holds 0 or 1 cannot tell "not 0" from "1". The cases now have the line's call rewrite `830E`, and the flag take other values.
+- **One thin catch:** the referee's step comparison (`>` for `>=`) differs in 1 of 120 cases.
+- **The gate in three parts.** Three copies of the tree ran a third each, at about a minute a mutant: 184 in 61 minutes instead of an estimated 2.5 hours. The verdicts are per mutant, so the merge changes none.
+- **A resumable tool resumed too much.** `oracle_coverage.py` keeps each routine's row in `OUT.parts` and reuses it; after the cases changed, a second run to the same path would have reported the old cases' reach. It was noticed from the run's speed, and both coverage receipts were measured again from fresh paths. A receipt test compares the items with the classification, not the parts with the cases, so this is a thing to watch.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-22 22:35 to 00:30): **about 115 min wall**, of which about 95 min waiting (gate, second run, coverage; estimate), about 20 min working. Per 100 Python lines (495): **0.067** working.
+
+### What this says, and what it does not
+
+Limits, in full. The records, tables, keys and callee answers in the cases are synthetic. The chain rows end by design at a planted stop or bad return. `walk_player_off`'s key answers come from the case, not from the kit's walk-off logic (which answers "no key"). The hours are this session's wall clock and the split is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 195 routines since T46; a static count gives 324 of 566 ports with a Rust body. The gaps left are 113 routines. Next by size of tree are the shooting and passing routines (`34C1`, `3B15`, `3B9E`, `3C3F`, `3DF6`, `3EC5`, `3EDF`, `3EF8`, `3D38`, `3BEE`) and the small leaves (news lines, real log and exponential, pitch glyphs).
+

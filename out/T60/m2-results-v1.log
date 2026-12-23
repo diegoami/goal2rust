@@ -1,0 +1,16 @@
+0791:6D4E pick_dead_ball_taker       500/500 equal  sequences   2  guest calls per case {4: 500}
+0791:6755 ball_over_goal_line        500/500 equal  sequences   2  guest calls per case {2: 308, 3: 192}
+0791:82EB offside                    500/500 equal  sequences   1  guest calls per case {6: 500}
+0791:7E60 foul_whistle               500/500 equal  sequences   1  guest calls per case {52: 500}
+0791:9119 move_referee               500/500 equal  sequences   5  guest calls per case {1: 201, 4: 157, 5: 142}
+0791:7881 walk_player_off            500/500 equal  sequences  14  guest calls per case {0: 210, 45: 20, 47: 60, 67: 32, 69: 89, 91: 8, 93: 20, 135: 2, 137: 29, 139: 9, 185: 5, 205: 12, 273: 2, 341: 2}
+0791:7A43 side_may_lose_a_player     500/500 equal  sequences   2  guest calls per case {1: 204, 21: 296}
+0791:7CC5 adjust_player_form         500/500 equal  sequences   2  guest calls per case {1: 124, 4: 376}
+0791:6D4E pick_dead_ball_taker       chain 500/500 equal  sequences   7  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+0791:6755 ball_over_goal_line        chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 276, 3: 101}  ends {'not-returned': 134, 'stopped': 140}
+0791:82EB offside                    chain 500/500 equal  sequences   5  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 128}  ends {'not-returned': 208, 'stopped': 227}
+0791:7E60 foul_whistle               chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:9119 move_referee               chain 500/500 equal  sequences  12  guest calls per case {1: 263, 2: 86, 3: 38, 4: 43, 5: 70}  ends {'not-returned': 146, 'stopped': 135}
+0791:7881 walk_player_off            chain 500/500 equal  sequences  11  guest calls per case {0: 210, 1: 74, 2: 80, 3: 38, 4: 29, 6: 38, 9: 31}  ends {'not-returned': 135, 'stopped': 155}
+0791:7A43 side_may_lose_a_player     chain 500/500 equal  sequences   6  guest calls per case {1: 270, 2: 85, 3: 37, 4: 31, 6: 34, 9: 43}  ends {'not-returned': 170, 'stopped': 183}
+0791:7CC5 adjust_player_form         chain 500/500 equal  sequences   4  guest calls per case {1: 216, 2: 90, 3: 55, 4: 139}  ends {'not-returned': 154, 'stopped': 152}
