@@ -248,7 +248,7 @@ fn str_of_long_core<H: Machine>(h: &mut H, r: &mut Regs, mx: u32, doff: u32, dse
     r.leave(h)
 }
 /// runtime.store_max_bytes (23E4:0644 with the source held in Python): the registers it leaves.
-fn store_max_bytes<H: Machine>(h: &mut H, r: &mut Regs, data: &[u8], dseg: u32, doff: u32, maxlen: u32, sp_at_call: u32) -> Res<(), H> {
+pub(crate) fn store_max_bytes<H: Machine>(h: &mut H, r: &mut Regs, data: &[u8], dseg: u32, doff: u32, maxlen: u32, sp_at_call: u32) -> Res<(), H> {
     let length = (data[0] as u32).min(maxlen & 0xFF);
     set_al(h, r, length)?;
     let ds = h.ds() as u32;

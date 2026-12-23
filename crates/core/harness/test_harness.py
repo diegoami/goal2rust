@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS:       # T46 to T62 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF:       # T46 to T63 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2456,6 +2456,18 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_leaf_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T63Leaf.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -3930,6 +3942,119 @@ class T62Pass(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T63Leaf(unittest.TestCase):
+    """T63: the small leaves (13): where they are registered, what the generator lays out on the paths that matter (the arguments and coefficients of the
+    logarithm and the exponential, the string deletion, the scorers of the summary), the variants, the mutants, and the receipts. They need neither the
+    oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'000E:062F': 'wave_leaf::NEWS_LEFT', '000E:075F': 'wave_leaf::NEWS_RIGHT', '000E:5978': 'wave_leaf::NEWS_CHAMPIONSHIP',
+              '000E:5DAF': 'wave_leaf::STAGE_TOUR_LINE', '23E4:07DB': 'wave_leaf::STR_DELETE', '23E4:0E67': 'real::LOGARITHM',
+              '23E4:0F10': 'real::EXPONENTIAL', '0791:05C6': 'wave_leaf::PITCH_GLYPH', '0791:0691': 'wave_leaf::REFRESH_GLYPHS',
+              '0791:0000': 'wave_leaf::SHOOTOUT_NUMBERS', '0791:92FC': 'wave_leaf::SWITCH_TO_QUICK', '0791:0106': 'wave_leaf::SUMMARY_BOUNDARY',
+              '0791:7B24': 'wave_leaf::COUNT_EVENT'}
+    VARIANTS = {'0791:05C6': ('omit-0791-05c6',), '0791:0691': ('omit-0791-0691',), '0791:0000': ('omit-0791-0000',), '0791:0106': ('omit-0791-0106',)}
+    NO_CHAIN = ('0791:05C6', '23E4:07DB', '23E4:0E67', '23E4:0F10')
+    LEAST = {'000E:062F': 6, '000E:075F': 6, '0791:92FC': 6, '0791:0106': 40}
+
+    def lines(self, routine, seed, sp=0x2000):
+        return cases.leaf_lines(routine, seed, sp)
+
+    def image(self, lines):
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image
+
+    def regs(self, lines):
+        return {l.split()[1]: int(l.split()[2], 16) for l in lines if l.startswith('reg ')}
+
+    def test_the_thirteen_are_registered_and_the_callers_get_chain_rows_and_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.LEAF), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.LEAF[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address not in self.NO_CHAIN, address)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+
+    def test_the_series_coefficients_are_turbo_reals(self):
+        def value(b):
+            return 0.0 if not b[0] else (1 + int.from_bytes(bytes(b[1:]), 'little') / 2 ** 39) * 2.0 ** (b[0] - 129)
+        for x in (1.0, 1 / 3, 1 / 13, 1 / 40320, 1.375, 88.5):
+            self.assertAlmostEqual(value(cases.real6(x)) / x, 1.0, places=10)
+
+    def test_the_logarithm_and_exponential_cases_hold_their_edges(self):
+        code = (0x823 + 0x23E4) * 16
+        for address, table, first in (('23E4:0E67', 0x0EEC, 1 / 13), ('23E4:0F10', 0x0F83, 1 / 40320)):
+            own, one, negative, high = 0, 0, 0, 0
+            for s in range(600):
+                lines = self.lines(address, s)
+                image, regs = self.image(lines), self.regs(lines)
+                own += [image[code + table + k] for k in range(6)] == cases.real6(first)
+                exponent, sign = regs['eax'] & 0xFF, regs['edx'] >> 15 & 1
+                one += (exponent, regs['ebx'], regs['edx'] >> 8, regs['edx'] & 0xFF, regs['eax'] >> 8) == (0x81, 0, 0, 0, 0)
+                negative += sign
+                high += exponent == 0x87 and regs['edx'] >> 8 == 0x31
+            self.assertTrue(280 <= own <= 440, (address, own))
+            if address == '23E4:0E67':
+                self.assertGreaterEqual(one, 10, one)                      # ln(1): a result too small to keep
+            else:
+                self.assertGreaterEqual(high, 20, high)                    # near 88.5: the result's exponent no longer fits
+                self.assertGreaterEqual(negative, 200, negative)
+
+    def test_the_deletion_cases_hold_counts_and_indexes_each_side_of_the_string(self):
+        none, before, inside, past = 0, 0, 0, 0
+        for s in range(400):
+            image = self.image(self.lines('23E4:07DB', s))
+            word = lambda k: image[cases.SS * 16 + 0x2004 + 2 * k] | image[cases.SS * 16 + 0x2005 + 2 * k] << 8
+            count, index, off, seg = (word(k) for k in range(4))
+            n = image[seg * 16 + off]
+            signed = lambda v: v - 65536 if v & 0x8000 else v
+            none += signed(count) <= 0
+            before += signed(count) > 0 and signed(index) <= 1
+            inside += signed(count) > 0 and 1 < signed(index) <= n
+            past += signed(count) > 0 and signed(index) > n
+        for n, least in ((none, 60), (before, 60), (inside, 40), (past, 20)):
+            self.assertGreaterEqual(n, least, (none, before, inside, past))
+
+    def test_the_summary_cases_hold_marked_and_unmarked_scorers(self):
+        empty, plain, marked = 0, 0, 0
+        for s in range(100):
+            image = self.image(self.lines('0791:0106', s))
+            for side in range(2):
+                for slot in range(1, 12):
+                    at = cases.DS_LINEAR + 0x7BD1 + 33 * side + 3 * slot
+                    if not image[at] | image[at + 1]:
+                        empty += 1
+                    elif image[at + 2] > 0x80:
+                        marked += 1
+                    else:
+                        plain += 1
+        for n, least in ((empty, 800), (plain, 200), (marked, 100)):
+            self.assertGreaterEqual(n, least, (empty, plain, marked))
+
+    def test_the_mutants_cover_the_thirteen_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T63 ') or m[4].startswith('EQUIVALENT: T63')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), self.LEAST.get(address, 10), address)
+        self.assertGreaterEqual(len([m for m in mine if not m[4].startswith('EQUIVALENT:')]), 220)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 4)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':

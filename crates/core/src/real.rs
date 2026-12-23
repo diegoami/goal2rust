@@ -1,4 +1,4 @@
-//! 23E4's six-byte Real arithmetic: port/real.py, the five routines that need no coefficient table
+//! 23E4's six-byte Real arithmetic: port/real.py, the five routines that need no coefficient table and (T63) the logarithm and exponential
 //! (`real_add` 23E4:0C93, `real_multiply` 0CA5, `real_divide` 0CAB, `long_to_real` 0CB9, `real_to_long` 0CC5) with the
 //! helpers they own (`RealRegs`, `zero`, `from_long`, `to_long`, `round_add`, `add_real`, `round_product`,
 //! `multiply_real`, `divide_real`, `near`, `runtime_error`). AL is the exponent, AH:BX:DX the fraction and sign. Each
@@ -13,6 +13,8 @@ pub const MULTIPLY: &str = "23E4:0CA5";
 pub const DIVIDE: &str = "23E4:0CAB";
 pub const LONG_TO_REAL: &str = "23E4:0CB9";
 pub const REAL_TO_LONG: &str = "23E4:0CC5";
+pub const LOGARITHM: &str = "23E4:0E67";
+pub const EXPONENTIAL: &str = "23E4:0F10";
 
 type Res<T, H> = Result<T, <H as Host>::Err>;
 
@@ -1045,6 +1047,313 @@ fn runtime_error<H: Host>(q: &mut Q<H>, code: u32) -> Res<(), H> {
     q.set_ax(code as i64);
     q.store()?;
     Err(q.h.port_error(format!("original real runtime error {code} at 23E4:00D1")))
+}
+
+/// `coefficient(R, word)`: a word of the CS coefficient tables of 23E4 (the offset wraps).
+fn coefficient<H: Host>(q: &mut Q<H>, k: u32) -> Res<u32, H> {
+    let word = q.di()? + k;
+    let at = q.h.seg(0x23E4) as u32 * 16 + (word & 0xFFFF);
+    Ok(q.h.u16(at)? as u32)
+}
+
+/// The word of the frame at BP + `off`, read after a flush.
+fn local_word<H: Host>(q: &mut Q<H>, off: i32) -> Res<u32, H> {
+    let bp = q.bp()?;
+    let at = q.h.ss_lin((bp as i32 + off) as u32 & 0xFFFF)?;
+    Ok(q.h.u16(at)? as u32)
+}
+
+/// 1101-114F: the polynomial of CX coefficients at CS:DI in the value in DX:BX:AX.
+fn polynomial<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    q.r.enter(q.h, 6)?;
+    let v = q.ax()?;
+    q.r.local16(q.h, -6, v)?;
+    let v = q.bx()?;
+    q.r.local16(q.h, -4, v)?;
+    let v = q.dx()?;
+    q.r.local16(q.h, -2, v)?;
+    let v = coefficient(q, 0)?;
+    q.set_ax(v as i64);
+    let v = coefficient(q, 2)?;
+    q.set_bx(v as i64);
+    let v = coefficient(q, 4)?;
+    q.set_dx(v as i64);
+    let mut first = true;
+    loop {
+        let v = q.cx()?;
+        q.push(v)?;
+        let v = q.di()?;
+        q.push(v)?;
+        if !first {
+            let v = coefficient(q, 0)?;
+            q.set_cx(v as i64);
+            let v = coefficient(q, 2)?;
+            q.set_si(v as i64);
+            let v = coefficient(q, 4)?;
+            q.set_di(v as i64);
+            near(q, 0x112F, add_real)?;
+        }
+        first = false;
+        q.r.flush(q.h)?;
+        let v = local_word(q, -6)?;
+        q.set_cx(v as i64);
+        let v = local_word(q, -4)?;
+        q.set_si(v as i64);
+        let v = local_word(q, -2)?;
+        q.set_di(v as i64);
+        near(q, 0x113B, multiply_real)?;
+        let v = q.pop()?;
+        q.set_di(v as i64);
+        let v = q.pop()?;
+        q.set_cx(v as i64);
+        let di = q.di()?;
+        let v = q.add(di, 6, 16, 0);
+        q.set_di(v as i64);
+        let cx = q.cx()?;
+        q.set_cx(cx as i64 - 1); // LOOP keeps the flags
+        if q.cx()? == 0 {
+            break;
+        }
+    }
+    q.set_cx(0x81);
+    let v = q.logic(0, 16);
+    q.set_si(v as i64);
+    let v = q.logic(0, 16);
+    q.set_di(v as i64);
+    near(q, 0x114C, add_real)?;
+    q.r.leave(q.h)?;
+    Ok(())
+}
+
+/// 10E8-1100: the polynomial in the square, then times the value (the tail jump to the multiplication).
+fn odd_polynomial<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let values = [q.dx()?, q.bx()?, q.ax()?, q.cx()?, q.di()?];
+    for v in values {
+        q.push(v)?;
+    }
+    let (a, b, d) = (q.ax()?, q.bx()?, q.dx()?);
+    q.set_cx(a as i64);
+    q.set_si(b as i64);
+    q.set_di(d as i64);
+    near(q, 0x10F6, multiply_real)?;
+    let v = q.pop()?;
+    q.set_di(v as i64);
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    near(q, 0x10FB, polynomial)?;
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    let v = q.pop()?;
+    q.set_si(v as i64);
+    let v = q.pop()?;
+    q.set_di(v as i64);
+    multiply_real(q)
+}
+
+/// 0CDF-0CE8: the addition with DI, SI, CX kept.
+fn add_preserved<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let values = [q.di()?, q.si()?, q.cx()?];
+    for v in values {
+        q.push(v)?;
+    }
+    near(q, 0x0CE5, add_real)?;
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    let v = q.pop()?;
+    q.set_si(v as i64);
+    let v = q.pop()?;
+    q.set_di(v as i64);
+    Ok(())
+}
+
+/// 098B, which falls through to the addition with the operand's sign changed.
+fn subtract_real<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let di = q.di()?;
+    let v = q.logic(di ^ 0x8000, 16);
+    q.set_di(v as i64);
+    add_real(q)
+}
+
+/// `R.x = R.pop()` for CX, SI, DI in this order.
+fn pop_cx_si_di<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    let v = q.pop()?;
+    q.set_si(v as i64);
+    let v = q.pop()?;
+    q.set_di(v as i64);
+    Ok(())
+}
+/// `for value in (R.dx, R.bx, R.ax): R.push(value)`: the three read first.
+fn push_dx_bx_ax<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let values = [q.dx()?, q.bx()?, q.ax()?];
+    for v in values {
+        q.push(v)?;
+    }
+    Ok(())
+}
+fn set_operand<H: Host>(q: &mut Q<H>, cx: u32, si: u32, di: u32) {
+    q.set_cx(cx as i64);
+    q.set_si(si as i64);
+    q.set_di(di as i64);
+}
+/// `R.cx, R.si, R.di = R.ax, R.bx, R.dx`.
+fn operand_from_value<H: Host>(q: &mut Q<H>) -> Res<(), H> {
+    let (a, b, d) = (q.ax()?, q.bx()?, q.dx()?);
+    set_operand(q, a, b, d);
+    Ok(())
+}
+/// `R.ax = 0x81; R.bx = R.logic(0); R.dx = ...`.
+fn one_value<H: Host>(q: &mut Q<H>, dx: Option<u32>) -> Res<(), H> {
+    q.set_ax(0x81);
+    let v = q.logic(0, 16);
+    q.set_bx(v as i64);
+    let v = match dx {
+        Some(v) => v,
+        None => q.logic(0, 16),
+    };
+    q.set_dx(v as i64);
+    Ok(())
+}
+
+/// 23E4:0E67: the natural logarithm: the argument normalised, the odd polynomial of (x-1)/(x+1), and the exponent's correction.
+pub fn real_logarithm<H: Host>(h: &mut H) -> Res<Value, H> {
+    let mut q = Q::new(h)?;
+    let al = q.al()?;
+    q.logic(al, 8);
+    if q.zero_f() {
+        runtime_error(&mut q, 0xCF)?;
+    }
+    let dh = q.dh()?;
+    q.logic(dh & 0x80, 8);
+    if !q.zero_f() {
+        runtime_error(&mut q, 0xCF)?;
+    }
+    q.set_cl(0x81)?;
+    let (al, cl) = (q.al()?, q.cl()?);
+    let v = q.sub(al, cl, 8, 0);
+    q.set_al(v as i64)?;
+    let v = q.ax()?;
+    q.push(v)?;
+    let v = q.cl()?;
+    q.set_al(v as i64)?;
+    set_operand(&mut q, 0xFB80, 0xF333, 0x3504);
+    near(&mut q, 0x0E89, multiply_real)?;
+    operand_from_value(&mut q)?;
+    one_value(&mut q, None)?;
+    near(&mut q, 0x0E99, add_preserved)?;
+    push_dx_bx_ax(&mut q)?;
+    one_value(&mut q, Some(0x8000))?;
+    near(&mut q, 0x0EA7, add_real)?;
+    pop_cx_si_di(&mut q)?;
+    near(&mut q, 0x0EAD, divide_real)?;
+    q.set_di(0x0EEC);
+    q.set_cx(6);
+    near(&mut q, 0x0EB6, odd_polynomial)?;
+    let al = q.al()?;
+    let v = q.inc(al, 8, 1);
+    q.set_al(v as i64)?;
+    set_operand(&mut q, 0xD27F, 0x17F7, 0x3172);
+    near(&mut q, 0x0EC4, add_real)?;
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    push_dx_bx_ax(&mut q)?;
+    let v = q.cl()?;
+    q.set_al(v as i64)?;
+    let al = q.al()?;
+    q.set_ax(if al & 128 != 0 { al as i64 - 256 } else { al as i64 });
+    let a = q.ax()?;
+    q.set_dx(if a & 0x8000 != 0 { 0xFFFF } else { 0 });
+    near(&mut q, 0x0ECF, from_long)?;
+    set_operand(&mut q, 0xD280, 0x17F7, 0x3172);
+    near(&mut q, 0x0EDB, multiply_real)?;
+    pop_cx_si_di(&mut q)?;
+    near(&mut q, 0x0EE1, add_real)?;
+    let al = q.al()?;
+    q.sub(al, 0x67, 8, 0);
+    if q.al()? < 0x67 {
+        zero(&mut q)?;
+    }
+    q.store()?;
+    Ok(None)
+}
+
+/// 23E4:0F10: the exponential: the sign kept, the integer part of x / ln 2 split off, the polynomial of the rest, the scale and the reciprocal.
+pub fn real_exponential<H: Host>(h: &mut H) -> Res<Value, H> {
+    let mut q = Q::new(h)?;
+    let dh = q.dh()?;
+    q.logic(dh & 0x80, 8);
+    let flags = q.flags;
+    q.push(flags)?;
+    let dh = q.dh()?;
+    let v = q.logic(dh & 0x7F, 8);
+    q.set_dh(v as i64)?;
+    set_operand(&mut q, 0xD280, 0x17F7, 0x3172);
+    near(&mut q, 0x0F23, divide_real)?;
+    let al = q.al()?;
+    q.sub(al, 0x88, 8, 0);
+    if q.al()? >= 0x88 {
+        let v = q.pop()?;
+        q.set_ax(v as i64);
+        runtime_error(&mut q, 0xCD)?;
+    }
+    push_dx_bx_ax(&mut q)?;
+    let al = q.al()?;
+    let v = q.inc(al, 8, 1);
+    q.set_al(v as i64)?;
+    q.set_ch(0xFF)?;
+    near(&mut q, 0x0F31, to_long)?;
+    pop_cx_si_di(&mut q)?;
+    let v = q.ax()?;
+    q.push(v)?;
+    let v = q.cx()?;
+    q.push(v)?;
+    near(&mut q, 0x0F39, from_long)?;
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    let al = q.al()?;
+    q.logic(al, 8);
+    if !q.zero_f() {
+        let al = q.al()?;
+        let v = q.inc(al, 8, -1);
+        q.set_al(v as i64)?;
+    }
+    swap!(q, ax, set_ax, cx, set_cx);
+    swap!(q, bx, set_bx, si, set_si);
+    swap!(q, dx, set_dx, di, set_di);
+    near(&mut q, 0x0F48, subtract_real)?;
+    q.set_di(0x0F83);
+    q.set_cx(8);
+    near(&mut q, 0x0F51, polynomial)?;
+    let v = q.pop()?;
+    q.set_cx(v as i64);
+    let cx = q.cx()?;
+    let v = q.shr(cx, 16);
+    q.set_cx(v as i64);
+    if q.carry() != 0 {
+        let v = q.cx()?;
+        q.push(v)?;
+        set_operand(&mut q, 0xFB81, 0xF333, 0x3504);
+        near(&mut q, 0x0F63, multiply_real)?;
+        let v = q.pop()?;
+        q.set_cx(v as i64);
+    }
+    let (al, cl) = (q.al()?, q.cl()?);
+    let v = q.add(al, cl, 8, 0);
+    q.set_al(v as i64)?;
+    if q.carry() != 0 {
+        let v = q.pop()?;
+        q.set_ax(v as i64);
+        runtime_error(&mut q, 0xCD)?;
+    }
+    q.flags = q.pop()?;
+    if !q.zero_f() {
+        operand_from_value(&mut q)?;
+        one_value(&mut q, None)?;
+        near(&mut q, 0x0F7B, divide_real)?;
+    }
+    q.store()?;
+    Ok(None)
 }
 
 pub fn long_to_real<H: Host>(h: &mut H) -> Res<Value, H> {

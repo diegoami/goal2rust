@@ -1,0 +1,2 @@
+2026-12-23T08:41:44Z T63 translated while T62's CI ran: 13 small routines; 19 of 22 rows equal at the first 60-case run (0000 and 0106: the stack segment read late; 7B24: a read order), all equal after
+2026-12-23T09:04:58Z coverage 200: the arithmetic arms of the logarithm and exponential unreached with uniform arguments; steered (1.0, tiny, near overflow, the series' own coefficients); 222 mutants started as three parts
