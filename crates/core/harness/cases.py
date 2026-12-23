@@ -166,6 +166,11 @@ LEAF = {'000E:062F': ('news_left', False), '000E:075F': ('news_right', False), '
         '0791:7B24': ('listing_0791_7B24', False)}
 LEAF_GUEST = tuple(a for a in LEAF if a not in ('23E4:07DB', '23E4:0E67', '23E4:0F10', '0791:05C6'))   # these four call nothing: no chain rows
 ENTRIES.update({a: far for a, (_, far) in LEAF.items()})
+# T64: the forced swap (C48D) and the routines under it
+SWAP = {'0791:230C': ('resort_pitch_and_bench', False), '0791:BEC7': ('listing_0791_BEC7', False), '0791:C24D': ('listing_0791_C24D', False),
+        '0791:C2A8': ('listing_0791_C2A8', False), '0791:C406': ('listing_0791_C406', False), '0791:C48D': ('listing_0791_C48D', False)}
+SWAP_GUEST = tuple(SWAP)
+ENTRIES.update({a: far for a, (_, far) in SWAP.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -328,6 +333,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(pass_lines(routine, seed, sp))
     if routine in LEAF and hand:
         lines.extend(leaf_lines(routine, seed, sp))
+    if routine in SWAP and hand:
+        lines.extend(swap_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3257,6 +3264,105 @@ def real6(value):
     if bits == 2 ** 39:
         bits, exponent = 0, exponent + 1
     return [exponent + 129] + list(bits.to_bytes(5, 'little'))
+
+
+def swap_lines(routine, seed, sp):
+    """T64: extra case lines for the forced swap and the routines under it, in a stream of their own: the country records (their words are player
+    numbers), the players (position byte +6 from the few codes the tests tell apart), the pitch slots, the caller's frames of the nested listings, the
+    position tables of C2A8 and its counts, the slots 230C's swaps follow, and the scripted answers."""
+    rng = random.Random(seed * 15511 + 64)
+    first = (sp + 2) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    countries, players = 0x50000, 0x52000                           # far above the data segment: its own pointers stay
+    link(0xA917, countries)
+    link(0xA91B, players)
+    codes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    common = rng.choice([codes, codes, [1, 2, 3], [2, 5, 13]])
+    squad = bytearray(rng.randrange(256) for _ in range(0x14 * 64))
+    for n in range(64):
+        squad[0x14 * n + 6] = rng.choice(common)
+    blob(players, squad)
+
+    def country(lin):
+        """A country record's words: player numbers, a few of them repeated."""
+        blob(lin, b''.join((rng.randrange(1, 64) if rng.random() < 0.9 else rng.randrange(0xD00, 0x3000)).to_bytes(2, 'little') for _ in range(32)))
+
+    for k in range(3):
+        country(countries + 0xBF * k)
+    words(ds(0x9B34), rng.choice([0, 1, 2]))
+    words(ds(0x9B36), rng.choice([0, 1, 2]))
+    pitch = bytearray(rng.randrange(256) for _ in range(23 * 0x16))
+    blob(ds(0x80E8), pitch)
+    for slot in range(23):
+        words(ds(0x80F5 + 0x16 * slot), rng.randrange(1, 64))
+
+    def parent():
+        """The caller's frame: [bp + 4] leads there, its +6 is the far pointer to a country's words."""
+        frame = rng.randrange(0x9000, 0x9400) & ~1
+        put(0, frame)
+        lin = 0x54000
+        country(lin)
+        seg, off = pair(lin)
+        words(SS * 16 + ((frame + 6) & 0xFFFF), off)
+        words(SS * 16 + ((frame + 8) & 0xFFFF), seg)
+
+    answers = [rng.choice([0, 0, 0, 1, 1, 0x100, 0x101, 2, 0xFF]) for _ in range(200)]
+    zf = [rng.randrange(2) for _ in range(rng.choice([2, 3, 5]))]
+    if rng.random() < 0.12:                                             # every player unavailable: the walks run off their ends
+        answers = [1] * 200
+    if routine == '0791:230C':
+        first_slot = rng.choice([[0, 11], [0, 11], [11, 0], [0, 12]])
+        blob(ds(0x668), first_slot)
+        for at in (0x830B, 0x830C, 0x830D):                              # a slot the swaps move, or none of them
+            byte(ds(at), rng.choice([first_slot[0] + rng.randrange(1, 12), first_slot[1] + rng.randrange(1, 12), 0, 0x7F]))
+    elif routine == '0791:C48D':
+        slot = rng.randrange(1, 23)
+        put(0, slot)
+        number = rng.randrange(1, 64)
+        words(ds(0x80F5 + 0x16 * slot), number)
+        byte(players + 0x14 * number + 6, rng.choice([0, 1, 2, 3, 4, 5, 12, 13]))
+        lin = 0x54000
+        country(lin)
+        seg, off = pair(lin)
+        put(1, off)
+        put(2, seg)
+    elif routine == '0791:BEC7':
+        tall = rng.randrange(1, 14)
+        blob(ds(0xA28), [tall, (tall + rng.randrange(1, 13)) % 14 or 14])      # the position given below a height of 72, and from it up
+        answers = [rng.choice([0, 0, 1, 0x47, 0x48, 0x48, 0x49, 0x100, 0xFF]) if rng.random() < 0.5 else a for a in answers]
+        lin = 0x54000
+        country(lin)
+        seg, off = pair(lin)
+        put(0, off)
+        put(1, seg)
+    elif routine == '0791:C2A8':
+        parent()
+        put(1, rng.choice([1, 2, 2, 3, 0x102]))
+        for k in range(1, 6):                                            # the position asked for k-th, and how many of it there must be more than
+            byte(ds(0xA29 + k), rng.randrange(0, 14))
+            byte(ds(0xA2E + k), rng.choice([0, 0, 1, 2, 3, 0xFF]))
+        blob(SS * 16 + ((sp - 2 - 0x12) & 0xFFFF), [rng.choice([0, 0, 1, 2, 3, 4]) for _ in range(0x10)])     # the counts: its fill is a callee's
+    else:                                                              # 0791:C24D, 0791:C406
+        parent()
+    out.append('zf ' + ' '.join(map(str, zf)))
+    out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
 
 
 def chain_lines(seed):

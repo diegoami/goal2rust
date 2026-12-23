@@ -28,6 +28,8 @@ use goal2_core::wave_stop;
 use goal2_core::wave_kick;
 use goal2_core::wave_pass;
 use goal2_core::wave_leaf;
+use goal2_core::wave_bench;
+use goal2_core::wave_listing;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -281,6 +283,10 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_bench::RESORT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_listing::LISTING_BEC7 | wave_listing::LISTING_C2A8 => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_listing::LISTING_C24D | wave_listing::LISTING_C406 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_listing::LISTING_C48D => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
         wave_leaf::NEWS_LEFT | wave_leaf::NEWS_RIGHT => EntryInfo { far: false, pop: 0xC, return_stack_delta: 0, long: false },
         wave_leaf::NEWS_CHAMPIONSHIP | wave_leaf::COUNT_EVENT => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_leaf::STAGE_TOUR_LINE | wave_leaf::PITCH_GLYPH | wave_leaf::SWITCH_TO_QUICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
@@ -516,6 +522,12 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_bench::RESORT => Box::pin(wave_bench::resort_pitch_and_bench(cx, variant)),
+        wave_listing::LISTING_BEC7 => Box::pin(wave_listing::listing_0791_bec7(cx)),
+        wave_listing::LISTING_C24D => Box::pin(wave_listing::listing_0791_c24d(cx)),
+        wave_listing::LISTING_C2A8 => Box::pin(wave_listing::listing_0791_c2a8(cx)),
+        wave_listing::LISTING_C406 => Box::pin(wave_listing::listing_0791_c406(cx)),
+        wave_listing::LISTING_C48D => Box::pin(wave_listing::listing_0791_c48d(cx)),
         wave_leaf::NEWS_LEFT => Box::pin(wave_leaf::news_columns(cx, false)),
         wave_leaf::NEWS_RIGHT => Box::pin(wave_leaf::news_columns(cx, true)),
         wave_leaf::NEWS_CHAMPIONSHIP => Box::pin(wave_leaf::news_championship(cx)),
