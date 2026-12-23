@@ -2922,8 +2922,6 @@ def pass_lines(routine, seed, sp):
     byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
     words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
     blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
-    local = lambda k: SS * 16 + ((sp - 2 + k) & 0xFFFF)                 # BP + k, once the routine has pushed BP
-
     def pair(lin):
         j = rng.choice([0, 0, 1, 7, 0x100])
         return (lin >> 4) - j, (lin & 0xF) + 16 * j
@@ -3005,10 +3003,10 @@ def pass_lines(routine, seed, sp):
         record()
     elif routine == '0791:384C':
         data = record()
-        slot = rng.choice([data[6], data[6], rng.randrange(23), 0])
-        put(2, rng.choice([0, 0x100]) | slot)
-        byte(local(-1), rng.choice([0, 1, 0xFF, 10, -10, 24, 25, -24, -25, 26, 0x7F, 0x80, rng.randrange(256)]))
-        byte(local(-2), rng.choice([0, 1, 0xFF, 8, 9, -8, -9, 40, rng.randrange(256)]))
+        slot = rng.choice([data[6], data[6], data[6], data[6], rng.randrange(23), 0])
+        put(2, rng.choice([0, 0, 0, 0x100]) | slot)
+        if rng.random() < 0.6:                                          # the slot's point is copied to BP - 2: its y is the jitter tested against 25
+            byte(ds(0x80E9 + 0x16 * slot), rng.choice([0, 1, 10, -10, 24, 25, -24, -25, 26, 0x7F, 0x80]))
         for s in range(23):                                             # the skill index of the slot the ball goes to
             words(ds(0x80E8 + 0x16 * s + 0x0D), rng.randrange(60))
         players = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
@@ -3017,7 +3015,7 @@ def pass_lines(routine, seed, sp):
         out.append(f'mem {ds(0xA91B):#x} {word((ds(0x8C00) & 0xF) + 16 * j)}{word((ds(0x8C00) >> 4) - j)}')
         words(ds(0x8313), rng.randrange(1 << 16))
         words(ds(0x82FC), rng.choice([0, 1, 2, -1, -2, 9, 0x7FFF]))
-        words(ds(0x82FE), rng.choice([0, 0, 1, 2, -1, -2, 9, 0x7FFF, 0x8000]))
+        words(ds(0x82FE), rng.choice([0, 1, 1, 2, -1, -1, -2, 9, 0x7FFF, 0x8000]))
         words(ds(0x8300), rng.choice([0, 1, 2, 3, 4, 9, 10, 40, 0x8000]))
         byte(ds(0x830C), rng.choice([0, 0, slot, holder, 5]))
         byte(ds(0x830B), rng.choice([holder, slot, 5]))
@@ -3031,6 +3029,11 @@ def pass_lines(routine, seed, sp):
         answers[4] = rng.choice([1, 1, 1, 0, 0x100])                    # a dribble's calls, in order: 06D0(3) chooses the adjustment,
         answers[8] = rng.choice([0, 0, 0, 0x100, 1])                    # 2DCA finds the landing point outside,
         answers[9] = rng.choice([1, 1, 1, 0])                           # and the skill test (287C) passes
+        if rng.random() < 0.7:                                          # the ball's x plus the second move lands about 9 from the centre, or near it
+            answers[7] = (rng.choice([9, -9, 9, -9, 8, -8, 10, -10, 3]) - ball[0]) & 0xFF
+        for after in (('0791:3997',) if rng.random() < 0.25 else ()) + (('0791:39FC',) if rng.random() < 0.5 else ()):     # a y speed of 0 where
+            out.append(f'poke {after} {ds(0x82FE):#x} 0')                # the port tests its sign: only a callee can leave one, the routine asked for
+            out.append(f'poke {after} {ds(0x82FF):#x} 0')                # a speed that was not 0
     elif routine == '0791:3FAD':
         record()
         put(2, rng.choice([11, 11, 9, 8, 1, 0x10B, 12]))

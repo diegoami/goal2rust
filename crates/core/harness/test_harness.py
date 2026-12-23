@@ -3835,7 +3835,8 @@ class T62Pass(unittest.TestCase):
             same = image[record + 6] == self.word(image, args + 4) & 0xFF and self.word(image, args + 4) < 0x100
             seen['dribble' if same else 'pass'] += 1
             seen['offside'] += image[cases.DS_LINEAR + 0x830E] > 0
-            jitter = image[cases.SS * 16 + 0x2000 - 3]
+            slot = self.word(image, args + 4) & 0xFF
+            jitter = image.get(cases.DS_LINEAR + 0x80E9 + 0x16 * slot, 0)
             seen['small' if abs(jitter - 256 * (jitter > 127)) < 25 else 'large'] += 1
             seen['special'] += image[cases.DS_LINEAR + 0x80FA] != 0
         for kind, count in seen.items():
