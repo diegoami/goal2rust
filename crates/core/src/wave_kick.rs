@@ -23,24 +23,24 @@ const M: u32 = 0xFFFF;
 const DIRECTIONS: u32 = 0x7920;
 
 /// The linear address of SS:(bp + off), BP read after whatever came before.
-fn at_bp<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
+pub(crate) fn at_bp<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
     let bp = get(h, r, Reg::Bp)?;
     h.ss_lin((bp as i32 + off) as u32 & M)
 }
 /// `ball.local8(mem, r, off)`: flush, then the byte at [bp + off].
-fn lb<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
+pub(crate) fn lb<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
     r.flush(h)?;
     let at = at_bp(h, r, off)?;
     Ok(h.u8(at)? as u32)
 }
 /// `ball.local16(mem, r, off)`.
-fn lw<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
+pub(crate) fn lw<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
     r.flush(h)?;
     let at = at_bp(h, r, off)?;
     Ok(h.u16(at)? as u32)
 }
 /// `ball.pop_word`: the word at SS:SP, read with nothing flushed, and SP up two.
-fn pop_word<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
+pub(crate) fn pop_word<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     let sp = get(h, r, Reg::Sp)?;
     let at = h.ss_lin(sp)?;
     let v = h.u16(at)? as u32;
@@ -49,17 +49,17 @@ fn pop_word<H: Machine>(h: &mut H, r: &mut Regs) -> Res<u32, H> {
     Ok(v)
 }
 /// `r.al = v`, AX returned.
-fn al_is<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
+pub(crate) fn al_is<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
     set_al(h, r, v)?;
     get(h, r, Reg::Ax)
 }
 /// `r.ax = v`, read back.
-fn ax_is<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
+pub(crate) fn ax_is<H: Machine>(h: &mut H, r: &mut Regs, v: u32) -> Res<u32, H> {
     r.set(Reg::Ax, v);
     get(h, r, Reg::Ax)
 }
 /// `if s16(r.ax) < 0: r.ax = -r.ax`.
-fn abs_ax<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
+pub(crate) fn abs_ax<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
     let a = get(h, r, Reg::Ax)?;
     if s16(a) < 0 {
         r.set_i(Reg::Ax, -(a as i64));
@@ -74,7 +74,7 @@ fn abs_local<H: Machine>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     abs_ax(h, r)
 }
 /// `cbw; mov di, ax; mov al, [di + table]`, from the AL there.
-fn table_al<H: Machine>(h: &mut H, r: &mut Regs, table: u32) -> Res<(), H> {
+pub(crate) fn table_al<H: Machine>(h: &mut H, r: &mut Regs, table: u32) -> Res<(), H> {
     cbw(h, r)?;
     let a = get(h, r, Reg::Ax)?;
     r.set(Reg::Di, a);
@@ -83,7 +83,7 @@ fn table_al<H: Machine>(h: &mut H, r: &mut Regs, table: u32) -> Res<(), H> {
     set_al(h, r, v)
 }
 /// `r.al = v; cbw; di = ax; al = DS:[table + di]; r.ah = 0`, AX returned.
-fn table_byte<H: Machine>(h: &mut H, r: &mut Regs, table: u32, v: u32) -> Res<u32, H> {
+pub(crate) fn table_byte<H: Machine>(h: &mut H, r: &mut Regs, table: u32, v: u32) -> Res<u32, H> {
     set_al(h, r, v)?;
     table_al(h, r, table)?;
     set_ah(h, r, 0)?;
@@ -119,11 +119,11 @@ fn ax_at_least_dx<H: Machine>(h: &mut H, r: &mut Regs) -> Res<bool, H> {
     Ok(s16(a) >= s16(d))
 }
 /// `cwd`.
-fn cwd<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
+pub(crate) fn cwd<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
     crate::holder::cwd(h, r)
 }
 /// The byte at `seg:(off + k)`.
-fn rec_byte<H: Machine>(h: &mut H, seg: u32, off: u32, k: u32) -> Res<u32, H> {
+pub(crate) fn rec_byte<H: Machine>(h: &mut H, seg: u32, off: u32, k: u32) -> Res<u32, H> {
     Ok(h.u8(seg * 16 + ((off + k) & M))? as u32)
 }
 
@@ -425,7 +425,7 @@ fn zero_flag_of<H: Machine>(cx: &Cx<H>) -> Res<bool, H> {
     cx.with(|h| zero_flag(h))
 }
 /// `r.ax, r.dx = DS:8300, 0; r.cx, r.bx = r.ax, r.dx; r.ax = DS:[word]; cwd`: the operands of 23E4:0279.
-fn speed_and<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(), H> {
+pub(crate) fn speed_and<H: Machine>(h: &mut H, r: &mut Regs, word: u32) -> Res<(), H> {
     let v = ds16(h, 0x8300)?;
     r.set(Reg::Ax, v);
     r.set(Reg::Dx, 0);
@@ -587,7 +587,7 @@ pub async fn long_ball_target<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
 }
 
 /// `cbw; cwd; r.cx, r.bx = pop_word(), pop_word()`: AX sign-extended to a long and the long held on the stack taken into CX and BX.
-fn signed_long_operands<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
+pub(crate) fn signed_long_operands<H: Machine>(h: &mut H, r: &mut Regs) -> Res<(), H> {
     cbw(h, r)?;
     cwd(h, r)?;
     let c = pop_word(h, r)?;

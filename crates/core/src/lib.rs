@@ -67,6 +67,7 @@ pub mod wave_unpack;
 pub mod wave_prompt;
 pub mod wave_stop;
 pub mod wave_kick;
+pub mod wave_pass;
 pub mod wave_tak;
 
 pub mod strings;

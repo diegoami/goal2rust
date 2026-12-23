@@ -1646,3 +1646,37 @@ Limits, in full. The records, tables and callee answers in the cases are synthet
 
 **Input for the owner.** 204 routines since T46. By the static count, the gaps left are **104 routines, about 10,000 Python lines**, 19 of them called directly by translated ones. Next are the small leaves (news lines, real log and exponential, the pitch glyphs, the string delete) and the pass routines (`3111`, `384C`, `3323`, `3BEE`).
 
+## Twenty-fifth sample (T62, closing gaps: eleven passing, clearance and deflection routines)
+
+[confirmed: measured 2026-12-23 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T62/` (README there); task: [T62](tasks/T62.md), within the owner's "Close the gaps".] The pass target and the pass (`3111`, `3323`, `3BEE`), the ball played to a slot (`384C`), the clearances (`3FAD`, `408E`), the keeper's save line (`5A8E`), the deflections and the reaction of a player off the ball (`5E41`, `5EAB`, `5F06`, `5F8A`).
+
+### What was translated
+
+`crates/core/src/wave_pass.rs`: 1,056 Rust lines for 837 Python lines (797 in the routines, 40 in 10 same-module helpers, T46's measure): **1.26 Rust per Python line**. Three of the routines are nested procedures that read their caller's frame. No new executor form and no harness change.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **11,000 of 11,000**: 11 main rows and 11 chain rows, every tap, write, call, final register, flag and changed byte |
+| Equal at the first run | **22 of 22 rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | every line, arc and jump of the 11 bodies **but one test that cannot fail** (`5F8A` asks "not far" again after returning when far, with nothing between); 18 items in all, classified (10 forms no caller here uses, 5 structural, 3 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **248 of 248 mutants caught**; **244 at the first run** |
+
+### What the first runs and the gate taught
+
+- **A steering that sets bytes the routine overwrites does nothing, and nothing says so.** The cases set two stack bytes of `384C` before entry; the routine copies the slot's point over them first. Coverage did not show it (both arms were reached by chance), and a test of the cases' own layout passed. The gate found it: four faults whose exact values never occurred.
+- **Guest calls can be what makes a value possible.** Two faults change a sign test of a speed that is not 0 when the routine asks for the adjustment; only a callee can leave it 0, so those cases poke it.
+- **A new test must be broken once.** The first version of the test of those values passed without the steering, because random pitch records satisfy it; it now counts the exact values.
+- **Deep arms behind a chain of scripted answers are reached rarely.** The dribble's adjustment needs six answers in a row to go one way; at first it was never reached, then in 9 cases of 100.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-23 04:59 to 08:22): **about 203 min wall**, of which about 165 min waiting for background runs (estimate), about 38 min working. Per 100 Python lines (837): **0.076** working, 0.40 wall clock. Two runs were lost to my own mistakes (an output file not removed, a time limit set too low): about 30 min of the wall clock.
+
+### What this says, and what it does not
+
+Limits, in full. The records, tables and callee answers in the cases are synthetic. The chain rows end by design at a planted stop or bad return. The pokes of a zero speed are a callee behaviour no real callee is claimed to have. The hours are this session's wall clock and the split is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 215 routines since T46. By the static count, the gaps left are **93 routines, about 9,200 Python lines**, 16 of them called directly by translated ones. The next large block is the display of the finals (`1771:5C94` to `9430`); the small leaves (news lines, real log and exponential, the pitch glyphs, the string delete) come first. The `core` job of CI now takes about 50 minutes and grows with each batch's fault list: splitting it into parallel jobs is worth a task of its own.
+

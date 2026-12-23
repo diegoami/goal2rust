@@ -1,0 +1,248 @@
+wave_pass.rs T62 pick_pass_target: fourteen bytes of locals                         differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the long test asks for 3                         differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the long test return                             differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the second test only when not long               differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the second test return                           differing cases {'0791:3111': 78}
+wave_pass.rs T62 pick_pass_target: 045D decides inverted                            differing cases {'0791:3111': 53}
+wave_pass.rs T62 pick_pass_target: the mode byte at BP - 0xB                        differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the draw return                                  differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the distance table DS:778                        differing cases {'0791:3111': 92}
+wave_pass.rs T62 pick_pass_target: the distance adds the draw                       differing cases {'0791:3111': 89}
+wave_pass.rs T62 pick_pass_target: the best distance at BP - 0xA                    differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the best slot starts at the passer               differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the low end is 30EA(2)                           differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the high end is 30EA(11)                         differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: an empty range is skipped                        differing cases {'0791:3111': 16}
+wave_pass.rs T62 pick_pass_target: the passer is not a candidate                    differing cases {'0791:3111': 85}
+wave_pass.rs T62 pick_pass_target: the point of the first test                      differing cases {'0791:3111': 82}
+wave_pass.rs T62 pick_pass_target: 2956 rejects                                     differing cases {'0791:3111': 82}
+wave_pass.rs T62 pick_pass_target: 2D10 asks with 10                                differing cases {'0791:3111': 67}
+wave_pass.rs T62 pick_pass_target: 2D10 rejects                                     differing cases {'0791:3111': 67}
+wave_pass.rs T62 pick_pass_target: the state 13 is excluded                         differing cases {'0791:3111': 39}
+wave_pass.rs T62 pick_pass_target: the state byte DS:80FA                           differing cases {'0791:3111': 27}
+wave_pass.rs T62 pick_pass_target: the old best kept at BP - 8                      differing cases {'0791:3111': 62}
+wave_pass.rs T62 pick_pass_target: the x of the candidate                           differing cases {'0791:3111': 59}
+wave_pass.rs T62 pick_pass_target: the y of the passer                              differing cases {'0791:3111': 62}
+wave_pass.rs T62 pick_pass_target: the x difference is kept in BX                   differing cases {'0791:3111': 60}
+wave_pass.rs T62 pick_pass_target: the distance is the sum                          differing cases {'0791:3111': 60}
+wave_pass.rs T62 pick_pass_target: farther is strict                                differing cases {'0791:3111': 2}
+wave_pass.rs T62 pick_pass_target: the mode chooses the sense                       differing cases {'0791:3111': 62}
+wave_pass.rs T62 pick_pass_target: the first find takes no coin                     differing cases {'0791:3111': 36}
+wave_pass.rs T62 pick_pass_target: the coin keeps a new one                         differing cases {'0791:3111': 10}
+wave_pass.rs T62 pick_pass_target: the coin return                                  differing cases {'0791:3111': 10}
+wave_pass.rs T62 pick_pass_target: the variant ignored                              differing cases {'0791:3111 (variant:pass-always-replace)': 5}
+wave_pass.rs T62 pick_pass_target: the slot byte DS:80EE                            differing cases {'0791:3111': 36}
+wave_pass.rs T62 pick_pass_target: the refused keep the best                        differing cases {'0791:3111': 51}
+wave_pass.rs T62 pick_pass_target: the walk stops one early                         differing cases {'0791:3111': 69}
+wave_pass.rs T62 pick_pass_target: the fallback when none                           differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the fallback high end                            differing cases {'0791:3111': 87}
+wave_pass.rs T62 pick_pass_target: the fallback low end                             differing cases {'0791:3111': 87}
+wave_pass.rs T62 pick_pass_target: the fallback range                               differing cases {'0791:3111': 18}
+wave_pass.rs T62 pick_pass_target: the fallback skips the passer                    differing cases {'0791:3111': 56}
+wave_pass.rs T62 pick_pass_target: the fallback test return                         differing cases {'0791:3111': 53}
+wave_pass.rs T62 pick_pass_target: the fallback slot byte                           differing cases {'0791:3111': 48}
+wave_pass.rs T62 pick_pass_target: the fallback walk stops one early                differing cases {'0791:3111': 38}
+wave_pass.rs T62 pick_pass_target: the fallback test return                         differing cases {'0791:3111': 53}
+wave_pass.rs T62 pick_pass_target: the answer at BP - 2                             differing cases {'0791:3111': 120}
+wave_pass.rs T62 pick_pass_target: the answer is the best slot                      differing cases {'0791:3111': 120}
+wave_pass.rs T62 pass_to_selected_receiver: no locals                               differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the receiver is asked of the passer     differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the select return                       differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the pass takes AX                       differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the pass is from the passer             differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the pass return                         differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: ES:DI at the select                     differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: ES:DI at the pass                       differing cases {'0791:3323': 120}
+wave_pass.rs T62 pass_to_selected_receiver: the registers stored at the end         differing cases {'0791:3323': 120}
+wave_pass.rs T62 choose_pass_or_long_ball: no locals                                differing cases {'0791:3BEE': 120}
+wave_pass.rs T62 choose_pass_or_long_ball: the offside byte                         differing cases {'0791:3BEE': 60}
+wave_pass.rs T62 choose_pass_or_long_ball: offside is nonzero                       differing cases {'0791:3BEE': 30}
+wave_pass.rs T62 choose_pass_or_long_ball: the whistle return                       differing cases {'0791:3BEE': 52}
+wave_pass.rs T62 choose_pass_or_long_ball: the coin return                          differing cases {'0791:3BEE': 68}
+wave_pass.rs T62 choose_pass_or_long_ball: the coin chooses                         differing cases {'0791:3BEE': 68}
+wave_pass.rs T62 choose_pass_or_long_ball: the long ball return                     differing cases {'0791:3BEE': 39}
+wave_pass.rs T62 choose_pass_or_long_ball: the pass return                          differing cases {'0791:3BEE': 29}
+wave_pass.rs T62 choose_pass_or_long_ball: ES:DI for the choice                     differing cases {'0791:3BEE': 68}
+wave_pass.rs T62 choose_pass_or_long_ball: the choice is of the player              differing cases {'0791:3BEE': 68}
+wave_pass.rs T62 choose_clearance: no locals                                        differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: the coin return                                  differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: the coin chooses                                 differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: the clearance return                             differing cases {'0791:408E': 72}
+wave_pass.rs T62 choose_clearance: the long kick return                             differing cases {'0791:408E': 48}
+wave_pass.rs T62 choose_clearance: the event word                                   differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: AX is the event                                  differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: ES:DI for the kick                               differing cases {'0791:408E': 120}
+wave_pass.rs T62 choose_clearance: the kick is by the player                        differing cases {'0791:408E': 120}
+wave_pass.rs T62 clear_to_random_target: two bytes of locals                        differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: the coin return                            differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: a keeper is wide too                       differing cases {'0791:3FAD': 28}
+wave_pass.rs T62 clear_to_random_target: the keeper test return                     differing cases {'0791:3FAD': 28}
+wave_pass.rs T62 clear_to_random_target: the wide x factor                          differing cases {'0791:3FAD': 111}
+wave_pass.rs T62 clear_to_random_target: the wide draw of 40                        differing cases {'0791:3FAD': 111}
+wave_pass.rs T62 clear_to_random_target: the wide y is of the draw                  differing cases {'0791:3FAD': 51}
+wave_pass.rs T62 clear_to_random_target: the narrow draw of 8                       differing cases {'0791:3FAD': 9}
+wave_pass.rs T62 clear_to_random_target: the narrow draw adds 2                     differing cases {'0791:3FAD': 9}
+wave_pass.rs T62 clear_to_random_target: the narrow x is of the draw                differing cases {'0791:3FAD': 3}
+wave_pass.rs T62 clear_to_random_target: the narrow y factor                        differing cases {'0791:3FAD': 9}
+wave_pass.rs T62 clear_to_random_target: the point word                             differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: the launch takes the event                 differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: the launch return                          differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: DS:8303 set                                differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: the line of event 11                       differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 clear_to_random_target: which event is 11                          differing cases {'0791:3FAD': 54}
+wave_pass.rs T62 clear_to_random_target: the line return                            differing cases {'0791:3FAD': 120}
+wave_pass.rs T62 move_ball_to_slot: four bytes of locals                            differing cases {'0791:384C': 120}
+wave_pass.rs T62 move_ball_to_slot: offside first                                   differing cases {'0791:384C': 7}
+wave_pass.rs T62 move_ball_to_slot: the whistle return                              differing cases {'0791:384C': 18}
+wave_pass.rs T62 move_ball_to_slot: the record of the slot                          differing cases {'0791:384C': 99}
+wave_pass.rs T62 move_ball_to_slot: the point of the slot                           differing cases {'0791:384C': 99}
+wave_pass.rs T62 move_ball_to_slot: 2EB8 of the slot record                         differing cases {'0791:384C': 102}
+wave_pass.rs T62 move_ball_to_slot: the held point ends it                          differing cases {'0791:384C': 102}
+wave_pass.rs T62 move_ball_to_slot: a dribble is to itself                          differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: the dribble draw return                         differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: the draw plus 1                                 differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: the direction return                            differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: the dribble halves                              differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: the dribble jitter at BP - 1                    differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: DS:8303 cleared                                 differing cases {'0791:384C': 44}
+wave_pass.rs T62 move_ball_to_slot: a small jitter only                             differing cases {'0791:384C': 6}
+wave_pass.rs T62 move_ball_to_slot: the jitter is by size                           differing cases {'0791:384C': 11}
+wave_pass.rs T62 move_ball_to_slot: the passer skill DS:80F5                        differing cases {'0791:384C': 19}
+wave_pass.rs T62 move_ball_to_slot: the player table stride                         differing cases {'0791:384C': 18}
+wave_pass.rs T62 move_ball_to_slot: the skill byte                                  differing cases {'0791:384C': 11}
+wave_pass.rs T62 move_ball_to_slot: the skill draw return                           differing cases {'0791:384C': 22}
+wave_pass.rs T62 move_ball_to_slot: the short direction return                      differing cases {'0791:384C': 22}
+wave_pass.rs T62 move_ball_to_slot: the short pass quarters                         differing cases {'0791:384C': 22}
+wave_pass.rs T62 move_ball_to_slot: the slot is the receiver                        differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: the holder becomes the slot                     differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: the special pass flag                           differing cases {'0791:384C': 48}
+wave_pass.rs T62 move_ball_to_slot: the event of the launch                         differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: the plain launch return                         differing cases {'0791:384C': 48}
+wave_pass.rs T62 move_ball_to_slot: the target after the launch                     differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: adjusted only with a y speed                    differing cases {'0791:384C': 4}
+wave_pass.rs T62 move_ball_to_slot: the chance of 3                                 differing cases {'0791:384C': 43}
+wave_pass.rs T62 move_ball_to_slot: over 2 is slowed                                differing cases {'0791:384C': 4}
+wave_pass.rs T62 move_ball_to_slot: the speed by a third                            differing cases {'0791:384C': 15}
+wave_pass.rs T62 move_ball_to_slot: the ball point kept                             differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: the new x direction                             differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: a positive y speed is strict                    differing cases {'0791:384C': 11}
+wave_pass.rs T62 move_ball_to_slot: the y speed grows                               differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: the first move return                           differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: the second move by x                            differing cases {'0791:384C': 27}
+wave_pass.rs T62 move_ball_to_slot: the landing test return                         differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: the skill test of 10                            differing cases {'0791:384C': 25}
+wave_pass.rs T62 move_ball_to_slot: the skill only outside                          differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: a far landing stops x                           differing cases {'0791:384C': 3}
+wave_pass.rs T62 move_ball_to_slot: x stopped                                       differing cases {'0791:384C': 10}
+wave_pass.rs T62 move_ball_to_slot: a negative y speed is strict                    differing cases {'0791:384C': 5}
+wave_pass.rs T62 move_ball_to_slot: the y speed eased                               differing cases {'0791:384C': 9}
+wave_pass.rs T62 move_ball_to_slot: the last move return                            differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: the last move to BP - 2                         differing cases {'0791:384C': 29}
+wave_pass.rs T62 move_ball_to_slot: a high ball over 20                             differing cases {'0791:384C': 3}
+wave_pass.rs T62 move_ball_to_slot: another holder only                             differing cases {'0791:384C': 58}
+wave_pass.rs T62 move_ball_to_slot: high over 10 for another                        differing cases {'0791:384C': 5}
+wave_pass.rs T62 move_ball_to_slot: the high flag                                   differing cases {'0791:384C': 86}
+wave_pass.rs T62 move_ball_to_slot: a special pass is silent                        differing cases {'0791:384C': 20}
+wave_pass.rs T62 move_ball_to_slot: the line with no holder DS:786                  differing cases {'0791:384C': 2}
+wave_pass.rs T62 move_ball_to_slot: the line to the holder DS:788                   differing cases {'0791:384C': 10}
+wave_pass.rs T62 move_ball_to_slot: the kind 8                                      differing cases {'0791:384C': 6}
+wave_pass.rs T62 move_ball_to_slot: line 3                                          differing cases {'0791:384C': 6}
+wave_pass.rs T62 move_ball_to_slot: line 10 clears                                  differing cases {'0791:384C': 11}
+wave_pass.rs T62 move_ball_to_slot: line 9                                          differing cases {'0791:384C': 7}
+wave_pass.rs T62 move_ball_to_slot: line 8                                          differing cases {'0791:384C': 1}
+wave_pass.rs T62 move_ball_to_slot: the clear is of DS:830C                         differing cases {'0791:384C': 18}
+wave_pass.rs T62 write_save_line: no locals                                         differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: outside play                                      differing cases {'0791:5A8E': 61}
+wave_pass.rs T62 write_save_line: the speed cleared                                 differing cases {'0791:5A8E': 42}
+wave_pass.rs T62 write_save_line: the ball stops return                             differing cases {'0791:5A8E': 78}
+wave_pass.rs T62 write_save_line: the line 0x1D                                     differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: the parent's frame                                differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: the line return                                   differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: the point of the player                           differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: the area test return                              differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: inside the area chases                            differing cases {'0791:5A8E': 120}
+wave_pass.rs T62 write_save_line: the chase return                                  differing cases {'0791:5A8E': 90}
+wave_pass.rs T62 write_save_line: the clearance event 9                             differing cases {'0791:5A8E': 30}
+wave_pass.rs T62 write_save_line: AX is 9                                           differing cases {'0791:5A8E': 30}
+wave_pass.rs T62 write_save_line: the clearance return                              differing cases {'0791:5A8E': 30}
+wave_pass.rs T62 deflect_from_record: four bytes of locals                          differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the point of the record                       differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the point kept                                differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the counter starts at 1                       differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the spread DS:802 by DS:8303                  differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the draw return                               differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the step adds 2                               differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the variant ignored                           differing cases {'0791:5E41 (variant:deflect-step-3)': 60}
+wave_pass.rs T62 deflect_from_record: the sign return                               differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the second axis is y                          differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the counter goes up                           differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: two axes                                      differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the moved point                               differing cases {'0791:5E41': 118}
+wave_pass.rs T62 deflect_from_record: the take return                               differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the speed 6                                   differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: AX is 6                                       differing cases {'0791:5E41': 120}
+wave_pass.rs T62 deflect_from_record: the launch return                             differing cases {'0791:5E41': 120}
+wave_pass.rs T62 loose_ball_to_nearest: no locals                                   differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the take return                             differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the line 0x20                               differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the line return                             differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the nearest return                          differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the special pass set                        differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the side return                             differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the table DS:8311                           differing cases {'0791:5EAB': 104}
+wave_pass.rs T62 loose_ball_to_nearest: AH is cleared                               differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the pass to the slot                        differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the pass return                             differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: the special pass cleared                    differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 loose_ball_to_nearest: by this player                              differing cases {'0791:5EAB': 120}
+wave_pass.rs T62 deflection: two bytes of locals                                    differing cases {'0791:5F06': 120}
+wave_pass.rs T62 deflection: the moving byte                                        differing cases {'0791:5F06': 86}
+wave_pass.rs T62 deflection: moving kept at BP - 1                                  differing cases {'0791:5F06': 120}
+wave_pass.rs T62 deflection: two frames up                                          differing cases {'0791:5F06': 120}
+wave_pass.rs T62 deflection: the side kept at BP - 2                                differing cases {'0791:5F06': 120}
+wave_pass.rs T62 deflection: only a moving ball asks the set                        differing cases {'0791:5F06': 26}
+wave_pass.rs T62 deflection: the set byte DS:8327                                   differing cases {'0791:5F06': 57}
+wave_pass.rs T62 deflection: the set 0791:5EE6                                      differing cases {'0791:5F06': 68}
+wave_pass.rs T62 deflection: in the set is loose                                    differing cases {'0791:5F06': 68}
+wave_pass.rs T62 deflection: the loose ball return                                  differing cases {'0791:5F06': 31}
+wave_pass.rs T62 deflection: the deflect return                                     differing cases {'0791:5F06': 89}
+wave_pass.rs T62 deflection: the line 0x20                                          differing cases {'0791:5F06': 37}
+wave_pass.rs T62 deflection: a still ball has the side line                         differing cases {'0791:5F06': 15}
+wave_pass.rs T62 deflection: the line table DS:80A                                  differing cases {'0791:5F06': 42}
+wave_pass.rs T62 deflection: the coin return                                        differing cases {'0791:5F06': 89}
+wave_pass.rs T62 deflection: DS:8303 takes the coin                                 differing cases {'0791:5F06': 89}
+wave_pass.rs T62 react_off_ball: no locals                                          differing cases {'0791:5F8A': 120}
+wave_pass.rs T62 react_off_ball: the side return                                    differing cases {'0791:5F8A': 120}
+wave_pass.rs T62 react_off_ball: the holder test for side 0                         differing cases {'0791:5F8A': 120}
+wave_pass.rs T62 react_off_ball: the holder byte                                    differing cases {'0791:5F8A': 32}
+wave_pass.rs T62 react_off_ball: a still ball goes on                               differing cases {'0791:5F8A': 4}
+wave_pass.rs T62 react_off_ball: either of DS:8325/8324                             differing cases {'0791:5F8A': 44}
+wave_pass.rs T62 react_off_ball: far is over 10                                     differing cases {'0791:5F8A': 7}
+wave_pass.rs T62 react_off_ball: far is kept at parent BP - 1                       differing cases {'0791:5F8A': 105}
+wave_pass.rs T62 react_off_ball: the moving byte                                    differing cases {'0791:5F8A': 24}
+wave_pass.rs T62 react_off_ball: the header test 4                                  differing cases {'0791:5F8A': 27}
+wave_pass.rs T62 react_off_ball: a failed header ends                               differing cases {'0791:5F8A': 27}
+wave_pass.rs T62 react_off_ball: the keeper area test                               differing cases {'0791:5F8A': 18}
+wave_pass.rs T62 react_off_ball: the header area test                               differing cases {'0791:5F8A': 4}
+wave_pass.rs T62 react_off_ball: the ball point                                     differing cases {'0791:5F8A': 24}
+wave_pass.rs T62 react_off_ball: the deflection of the frame                        differing cases {'0791:5F8A': 2}
+wave_pass.rs T62 react_off_ball: a far deflection test 3                            differing cases {'0791:5F8A': 25}
+wave_pass.rs T62 react_off_ball: a passed test deflects                             differing cases {'0791:5F8A': 25}
+wave_pass.rs T62 react_off_ball: the far deflection return                          differing cases {'0791:5F8A': 21}
+wave_pass.rs T62 react_off_ball: the attack zone return                             differing cases {'0791:5F8A': 33}
+wave_pass.rs T62 react_off_ball: the shot test 9                                    differing cases {'0791:5F8A': 23}
+wave_pass.rs T62 react_off_ball: the shot chance DS:808                             differing cases {'0791:5F8A': 11}
+wave_pass.rs T62 react_off_ball: the chance return                                  differing cases {'0791:5F8A': 17}
+wave_pass.rs T62 react_off_ball: the chance shoots                                  differing cases {'0791:5F8A': 17}
+wave_pass.rs T62 react_off_ball: the shot target DS:806                             differing cases {'0791:5F8A': 9}
+wave_pass.rs T62 react_off_ball: the shot return                                    differing cases {'0791:5F8A': 11}
+wave_pass.rs T62 react_off_ball: a rolling ball asks the skill                      differing cases {'0791:5F8A': 3}
+wave_pass.rs T62 react_off_ball: the skill table DS:804                             differing cases {'0791:5F8A': 3}
+wave_pass.rs T62 react_off_ball: a failed skill ends                                differing cases {'0791:5F8A': 12}
+wave_pass.rs T62 react_off_ball: the own-player line 0x19                           differing cases {'0791:5F8A': 6}
+wave_pass.rs T62 react_off_ball: the other line 0x23                                differing cases {'0791:5F8A': 9}
+wave_pass.rs T62 react_off_ball: the holder is compared                             differing cases {'0791:5F8A': 6}
+wave_pass.rs T62 react_off_ball: the far side line 0x22                             differing cases {'0791:5F8A': 4}
+wave_pass.rs T62 react_off_ball: the variant ignored                                differing cases {'0791:5F8A (variant:loose-line-0x23)': 2}
+wave_pass.rs T62 react_off_ball: the line return                                    differing cases {'0791:5F8A': 19}
+wave_pass.rs T62 react_off_ball: the ball is taken                                  differing cases {'0791:5F8A': 19}

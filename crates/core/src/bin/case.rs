@@ -26,6 +26,7 @@ use goal2_core::wave_unpack;
 use goal2_core::wave_prompt;
 use goal2_core::wave_stop;
 use goal2_core::wave_kick;
+use goal2_core::wave_pass;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -279,6 +280,10 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_pass::PICK_PASS_TARGET | wave_pass::PASS_TO_RECEIVER | wave_pass::PASS_OR_LONG_BALL | wave_pass::CHOOSE_CLEARANCE | wave_pass::DEFLECT_FROM_RECORD
+        | wave_pass::LOOSE_BALL_TO_NEAREST => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_pass::MOVE_BALL_TO_SLOT | wave_pass::CLEAR_TO_RANDOM => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_pass::WRITE_SAVE_LINE | wave_pass::DEFLECTION | wave_pass::REACT_OFF_BALL => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_kick::LAUNCH_BALL | wave_kick::SHOT_OR_HEADER => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_kick::LONG_BALL_TARGET | wave_kick::CROSS_TO_CANDIDATE | wave_kick::TAKE_HEADER => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_kick::LAUNCH_TO_SLOT | wave_kick::TAKE_SHOT | wave_kick::LONG_KICK_TARGET => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
@@ -503,6 +508,17 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_pass::PICK_PASS_TARGET => Box::pin(wave_pass::pick_pass_target(cx, variant)),
+        wave_pass::PASS_TO_RECEIVER => Box::pin(wave_pass::pass_to_selected_receiver(cx)),
+        wave_pass::MOVE_BALL_TO_SLOT => Box::pin(wave_pass::move_ball_to_slot(cx)),
+        wave_pass::PASS_OR_LONG_BALL => Box::pin(wave_pass::choose_pass_or_long_ball(cx)),
+        wave_pass::CLEAR_TO_RANDOM => Box::pin(wave_pass::clear_to_random_target(cx)),
+        wave_pass::CHOOSE_CLEARANCE => Box::pin(wave_pass::choose_clearance(cx)),
+        wave_pass::WRITE_SAVE_LINE => Box::pin(wave_pass::write_save_line(cx)),
+        wave_pass::DEFLECT_FROM_RECORD => Box::pin(wave_pass::deflect_from_record(cx, variant)),
+        wave_pass::LOOSE_BALL_TO_NEAREST => Box::pin(wave_pass::loose_ball_to_nearest(cx)),
+        wave_pass::DEFLECTION => Box::pin(wave_pass::deflection(cx)),
+        wave_pass::REACT_OFF_BALL => Box::pin(wave_pass::react_off_ball(cx, variant)),
         wave_kick::LAUNCH_BALL => Box::pin(wave_kick::launch_ball(cx, variant)),
         wave_kick::LONG_BALL_TARGET => Box::pin(wave_kick::long_ball_target(cx)),
         wave_kick::LAUNCH_TO_SLOT => Box::pin(wave_kick::launch_to_slot_with_half_event(cx)),

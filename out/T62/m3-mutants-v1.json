@@ -1,0 +1,2978 @@
+[
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: fourteen bytes of locals",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the long test asks for 3",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the long test return",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the second test only when not long",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the second test return",
+  "routines": {
+   "0791:3111": 78
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: 045D decides inverted",
+  "routines": {
+   "0791:3111": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the mode byte at BP - 0xB",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the draw return",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the distance table DS:778",
+  "routines": {
+   "0791:3111": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the distance adds the draw",
+  "routines": {
+   "0791:3111": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the best distance at BP - 0xA",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the best slot starts at the passer",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the low end is 30EA(2)",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the high end is 30EA(11)",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: an empty range is skipped",
+  "routines": {
+   "0791:3111": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the passer is not a candidate",
+  "routines": {
+   "0791:3111": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the point of the first test",
+  "routines": {
+   "0791:3111": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: 2956 rejects",
+  "routines": {
+   "0791:3111": 82
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: 2D10 asks with 10",
+  "routines": {
+   "0791:3111": 67
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: 2D10 rejects",
+  "routines": {
+   "0791:3111": 67
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the state 13 is excluded",
+  "routines": {
+   "0791:3111": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the state byte DS:80FA",
+  "routines": {
+   "0791:3111": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the old best kept at BP - 8",
+  "routines": {
+   "0791:3111": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the x of the candidate",
+  "routines": {
+   "0791:3111": 59
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the y of the passer",
+  "routines": {
+   "0791:3111": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the x difference is kept in BX",
+  "routines": {
+   "0791:3111": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the distance is the sum",
+  "routines": {
+   "0791:3111": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: farther is strict",
+  "routines": {
+   "0791:3111": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the mode chooses the sense",
+  "routines": {
+   "0791:3111": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the first find takes no coin",
+  "routines": {
+   "0791:3111": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the coin keeps a new one",
+  "routines": {
+   "0791:3111": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the coin return",
+  "routines": {
+   "0791:3111": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the variant ignored",
+  "routines": {
+   "0791:3111 (variant:pass-always-replace)": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111 (variant:pass-always-replace)": "fdb8cd8b3395a42043b21d6b9bb7c4121de7b33115360efbc9359ed12cbc81e7"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the slot byte DS:80EE",
+  "routines": {
+   "0791:3111": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the refused keep the best",
+  "routines": {
+   "0791:3111": 51
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the walk stops one early",
+  "routines": {
+   "0791:3111": 69
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback when none",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback high end",
+  "routines": {
+   "0791:3111": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback low end",
+  "routines": {
+   "0791:3111": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback range",
+  "routines": {
+   "0791:3111": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback skips the passer",
+  "routines": {
+   "0791:3111": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback test",
+  "routines": {
+   "0791:3111": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback slot byte",
+  "routines": {
+   "0791:3111": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback walk stops one early",
+  "routines": {
+   "0791:3111": 38
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the fallback test return",
+  "routines": {
+   "0791:3111": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the answer at BP - 2",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pick_pass_target: the answer is the best slot",
+  "routines": {
+   "0791:3111": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3111": "660c966d3d82417ff540afc26df9be1efd06b868c40184a711f962abc1926cd5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: no locals",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the receiver is asked of the passer",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the select return",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the pass takes AX",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the pass is from the passer",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the pass return",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: ES:DI at the select",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: ES:DI at the pass",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 pass_to_selected_receiver: the registers stored at the end",
+  "routines": {
+   "0791:3323": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3323": "77063d6f58ef1324526a81166c0e8bdf609d56bddf879f34c56ff7d11db8b95d"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: no locals",
+  "routines": {
+   "0791:3BEE": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the offside byte",
+  "routines": {
+   "0791:3BEE": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: offside is nonzero",
+  "routines": {
+   "0791:3BEE": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the whistle return",
+  "routines": {
+   "0791:3BEE": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the coin return",
+  "routines": {
+   "0791:3BEE": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the coin chooses",
+  "routines": {
+   "0791:3BEE": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the long ball return",
+  "routines": {
+   "0791:3BEE": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the pass return",
+  "routines": {
+   "0791:3BEE": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: ES:DI for the choice",
+  "routines": {
+   "0791:3BEE": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_pass_or_long_ball: the choice is of the player",
+  "routines": {
+   "0791:3BEE": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3BEE": "690e51b55f1f7f06dca3693c774bb1d254f1a3fee9b788122ba3f2c257e698c0"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: no locals",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the coin return",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the coin chooses",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the clearance return",
+  "routines": {
+   "0791:408E": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the long kick return",
+  "routines": {
+   "0791:408E": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the event word",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: AX is the event",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: ES:DI for the kick",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 choose_clearance: the kick is by the player",
+  "routines": {
+   "0791:408E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:408E": "7e08b464b23609b4738a7d86758365e619298f0054e1d6c2ccace9366115575e"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: two bytes of locals",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the coin return",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: a keeper is wide too",
+  "routines": {
+   "0791:3FAD": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the keeper test return",
+  "routines": {
+   "0791:3FAD": 28
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the wide x factor",
+  "routines": {
+   "0791:3FAD": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the wide draw of 40",
+  "routines": {
+   "0791:3FAD": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the wide y is of the draw",
+  "routines": {
+   "0791:3FAD": 51
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the narrow draw of 8",
+  "routines": {
+   "0791:3FAD": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the narrow draw adds 2",
+  "routines": {
+   "0791:3FAD": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the narrow x is of the draw",
+  "routines": {
+   "0791:3FAD": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the narrow y factor",
+  "routines": {
+   "0791:3FAD": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the point word",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the launch takes the event",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the launch return",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: DS:8303 set",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the line of event 11",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: which event is 11",
+  "routines": {
+   "0791:3FAD": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 clear_to_random_target: the line return",
+  "routines": {
+   "0791:3FAD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:3FAD": "3b2ad2f748b105ec53e5e02dadfd51bc5d5981f871c762b6b543bb63fc92fe0a"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: four bytes of locals",
+  "routines": {
+   "0791:384C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: offside first",
+  "routines": {
+   "0791:384C": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the whistle return",
+  "routines": {
+   "0791:384C": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the record of the slot",
+  "routines": {
+   "0791:384C": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the point of the slot",
+  "routines": {
+   "0791:384C": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: 2EB8 of the slot record",
+  "routines": {
+   "0791:384C": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the held point ends it",
+  "routines": {
+   "0791:384C": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a dribble is to itself",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the dribble draw return",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the draw plus 1",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the direction return",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the dribble halves",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the dribble jitter at BP - 1",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: DS:8303 cleared",
+  "routines": {
+   "0791:384C": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a small jitter only",
+  "routines": {
+   "0791:384C": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the jitter is by size",
+  "routines": {
+   "0791:384C": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the passer skill DS:80F5",
+  "routines": {
+   "0791:384C": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the player table stride",
+  "routines": {
+   "0791:384C": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the skill byte",
+  "routines": {
+   "0791:384C": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the skill draw return",
+  "routines": {
+   "0791:384C": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the short direction return",
+  "routines": {
+   "0791:384C": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the short pass quarters",
+  "routines": {
+   "0791:384C": 22
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the slot is the receiver",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the holder becomes the slot",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the special pass flag",
+  "routines": {
+   "0791:384C": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the event of the launch",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the plain launch return",
+  "routines": {
+   "0791:384C": 48
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the target after the launch",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: adjusted only with a y speed",
+  "routines": {
+   "0791:384C": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the chance of 3",
+  "routines": {
+   "0791:384C": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: over 2 is slowed",
+  "routines": {
+   "0791:384C": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the speed by a third",
+  "routines": {
+   "0791:384C": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the ball point kept",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the new x direction",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a positive y speed is strict",
+  "routines": {
+   "0791:384C": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the y speed grows",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the first move return",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the second move by x",
+  "routines": {
+   "0791:384C": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the landing test return",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the skill test of 10",
+  "routines": {
+   "0791:384C": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the skill only outside",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a far landing stops x",
+  "routines": {
+   "0791:384C": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: x stopped",
+  "routines": {
+   "0791:384C": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a negative y speed is strict",
+  "routines": {
+   "0791:384C": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the y speed eased",
+  "routines": {
+   "0791:384C": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the last move return",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the last move to BP - 2",
+  "routines": {
+   "0791:384C": 29
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a high ball over 20",
+  "routines": {
+   "0791:384C": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: another holder only",
+  "routines": {
+   "0791:384C": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: high over 10 for another",
+  "routines": {
+   "0791:384C": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the high flag",
+  "routines": {
+   "0791:384C": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: a special pass is silent",
+  "routines": {
+   "0791:384C": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the line with no holder DS:786",
+  "routines": {
+   "0791:384C": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the line to the holder DS:788",
+  "routines": {
+   "0791:384C": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the kind 8",
+  "routines": {
+   "0791:384C": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: line 3",
+  "routines": {
+   "0791:384C": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: line 10 clears",
+  "routines": {
+   "0791:384C": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: line 9",
+  "routines": {
+   "0791:384C": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: line 8",
+  "routines": {
+   "0791:384C": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 move_ball_to_slot: the clear is of DS:830C",
+  "routines": {
+   "0791:384C": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:384C": "e9d011bf645cbea837af2fcf6ea4e1ad920ca15535c9903b5e54e80eb530bcb6"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: no locals",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: outside play",
+  "routines": {
+   "0791:5A8E": 61
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the speed cleared",
+  "routines": {
+   "0791:5A8E": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the ball stops return",
+  "routines": {
+   "0791:5A8E": 78
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the line 0x1D",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the parent's frame",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the line return",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the point of the player",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the area test return",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: inside the area chases",
+  "routines": {
+   "0791:5A8E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the chase return",
+  "routines": {
+   "0791:5A8E": 90
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the clearance event 9",
+  "routines": {
+   "0791:5A8E": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: AX is 9",
+  "routines": {
+   "0791:5A8E": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 write_save_line: the clearance return",
+  "routines": {
+   "0791:5A8E": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5A8E": "67c25311c8a5cb4cfd3ac36b2f730f2a302f666b3b369ea50b5f7adfabf2978f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: four bytes of locals",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the point of the record",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the point kept",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the counter starts at 1",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the spread DS:802 by DS:8303",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the draw return",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the step adds 2",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the variant ignored",
+  "routines": {
+   "0791:5E41 (variant:deflect-step-3)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41 (variant:deflect-step-3)": "f90398eb9832ca5b2eee636f19cc5af37d7c0a5e78d5fccb6b4c5648c8b7a74f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the sign return",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the second axis is y",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the counter goes up",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: two axes",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the moved point",
+  "routines": {
+   "0791:5E41": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the take return",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the speed 6",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: AX is 6",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflect_from_record: the launch return",
+  "routines": {
+   "0791:5E41": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5E41": "64c6c691874194c0b097678b85cc533d6272ce2392bd290463415fcb3a9aa869"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: no locals",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the take return",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the line 0x20",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the line return",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the nearest return",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the special pass set",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the side return",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the table DS:8311",
+  "routines": {
+   "0791:5EAB": 104
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: AH is cleared",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the pass to the slot",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the pass return",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: the special pass cleared",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 loose_ball_to_nearest: by this player",
+  "routines": {
+   "0791:5EAB": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5EAB": "fca48c155327ec36145701705b0927b9d00f806def388dbd4275d8523c3ef849"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: two bytes of locals",
+  "routines": {
+   "0791:5F06": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the moving byte",
+  "routines": {
+   "0791:5F06": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: moving kept at BP - 1",
+  "routines": {
+   "0791:5F06": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: two frames up",
+  "routines": {
+   "0791:5F06": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the side kept at BP - 2",
+  "routines": {
+   "0791:5F06": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: only a moving ball asks the set",
+  "routines": {
+   "0791:5F06": 26
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the set byte DS:8327",
+  "routines": {
+   "0791:5F06": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the set 0791:5EE6",
+  "routines": {
+   "0791:5F06": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: in the set is loose",
+  "routines": {
+   "0791:5F06": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the loose ball return",
+  "routines": {
+   "0791:5F06": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the deflect return",
+  "routines": {
+   "0791:5F06": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the line 0x20",
+  "routines": {
+   "0791:5F06": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: a still ball has the side line",
+  "routines": {
+   "0791:5F06": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the line table DS:80A",
+  "routines": {
+   "0791:5F06": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: the coin return",
+  "routines": {
+   "0791:5F06": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 deflection: DS:8303 takes the coin",
+  "routines": {
+   "0791:5F06": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F06": "611e87945b5182b139da9ee6a08abb6d662d68cde0c9208706cc108a2df312e8"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: no locals",
+  "routines": {
+   "0791:5F8A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the side return",
+  "routines": {
+   "0791:5F8A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the holder test for side 0",
+  "routines": {
+   "0791:5F8A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the holder byte",
+  "routines": {
+   "0791:5F8A": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a still ball goes on",
+  "routines": {
+   "0791:5F8A": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: either of DS:8325/8324",
+  "routines": {
+   "0791:5F8A": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: far is over 10",
+  "routines": {
+   "0791:5F8A": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: far is kept at parent BP - 1",
+  "routines": {
+   "0791:5F8A": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the moving byte",
+  "routines": {
+   "0791:5F8A": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the header test 4",
+  "routines": {
+   "0791:5F8A": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a failed header ends",
+  "routines": {
+   "0791:5F8A": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the keeper area test",
+  "routines": {
+   "0791:5F8A": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the header area test",
+  "routines": {
+   "0791:5F8A": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the ball point",
+  "routines": {
+   "0791:5F8A": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the deflection of the frame",
+  "routines": {
+   "0791:5F8A": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a far deflection test 3",
+  "routines": {
+   "0791:5F8A": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a passed test deflects",
+  "routines": {
+   "0791:5F8A": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the far deflection return",
+  "routines": {
+   "0791:5F8A": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the attack zone return",
+  "routines": {
+   "0791:5F8A": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the shot test 9",
+  "routines": {
+   "0791:5F8A": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the shot chance DS:808",
+  "routines": {
+   "0791:5F8A": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the chance return",
+  "routines": {
+   "0791:5F8A": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the chance shoots",
+  "routines": {
+   "0791:5F8A": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the shot target DS:806",
+  "routines": {
+   "0791:5F8A": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the shot return",
+  "routines": {
+   "0791:5F8A": 11
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a rolling ball asks the skill",
+  "routines": {
+   "0791:5F8A": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the skill table DS:804",
+  "routines": {
+   "0791:5F8A": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: a failed skill ends",
+  "routines": {
+   "0791:5F8A": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the own-player line 0x19",
+  "routines": {
+   "0791:5F8A": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the other line 0x23",
+  "routines": {
+   "0791:5F8A": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the holder is compared",
+  "routines": {
+   "0791:5F8A": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the far side line 0x22",
+  "routines": {
+   "0791:5F8A": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the variant ignored",
+  "routines": {
+   "0791:5F8A (variant:loose-line-0x23)": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A (variant:loose-line-0x23)": "7cf814cb4ca27384a1de565984e193adde1af1f2f3edecd0e670cee26e18897f"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the line return",
+  "routines": {
+   "0791:5F8A": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ },
+ {
+  "file": "wave_pass.rs",
+  "what": "T62 react_off_ball: the ball is taken",
+  "routines": {
+   "0791:5F8A": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5F8A": "5d12b6bb08f74cc7da6857eb3de85481aa9ef71792ed8ee71433c9b4ddf527c5"
+  }
+ }
+]
