@@ -144,6 +144,12 @@ STOP = {'0791:6D4E': ('pick_dead_ball_taker', False), '0791:6755': ('ball_over_g
         '0791:7A43': ('side_may_lose_a_player', False), '0791:7CC5': ('adjust_player_form', True)}
 STOP_GUEST = tuple(STOP)
 ENTRIES.update({a: far for a, (_, far) in STOP.items()})
+# T61: the shooting and passing routines
+KICK = {'0791:34C1': ('launch_ball', True), '0791:3B15': ('long_ball_target', True), '0791:3B9E': ('launch_to_slot_with_half_event', True),
+        '0791:3C3F': ('shot_or_header', True), '0791:3D38': ('find_cross_target', False), '0791:3DF6': ('cross_to_candidate_or_random_point', True),
+        '0791:3EC5': ('take_shot', True), '0791:3EDF': ('take_header', True), '0791:3EF8': ('long_kick_target', True)}
+KICK_GUEST = tuple(KICK)
+ENTRIES.update({a: far for a, (_, far) in KICK.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -300,6 +306,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(prompt_lines(routine, seed, sp))
     if routine in STOP and hand:
         lines.extend(stop_lines(routine, seed, sp))
+    if routine in KICK and hand:
+        lines.extend(kick_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -2751,6 +2759,122 @@ def stop_lines(routine, seed, sp):
         blob(ds(0x8C00), players)
         link(0xA91B, 0x8C00)
         out.append(f'poke 0791:7D03 {SS * 16 + ((sp + 2 + 0xC - 2) & 0xFFFF):#x} ' + ' '.join(str(rng.choice([1, 0x20, 0x21, 0x80, 0xFF, rng.randrange(256)])) for _ in range(2)))
+    out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def kick_lines(routine, seed, sp):
+    """T61: extra case lines for the shooting and passing routines, in a stream of their own: the player's record and the ball, the offsets from the ball that
+    take each arm of the launch's direction, the event tables, the candidates of a cross, the divisor table of the long kick (never zero), the flags of
+    the set tests and the scripted answers."""
+    rng = random.Random(seed * 15331 + 61)
+    far = KICK[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    high = lambda: rng.choice([0, 0x100, 0xAB00])
+
+    def link(at, off):
+        out.append(f'mem {ds(at):#x} {word(ds(off) & 0xF)}{word(ds(off) >> 4)}')
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    ball = [rng.choice([0, 1, 10, 0x20, 0x7F, 0x80, 0xF0, 0xFF, rng.randrange(256)]) for _ in range(2)]
+
+    def record(slot_byte=None):
+        """The player's record, pointed to by the first two argument words."""
+        lin = rng.choice([ds(0x80E8 + 0x16 * rng.randrange(23)), rng.randrange(0x34A40, 0x36000)])
+        seg, off = pair(lin)
+        put(0, off)
+        put(1, seg)
+        data = bytearray(rng.randrange(256) for _ in range(0x16))
+        data[0] = rng.choice([0, 1, 0x20, 0x7F, 0x80, 0xE0, 0xFF])
+        data[1] = rng.choice([0, 1, 0x20, 0x7F, 0x80, 0xE0, 0xFF])
+        data[6] = rng.choice([1, 2, 11, 12, 13, 22]) if slot_byte is None else slot_byte
+        data[0x11] = rng.choice([0, 1, 2, 5, 0x80, 0xFF])
+        blob(lin, data)
+        return data
+
+    blob(ds(0x82F6), ball)
+    blob(ds(0x7920), [0xFF, 1] if rng.random() < 0.8 else [rng.randrange(256), rng.randrange(256)])
+    answers = [rng.choice([0, 0, 1, 1, 2, 5, 12, 0x80, 0xFF, 0x100, 0x101, 0x7FFF, 0x8000, 0xFFFF]) for _ in range(64)]
+    zf = [rng.randrange(2) for _ in range(rng.choice([3, 4, 5, 7]))]
+    if routine == '0791:34C1':
+        data = record()
+        dx = rng.choice([0, 0, 1, -1, 2, -2, 3, 5, -5, 9, 10, 20, -20, 21, 40, -64, 127, -128])
+        dy = rng.choice([0, 0, 1, -1, 2, -2, 3, 5, -5, abs(dx) // 2, -(abs(dx) // 2), abs(dx) // 2 - 1, dx, -dx, 20, -20, 127, -128])
+        put(2, high() * 0 | rng.choice([0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 7, 8, 8, 9, 10, 12, 0x106]))
+        put(3, ((ball[1] + dy) & 0xFF) << 8 | ((ball[0] + dx) & 0xFF))
+        blob(ds(0x779), [rng.randrange(8) for _ in range(16)])
+        byte(ds(0x830C), rng.choice([0, data[6], data[6], 5, rng.randrange(23)]))
+        byte(ds(0x8323), rng.choice([0, 0, 0, 1]))
+        out.append(f'mem {ds(0x8300):#x} {word(rng.choice([0, 1, 2, 20, 0x100]))}')
+        answers = [rng.choice([0, 0, 1, 1, 2, 4, 5, 13, 20, 21, 0x80, 0xFF, 0x100, 0x101, 0x7FFF, 0xFFFF]) for _ in range(64)]
+    elif routine == '0791:3B15':
+        record()
+        blob(ds(0x78A), [rng.randrange(256), rng.randrange(256)])
+    elif routine == '0791:3B9E':
+        record()
+        slot = rng.choice([0, 1, 2, 11, 12, 22, rng.randrange(23)])
+        put(2, high() | slot)
+        out.append(f'mem {ds(0x80E8 + 0x16 * slot):#x} {word(rng.randrange(1 << 16))}')
+        blob(ds(0x78C), [rng.randrange(256), rng.randrange(256)])
+    elif routine == '0791:3C3F':
+        data = record()
+        put(2, rng.choice([1, 1, 2, 2, 3, 4, 4, 5, 0x102]))
+        put(3, high() | rng.randrange(256))
+        byte(ds(0x8324), rng.choice([0, 0, 0, 1, 0xFF]))
+        byte(ds(0x8326), rng.choice([0, 0, 1, 0xFF]))
+        blob(ds(0x78E), [rng.randrange(256), rng.randrange(256)])
+        out.append(f'mem {ds(0x646):#x} {word(rng.randrange(1 << 16))}')
+        for side in range(2):
+            byte(ds(0x7B81 + 10 * side), rng.choice([0, 1, 0x7F, 0xFF]))
+        for k in (0, 1, 2, 3, 4, 5, 6, 7):                             # a test passes in some cases at each of the three tries
+            answers[k] = rng.choice([0, 0, 0x100, 1, 2])
+    elif routine == '0791:3D38':
+        skip = rng.choice([0, 2, 3, 5, 9, 10, 11, 13, 14, 22])
+        put(0, skip)
+        out_at = rng.randrange(0x36800, 0x37000)
+        seg, off = pair(out_at)
+        put(1, off)
+        put(2, seg)
+        blob(ds(0x668), rng.choice([[0, 11], [0, 11], [11, 0], [0, 0]]))
+        for slot in range(24):
+            data = bytearray(rng.randrange(256) for _ in range(0x16))
+            data[6] = slot if rng.random() < 0.8 else rng.choice([skip, skip, rng.randrange(23)])
+            data[0xD:0xF] = rng.randrange(60).to_bytes(2, 'little')
+            blob(ds(0x80E8 + 0x16 * slot), data)
+        players = bytearray(rng.randrange(256) for _ in range(60 * 0x14))
+        blob(ds(0x8C00), players)
+        link(0xA91B, 0x8C00)
+        zf = [rng.randrange(2) for _ in range(rng.choice([5, 7, 11, 13]))]
+        answers = [rng.choice([0, 0, 0, 1, 0x100, 0x101, 0xFF]) for _ in range(61)]
+        answers[0] = answers[1] = rng.choice([0, 1])                   # the two 2996 answers: which side
+    elif routine == '0791:3DF6':
+        record()
+        answers = [rng.choice([0, 1, 2, 3, 4, 5, 7, 8, 0x7F, 0x80, 0xFF, 0x100, 0x7FFF, 0x8000, 0xFFFC, 0xFFFD, 0xFFFF, rng.randrange(1 << 16)]) for _ in range(64)]
+        if rng.random() < 0.4:                                         # 3D38 found a point: written to the local at BP - 2
+            local = (sp - 2 - 2) & 0xFFFF
+            v = rng.choice([1, 0x100, rng.randrange(1, 1 << 16)])
+            out.append(f'poke 0791:3E13 {SS * 16 + local:#x} {v & 0xFF}')
+            out.append(f'poke 0791:3E13 {SS * 16 + ((local + 1) & 0xFFFF):#x} {v >> 8}')
+    elif routine in ('0791:3EC5', '0791:3EDF'):
+        record()
+        put(2, rng.randrange(1 << 16))
+    else:                                                              # 0791:3EF8
+        record()
+        put(2, rng.choice([9, 9, 9, 8, 1, 0x109, 10]))
+        blob(ds(0x796), [rng.randrange(8), rng.randrange(8), rng.choice([1, 2, 3, 5, 0x40, 0xFF]), rng.choice([1, 2, 4, 7, 0x80]),
+                         rng.randrange(256), rng.randrange(256), rng.randrange(256), rng.randrange(256)])
+        answers = [rng.choice([0, 1, 2, 7, 20, 0x7F, 0x80, 0xFF, 0x100, 0x3FF, 0x7FFF, 0x8000, 0xFFFF]) for _ in range(64)]
+    out.append('zf ' + ' '.join(map(str, zf)))
     out.append('script ' + ' '.join(str(a) for a in answers))
     return out
 

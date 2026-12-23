@@ -25,6 +25,7 @@ use goal2_core::wave_shoot;
 use goal2_core::wave_unpack;
 use goal2_core::wave_prompt;
 use goal2_core::wave_stop;
+use goal2_core::wave_kick;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -278,6 +279,10 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_kick::LAUNCH_BALL | wave_kick::SHOT_OR_HEADER => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_kick::LONG_BALL_TARGET | wave_kick::CROSS_TO_CANDIDATE | wave_kick::TAKE_HEADER => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_kick::LAUNCH_TO_SLOT | wave_kick::TAKE_SHOT | wave_kick::LONG_KICK_TARGET => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_kick::FIND_CROSS_TARGET => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
         wave_shoot::IN_ATTACK_ZONE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::RESTART_SETUP => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_shoot::SHOOTOUT_KICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
@@ -498,6 +503,15 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_kick::LAUNCH_BALL => Box::pin(wave_kick::launch_ball(cx, variant)),
+        wave_kick::LONG_BALL_TARGET => Box::pin(wave_kick::long_ball_target(cx)),
+        wave_kick::LAUNCH_TO_SLOT => Box::pin(wave_kick::launch_to_slot_with_half_event(cx)),
+        wave_kick::SHOT_OR_HEADER => Box::pin(wave_kick::shot_or_header(cx, variant)),
+        wave_kick::FIND_CROSS_TARGET => Box::pin(wave_kick::find_cross_target(cx)),
+        wave_kick::CROSS_TO_CANDIDATE => Box::pin(wave_kick::cross_to_candidate_or_random_point(cx)),
+        wave_kick::TAKE_SHOT => Box::pin(wave_kick::take_shot(cx)),
+        wave_kick::TAKE_HEADER => Box::pin(wave_kick::take_header(cx)),
+        wave_kick::LONG_KICK_TARGET => Box::pin(wave_kick::long_kick_target(cx)),
         wave_stop::PICK_DEAD_BALL_TAKER => Box::pin(wave_stop::pick_dead_ball_taker(cx)),
         wave_stop::BALL_OVER_GOAL_LINE => Box::pin(wave_stop::ball_over_goal_line(cx)),
         wave_stop::OFFSIDE => Box::pin(wave_stop::offside(cx, variant)),
