@@ -1,0 +1,266 @@
+{
+ "cases": 500,
+ "coverage": "out/T63/coverage-v1.json",
+ "items": {
+  "body|display.py:pitch_glyph|J344:POP_JUMP_IF_FALSE@1298:jump": {
+   "class": "unreachable-structure",
+   "reason": "DX is 0 and BX the sign of a byte (0 or FFFF): when `DX > BX` fails BX is 0, so `DX == BX` always holds.",
+   "source": "T63"
+  },
+  "body|rare.py:listing_0791_7B24|A1097->1191": {
+   "class": "unreachable-structure",
+   "reason": "the listing port is one block at 7B24, so its `pc` test never fails and the assertion after it is never reached.",
+   "source": "T63"
+  },
+  "body|rare.py:listing_0791_7B24|J1097:POP_JUMP_IF_FALSE@56:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port is one block at 7B24, so its `pc` test never fails and the assertion after it is never reached.",
+   "source": "T63"
+  },
+  "body|rare.py:listing_0791_7B24|L1191": {
+   "class": "unreachable-structure",
+   "reason": "the listing port is one block at 7B24, so its `pc` test never fails and the assertion after it is never reached.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|A418->419": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|J418:POP_JUMP_IF_FALSE@82:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|J418:POP_JUMP_IF_FALSE@92:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|J418:POP_JUMP_IF_FALSE@92:jump": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|L419": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|news.py:_result_call|L420": {
+   "class": "unreachable-caller",
+   "reason": "the variant that drops a draw applies to a call of 214B:06B1; `5DAF` calls 0791:DAF8 and 000E:075F only.",
+   "source": "T63"
+  },
+  "helper|real.py:_byte|A71->72": {
+   "class": "import-time",
+   "reason": "the builder of the byte aliases runs when the module is imported.",
+   "source": "T63"
+  },
+  "helper|real.py:_byte|A72->73": {
+   "class": "import-time",
+   "reason": "the builder of the byte aliases runs when the module is imported.",
+   "source": "T63"
+  },
+  "helper|real.py:_byte|L73": {
+   "class": "import-time",
+   "reason": "the builder of the byte aliases runs when the module is imported.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|A171->-140": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|A179->-140": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|A184->-140": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|J171:POP_JUMP_IF_FALSE@3140:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|J179:POP_JUMP_IF_FALSE@4300:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:add_real|J184:POP_JUMP_IF_FALSE@4692:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:from_long|A92->96": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:from_long|J92:POP_JUMP_IF_FALSE@582:jump": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|A134->135": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|A136->-132": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|A136->137": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|J134:POP_JUMP_IF_FALSE@270:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|J136:POP_JUMP_IF_FALSE@424:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|J136:POP_JUMP_IF_FALSE@424:jump": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|L135": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_add|L136": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:round_product|J189:POP_JUMP_IF_FALSE@270:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|A107->-104": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|A113->115": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|A123->126": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|A125->-104": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|A127->128": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|J107:POP_JUMP_IF_FALSE@202:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|J113:POP_JUMP_IF_FALSE@680:jump": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|J123:POP_JUMP_IF_TRUE@1460:jump": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|J125:POP_JUMP_IF_FALSE@1640:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|J127:POP_JUMP_IF_FALSE@1778:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|real.py:to_long|L128": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "an arm of the shared Real arithmetic (from_long, to_long, add_real, round_add, round_product, multiply_real) that the constants and argument ranges of the logarithm and the exponential do not produce in these cases; the Rust has one translation of each, used by these two and by 23E4:0C93, 0CA5, 0CAB, 0CB9 and 0CC5, whose own rows run it.",
+   "source": "T63"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_insert_delete_frame|A1404->1406": {
+   "class": "unreachable-caller",
+   "reason": "the frame without a second temporary is that of Insert (0787); Delete (07DB) always leaves two.",
+   "source": "T63"
+  },
+  "helper|runtime.py:_insert_delete_frame|J1404:POP_JUMP_IF_NONE@84:jump": {
+   "class": "unreachable-caller",
+   "reason": "the frame without a second temporary is that of Insert (0787); Delete (07DB) always leaves two.",
+   "source": "T63"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "the near form of the argument read: `07DB`, the one routine here that reads its arguments so, is far.",
+   "source": "T63"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "a site written `SSSS:OOOO`: both stores of `0691` name a 0791 offset.",
+   "source": "T63"
+  },
+  "helper|stages.py:_news_call|J1924:POP_JUMP_IF_FALSE@26:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the variant `stage-news-draw-dropped` changes a call of 214B:06B1 only, which `5DAF` never makes; the row runs no variant.",
+   "source": "T63"
+  }
+ }
+}

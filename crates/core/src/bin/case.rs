@@ -27,6 +27,7 @@ use goal2_core::wave_prompt;
 use goal2_core::wave_stop;
 use goal2_core::wave_kick;
 use goal2_core::wave_pass;
+use goal2_core::wave_leaf;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
 use goal2_core::real;
@@ -280,6 +281,13 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_leaf::NEWS_LEFT | wave_leaf::NEWS_RIGHT => EntryInfo { far: false, pop: 0xC, return_stack_delta: 0, long: false },
+        wave_leaf::NEWS_CHAMPIONSHIP | wave_leaf::COUNT_EVENT => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_leaf::STAGE_TOUR_LINE | wave_leaf::PITCH_GLYPH | wave_leaf::SWITCH_TO_QUICK => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_leaf::STR_DELETE => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        real::LOGARITHM | real::EXPONENTIAL => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_leaf::REFRESH_GLYPHS | wave_leaf::SHOOTOUT_NUMBERS => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_leaf::SUMMARY_BOUNDARY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_pass::PICK_PASS_TARGET | wave_pass::PASS_TO_RECEIVER | wave_pass::PASS_OR_LONG_BALL | wave_pass::CHOOSE_CLEARANCE | wave_pass::DEFLECT_FROM_RECORD
         | wave_pass::LOOSE_BALL_TO_NEAREST => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_pass::MOVE_BALL_TO_SLOT | wave_pass::CLEAR_TO_RANDOM => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
@@ -508,6 +516,19 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_leaf::NEWS_LEFT => Box::pin(wave_leaf::news_columns(cx, false)),
+        wave_leaf::NEWS_RIGHT => Box::pin(wave_leaf::news_columns(cx, true)),
+        wave_leaf::NEWS_CHAMPIONSHIP => Box::pin(wave_leaf::news_championship(cx)),
+        wave_leaf::STAGE_TOUR_LINE => Box::pin(wave_leaf::stage_tour_line(cx)),
+        wave_leaf::STR_DELETE => Box::pin(async move { wave_leaf::sys_str_delete(&mut *cx.h()) }),
+        real::LOGARITHM => Box::pin(async move { real::real_logarithm(&mut *cx.h()) }),
+        real::EXPONENTIAL => Box::pin(async move { real::real_exponential(&mut *cx.h()) }),
+        wave_leaf::PITCH_GLYPH => Box::pin(async move { wave_leaf::pitch_glyph(&mut *cx.h(), variant) }),
+        wave_leaf::REFRESH_GLYPHS => Box::pin(wave_leaf::refresh_pitch_glyphs(cx, variant)),
+        wave_leaf::SHOOTOUT_NUMBERS => Box::pin(wave_leaf::shootout_board_numbers(cx, variant)),
+        wave_leaf::SWITCH_TO_QUICK => Box::pin(wave_leaf::switch_to_quick(cx)),
+        wave_leaf::SUMMARY_BOUNDARY => Box::pin(wave_leaf::summary_boundary(cx, variant)),
+        wave_leaf::COUNT_EVENT => Box::pin(wave_leaf::count_event(cx)),
         wave_pass::PICK_PASS_TARGET => Box::pin(wave_pass::pick_pass_target(cx, variant)),
         wave_pass::PASS_TO_RECEIVER => Box::pin(wave_pass::pass_to_selected_receiver(cx)),
         wave_pass::MOVE_BALL_TO_SLOT => Box::pin(wave_pass::move_ball_to_slot(cx)),

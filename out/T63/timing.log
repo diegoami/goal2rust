@@ -1,0 +1,5 @@
+2026-12-23T08:41:44Z T63 translated while T62's CI ran: 13 small routines; 19 of 22 rows equal at the first 60-case run (0000 and 0106: the stack segment read late; 7B24: a read order), all equal after
+2026-12-23T09:04:58Z coverage 200: the arithmetic arms of the logarithm and exponential unreached with uniform arguments; steered (1.0, tiny, near overflow, the series' own coefficients); 222 mutants started as three parts
+2026-12-23T10:24:22Z first gate run: 219 of 222; 3 misses: 2 equivalents (labelled with the reason), 1 blind spot (a logarithm at the exponent below which it is dropped), steered; all mutants of 0E67 and the two equivalents run again
+2026-12-23T10:34:56Z second run all caught but the two equivalents; merged record; receipt and coverage of the logarithm redone
+2026-12-23T11:21:19Z 500-case receipt 11,000 of 11,000; coverage at 200 and 500; classification

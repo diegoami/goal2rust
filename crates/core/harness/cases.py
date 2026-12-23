@@ -6,6 +6,7 @@ temporary directory; `--keep DIR` keeps them. Run with PYTHONPATH holding `origi
 """
 import json
 import os
+import math
 import random
 import sys
 import tempfile
@@ -157,6 +158,14 @@ PASS = {'0791:3111': ('pick_pass_target', True), '0791:3323': ('pass_to_selected
         '0791:5F06': ('deflection', False), '0791:5F8A': ('react_off_ball', False)}
 PASS_GUEST = tuple(PASS)
 ENTRIES.update({a: far for a, (_, far) in PASS.items()})
+# T63: the small routines that call nothing untranslated
+LEAF = {'000E:062F': ('news_left', False), '000E:075F': ('news_right', False), '000E:5978': ('news_championship', False),
+        '000E:5DAF': ('stage_tour_line', False), '23E4:07DB': ('sys_str_delete', True), '23E4:0E67': ('real_logarithm', True),
+        '23E4:0F10': ('real_exponential', True), '0791:05C6': ('pitch_glyph', False), '0791:0691': ('refresh_pitch_glyphs', False),
+        '0791:0000': ('shootout_board_numbers', False), '0791:92FC': ('switch_to_quick', False), '0791:0106': ('summary_boundary', True),
+        '0791:7B24': ('listing_0791_7B24', False)}
+LEAF_GUEST = tuple(a for a in LEAF if a not in ('23E4:07DB', '23E4:0E67', '23E4:0F10', '0791:05C6'))   # these four call nothing: no chain rows
+ENTRIES.update({a: far for a, (_, far) in LEAF.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -317,6 +326,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(kick_lines(routine, seed, sp))
     if routine in PASS and hand:
         lines.extend(pass_lines(routine, seed, sp))
+    if routine in LEAF and hand:
+        lines.extend(leaf_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3066,6 +3077,186 @@ def pass_lines(routine, seed, sp):
     out.append('zf ' + ' '.join(map(str, zf)))
     out.append('script ' + ' '.join(str(a) for a in answers))
     return out
+
+
+def leaf_lines(routine, seed, sp):
+    """T63: extra case lines for the small routines, in a stream of their own: the strings of a news column and the locals the drawing is skipped on,
+    the pointers and tables the lines and the board read, the flags they test, the Pascal string to delete from, the coefficient tables of the logarithm
+    and the exponential with arguments inside and outside their domains, and the scripted answers."""
+    rng = random.Random(seed * 15461 + 63)
+    far = LEAF[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    bytes_ = lambda n: [rng.randrange(256) for _ in range(n)]
+    local = lambda k: SS * 16 + ((sp - 2 + k) & 0xFFFF)                 # BP + k of a routine entered by a near call, once it has pushed BP
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    answers = [rng.choice([0, 0, 1, 1, 2, 5, 11, 12, 0x7F, 0x80, 0xFF, 0x100, 0x101, 0x7FFF, 0x8000, 0xFFFF]) for _ in range(64)]
+    if routine in ('000E:062F', '000E:075F'):
+        for k in (0, 2, 4):
+            lin = rng.randrange(0x34A40, 0x35000)
+            seg, off = pair(lin)
+            put(k, off)
+            put(k + 1, seg)
+        for k in (-0x15, -0x2A, -0x3F):                                  # the copy is a callee's: what the routine finds in the local is this
+            byte(local(k), rng.choice([0, 0, 1, 5, 0x80]))
+    elif routine == '000E:5978':
+        put(0, rng.choice([0, 1, 2, 5, 40, 0x100]))
+        put(1, rng.choice([0, 1, 9, 0x7FFF, 0xFFFF]))
+        game = rng.randrange(0x36000, 0x36400)
+        link(0xA923, game)
+        data = bytes_(0x42)
+        data[0x40] = rng.choice([0, 0, 0, 1, 0xFF])
+        blob(game, data)
+        countries = 0x38000
+        link(0xA917, countries)
+        for k in (0, 1, 2, 5, 40, 0x100):
+            byte(countries + 0xBF * k + 0x2C, rng.randrange(12))
+    elif routine == '000E:5DAF':
+        parent = rng.randrange(0x9000, 0x9400) & ~1
+        put(0, parent)
+        which = rng.choice([0, 1, 2, 5, 9])
+        words(SS * 16 + ((parent + 6) & 0xFFFF), which)
+        names, fixtures, countries = 0x36800, 0x37000, 0x38000
+        link(0x9B68, names)
+        link(0xA92B, fixtures)
+        link(0xA917, countries)
+        round_ = rng.choice([1, 2, 3, 7])
+        words(ds(0x9B43), round_)
+        country = rng.choice([0, 1, 2, 5, 40])
+        words(fixtures + 8 * round_ - 2, country)
+        byte(countries + 0xBF * country + 0x2C, rng.randrange(12))
+        answers[0] = rng.choice([0, 0x100, 1, 1, 2, 0xFF])
+    elif routine == '23E4:07DB':
+        lin = rng.randrange(0x36000, 0x36400)
+        seg, off = pair(lin)
+        n = rng.choice([0, 1, 2, 5, 20, 80, 0xFE, 0xFF])
+        put(0, rng.choice([0, 0x8000, 0xFFFF, 1, 1, 2, 5, 20, 0xFF, 0x100, 0x7FFF]))
+        put(1, rng.choice([0, 1, 1, 2, 5, n, (n + 1) & 0xFFFF, 0x7FFF, 0x8000, 0xFFFF]))
+        put(2, off)
+        put(3, seg)
+        blob(lin, [n] + bytes_(300))
+    elif routine in ('23E4:0E67', '23E4:0F10'):
+        code = (0x823 + 0x23E4) * 16
+        table, count = (0x0EEC, 6) if routine == '23E4:0E67' else (0x0F83, 8)
+        data = []
+        series = [1 / k for k in (13, 11, 9, 7, 5, 3)] if count == 6 else [1 / math.factorial(k) for k in range(8, 0, -1)]
+        if rng.random() < 0.6:                                          # the series' own coefficients, highest first: 1.0 then gives exactly nothing
+            for value in series:
+                data += real6(value)
+        else:
+            for _ in range(count):
+                data += [rng.choice([0x6A, 0x70, 0x78, 0x7C, 0x7E, 0x80, 0x81, 0])] + bytes_(5)
+        blob(code + table, data)
+        log = routine == '23E4:0E67'
+        exponent = rng.choice([1, 0x40, 0x7F, 0x80, 0x81, 0x82, 0x90, 0xA0, 0xC0, 0xFF, 0, rng.randrange(256)]) if log else \
+            rng.choice([0, 1, 0x40, 0x67, 0x70, 0x78, 0x7F, 0x80, 0x81, 0x82, 0x84, 0x86, 0x87, 0x88, 0x90, rng.randrange(0x60, 0x88)])
+        sign = 0x80 if rng.random() < (0.1 if log else 0.5) else 0
+        high = sign | rng.choice([0, 1, 0x31, 0x35, 0x40, 0x7F, rng.randrange(128)])
+        mid = rng.choice([0, 0, 0xFFFF, 0x8000, rng.randrange(1 << 16)])
+        low = rng.choice([0, 0xFF, 0x80, rng.randrange(256)])
+        dl = rng.choice([0, 0x72, 0xFF, rng.randrange(256)])
+        shape = rng.random()
+        if log and shape < 0.12:                                       # 1.0 exactly and its neighbours: a result too small to keep, the logarithm of a power of 2
+            exponent, high, mid, low = rng.choice([(0x81, 0, 0, 0), (0x80, 0x7F, 0xFFFF, 0xFF), (0x81, 0, 0, 1), (rng.choice([1, 0x7F, 0x82, 0xFF]), 0, 0, 0)])
+            dl = 0xFF if exponent == 0x80 else 0
+        elif log and shape < 0.3:                                      # 1 + about 2^-26: the logarithm sits at the exponent under which it is dropped
+            exponent, high, mid, dl = 0x81, 0, rng.randrange(0x20, 0x80), 0
+        elif not log and shape < 0.25:                                 # tiny and near-integer arguments of the exponential, either sign
+            exponent = rng.choice([1, 2, 0x20, 0x50, 0x60, 0x67, 0x68, 0x80, 0x81, 0x87])
+            high = sign | rng.choice([0, 0x31, 0x7F])
+            mid, low = rng.choice([(0, 0), (0x17F7, 0x17), (0xFFFF, 0xFF), (0x17F7, 0xD2)])
+            if rng.random() < 0.3:                                     # about 88.5, where the result's exponent no longer fits
+                exponent, high, mid = 0x87, 0x31, rng.randrange(1 << 16)
+        out.append(f'reg eax {(low << 8 | exponent):#x}')
+        out.append(f'reg ebx {mid:#x}')
+        out.append(f'reg edx {(high << 8 | dl):#x}')
+    elif routine == '0791:05C6':
+        parent = rng.randrange(0x9000, 0x9400) & ~1
+        put(0, parent)
+        slot = rng.choice([0, 1, 2, 10, 11, 12, 13, 22, 23])
+        words(SS * 16 + ((parent - 2) & 0xFFFF), slot)
+        byte(ds(0x66A), rng.choice([0, 1, 1, 2, 2, 3, 4, 4, 5, 0xFF]))
+        byte(local(-1), rng.randrange(256))
+        players = 0x38000
+        link(0xA91B, players)
+        number = rng.choice([0, 1, 5, 40])
+        words(ds(0x80F5 + 0x16 * slot), number)
+        byte(players + 0x14 * number + 6, rng.randrange(8))
+        blob(ds(0x69A8), bytes_(8))
+        byte(ds(0x8319), rng.choice([0, 1, 2, 0x7F, 0x80, 0xFF]))
+        words(ds(0x831B), rng.choice([0, 1, 2, 0x7F, 0x80, 0xFF, 0xFF80, 0xFFFF, 0x8000]))
+        blob(ds(0x6D2), bytes_(4))
+    elif routine == '0791:0691':
+        blob(ds(0x832E), bytes_(4))
+        answers = [rng.choice([0, 0x100, 1, 1, 0, 2, 3, 0x81, 0xFF]) for _ in range(96)]
+    elif routine == '0791:0000':
+        byte(ds(0x832D), rng.choice([0xFF, 0, 1, 5, 9]))
+        byte(ds(0x832C), rng.choice([0, 1, 5, 0x80, 0xFF]))
+    elif routine == '0791:92FC':
+        for at, common, other in ((0x9A3E, 0, 1), (0x8326, 0, 1), (0x0C21, 0, 1)):
+            byte(ds(at), common if rng.random() < 0.85 else other)
+        words(ds(0x831B), rng.choice([0, 1, 1, 90, 0x8000]))
+        byte(ds(0x8325), rng.choice([0, 1, 1, 1]))
+        for at in (0x0C20, 0x7C37, 0x9B55):
+            byte(ds(at), rng.choice([0, 0, 0, 1]))
+        byte(ds(0x7C38), rng.choice([0, 0, 1]))
+    elif routine == '0791:0106':
+        put(0, rng.choice([0, 0, 1, 0xFF, 0x100, 0x101]))
+        byte(ds(0x9A3F), rng.choice([0, 0, 0, 1]))
+        man = rng.choice([0, 1, 5, 40])
+        words(ds(0x7C3A), man)
+        players, lines_, names, numbers, shirts, board = 0x38000, 0x39000, 0x39800, 0x3A000, 0x3A800, 0x3B000
+        for at, lin in ((0xA91B, players), (0x9B6C, lines_), (0x9B68, names), (0x9B70, numbers), (0xA96E, board), (0xA96A, shirts)):
+            link(at, lin)
+        byte(players + 0x14 * man + 6, rng.randrange(12))
+        byte(numbers + man, rng.randrange(1, 100))
+        blob(ds(0x674), bytes_(9))
+        for at in (0x66E, 0x670, 0x672, 0x832E):
+            blob(ds(at), [rng.randrange(80) for _ in range(2)])
+        blob(ds(0x7B7E), bytes_(20))
+        words(ds(0x9B34), rng.choice([0, 1, 2, 20]))
+        words(ds(0x9B36), rng.choice([0, 1, 3, 40]))
+        scorers = bytearray(rng.randrange(256) for _ in range(2 * 33 + 12))
+        for side in range(2):
+            for slot in range(1, 12):
+                at = 33 * side + 3 * slot
+                scorers[at:at + 3] = bytes([0, 0, 0]) if rng.random() < 0.6 else bytes([rng.choice([1, 2, 7]), rng.choice([0, 0, 1]), rng.choice([1, 2, 45, 0x80, 0x81, 0xC5])])
+        blob(ds(0x7BD1), scorers)
+        answers = [rng.choice([0, 0, 1, 2, 5, 0x100, 0xFF]) for _ in range(220)]
+    else:                                                              # 0791:7B24
+        put(0, rng.choice([0, 1, 5, 40, 0x7FFF, 0xFFFF]))
+        put(1, rng.choice([0, 1, 2, 0x7F, 0x80, 0xFF, 0x101]))
+        link(0xA91B, 0x38000)
+        blob(ds(0x7B86 - 0x500), bytes_(16))
+        for k in (0, 1, 2, 127, -128, -1):
+            byte(ds((0x7B86 + 10 * k) & 0xFFFF), rng.choice([0, 1, 0xFF, rng.randrange(256)]))
+        out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(2)))
+    out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def real6(value):
+    """A positive value as Turbo Pascal's six-byte Real: the exponent biased by 129, then 39 bits of the fraction, little-endian."""
+    fraction, exponent = math.frexp(value)                              # fraction in [0.5, 1)
+    bits, exponent = round((2 * fraction - 1) * 2 ** 39), exponent - 1
+    if bits == 2 ** 39:
+        bits, exponent = 0, exponent + 1
+    return [exponent + 129] + list(bits.to_bytes(5, 'little'))
 
 
 def chain_lines(seed):

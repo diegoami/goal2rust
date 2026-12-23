@@ -1680,3 +1680,36 @@ Limits, in full. The records, tables and callee answers in the cases are synthet
 
 **Input for the owner.** 215 routines since T46. By the static count, the gaps left are **93 routines, about 9,200 Python lines**, 16 of them called directly by translated ones. The next large block is the display of the finals (`1771:5C94` to `9430`); the small leaves (news lines, real log and exponential, the pitch glyphs, the string delete) come first. The `core` job of CI now takes about 50 minutes and grows with each batch's fault list: splitting it into parallel jobs is worth a task of its own.
 
+## Twenty-sixth sample (T63, closing gaps: thirteen small leaves)
+
+[confirmed: measured 2026-12-23 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T63/` (README there); task: [T63](tasks/T63.md), within the owner's "Close the gaps".] The news columns and lines (`000E:062F`, `075F`, `5978`, `5DAF`), Pascal's `Delete` (`23E4:07DB`), the Real logarithm and exponential (`0E67`, `0F10`), the pitch glyphs, the shoot-out board, the quick finish and the match summary (`0791:05C6`, `0691`, `0000`, `92FC`, `0106`) and `7B24`.
+
+### What was translated
+
+`crates/core/src/wave_leaf.rs` (982 lines, eleven routines) and 309 lines added to `real.rs` (the logarithm and exponential on the arithmetic already there): about 1,290 Rust lines for 721 Python lines (587 in the routines, 134 in 19 same-module helpers): **1.79 Rust per Python line**, the highest yet, most of it the arithmetic's polynomial code that the Python helpers write in few lines. No new executor form and no harness change.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **11,000 of 11,000**: 13 main rows and 9 chain rows, every tap, write, call, final register, flag, changed byte and error |
+| Equal at the first run | **19 of 22 rows** (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | every line, arc and jump of the bodies but two forms that cannot be taken; 52 items in all, classified (28 arms of the shared arithmetic these two callers do not produce, 11 forms no caller uses, 7 structural, 6 import-time) |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **220 of 220 real mutants caught**, 2 equivalent; **219 at the first run** |
+
+### What the first runs and the gate taught
+
+- **The three first-run differences** were the stack segment read at the wrong moment for a call's arguments (`0000`, `0106`) and the order of two reads in the listing port (`7B24`).
+- **Numeric routines need numeric cases.** With uniform bytes, neither a zero result nor an overflow ever occurred. The cases now use the series' own coefficients and arguments at 1.0, near 1, tiny, and near the overflow at 88.5.
+- **28 unreached items are the shared arithmetic's arms.** They are not claimed unreachable: these callers' constants do not produce them in these cases, and the rows of the arithmetic itself run that code.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-23 08:28 to 11:24): **about 175 min wall**, overlapping T62's CI wait for the first 70, of which about 135 min waiting for background runs (estimate), about 40 min working. Per 100 Python lines (721): **0.092** working, 0.40 wall clock. One copy of the tree was made wrongly and the gate restarted (5 min).
+
+### What this says, and what it does not
+
+Limits, in full. The records, tables, coefficients and callee answers in the cases are synthetic; the coefficients are the series' own values as this session computed them, not the game's bytes. The chain rows end by design at a planted stop or bad return. The hours are this session's wall clock and the split is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 228 routines since T46. By the static count, the gaps left are **80 routines, about 8,600 Python lines**, 6 of them called directly by translated ones (the foul and substitution path, the goal, the ball handling `6188`, the in-match menu, `C48D`). The `core` job of CI took over an hour on PR 114's run and grows with each batch.
+
