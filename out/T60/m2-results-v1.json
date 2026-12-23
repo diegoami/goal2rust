@@ -1,0 +1,295 @@
+{
+ "chain": {
+  "0791:6755": {
+   "case_digest": "27069d21993efeee9e7d8d1ea3313993c77a7e957b4eed5f6df164ee5d957e40",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 134,
+    "stopped": 140
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 276,
+    "3": 101
+   },
+   "name": "ball_over_goal_line",
+   "same": 500
+  },
+  "0791:6D4E": {
+   "case_digest": "e101ee40e0f98371eb89df0602075d3556f3d2c546ab69059ae82792561b4f64",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 183,
+    "stopped": 189
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 182
+   },
+   "name": "pick_dead_ball_taker",
+   "same": 500
+  },
+  "0791:7881": {
+   "case_digest": "7cc0a08e2490e1f942bcc89bbc471b657f1012ed54bff7007ecf003835038ea4",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 135,
+    "stopped": 155
+   },
+   "differences": [],
+   "distinct_call_sequences": 11,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 210,
+    "1": 74,
+    "2": 80,
+    "3": 38,
+    "4": 29,
+    "6": 38,
+    "9": 31
+   },
+   "name": "walk_player_off",
+   "same": 500
+  },
+  "0791:7A43": {
+   "case_digest": "c8a5cec83184354c2f621619788087342cc3c5af84699d42bb568cd1d42cac4e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 170,
+    "stopped": 183
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 270,
+    "2": 85,
+    "3": 37,
+    "4": 31,
+    "6": 34,
+    "9": 43
+   },
+   "name": "side_may_lose_a_player",
+   "same": 500
+  },
+  "0791:7CC5": {
+   "case_digest": "5d699c0db98ccc42a6ab2d427b5a34cfaa1c5d81cdfbdf28f79a18c292179af2",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 154,
+    "stopped": 152
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 216,
+    "2": 90,
+    "3": 55,
+    "4": 139
+   },
+   "name": "adjust_player_form",
+   "same": 500
+  },
+  "0791:7E60": {
+   "case_digest": "d352139e9c6a9efb4bc11a97042b3e19eefc883b584aec419b92eafc84b100c1",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "foul_whistle",
+   "same": 500
+  },
+  "0791:82EB": {
+   "case_digest": "06e6bbbafc1453fce3c24f1cdfccb3d1d590ee58771d687f2337de786a0e4255",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 227
+   },
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 128
+   },
+   "name": "offside",
+   "same": 500
+  },
+  "0791:9119": {
+   "case_digest": "70dd2bc91084358f1f44a1c88e10201532b69e996ad5dc56395c8d2b6842b91b",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 146,
+    "stopped": 135
+   },
+   "differences": [],
+   "distinct_call_sequences": 12,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 263,
+    "2": 86,
+    "3": 38,
+    "4": 43,
+    "5": 70
+   },
+   "name": "move_referee",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:6755",
+   "0791:6D4E",
+   "0791:7881",
+   "0791:7A43",
+   "0791:7CC5",
+   "0791:7E60",
+   "0791:82EB",
+   "0791:9119"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:6755": {
+   "case_digest": "6a2df4c106891caf76a3e93da80341cb7846acf9ddee4cce4c741643001a57f5",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 308,
+    "3": 192
+   },
+   "name": "ball_over_goal_line",
+   "same": 500
+  },
+  "0791:6D4E": {
+   "case_digest": "1a1322e3d1f47502783084cbc9608150b751c3b83480715f429cb6b4d8d4e77c",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "4": 500
+   },
+   "name": "pick_dead_ball_taker",
+   "same": 500
+  },
+  "0791:7881": {
+   "case_digest": "49753e27f3c8567e246614195cb5456a086c94e82be3ad9fac9e6cb6fa092234",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 14,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 210,
+    "45": 20,
+    "47": 60,
+    "67": 32,
+    "69": 89,
+    "91": 8,
+    "93": 20,
+    "135": 2,
+    "137": 29,
+    "139": 9,
+    "185": 5,
+    "205": 12,
+    "273": 2,
+    "341": 2
+   },
+   "name": "walk_player_off",
+   "same": 500
+  },
+  "0791:7A43": {
+   "case_digest": "327c4eedb40bdd9eb087b69c4073d16c076ce6d38e3024a65bad0ac57c0ce522",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 204,
+    "21": 296
+   },
+   "name": "side_may_lose_a_player",
+   "same": 500
+  },
+  "0791:7CC5": {
+   "case_digest": "cf36db1cb5edc40392d8383a54748cceea4c2423418d35e5a985ecc2ddca9698",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 124,
+    "4": 376
+   },
+   "name": "adjust_player_form",
+   "same": 500
+  },
+  "0791:7E60": {
+   "case_digest": "b35cae66572090e4284115150711ab9f0e2788f497e87b3b2f6cb4eb520dd724",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "52": 500
+   },
+   "name": "foul_whistle",
+   "same": 500
+  },
+  "0791:82EB": {
+   "case_digest": "b8aa29039afc230cd6e9ee7a1221eda4ac1ba2ea70c3a7dc3036cf1e5089aab8",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "6": 500
+   },
+   "name": "offside",
+   "same": 500
+  },
+  "0791:9119": {
+   "case_digest": "17b90cddca03c15aecd9a2e3aaf612b39c5a5de48c75e57777d4f7fe4c6e5dcf",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 201,
+    "4": 157,
+    "5": 142
+   },
+   "name": "move_referee",
+   "same": 500
+  }
+ }
+}
