@@ -1,0 +1,222 @@
+wave_leaf.rs T63 news_columns: the frame                                            differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the first string is at +0xC                          differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the second local                                     differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the copy limit 0x14                                  differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the copy call                                        differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the colour of each side                              differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the first is always drawn                            differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: an empty string is skipped                           differing cases {'000E:062F': 96, '000E:075F': 96}
+wave_leaf.rs T63 news_columns: the temporary                                        differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the result                                           differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the centring limit                                   differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the upper-casing takes the pointer                   differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the rows from 11                                     differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the column of each side                              differing cases {'000E:062F': 0, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the buffer A96E                                      differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the first takes the colour                           differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the draw of the others                               differing cases {'000E:062F': 99, '000E:075F': 99}
+wave_leaf.rs T63 news_columns: the shift on the right                               differing cases {'000E:062F': 0, '000E:075F': 120}
+wave_leaf.rs T63 news_championship: the frame                                       differing cases {'000E:5978': 120}
+wave_leaf.rs T63 news_championship: the game pointer DS:A923                        differing cases {'000E:5978': 120}
+wave_leaf.rs T63 news_championship: the pointer kept at -4                          differing cases {'000E:5978': 120}
+wave_leaf.rs T63 news_championship: the flag byte +0x40                             differing cases {'000E:5978': 78}
+wave_leaf.rs T63 news_championship: the fixed text                                  differing cases {'000E:5978': 43}
+wave_leaf.rs T63 news_championship: the year from two words                         differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the year doubles the first                      differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the number call                                 differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the text after the year                         differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the country word at +4                          differing cases {'000E:5978': 69}
+wave_leaf.rs T63 news_championship: the name index byte                             differing cases {'000E:5978': 76}
+wave_leaf.rs T63 news_championship: the name stride 11                              differing cases {'000E:5978': 76}
+wave_leaf.rs T63 news_championship: the names at 68FF                               differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the second line is the next                     differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the second text                                 differing cases {'000E:5978': 77}
+wave_leaf.rs T63 stage_tour_line: the frame                                         differing cases {'000E:5DAF': 120}
+wave_leaf.rs T63 stage_tour_line: the result byte starts 0                          differing cases {'000E:5DAF': 120}
+wave_leaf.rs T63 stage_tour_line: the word of the parent                            differing cases {'000E:5DAF': 98}
+wave_leaf.rs T63 stage_tour_line: the test call                                     differing cases {'000E:5DAF': 120}
+wave_leaf.rs T63 stage_tour_line: drawn when true                                   differing cases {'000E:5DAF': 120}
+wave_leaf.rs T63 stage_tour_line: sixteen bytes to a name                           differing cases {'000E:5DAF': 65}
+wave_leaf.rs T63 stage_tour_line: the names at DS:9B68                              differing cases {'000E:5DAF': 82}
+wave_leaf.rs T63 stage_tour_line: the text 5DA7                                     differing cases {'000E:5DAF': 82}
+wave_leaf.rs T63 stage_tour_line: the round DS:9B43                                 differing cases {'000E:5DAF': 67}
+wave_leaf.rs T63 stage_tour_line: eight bytes to a fixture                          differing cases {'000E:5DAF': 76}
+wave_leaf.rs T63 stage_tour_line: the country of the fixture                        differing cases {'000E:5DAF': 71}
+wave_leaf.rs T63 stage_tour_line: the country stride                                differing cases {'000E:5DAF': 65}
+wave_leaf.rs T63 stage_tour_line: the nation byte                                   differing cases {'000E:5DAF': 79}
+wave_leaf.rs T63 stage_tour_line: the nation names at 6E92                          differing cases {'000E:5DAF': 82}
+wave_leaf.rs T63 stage_tour_line: the news call                                     differing cases {'000E:5DAF': 82}
+wave_leaf.rs T63 stage_tour_line: drawn answers 1                                   differing cases {'000E:5DAF': 82}
+wave_leaf.rs T63 sys_str_delete: the frame                                          differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 sys_str_delete: nothing for a count not above 0                    differing cases {'23E4:07DB': 14}
+wave_leaf.rs T63 sys_str_delete: the head stops before the index                    differing cases {'23E4:07DB': 40}
+wave_leaf.rs T63 sys_str_delete: the tail starts after the count                    differing cases {'23E4:07DB': 17}
+wave_leaf.rs T63 sys_str_delete: the tail is up to 255                              differing cases {'23E4:07DB': 3}
+wave_leaf.rs T63 sys_str_delete: the first temporary                                differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 sys_str_delete: the tail is kept at -200                           differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 sys_str_delete: the site of the tail bytes                         differing cases {'23E4:07DB': 43}
+wave_leaf.rs T63 sys_str_delete: the site of the joined length                      differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 sys_str_delete: a word left by the calls                           differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 sys_str_delete: the last word left                                 differing cases {'23E4:07DB': 81}
+wave_leaf.rs EQUIVALENT: T63 sys_str_delete: AX is FF (the copy that follows sets AL to the length, and AH is 0 for FF as for FE, before anything reads AX) differing cases {'23E4:07DB': 0}
+wave_leaf.rs T63 sys_str_delete: the result is up to 255                            differing cases {'23E4:07DB': 6}
+wave_leaf.rs T63 sys_str_delete: the registers of the copy                          differing cases {'23E4:07DB': 81}
+wave_leaf.rs T63 pitch_glyph: the variant ignored                                   differing cases {'0791:05C6 (variant:omit-0791-05c6)': 60}
+wave_leaf.rs T63 pitch_glyph: the mode byte DS:66A                                  differing cases {'0791:05C6': 103}
+wave_leaf.rs T63 pitch_glyph: the parent slot word                                  differing cases {'0791:05C6': 55}
+wave_leaf.rs T63 pitch_glyph: mode 0 is glyph 1                                     differing cases {'0791:05C6': 17}
+wave_leaf.rs T63 pitch_glyph: the skill word +0x0D                                  differing cases {'0791:05C6': 25}
+wave_leaf.rs T63 pitch_glyph: the player stride                                     differing cases {'0791:05C6': 19}
+wave_leaf.rs T63 pitch_glyph: the glyph table 69A8                                  differing cases {'0791:05C6': 33}
+wave_leaf.rs T63 pitch_glyph: the minute byte                                       differing cases {'0791:05C6': 27}
+wave_leaf.rs T63 pitch_glyph: later is strict                                       differing cases {'0791:05C6': 1}
+wave_leaf.rs T63 pitch_glyph: the first side is under 12                            differing cases {'0791:05C6': 3}
+wave_leaf.rs T63 pitch_glyph: the table 6D4                                         differing cases {'0791:05C6': 27}
+wave_leaf.rs T63 pitch_glyph: the table 6D2                                         differing cases {'0791:05C6': 9}
+wave_leaf.rs T63 pitch_glyph: elevens                                               differing cases {'0791:05C6': 12}
+wave_leaf.rs T63 pitch_glyph: the number glyphs from 2F                             differing cases {'0791:05C6': 12}
+wave_leaf.rs T63 pitch_glyph: other modes leave the byte                            differing cases {'0791:05C6': 22}
+wave_leaf.rs T63 pitch_glyph: the glyph is returned                                 differing cases {'0791:05C6': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the variant ignored                          differing cases {'0791:0691 (variant:omit-0791-0691)': 60}
+wave_leaf.rs T63 refresh_pitch_glyphs: the frame                                    differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: 22 records                                   differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the record pointer                           differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the keeper test                              differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: a keeper asks the colour                     differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the keeper colour table                      differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the keeper glyph 1                           differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the word at +4                               differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the glyph of the parent                      differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the other colour table                       differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the colour is the high byte                  differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the glyph added                              differing cases {'0791:0691': 120}
+wave_leaf.rs T63 refresh_pitch_glyphs: the word of the others                       differing cases {'0791:0691': 120}
+wave_leaf.rs T63 shootout_board_numbers: the variant ignored                        differing cases {'0791:0000 (variant:omit-0791-0000)': 60}
+wave_leaf.rs T63 shootout_board_numbers: the frame                                  differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: FF is no shoot-out                         differing cases {'0791:0000': 22}
+wave_leaf.rs T63 shootout_board_numbers: the board text                             differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: colour 7                                   differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: the first count DS:832D                    differing cases {'0791:0000': 80}
+wave_leaf.rs T63 shootout_board_numbers: the column 14                              differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: the second count DS:832C                   differing cases {'0791:0000': 80}
+wave_leaf.rs T63 shootout_board_numbers: the column 16                              differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: the second temporary                       differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: the first text words dropped               differing cases {'0791:0000': 98}
+wave_leaf.rs T63 shootout_board_numbers: the second text words dropped              differing cases {'0791:0000': 98}
+wave_leaf.rs T63 switch_to_quick: not already quick                                 differing cases {'0791:92FC': 11}
+wave_leaf.rs T63 switch_to_quick: the clock runs                                    differing cases {'0791:92FC': 44}
+wave_leaf.rs T63 switch_to_quick: in play                                           differing cases {'0791:92FC': 50}
+wave_leaf.rs T63 switch_to_quick: no demo                                           differing cases {'0791:92FC': 14}
+wave_leaf.rs T63 switch_to_quick: a key makes the notice                            differing cases {'0791:92FC': 4}
+wave_leaf.rs T63 switch_to_quick: the second key byte                               differing cases {'0791:92FC': 13}
+wave_leaf.rs T63 switch_to_quick: the third key byte                                differing cases {'0791:92FC': 4}
+wave_leaf.rs T63 switch_to_quick: the notice once                                   differing cases {'0791:92FC': 11}
+wave_leaf.rs T63 switch_to_quick: the notice text                                   differing cases {'0791:92FC': 26}
+wave_leaf.rs T63 switch_to_quick: the notice noted                                  differing cases {'0791:92FC': 37}
+wave_leaf.rs T63 switch_to_quick: the quick flag                                    differing cases {'0791:92FC': 22}
+wave_leaf.rs T63 switch_to_quick: the summary without a key                         differing cases {'0791:92FC': 22}
+wave_leaf.rs T63 summary_boundary: the variant ignored                              differing cases {'0791:0106 (variant:omit-0791-0106)': 60}
+wave_leaf.rs T63 summary_boundary: the frame                                        differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the flag byte                                    differing cases {'0791:0106': 15}
+wave_leaf.rs T63 summary_boundary: the headline by flag                             differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the headline return                              differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the board screen                                 differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the quick board                                  differing cases {'0791:0106': 31}
+wave_leaf.rs T63 summary_boundary: the quick text                                   differing cases {'0791:0106': 31}
+wave_leaf.rs T63 summary_boundary: a man of the match                               differing cases {'0791:0106': 22}
+wave_leaf.rs T63 summary_boundary: his record stride                                differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: his number                                       differing cases {'0791:0106': 57}
+wave_leaf.rs T63 summary_boundary: the numbers DS:9B70                              differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: the row 0x16                                     differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: the name stride 11                               differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: the name column                                  differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: both sides of counts                             differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: nine counts                                      differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the count colours                                differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: ten bytes to a side                              differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the counts at 7B7E                               differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the count rows from 9                            differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the count columns                                differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the two pairs                                    differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the pair of side one                             differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the side colour                                  differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the team word DS:9B34                            differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: sixteen bytes to a team name                     differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the name row 7                                   differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the team column                                  differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: eleven scorers                                   differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: 33 bytes to a side                               differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the scorers at 7BD1                              differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: an empty slot is skipped                         differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the scorer row                                   differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the scorer column table                          differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the name colour byte                             differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: marked is over 80                                differing cases {'0791:0106': 99}
+wave_leaf.rs T63 summary_boundary: the mark call                                    differing cases {'0791:0106': 119}
+wave_leaf.rs T63 summary_boundary: the two marks                                    differing cases {'0791:0106': 119}
+wave_leaf.rs T63 summary_boundary: the mark column                                  differing cases {'0791:0106': 119}
+wave_leaf.rs T63 summary_boundary: a marked minute loses 80                         differing cases {'0791:0106': 119}
+wave_leaf.rs T63 summary_boundary: the minute column                                differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the minute words dropped                         differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the screen size                                  differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the key with the flag                            differing cases {'0791:0106': 120}
+wave_leaf.rs T63 summary_boundary: the flag cleared                                 differing cases {'0791:0106': 120}
+wave_leaf.rs T63 count_event: four bytes of locals                                  differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the player word                                       differing cases {'0791:7B24': 118}
+wave_leaf.rs T63 count_event: twenty bytes to a player                              differing cases {'0791:7B24': 105}
+wave_leaf.rs T63 count_event: the players DS:A91B                                   differing cases {'0791:7B24': 74}
+wave_leaf.rs T63 count_event: the pointer offset kept                               differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the first include is 6                                differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the second include is 5                               differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the set at +0x10                                      differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the second set call                                   differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the side byte is signed                               differing cases {'0791:7B24': 34}
+wave_leaf.rs T63 count_event: ten bytes to a side                                   differing cases {'0791:7B24': 103}
+wave_leaf.rs T63 count_event: the count at 7B86                                     differing cases {'0791:7B24': 104}
+wave_leaf.rs T63 count_event: the count goes up one                                 differing cases {'0791:7B24': 120}
+wave_leaf.rs T63 count_event: the store site                                        differing cases {'0791:7B24': 120}
+real.rs      T63 real_logarithm: zero is an error                                   differing cases {'23E4:0E67': 120}
+real.rs      T63 real_logarithm: negative is an error                               differing cases {'23E4:0E67': 31}
+real.rs      T63 real_logarithm: the exponent base                                  differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the constant sqrt 2                                differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the one added                                      differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the one subtracted                                 differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the table at 0EEC                                  differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: six coefficients                                   differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: twice the series                                   differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the constant ln 2 of the sum                       differing cases {'23E4:0E67': 114}
+real.rs      T63 real_logarithm: the exponent times ln 2                            differing cases {'23E4:0E67': 80}
+real.rs      T63 real_logarithm: the exponent is signed                             differing cases {'23E4:0E67': 41}
+real.rs      T63 real_logarithm: tiny results are zero                              differing cases {'23E4:0E67': 4}
+real.rs      T63 real_exponential: the sign kept                                    differing cases {'23E4:0F10': 120}
+real.rs      T63 real_exponential: the sign cleared                                 differing cases {'23E4:0F10': 34}
+real.rs      T63 real_exponential: divided by ln 2                                  differing cases {'23E4:0F10': 113}
+real.rs      T63 real_exponential: too large is an error                            differing cases {'23E4:0F10': 11}
+real.rs      T63 real_exponential: twice before the split                           differing cases {'23E4:0F10': 44}
+real.rs      EQUIVALENT: T63 real_exponential: the split mode (to_long tests CH only for being zero, FE as FF, and CX is popped again right after it) differing cases {'23E4:0F10': 0}
+real.rs      T63 real_exponential: half after the split                             differing cases {'23E4:0F10': 44}
+real.rs      T63 real_exponential: a zero is not halved                             differing cases {'23E4:0F10': 102}
+real.rs      T63 real_exponential: the table at 0F83                                differing cases {'23E4:0F10': 102}
+real.rs      T63 real_exponential: eight coefficients                               differing cases {'23E4:0F10': 102}
+real.rs      T63 real_exponential: the odd half times sqrt 2                        differing cases {'23E4:0F10': 20}
+real.rs      T63 real_exponential: the scale overflow                               differing cases {'23E4:0F10': 101}
+real.rs      T63 real_exponential: a negative argument inverts                      differing cases {'23E4:0F10': 99}
+real.rs      T63 odd_polynomial: the square                                         differing cases {'23E4:0E67': 114}
+real.rs      T63 polynomial: the frame                                              differing cases {'23E4:0E67': 114, '23E4:0F10': 102}
+real.rs      T63 polynomial: the value kept                                         differing cases {'23E4:0E67': 114, '23E4:0F10': 102}
+real.rs      T63 polynomial: six bytes to a coefficient                             differing cases {'23E4:0E67': 114, '23E4:0F10': 102}
+real.rs      T63 polynomial: one is added last                                      differing cases {'23E4:0E67': 114, '23E4:0F10': 102}
+real.rs      T63 polynomial: the first coefficient                                  differing cases {'23E4:0E67': 103, '23E4:0F10': 85}
+wave_leaf.rs T63 summary_boundary: the shoot-out numbers call                       differing cases {'0791:0106': 89}
+wave_leaf.rs T63 summary_boundary: the man text                                     differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: the colour of the man                            differing cases {'0791:0106': 61}
+wave_leaf.rs T63 summary_boundary: the screen copy                                  differing cases {'0791:0106': 120}
+wave_leaf.rs T63 sys_str_delete: the string length byte                             differing cases {'23E4:07DB': 65}
+wave_leaf.rs T63 sys_str_delete: the joined bytes site                              differing cases {'23E4:07DB': 64}
+wave_leaf.rs T63 news_columns: three strings                                        differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_columns: the colour pushed first                              differing cases {'000E:062F': 120, '000E:075F': 120}
+wave_leaf.rs T63 news_championship: the two words added                             differing cases {'000E:5978': 77}
+wave_leaf.rs T63 news_championship: the country table                               differing cases {'000E:5978': 74}
+real.rs      T63 real_logarithm: the operand kept                                   differing cases {'23E4:0E67': 114}
+real.rs      T63 real_exponential: the sign flipped                                 differing cases {'23E4:0F10': 44}
+wave_leaf.rs T63 switch_to_quick: the summary call                                  differing cases {'0791:92FC': 22}
