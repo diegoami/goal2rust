@@ -2,3 +2,5 @@
 2026-12-23T19:09:52Z coverage: B3B7's table pointer and goal counts steered; only the listings' own pc assertions left; 268 mutants started as three parts
 2026-12-23T20:01:33Z five misses in the running first pass, all DX high words: four need player or country numbers far larger than the cases held (added to B3B7, C01A, C0DF only), one is equivalent (overwritten by the table search)
 2026-12-23T20:57:29Z first gate run: 261 of 268; two equivalents (the absolute-gap bit, an overwritten DX), five blind spots (numbers too small in three listings; scores never level after the gap in C173: now a callee pokes it); the four routines' mutants and the equivalents run again
+2026-12-23T21:49:48Z second run: 116 mutants, all caught but the two equivalents; merged record 266 of 266
+2026-12-23T22:05:52Z 500-case receipt 11,000 of 11,000; coverage at 200 and 500; classification

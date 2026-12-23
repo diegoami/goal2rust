@@ -1,0 +1,146 @@
+{
+ "cases": 500,
+ "coverage": "out/T66/coverage-v1.json",
+ "items": {
+  "body|rare.py:listing_0791_B3B7|A1897->1906": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_B3B7|J1897:POP_JUMP_IF_FALSE@17014:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_B3B7|L1906": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C01A|A2129->2138": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C01A|J2129:POP_JUMP_IF_FALSE@5580:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C01A|L2138": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C0DF|A2303->2312": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C0DF|J2303:POP_JUMP_IF_FALSE@4136:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "body|rare.py:listing_0791_C0DF|L2312": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T66"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the form of `_end` that returns AX: the routines of this batch that use it return nothing.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.leave|A134->135": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (no guest call since `enter`): every routine of this batch calls the guest before it returns.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.leave|J134:POP_JUMP_IF_FALSE@58:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (no guest call since `enter`): every routine of this batch calls the guest before it returns.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.leave|L135": {
+   "class": "unreachable-caller",
+   "reason": "the arm of `leave` for a frame still held by the Regs (no guest call since `enter`): every routine of this batch calls the guest before it returns.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|A204->205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|L205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|L206": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|L207": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:Regs.store|L208": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T66"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "a target or return written `SSSS:OOOO`: every call here names a 0791 offset.",
+   "source": "T66"
+  },
+  "helper|setup.py:guest|J57:POP_JUMP_IF_FALSE@86:jump": {
+   "class": "unreachable-caller",
+   "reason": "a target or return written `SSSS:OOOO`: every call here names a 0791 offset.",
+   "source": "T66"
+  }
+ }
+}
