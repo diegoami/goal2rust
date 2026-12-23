@@ -1,3 +1,4 @@
 2026-12-23T11:31:06Z T64 translated while T63's CI ran: converter written, five listings converted, 230C by hand; all 12 rows equal at the first 60-case run, no steering
 2026-12-23T12:06:47Z coverage 200: blobs overlapped the DS pointers (moved), all-unavailable cases added, the rest structural; 223 mutants (178 by rule in the converted file) started as three parts
 2026-12-23T13:33:14Z first gate run: 211 of 223 (its copy of the cases predated part of the steering); misses: BEC7's two table bytes left equal and its height edge, DX high words never non-zero; 2 equivalents labelled (C48D's DX overwritten); all 223 run again on the final cases
+2026-12-23T15:05:08Z second run on the final cases: 221 of 221 caught, 2 equivalent; 500-case receipt 6,000 of 6,000; coverage at 200 and 500
