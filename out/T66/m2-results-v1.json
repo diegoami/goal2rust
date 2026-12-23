@@ -1,0 +1,429 @@
+{
+ "chain": {
+  "0791:6337": {
+   "case_digest": "16bee5e03456b8e2fbc08920d25ecd804043e0c5de1bf3e38c70646bc1bfe0e8",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 192,
+    "stopped": 223
+   },
+   "differences": [],
+   "distinct_call_sequences": 15,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 158,
+    "2": 120,
+    "3": 57,
+    "4": 47,
+    "5": 50,
+    "6": 32,
+    "9": 36
+   },
+   "name": "repick_kickoff_keeper",
+   "same": 500
+  },
+  "0791:6443": {
+   "case_digest": "4f0efa063a18ab9b7456c41fc676e9dac24dc286bc3b950aef76c74fa53b0897",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 187,
+    "stopped": 201
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 119,
+    "4": 39,
+    "5": 23,
+    "6": 63
+   },
+   "name": "record_goal",
+   "same": 500
+  },
+  "0791:65A4": {
+   "case_digest": "5431ada0e1da4972a440e909200fd07333bf38634b5a22d88e02a6c4c83d2f47",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 37,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "reset_pitch_states",
+   "same": 500
+  },
+  "0791:65FE": {
+   "case_digest": "3716a956c96f5c830c2682315cf215c4d5a2a5535c134c91c85b7cdf697a89a5",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 193,
+    "stopped": 221
+   },
+   "differences": [],
+   "distinct_call_sequences": 16,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 209,
+    "2": 97,
+    "3": 47,
+    "4": 44,
+    "6": 51,
+    "9": 52
+   },
+   "name": "after_goal",
+   "same": 500
+  },
+  "0791:67B6": {
+   "case_digest": "a22efb0fa44bbf9158cb80653aae2791f96d3c3de6f4dafaaef89066c757f0ff",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 229,
+    "stopped": 258
+   },
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "8": 13,
+    "9": 52
+   },
+   "name": "goal_scored",
+   "same": 500
+  },
+  "0791:B3B7": {
+   "case_digest": "91759356a4ff7d80f1d809dc7b95cb54fdf9aff35a23581d59558644170db301",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 38,
+    "stopped": 46
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 259,
+    "1": 154,
+    "2": 87
+   },
+   "name": "listing_0791_B3B7",
+   "same": 500
+  },
+  "0791:BD83": {
+   "case_digest": "4c52231d4fddbea67095d4fd9aa91d57a1091976dad03fcc21327d4a01fa58ee",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 201,
+    "stopped": 219
+   },
+   "differences": [],
+   "distinct_call_sequences": 15,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 175,
+    "3": 59,
+    "4": 42,
+    "5": 4,
+    "6": 48,
+    "7": 30,
+    "8": 1,
+    "9": 18
+   },
+   "name": "computer_tactic_change",
+   "same": 500
+  },
+  "0791:BF6B": {
+   "case_digest": "1afc14c0b34f4ce46d0861e2928e394efb346ec4297a03947f26acabd3a70101",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 227
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "8": 65
+   },
+   "name": "computer_tactic_shift",
+   "same": 500
+  },
+  "0791:C01A": {
+   "case_digest": "4668632238279857c9151ebc65ffe31037757e15b27b32ad51a6e607301685bb",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 161,
+    "stopped": 185
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 154,
+    "1": 79,
+    "2": 92,
+    "3": 44,
+    "4": 39,
+    "6": 46,
+    "9": 46
+   },
+   "name": "listing_0791_C01A",
+   "same": 500
+  },
+  "0791:C0DF": {
+   "case_digest": "dbb826e5b8547d6d568c21a2b63fd7fe30f6046c1c75bfa647315c60a3cfbbf1",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 155,
+    "stopped": 173
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 172,
+    "1": 78,
+    "2": 88,
+    "3": 40,
+    "4": 37,
+    "6": 47,
+    "9": 38
+   },
+   "name": "listing_0791_C0DF",
+   "same": 500
+  },
+  "0791:C173": {
+   "case_digest": "7ac2897e8fffdb8b38ce3657e067ff2df523aba9ed39bd7374bf84841c36be28",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 142,
+    "stopped": 142
+   },
+   "differences": [],
+   "distinct_call_sequences": 19,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 272,
+    "3": 93,
+    "4": 12
+   },
+   "name": "update_computer_tactics",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:6337",
+   "0791:6443",
+   "0791:65A4",
+   "0791:65FE",
+   "0791:67B6",
+   "0791:B3B7",
+   "0791:BD83",
+   "0791:BF6B",
+   "0791:C01A",
+   "0791:C0DF",
+   "0791:C173"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:6337": {
+   "case_digest": "8196e40ab381ed2b60c0ed014eca77c0aa1fbf0711aa92cfbfd3939b0cf16175",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 40,
+    "5": 201,
+    "9": 259
+   },
+   "name": "repick_kickoff_keeper",
+   "same": 500
+  },
+  "0791:6443": {
+   "case_digest": "b57cc38b46972143ca9b8206e9377d681eabd3708292896aaf12215f226a3c11",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 158,
+    "5": 93,
+    "6": 249
+   },
+   "name": "record_goal",
+   "same": 500
+  },
+  "0791:65A4": {
+   "case_digest": "7ede8832d6bcf05c6ad6a0094fdefb476abc398efdd89d5a70d17ac05fe60af9",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 493,
+   "errors": {},
+   "guest_calls_per_case": {
+    "34": 2,
+    "35": 8,
+    "36": 18,
+    "37": 30,
+    "38": 55,
+    "39": 77,
+    "40": 97,
+    "41": 98,
+    "42": 62,
+    "43": 44,
+    "44": 7,
+    "45": 2
+   },
+   "name": "reset_pitch_states",
+   "same": 500
+  },
+  "0791:65FE": {
+   "case_digest": "8d1d0656aa751a7b9d656c4f7f2e0eb2ef7319040faf2a0bde391c8f590e345e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 375,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "25": 2,
+    "27": 4,
+    "29": 30,
+    "31": 49,
+    "33": 84,
+    "35": 78,
+    "37": 56,
+    "39": 39,
+    "41": 20,
+    "43": 9,
+    "45": 4,
+    "47": 2
+   },
+   "name": "after_goal",
+   "same": 500
+  },
+  "0791:67B6": {
+   "case_digest": "52b8a08590a1c5a95933f506e398d33f75ab07009734d75c8970aab8d7cd8b40",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "8": 123,
+    "9": 377
+   },
+   "name": "goal_scored",
+   "same": 500
+  },
+  "0791:B3B7": {
+   "case_digest": "15560608d80050f0c166e04f75e48ce8ddbd4052039a687144ff59978e2ac3ab",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 259,
+    "1": 129,
+    "2": 112
+   },
+   "name": "listing_0791_B3B7",
+   "same": 500
+  },
+  "0791:BD83": {
+   "case_digest": "9847189a7ac5d811b5ae19a5141d3ab7ea094b845865a60a943ed55883d931e3",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 94,
+    "3": 6,
+    "5": 23,
+    "7": 229,
+    "8": 33,
+    "10": 115
+   },
+   "name": "computer_tactic_change",
+   "same": 500
+  },
+  "0791:BF6B": {
+   "case_digest": "5dea9a0c18fc1cdbfff609342eb3c7b1752abca49e3aa5ad421e130e09261913",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "8": 500
+   },
+   "name": "computer_tactic_shift",
+   "same": 500
+  },
+  "0791:C01A": {
+   "case_digest": "0540b936a0b581d5a0e9d87b54211f50990ac3b9aa37f5ecd61419a73e0471f7",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 154,
+    "13": 169,
+    "15": 177
+   },
+   "name": "listing_0791_C01A",
+   "same": 500
+  },
+  "0791:C0DF": {
+   "case_digest": "10b04d64b4db210cfc79e7bbd988256dcf4edc261dad832590730029da23b07d",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 172,
+    "12": 328
+   },
+   "name": "listing_0791_C0DF",
+   "same": 500
+  },
+  "0791:C173": {
+   "case_digest": "b13976f2240c6036b1f707a7da44839005f8404a64d33cb095368fc42c078436",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 14,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 280,
+    "3": 192,
+    "4": 28
+   },
+   "name": "update_computer_tactics",
+   "same": 500
+  }
+ }
+}

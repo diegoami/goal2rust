@@ -177,6 +177,13 @@ FOUL = {'0791:7D56': ('injure', True), '0791:7EEF': ('foul_dispatch', False), '0
         '0791:C5DC': ('refresh_pitch_slot', False), '0791:C7EB': ('map_bench_roles', False), '0791:C88D': ('substitute_player', False)}
 FOUL_GUEST = tuple(FOUL)
 ENTRIES.update({a: far for a, (_, far) in FOUL.items()})
+# T66: the goal and the computer's tactics
+GOAL = {'0791:6337': ('repick_kickoff_keeper', False), '0791:6443': ('record_goal', False), '0791:65A4': ('reset_pitch_states', False),
+        '0791:65FE': ('after_goal', False), '0791:67B6': ('goal_scored', False), '0791:BD83': ('computer_tactic_change', False),
+        '0791:BF6B': ('computer_tactic_shift', False), '0791:C173': ('update_computer_tactics', False), '0791:B3B7': ('listing_0791_B3B7', False),
+        '0791:C01A': ('listing_0791_C01A', False), '0791:C0DF': ('listing_0791_C0DF', False)}
+GOAL_GUEST = tuple(GOAL)
+ENTRIES.update({a: far for a, (_, far) in GOAL.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -343,6 +350,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(swap_lines(routine, seed, sp))
     if routine in FOUL and hand:
         lines.extend(foul_lines(routine, seed, sp))
+    if routine in GOAL and hand:
+        lines.extend(goal_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3510,6 +3519,123 @@ def foul_lines(routine, seed, sp):
         off, seg = squad_args(0, side)
         for k, v in enumerate((rng.choice([0, 0, 1]), side, slot, off, seg)):
             put(k, v)
+    out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def goal_lines(routine, seed, sp):
+    """T66: extra case lines for the goal and tactics routines, in a stream of their own: the countries, the players, the game, the top scorers'
+    table, the sides, scores and counts, the flags a goal tests, the callers' frames, the arguments and the scripted answers."""
+    rng = random.Random(seed * 15601 + 66)
+    first = (sp + 2) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    countries, players, game, scorers, competition = 0x50000, 0x52000, 0x58000, 0x59000, 0x5A000
+    for at, lin in ((0xA917, countries), (0xA91B, players), (0xA923, game), (0x7C2A, competition)):
+        link(at, lin)
+    out.append(f'mem {ds(0xA93F):#x} {word((scorers & 0xF) + 0x100)}{word((scorers >> 4) - 0x10)}')   # an offset above 0x70: B3B7 takes 0x70 away
+    squad = bytearray(rng.randrange(256) for _ in range(0x14 * 64))
+    for n in range(64):
+        squad[0x14 * n + 6] = rng.choice([0, 1, 2, 3, 4, 5, 12, 13])
+        squad[0x14 * n + 0x11] = rng.choice([0, 1, 2, 3, 9, 0xFF])
+    blob(players, squad)
+    for k in range(3):
+        data = bytearray(rng.randrange(256) for _ in range(0xBF))
+        data[0x10:0x12] = rng.randrange(1, 64).to_bytes(2, 'little')
+        data[0x2D] = rng.randrange(256)
+        blob(countries + 0xBF * k, data)
+    words(ds(0x9B34), rng.randrange(3))
+    words(ds(0x9B36), rng.randrange(3))
+    blob(ds(0x9B7C), [rng.randrange(256) for _ in range(3)])
+    blob(ds(0x668), rng.choice([[0, 11], [0, 11], [11, 0]]))
+    record = bytearray(rng.randrange(256) for _ in range(0x42))
+    record[0x40] = rng.choice([0, 0, 1])
+    blob(game, record)
+    player = rng.randrange(1, 64)
+    competition_id = rng.randrange(6)
+    table = bytearray(b''.join(rng.choice([0, 0, 1, 2, 3, 5, 9, 0x100]).to_bytes(2, 'little') for _ in range(0x30 * 8)))   # goal counts near the players' own
+    for comp in range(8):
+        for k in range(1, 4):
+            at = 0x60 * comp + 16 * k - 0x70 + 0x60
+            if 0 <= at + 0x10 <= len(table):
+                table[at + 0xE:at + 0x10] = rng.choice([player, rng.randrange(1, 64), 0]).to_bytes(2, 'little')
+    blob(scorers - 0x60, table)
+    for slot in range(23):
+        data = bytearray(rng.randrange(256) for _ in range(0x16))
+        data[6] = slot if rng.random() < 0.8 else rng.randrange(23)
+        data[0xD:0xF] = rng.randrange(1, 64).to_bytes(2, 'little')
+        blob(ds(0x80E8 + 0x16 * slot), data)
+    byte(ds(0x830B), rng.randrange(1, 23))
+    byte(ds(0x830C), rng.randrange(23))
+    for at, choices in ((0x830E, [0, 0, 1, 5]), (0x8324, [0, 0, 1]), (0x8326, [0, 0, 0, 1]), (0x9A3E, [0, 0, 1]), (0x0C20, [0, 0, 1]),
+                        (0x7C39, [0, 0, 1]), (0x7C3C, [0, 1, 0x80]), (0x80FC, [0, 1, 1]), (0x9B3C, [0, 1, 2, 3, 5, 0xFF]),
+                        (0x9B3D, [0, 1, 2, 3, 5, 0x80]), (0x80F0, [0, 1, 10, 11, 12]), (0x80F1, [0, 5, 10, 11]), (0x8332, [0, 0, 1]), (0x8333, [0, 0, 1]),
+                        (0x8334, [0, 0, 1]), (0x8335, [0, 0, 1])):
+        byte(ds(at), rng.choice(choices))
+    words(ds(0x831F), rng.choice([1, 45, 90, 0x7F, 0x80]))
+
+    def parent():
+        frame = rng.randrange(0x9000, 0x9400) & ~1
+        put(0, frame)
+
+    side = rng.randrange(2)
+    answers = [rng.choice([0, 0, 1, 1, 2, 3, 5, 9, 22, 0x100, 0x101, 0xFF, 0xFFFF]) for _ in range(200)]
+    zf = [rng.randrange(2) for _ in range(rng.choice([2, 3, 5]))]
+    if routine == '0791:6443':
+        put(0, rng.choice([1, 45, 90, 0x80]))
+        put(1, rng.randrange(1, 23))
+        put(2, rng.choice([0, 0x100]) | side)
+    elif routine == '0791:BD83':
+        put(0, rng.choice([0, 0x100]) | side)
+    elif routine == '0791:BF6B':
+        parent()
+        put(1, side)
+        put(2, rng.choice([0, 1, 1, 0x100]))
+    elif routine == '0791:C173':
+        parent()
+        if rng.random() < 0.25:                                          # a callee levels the score after the gap was taken: neither side is ahead
+            mine = rng.choice([3, 5])
+            byte(ds(0x9B3C), mine)
+            byte(ds(0x9B3D), rng.choice([0, 1]))
+            out.append(f'poke 0791:C1A2 {ds(0x9B3D):#x} {mine}')
+    elif routine == '0791:B3B7':
+        put(0, competition_id)
+        put(1, player)
+        if rng.random() < 0.25:                                          # 20 and 11 times this number both leave a word
+            big = 0x1746 + player
+            put(1, big)
+            for at in range(0xE, len(table), 0x10):
+                if table[at:at + 2] == player.to_bytes(2, 'little'):
+                    table[at:at + 2] = big.to_bytes(2, 'little')
+            blob(scorers - 0x60, table)
+            byte(players + ((0x14 * big + 0x11) & 0xFFFF), rng.choice([0, 1, 2, 3, 9]))
+    elif routine in ('0791:C01A', '0791:C0DF'):
+        parent()
+        put(1, side)
+        country = None
+        if rng.random() < 0.25:                                          # 191 times this country number leaves a word
+            country = 344 + rng.randrange(3)
+            words(ds(0x9B34 + 2 * side), country)
+        data = bytearray(rng.randrange(256) for _ in range(0xBF))
+        data[0x10:0x12] = (rng.randrange(1, 64) if rng.random() < 0.7 else 0xCCD + rng.randrange(60)).to_bytes(2, 'little')     # large: 20 times it too
+        for k in ([country] if country else range(3)):
+            blob(countries + ((0xBF * k) & 0xFFFF), data)
+    out.append('zf ' + ' '.join(map(str, zf)))
     out.append('script ' + ' '.join(str(a) for a in answers))
     return out
 

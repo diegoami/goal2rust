@@ -1,0 +1,268 @@
+wave_goal_listing.rs T66 listing_0791_b3b7: a read offset (line 27)                         differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a constant register (line 30)                   differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs EQUIVALENT: T66 listing_0791_b3b7: a product high word (line 36) (the DX of player * 20 is set to 0x60 by the table search, which every path enters, before any call or the return reads it) differing cases {'0791:B3B7': 0}
+wave_goal_listing.rs T66 listing_0791_b3b7: a pointer word (line 43)                        differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a sum (line 48)                                 differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write offset (line 55)                        differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write site (line 55)                          differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write site (line 60)                          differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a word compared (line 74)                       differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a branch taken the other way (line 81)          differing cases {'0791:B3B7': 120}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write site (line 400)                         differing cases {'0791:B3B7': 87}
+wave_goal_listing.rs T66 listing_0791_b3b7: a read offset (line 553)                        differing cases {'0791:B3B7': 40}
+wave_goal_listing.rs T66 listing_0791_b3b7: a pointer word (line 675)                       differing cases {'0791:B3B7': 31}
+wave_goal_listing.rs T66 listing_0791_b3b7: a sum (line 680)                                differing cases {'0791:B3B7': 30}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call target (line 708)                      differing cases {'0791:B3B7': 31}
+wave_goal_listing.rs T66 listing_0791_b3b7: the words popped (line 708)                     differing cases {'0791:B3B7': 31}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call site (line 708)                        differing cases {'0791:B3B7': 31}
+wave_goal_listing.rs T66 listing_0791_b3b7: a branch taken the other way (line 893)         differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call target (line 1048)                     differing cases {'0791:B3B7': 23}
+wave_goal_listing.rs T66 listing_0791_b3b7: the words popped (line 1048)                    differing cases {'0791:B3B7': 23}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call site (line 1048)                       differing cases {'0791:B3B7': 23}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write offset (line 1073)                      differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: a constant register (line 1119)                 differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: a product high word (line 1125)                 differing cases {'0791:B3B7': 6}
+wave_goal_listing.rs T66 listing_0791_b3b7: a read offset (line 1153)                       differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: a constant register (line 1167)                 differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call target (line 1174)                     differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: the words popped (line 1174)                    differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: the call site (line 1174)                       differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: a write offset (line 1213)                      differing cases {'0791:B3B7': 25}
+wave_goal_listing.rs T66 listing_0791_b3b7: a word compared (line 1226)                     differing cases {'0791:B3B7': 8}
+wave_goal_listing.rs T66 listing_0791_b3b7: a branch taken the other way (line 1233)        differing cases {'0791:B3B7': 20}
+wave_goal_listing.rs T66 listing_0791_c01a: a read offset (line 28)                         differing cases {'0791:C01A': 44}
+wave_goal_listing.rs T66 listing_0791_c01a: a shift (line 38)                               differing cases {'0791:C01A': 55}
+wave_goal_listing.rs T66 listing_0791_c01a: a constant register (line 47)                   differing cases {'0791:C01A': 86}
+wave_goal_listing.rs T66 listing_0791_c01a: a product high word (line 53)                   differing cases {'0791:C01A': 22}
+wave_goal_listing.rs T66 listing_0791_c01a: a pointer word (line 60)                        differing cases {'0791:C01A': 120}
+wave_goal_listing.rs T66 listing_0791_c01a: a sum (line 65)                                 differing cases {'0791:C01A': 86}
+wave_goal_listing.rs T66 listing_0791_c01a: a write offset (line 72)                        differing cases {'0791:C01A': 120}
+wave_goal_listing.rs T66 listing_0791_c01a: a write site (line 72)                          differing cases {'0791:C01A': 120}
+wave_goal_listing.rs T66 listing_0791_c01a: a word compared (line 95)                       differing cases {'0791:C01A': 120}
+wave_goal_listing.rs T66 listing_0791_c01a: a branch taken the other way (line 102)         differing cases {'0791:C01A': 120}
+wave_goal_listing.rs T66 listing_0791_c01a: a write site (line 131)                         differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call target (line 147)                      differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the words popped (line 147)                     differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call site (line 147)                        differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call target (line 177)                      differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call site (line 177)                        differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a word compared (line 186)                      differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a branch taken the other way (line 193)         differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a shift (line 243)                              differing cases {'0791:C01A': 35}
+wave_goal_listing.rs T66 listing_0791_c01a: a write offset (line 291)                       differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a byte written (line 291)                       differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a write site (line 291)                         differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a read offset (line 299)                        differing cases {'0791:C01A': 75}
+wave_goal_listing.rs T66 listing_0791_c01a: a pointer word (line 299)                       differing cases {'0791:C01A': 75}
+wave_goal_listing.rs T66 listing_0791_c01a: a product high word (line 313)                  differing cases {'0791:C01A': 25}
+wave_goal_listing.rs T66 listing_0791_c01a: a sum (line 325)                                differing cases {'0791:C01A': 73}
+wave_goal_listing.rs T66 listing_0791_c01a: a constant register (line 338)                  differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call target (line 348)                      differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the words popped (line 348)                     differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the call site (line 348)                        differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: a branch taken the other way (line 355)         differing cases {'0791:C01A': 77}
+wave_goal_listing.rs T66 listing_0791_c01a: the words popped (line 384)                     differing cases {'0791:C01A': 40}
+wave_goal_listing.rs T66 listing_0791_c0df: a read offset (line 28)                         differing cases {'0791:C0DF': 44}
+wave_goal_listing.rs T66 listing_0791_c0df: a shift (line 38)                               differing cases {'0791:C0DF': 55}
+wave_goal_listing.rs T66 listing_0791_c0df: a constant register (line 47)                   differing cases {'0791:C0DF': 86}
+wave_goal_listing.rs T66 listing_0791_c0df: a product high word (line 53)                   differing cases {'0791:C0DF': 22}
+wave_goal_listing.rs T66 listing_0791_c0df: a pointer word (line 60)                        differing cases {'0791:C0DF': 120}
+wave_goal_listing.rs T66 listing_0791_c0df: a sum (line 65)                                 differing cases {'0791:C0DF': 86}
+wave_goal_listing.rs T66 listing_0791_c0df: a write offset (line 72)                        differing cases {'0791:C0DF': 120}
+wave_goal_listing.rs T66 listing_0791_c0df: a write site (line 72)                          differing cases {'0791:C0DF': 120}
+wave_goal_listing.rs T66 listing_0791_c0df: a word compared (line 95)                       differing cases {'0791:C0DF': 120}
+wave_goal_listing.rs T66 listing_0791_c0df: a branch taken the other way (line 102)         differing cases {'0791:C0DF': 120}
+wave_goal_listing.rs T66 listing_0791_c0df: a write offset (line 131)                       differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a write site (line 131)                         differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a constant register (line 140)                  differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call target (line 147)                      differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the words popped (line 147)                     differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call site (line 147)                        differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a word compared (line 186)                      differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a branch taken the other way (line 193)         differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a constant register (line 198)                  differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a read offset (line 209)                        differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call target (line 225)                      differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the words popped (line 225)                     differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call site (line 225)                        differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a shift (line 243)                              differing cases {'0791:C0DF': 32}
+wave_goal_listing.rs T66 listing_0791_c0df: a read offset (line 258)                        differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a pointer word (line 258)                       differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call target (line 272)                      differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the words popped (line 272)                     differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: the call site (line 272)                        differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a write offset (line 291)                       differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a byte written (line 291)                       differing cases {'0791:C0DF': 73}
+wave_goal_listing.rs T66 listing_0791_c0df: a write site (line 291)                         differing cases {'0791:C0DF': 73}
+wave_goal.rs T66 repick_kickoff_keeper: four bytes of locals                        differing cases {'0791:6337': 120}
+wave_goal.rs T66 repick_kickoff_keeper: the holder byte                             differing cases {'0791:6337': 117}
+wave_goal.rs T66 repick_kickoff_keeper: the keeper test                             differing cases {'0791:6337': 120}
+wave_goal.rs T66 repick_kickoff_keeper: only a keeper                               differing cases {'0791:6337': 120}
+wave_goal.rs T66 repick_kickoff_keeper: the post word +9                            differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: his mirrored post call                      differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: the facing kept at +7                       differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: the first slot table 668                    differing cases {'0791:6337': 30}
+wave_goal.rs T66 repick_kickoff_keeper: one of ten                                  differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: plus one                                    differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: the new holder                              differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: the restart call                            differing cases {'0791:6337': 88}
+wave_goal.rs T66 repick_kickoff_keeper: the watched flag                            differing cases {'0791:6337': 67}
+wave_goal.rs T66 repick_kickoff_keeper: watched faces his point                     differing cases {'0791:6337': 41}
+wave_goal.rs T66 repick_kickoff_keeper: the coin                                    differing cases {'0791:6337': 79}
+wave_goal.rs T66 repick_kickoff_keeper: one of 25                                   differing cases {'0791:6337': 63}
+wave_goal.rs T66 repick_kickoff_keeper: ten more                                    differing cases {'0791:6337': 63}
+wave_goal.rs T66 repick_kickoff_keeper: the height byte +8                          differing cases {'0791:6337': 63}
+wave_goal.rs T66 repick_kickoff_keeper: the step table 7920                         differing cases {'0791:6337': 41}
+wave_goal.rs T66 repick_kickoff_keeper: seven                                       differing cases {'0791:6337': 63}
+wave_goal.rs T66 repick_kickoff_keeper: the width byte +7                           differing cases {'0791:6337': 63}
+wave_goal.rs T66 repick_kickoff_keeper: thirty six                                  differing cases {'0791:6337': 16}
+wave_goal.rs T66 repick_kickoff_keeper: one of five                                 differing cases {'0791:6337': 16}
+wave_goal.rs T66 repick_kickoff_keeper: the other height                            differing cases {'0791:6337': 16}
+wave_goal.rs T66 repick_kickoff_keeper: the other width                             differing cases {'0791:6337': 16}
+wave_goal.rs T66 record_goal: ten bytes of locals                                   differing cases {'0791:6443': 120}
+wave_goal.rs T66 record_goal: the slot argument                                     differing cases {'0791:6443': 119}
+wave_goal.rs T66 record_goal: the own goal flag                                     differing cases {'0791:6443': 42}
+wave_goal.rs T66 record_goal: the own goal line                                     differing cases {'0791:6443': 42}
+wave_goal.rs T66 record_goal: the goal line                                         differing cases {'0791:6443': 78}
+wave_goal.rs T66 record_goal: the scorer's goals +0x0A                              differing cases {'0791:6443': 78}
+wave_goal.rs T66 record_goal: one goal more                                         differing cases {'0791:6443': 78}
+wave_goal.rs T66 record_goal: the competition                                       differing cases {'0791:6443': 78}
+wave_goal.rs T66 record_goal: the top scorers when                                  differing cases {'0791:6443': 78}
+wave_goal.rs T66 record_goal: the nation byte                                       differing cases {'0791:6443': 54}
+wave_goal.rs T66 record_goal: the form sign table                                   differing cases {'0791:6443': 75}
+wave_goal.rs T66 record_goal: the form flag 1                                       differing cases {'0791:6443': 120}
+wave_goal.rs T66 record_goal: the side reversed for an own goal                     differing cases {'0791:6443': 42}
+wave_goal.rs T66 record_goal: the counts below 11                                   differing cases {'0791:6443': 26}
+wave_goal.rs T66 record_goal: the count goes up                                     differing cases {'0791:6443': 88}
+wave_goal.rs T66 record_goal: three bytes a row                                     differing cases {'0791:6443': 120}
+wave_goal.rs T66 record_goal: 33 bytes a side                                       differing cases {'0791:6443': 64}
+wave_goal.rs T66 record_goal: the rows at 7BD1                                      differing cases {'0791:6443': 120}
+wave_goal.rs T66 record_goal: the squad word doubled                                differing cases {'0791:6443': 95}
+wave_goal.rs T66 record_goal: the word before                                       differing cases {'0791:6443': 109}
+wave_goal.rs T66 record_goal: the minute at +2                                      differing cases {'0791:6443': 120}
+wave_goal.rs T66 record_goal: a penalty marks                                       differing cases {'0791:6443': 28}
+wave_goal.rs T66 record_goal: the mark is 80                                        differing cases {'0791:6443': 70}
+wave_goal.rs T66 record_goal: on target for own side only                           differing cases {'0791:6443': 42}
+wave_goal.rs T66 record_goal: the on target call                                    differing cases {'0791:6443': 78}
+wave_goal.rs T66 reset_pitch_states: six bytes of locals                            differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: 22 slots                                       differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the side test                                  differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: on the side only                               differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: no keeper                                      differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: state 6                                        differing cases {'0791:65A4': 119}
+wave_goal.rs T66 reset_pitch_states: the state byte +0x12                           differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the sites                                      differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the slot kept                                  differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the kickoff pick                               differing cases {'0791:65A4': 120}
+wave_goal.rs T66 slot_record: 22 bytes to a record                                  differing cases {'0791:65A4': 120}
+wave_goal.rs T66 slot_record: the records at 80E8                                   differing cases {'0791:65A4': 120}
+wave_goal.rs T66 at_record: the data segment                                        differing cases {'0791:65A4': 120}
+wave_goal.rs T66 after_goal: the flag 8325                                          differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: whistle 4                                              differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: the destinations                                       differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: the points                                             differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: the own goal kept                                      differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: not in a shoot-out                                     differing cases {'0791:65FE': 33}
+wave_goal.rs T66 after_goal: the states call                                        differing cases {'0791:65FE': 87}
+wave_goal.rs T66 after_goal: the tactics call                                       differing cases {'0791:65FE': 87}
+wave_goal.rs T66 after_goal: available only                                         differing cases {'0791:65FE': 87}
+wave_goal.rs T66 after_goal: which side swings                                      differing cases {'0791:65FE': 85}
+wave_goal.rs T66 after_goal: the variant ignored                                    differing cases {'0791:65FE (variant:swing-reversed)': 19}
+wave_goal.rs T66 after_goal: the swing table                                        differing cases {'0791:65FE': 66}
+wave_goal.rs T66 after_goal: the swing flag 0                                       differing cases {'0791:65FE': 85}
+wave_goal.rs T66 after_goal: the scores at 9B3C                                     differing cases {'0791:65FE': 70}
+wave_goal.rs T66 after_goal: strictly ahead                                         differing cases {'0791:65FE': 18}
+wave_goal.rs T66 after_goal: level or ahead                                         differing cases {'0791:65FE': 18}
+wave_goal.rs T66 after_goal: fifty for ahead                                        differing cases {'0791:65FE': 46}
+wave_goal.rs T66 after_goal: fifty more                                             differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: the celebration count                                  differing cases {'0791:65FE': 120}
+wave_goal.rs T66 after_goal: a quick match redraws                                  differing cases {'0791:65FE': 41}
+wave_goal.rs T66 after_goal: the redraw byte                                        differing cases {'0791:65FE': 41}
+wave_goal.rs T66 goal_scored: eight bytes of locals                                 differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the lower bound of y                                  differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the upper bound of y                                  differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the bounds of x                                       differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the clamp call                                        differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: an own goal reverses                                  differing cases {'0791:67B6': 42}
+wave_goal.rs T66 goal_scored: the side kept                                         differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the line template                                     differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the other side first slot                             differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the coin line                                         differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the line return                                       differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the goal counted                                      differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: the board                                             differing cases {'0791:67B6': 120}
+wave_goal.rs T66 goal_scored: a shoot-out goal                                      differing cases {'0791:67B6': 33}
+wave_goal.rs T66 goal_scored: offside takes it back                                 differing cases {'0791:67B6': 25}
+wave_goal.rs T66 goal_scored: the scorer slot                                       differing cases {'0791:67B6': 34}
+wave_goal.rs T66 goal_scored: the minute DS:831F                                    differing cases {'0791:67B6': 34}
+wave_goal.rs T66 goal_scored: the goal taken back                                   differing cases {'0791:67B6': 53}
+wave_goal.rs T66 goal_scored: the offside call                                      differing cases {'0791:67B6': 53}
+wave_goal.rs T66 goal_scored: the replay flag                                       differing cases {'0791:67B6': 43}
+wave_goal.rs T66 goal_scored: the other replay flag                                 differing cases {'0791:67B6': 24}
+wave_goal.rs T66 goal_scored: the flag cleared                                      differing cases {'0791:67B6': 24}
+wave_goal.rs T66 goal_scored: the fixture byte +0x3F                                differing cases {'0791:67B6': 24}
+wave_goal.rs T66 computer_tactic_change: six bytes of locals                        differing cases {'0791:BD83': 120}
+wave_goal.rs T66 computer_tactic_change: the side argument                          differing cases {'0791:BD83': 64}
+wave_goal.rs T66 computer_tactic_change: the country kept                           differing cases {'0791:BD83': 120}
+wave_goal.rs T66 computer_tactic_change: the default tactics DS:9B7C                differing cases {'0791:BD83': 118}
+wave_goal.rs T66 computer_tactic_change: the default call                           differing cases {'0791:BD83': 120}
+wave_goal.rs T66 computer_tactic_change: side one only                              differing cases {'0791:BD83': 82}
+wave_goal.rs T66 computer_tactic_change: the flag 80FC                              differing cases {'0791:BD83': 18}
+wave_goal.rs T66 computer_tactic_change: element 1                                  differing cases {'0791:BD83': 29}
+wave_goal.rs T66 computer_tactic_change: the elements at +0x2D                      differing cases {'0791:BD83': 29}
+wave_goal.rs T66 computer_tactic_change: set again after one                        differing cases {'0791:BD83': 29}
+wave_goal.rs T66 computer_tactic_change: two elements                               differing cases {'0791:BD83': 93}
+wave_goal.rs T66 computer_tactic_change: one of six                                 differing cases {'0791:BD83': 93}
+wave_goal.rs T66 computer_tactic_change: the counter kept                           differing cases {'0791:BD83': 93}
+wave_goal.rs T66 computer_tactic_change: set again after two                        differing cases {'0791:BD83': 93}
+wave_goal.rs T66 computer_tactic_change: the first flag cleared                     differing cases {'0791:BD83': 120}
+wave_goal.rs T66 computer_tactic_change: the second flag cleared                    differing cases {'0791:BD83': 120}
+wave_goal.rs T66 stronger: the other side                                           differing cases {'0791:BD83': 120}
+wave_goal.rs T66 stronger: the strength call                                        differing cases {'0791:BD83': 75}
+wave_goal.rs T66 set_again: the tactics byte +0x2D                                  differing cases {'0791:BD83': 96}
+wave_goal.rs T66 computer_tactic_shift: six bytes of locals                         differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the arguments                               differing cases {'0791:BF6B': 62}
+wave_goal.rs T66 computer_tactic_shift: the country kept                            differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the change call                             differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: three elements                              differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: one of six                                  differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the draw sites                              differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the elements at +0x2D                       differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: behind adds                                 differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the take-out call                           differing cases {'0791:BF6B': 56}
+wave_goal.rs T66 computer_tactic_shift: the set call                                differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the tactics byte                            differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the counter starts                          differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 update_computer_tactics: two bytes of locals                       differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: the scores                                differing cases {'0791:C173': 102}
+wave_goal.rs T66 update_computer_tactics: the gap kept                              differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: both sides                                differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: computer sides only                       differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: a small gap                               differing cases {'0791:C173': 9}
+wave_goal.rs T66 update_computer_tactics: the variant ignored                       differing cases {'0791:C173 (variant:tactics-gap-1)': 7}
+wave_goal.rs T66 update_computer_tactics: the gap of two                            differing cases {'0791:C173': 20}
+wave_goal.rs T66 update_computer_tactics: the change call                           differing cases {'0791:C173': 21}
+wave_goal.rs T66 update_computer_tactics: behind shifts forward                     differing cases {'0791:C173': 9}
+wave_goal.rs T66 update_computer_tactics: the shift sites                           differing cases {'0791:C173': 9}
+wave_goal.rs T66 update_computer_tactics: ahead defends                             differing cases {'0791:C173': 9}
+wave_goal.rs T66 update_computer_tactics: behind attacks                            differing cases {'0791:C173': 20}
+wave_goal.rs T66 update_computer_tactics: the side kept                             differing cases {'0791:C173': 120}
+wave_goal.rs EQUIVALENT: T66 gap: the absolute gap (AX is the sign extension of a byte, so its bits 14 and 15 are always equal) differing cases {'0791:C173': 0}
+wave_goal.rs T66 ahead: strictly ahead                                              differing cases {'0791:C173': 9}
+wave_goal.rs T66 reset_pitch_states: the counter starts at 1                        differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the record kept                                differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the segment kept                               differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the keeper test takes the slot                 differing cases {'0791:65A4': 120}
+wave_goal.rs T66 reset_pitch_states: the keeper test return                         differing cases {'0791:65A4': 120}
+wave_goal.rs T66 computer_tactic_shift: the first word kept                         differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the change takes the side                   differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the elements added call                     differing cases {'0791:BF6B': 64}
+wave_goal.rs T66 computer_tactic_shift: the take-out return                         differing cases {'0791:BF6B': 56}
+wave_goal.rs T66 computer_tactic_shift: the counter starts                          differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the country of the side                     differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 computer_tactic_shift: the set takes the country                   differing cases {'0791:BF6B': 120}
+wave_goal.rs T66 update_computer_tactics: the side flag starts 0                    differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: the managed call                          differing cases {'0791:C173': 120}
+wave_goal.rs T66 update_computer_tactics: the change takes the side                 differing cases {'0791:C173': 21}
+wave_goal.rs T66 country_record: 191 bytes to a country                             differing cases {'0791:BF6B': 76}
+wave_goal.rs T66 squad_of_side: the sides DS:9B34                                   differing cases {'0791:C173': 114}

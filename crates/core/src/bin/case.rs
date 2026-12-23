@@ -30,6 +30,8 @@ use goal2_core::wave_pass;
 use goal2_core::wave_leaf;
 use goal2_core::wave_bench;
 use goal2_core::wave_foul;
+use goal2_core::wave_goal;
+use goal2_core::wave_goal_listing;
 use goal2_core::wave_listing;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
@@ -284,6 +286,10 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_goal::REPICK_KICKOFF_KEEPER | wave_goal::RESET_PITCH_STATES | wave_goal::AFTER_GOAL => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_goal::RECORD_GOAL | wave_goal::COMPUTER_TACTIC_SHIFT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_goal::GOAL_SCORED | wave_goal::COMPUTER_TACTIC_CHANGE | wave_goal::UPDATE_COMPUTER_TACTICS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_goal_listing::LISTING_B3B7 | wave_goal_listing::LISTING_C01A | wave_goal_listing::LISTING_C0DF => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_foul::INJURE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_foul::FOUL_DISPATCH => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_foul::BIND_PITCH_PLAYER | wave_foul::INITIALIZE_PITCH_PLAYER => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
@@ -529,6 +535,17 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_goal::REPICK_KICKOFF_KEEPER => Box::pin(wave_goal::repick_kickoff_keeper(cx)),
+        wave_goal::RECORD_GOAL => Box::pin(wave_goal::record_goal(cx)),
+        wave_goal::RESET_PITCH_STATES => Box::pin(wave_goal::reset_pitch_states(cx)),
+        wave_goal::AFTER_GOAL => Box::pin(wave_goal::after_goal(cx, variant)),
+        wave_goal::GOAL_SCORED => Box::pin(wave_goal::goal_scored(cx)),
+        wave_goal::COMPUTER_TACTIC_CHANGE => Box::pin(wave_goal::computer_tactic_change(cx)),
+        wave_goal::COMPUTER_TACTIC_SHIFT => Box::pin(wave_goal::computer_tactic_shift(cx)),
+        wave_goal::UPDATE_COMPUTER_TACTICS => Box::pin(wave_goal::update_computer_tactics(cx, variant)),
+        wave_goal_listing::LISTING_B3B7 => Box::pin(wave_goal_listing::listing_0791_b3b7(cx)),
+        wave_goal_listing::LISTING_C01A => Box::pin(wave_goal_listing::listing_0791_c01a(cx)),
+        wave_goal_listing::LISTING_C0DF => Box::pin(wave_goal_listing::listing_0791_c0df(cx)),
         wave_foul::INJURE => Box::pin(wave_foul::injure(cx)),
         wave_foul::FOUL_DISPATCH => Box::pin(wave_foul::foul_dispatch(cx)),
         wave_foul::BIND_PITCH_PLAYER => Box::pin(wave_foul::bind_pitch_player(cx)),

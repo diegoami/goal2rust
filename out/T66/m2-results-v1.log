@@ -1,0 +1,22 @@
+0791:6337 repick_kickoff_keeper      500/500 equal  sequences   6  guest calls per case {1: 40, 5: 201, 9: 259}
+0791:6443 record_goal                500/500 equal  sequences   3  guest calls per case {3: 158, 5: 93, 6: 249}
+0791:65A4 reset_pitch_states         500/500 equal  sequences 493  guest calls per case {34: 2, 35: 8, 36: 18, 37: 30, 38: 55, 39: 77, 40: 97, 41: 98, 42: 62, 43: 44, 44: 7, 45: 2}
+0791:65FE after_goal                 500/500 equal  sequences 375  guest calls per case {1: 123, 25: 2, 27: 4, 29: 30, 31: 49, 33: 84, 35: 78, 37: 56, 39: 39, 41: 20, 43: 9, 45: 4, 47: 2}
+0791:67B6 goal_scored                500/500 equal  sequences   3  guest calls per case {8: 123, 9: 377}
+0791:BD83 computer_tactic_change     500/500 equal  sequences   6  guest calls per case {2: 94, 3: 6, 5: 23, 7: 229, 8: 33, 10: 115}
+0791:BF6B computer_tactic_shift      500/500 equal  sequences   2  guest calls per case {8: 500}
+0791:C173 update_computer_tactics    500/500 equal  sequences  14  guest calls per case {2: 280, 3: 192, 4: 28}
+0791:B3B7 listing_0791_B3B7          500/500 equal  sequences   5  guest calls per case {0: 259, 1: 129, 2: 112}
+0791:C01A listing_0791_C01A          500/500 equal  sequences   3  guest calls per case {0: 154, 13: 169, 15: 177}
+0791:C0DF listing_0791_C0DF          500/500 equal  sequences   2  guest calls per case {0: 172, 12: 328}
+0791:6337 repick_kickoff_keeper      chain 500/500 equal  sequences  15  guest calls per case {1: 158, 2: 120, 3: 57, 4: 47, 5: 50, 6: 32, 9: 36}  ends {'not-returned': 192, 'stopped': 223}
+0791:6443 record_goal                chain 500/500 equal  sequences  10  guest calls per case {1: 123, 2: 133, 3: 119, 4: 39, 5: 23, 6: 63}  ends {'not-returned': 187, 'stopped': 201}
+0791:65A4 reset_pitch_states         chain 500/500 equal  sequences  37  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+0791:65FE after_goal                 chain 500/500 equal  sequences  16  guest calls per case {1: 209, 2: 97, 3: 47, 4: 44, 6: 51, 9: 52}  ends {'not-returned': 193, 'stopped': 221}
+0791:67B6 goal_scored                chain 500/500 equal  sequences   8  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 8: 13, 9: 52}  ends {'not-returned': 229, 'stopped': 258}
+0791:BD83 computer_tactic_change     chain 500/500 equal  sequences  15  guest calls per case {1: 123, 2: 175, 3: 59, 4: 42, 5: 4, 6: 48, 7: 30, 8: 1, 9: 18}  ends {'not-returned': 201, 'stopped': 219}
+0791:BF6B computer_tactic_shift      chain 500/500 equal  sequences  10  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 8: 65}  ends {'not-returned': 208, 'stopped': 227}
+0791:C173 update_computer_tactics    chain 500/500 equal  sequences  19  guest calls per case {1: 123, 2: 272, 3: 93, 4: 12}  ends {'not-returned': 142, 'stopped': 142}
+0791:B3B7 listing_0791_B3B7          chain 500/500 equal  sequences   6  guest calls per case {0: 259, 1: 154, 2: 87}  ends {'not-returned': 38, 'stopped': 46}
+0791:C01A listing_0791_C01A          chain 500/500 equal  sequences   7  guest calls per case {0: 154, 1: 79, 2: 92, 3: 44, 4: 39, 6: 46, 9: 46}  ends {'not-returned': 161, 'stopped': 185}
+0791:C0DF listing_0791_C0DF          chain 500/500 equal  sequences   7  guest calls per case {0: 172, 1: 78, 2: 88, 3: 40, 4: 37, 6: 47, 9: 38}  ends {'not-returned': 155, 'stopped': 173}
