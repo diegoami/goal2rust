@@ -69,6 +69,8 @@ pub mod wave_stop;
 pub mod wave_kick;
 pub mod wave_pass;
 pub mod wave_leaf;
+pub mod wave_listing;
+pub mod wave_bench;
 pub mod wave_tak;
 
 pub mod strings;

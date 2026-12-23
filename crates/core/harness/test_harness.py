@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF:       # T46 to T63 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP:       # T46 to T64 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2468,6 +2468,25 @@ class WithOracleAndCore(unittest.TestCase):
                              (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
             self.assertEqual(cases.ENTRIES[address], entry.far, address)
 
+    def test_the_swap_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T64Swap.CONSTS.items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_converted_listings_are_what_the_converter_writes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+        import listing_to_rust
+        addresses = ['0791:BEC7', '0791:C24D', '0791:C2A8', '0791:C406', '0791:C48D']
+        written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_listing.rs').read_text()
+        self.assertEqual(listing_to_rust.module(addresses), written)
+
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
         with tempfile.TemporaryDirectory() as tmp:
@@ -4083,6 +4102,135 @@ class T63Leaf(unittest.TestCase):
         self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
         body = {k.split('|')[1] for k, _, _ in uncovered if k.startswith('body')}                # only the two forms that cannot be taken
         self.assertEqual(body, {'display.py:pitch_glyph', 'rare.py:listing_0791_7B24'})
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T64Swap(unittest.TestCase):
+    """T64: the forced swap and the routines under it (6): where they are registered, what the generator lays out on the paths that matter (the records
+    clear of the data segment, the kinds C48D tells apart, the heights around BEC7's test, squads with every player unavailable), the converter's
+    refusals, the variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    CONSTS = {'0791:230C': 'wave_bench::RESORT', '0791:BEC7': 'wave_listing::LISTING_BEC7', '0791:C24D': 'wave_listing::LISTING_C24D',
+              '0791:C2A8': 'wave_listing::LISTING_C2A8', '0791:C406': 'wave_listing::LISTING_C406', '0791:C48D': 'wave_listing::LISTING_C48D'}
+    VARIANTS = {'0791:230C': ('sort-ties',)}
+
+    def lines(self, routine, seed, sp=0x2000):
+        return cases.swap_lines(routine, seed, sp)
+
+    def image(self, lines):
+        image = {}
+        for l in lines:
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image
+
+    def directive(self, lines, name):
+        return [int(x) for x in [l for l in lines if l.startswith(name + ' ')][-1].split()[1:]]
+
+    def test_the_six_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        self.assertEqual(sorted(cases.SWAP), sorted(self.CONSTS))
+        for address, const in self.CONSTS.items():
+            self.assertEqual(cases.ENTRIES[address], cases.SWAP[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), self.VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), self.VARIANTS.get(address, ()), address)
+
+    def test_the_records_stay_clear_of_the_data_segments_pointers(self):
+        for address in self.CONSTS:
+            for s in range(20):
+                image = self.image(self.lines(address, s))
+                for at, lin in ((0xA917, 0x50000), (0xA91B, 0x52000)):
+                    p = cases.DS_LINEAR + at
+                    got = (image[p] | image[p + 1] << 8) + 16 * (image[p + 2] | image[p + 3] << 8)
+                    self.assertEqual(got, lin, (address, s, at))
+
+    def test_the_forced_swap_cases_hold_every_kind_and_the_heights_around_the_test(self):
+        kinds, edge, same = set(), 0, 0
+        for s in range(400):
+            lines = self.lines('0791:C48D', s)
+            image = self.image(lines)
+            slot = image[cases.SS * 16 + 0x2002] | image[cases.SS * 16 + 0x2003] << 8
+            number = image[cases.DS_LINEAR + 0x80F5 + 0x16 * slot] | image[cases.DS_LINEAR + 0x80F6 + 0x16 * slot] << 8
+            kinds.add(image[0x52000 + ((0x14 * number + 6) & 0xFFFF)])
+            lines = self.lines('0791:BEC7', s)
+            image = self.image(lines)
+            edge += 0x48 in self.directive(lines, 'script')
+            same += image[cases.DS_LINEAR + 0xA28] == image[cases.DS_LINEAR + 0xA29]
+        self.assertEqual(kinds, {0, 1, 2, 3, 4, 5, 12, 13})
+        self.assertGreaterEqual(edge, 200)
+        self.assertEqual(same, 0)                                      # the two positions a height chooses between differ
+
+    def test_some_cases_have_every_player_unavailable_and_some_have_large_numbers(self):
+        all_out, large = 0, 0
+        for s in range(400):
+            lines = self.lines('0791:C24D', s)
+            image = self.image(lines)
+            all_out += set(self.directive(lines, 'script')) == {1}
+            large += any(image[0x54000 + 2 * k + 1] >= 0x0D for k in range(32))
+        self.assertGreaterEqual(all_out, 25)
+        self.assertGreaterEqual(large, 300)
+
+    def test_the_converter_refuses_a_statement_it_does_not_know(self):
+        import ast
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import listing_to_rust
+        for source in ('r.ax = max(r.ax, 1)', 'r.ax += 1', 'mem.wds8(1, 2, "0791:0000")', 'x = 1'):
+            with self.assertRaises(listing_to_rust.Unknown, msg=source):
+                listing_to_rust.Block(set()).statement(ast.parse(source).body[0])
+
+    def test_the_mutants_cover_the_six_and_the_variant(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T64 ') or m[4].startswith('EQUIVALENT: T64')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.CONSTS:
+            self.assertGreaterEqual(real.get(address, 0), 25, address)
+        self.assertGreaterEqual(sum(real.values()), 200)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 1)
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T64'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.SWAP[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith(('T64 ', 'EQUIVALENT: T64'))])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (223, 2))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 1)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the twelve misses
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (223, 12))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        classes = {classification['items'][k]['class'] for k, _, _ in uncovered if k.startswith('body')}
+        self.assertEqual(classes, {'unreachable-structure'})                # nothing left in a body that could be taken
         sums = {}
         for line in (out / 'sha256.txt').read_text().splitlines():
             digest, name = line.split()
