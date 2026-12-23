@@ -184,6 +184,29 @@ GOAL = {'0791:6337': ('repick_kickoff_keeper', False), '0791:6443': ('record_goa
         '0791:C01A': ('listing_0791_C01A', False), '0791:C0DF': ('listing_0791_C0DF', False)}
 GOAL_GUEST = tuple(GOAL)
 ENTRIES.update({a: far for a, (_, far) in GOAL.items()})
+# T67: the competition view screen: eight display routines and the twelve finals listings
+VIEW = {'1771:76FA': ('fixture_score_memory', True),
+        '1771:77C3': ('fixture_row_memory', False),
+        '1771:8CA2': ('competition_fixture_memory', False),
+        '1771:5AC4': ('competition_stage_header_memory', False),
+        '1771:8939': ('competition_header_memory', False),
+        '1771:8A87': ('group_rows_memory', False),
+        '1771:8E9A': ('competition_groups_memory', False),
+        '1771:958D': ('competition_view_memory', True),
+        '1771:5C94': ('listing_1771_5C94', True),
+        '1771:5CCB': ('listing_1771_5CCB', True),
+        '1771:883F': ('listing_1771_883F', False),
+        '1771:89C1': ('listing_1771_89C1', False),
+        '1771:89FE': ('listing_1771_89FE', False),
+        '1771:8A5D': ('listing_1771_8A5D', False),
+        '1771:8CCF': ('listing_1771_8CCF', False),
+        '1771:91CE': ('listing_1771_91CE', False),
+        '1771:937C': ('listing_1771_937C', False),
+        '1771:8D84': ('listing_1771_8D84', False),
+        '1771:9028': ('listing_1771_9028', False),
+        '1771:9509': ('listing_1771_9509', False)}
+VIEW_GUEST = tuple(VIEW)
+ENTRIES.update({a: far for a, (_, far) in VIEW.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -352,6 +375,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(foul_lines(routine, seed, sp))
     if routine in GOAL and hand:
         lines.extend(goal_lines(routine, seed, sp))
+    if routine in VIEW and hand:
+        lines.extend(view_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3637,6 +3662,113 @@ def goal_lines(routine, seed, sp):
             blob(countries + ((0xBF * k) & 0xFFFF), data)
     out.append('zf ' + ' '.join(map(str, zf)))
     out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def view_lines(routine, seed, sp):
+    """T67: extra case lines for the competition view, in a stream of their own: the countries, the game record, the fixtures, the group tables,
+    the two callers' frames a nested routine reads, the arguments, the keys and the scripted answers."""
+    rng = random.Random(seed * 17389 + 67)
+    first = (sp + (4 if ENTRIES[routine] else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    countries, game, fixtures, tables, scorers, names = 0x50000, 0x58000, 0x5B000, 0x60000, 0x66000, 0x68000
+    for at, lin in ((0xA917, countries), (0xA923, game), (0xA92B, fixtures), (0xA933, tables), (0xA93F, scorers), (0xA96A, names)):
+        link(at, lin)
+    out.append(f'fill {tables:#x} 0x3000 {seed * 2 + 11} {["full", "small", "sparse"][seed % 3]}')
+    out.append(f'fill {scorers:#x} 0x800 {seed * 2 + 13} {["full", "sparse", "small"][seed % 3]}')
+    out.append(f'fill {names:#x} 0x100 {seed * 2 + 15} full')
+    stage = rng.choice([1, 2, 3, 4, 5, 5, 6, 6, 7, 8])
+    for k in range(8):
+        data = bytearray(rng.randrange(256) for _ in range(0xBF))
+        data[0x2C] = rng.choice([0, 1, 2, 3, 3, 4, 5])
+        blob(countries + 0xBF * k, data)
+    record = bytearray(rng.randrange(256) for _ in range(0x60))
+    for at in range(0x0C, 0x3C, 2):
+        record[at:at + 2] = rng.choice([0, 0, 1, 2, 3, 4, 7, 0x20]).to_bytes(2, 'little')
+    record[0x3C] = stage
+    record[0x40] = rng.choice([0, 0, 1])
+    if rng.random() < 0.2:                                              # 937C tests for a round of sixteen
+        record[0x28:0x2A] = (int.from_bytes(record[0x2A:0x2C], 'little') + 16).to_bytes(2, 'little')
+    blob(game, record)
+    out.append(f'fill {ds(0xF40):#x} 0x280 {seed * 2 + 17} full')      # the layout tables: rows, columns, colours
+    for at in (0x1136, 0x1137):                                          # 9028 compares the group with these
+        byte(ds(at), rng.choice([1, 2, 8, 9, 12]))
+    matches = bytearray()
+    for _ in range(0x100):
+        a = rng.choice([0, 1, 2, 3, 9, 200, 253, 254, 255])
+        matches += bytes([a, rng.choice([0, 1, 2, 9, 10, 99]), rng.choice([0, 1, 1, 2, 6, 0xFF]), rng.choice([0, 0, 1, 2, 3])])
+        matches += rng.randrange(1, 64).to_bytes(2, 'little') + rng.randrange(1, 64).to_bytes(2, 'little')
+    blob(fixtures, matches)
+    blob(fixtures + 8 * 0x961 - 8, matches[8:8 * 33])                    # the second finals' fixtures, from number 0x961
+    byte(ds(0xAAB2), rng.randrange(256))
+    byte(ds(0xA976), rng.choice([27, 32, 0xAE, 0xAF, 0xB6, 0xB7, 65]))
+
+    def frame(at, above):
+        """A caller's frame: the fields the nested routines read by offset from its BP."""
+        for off, v in ((-2, rng.choice([1, 2, 3, 4])), (-4, rng.choice([1, 1, 2, 3, 8, 9, 9, 10])), (-8, rng.randrange(6)), (4, above),
+                       (6, rng.randrange(6)), (8, rng.choice([0, 1, 2]))):
+            words(SS * 16 + ((at + off) & 0xFFFF), v)
+        byte(SS * 16 + ((at - 9) & 0xFFFF), rng.choice([0, 0, 1]))
+        byte(SS * 16 + ((at + 10) & 0xFFFF), rng.choice([0, 1, 1]))
+        words(SS * 16 + ((at - 13) & 0xFFFF), game & 0xF)
+        words(SS * 16 + ((at - 11) & 0xFFFF), game >> 4)
+
+    parent, grand = rng.randrange(0x9000, 0x9100) & ~1, rng.randrange(0x9200, 0x9300) & ~1
+    frame(parent, grand)
+    frame(grand, grand)
+    fixture = rng.randrange(1, 0x100)
+    fseg, foff = pair(fixtures + 8 * fixture - 8)
+    tail = routine[5:]
+    if tail in ('5C94', '5CCB'):
+        put(0, foff)
+        put(1, fseg)
+    elif tail in ('76FA', '77C3'):
+        put(0, rng.choice([1, 20, 40, 0]))
+        put(1, rng.choice([0, 1, 12, 20, 0x100]))
+        put(2, foff)
+        put(3, fseg)
+    elif tail == '8CA2':
+        put(0, parent)
+        put(1, rng.choice([1, 40, 58]))
+        put(2, rng.choice([1, 8, 20]))
+        put(3, rng.choice([0, fixture, fixture, fixture]))
+    elif tail == '8CCF':
+        for k in range(3):
+            put(k, rng.choice([parent, 1, 8, 20]))
+        put(3, rng.choice([1, 8, 40]))
+        put(4, rng.choice([1, 8, 20]))
+        put(5, rng.choice([0, fixture, fixture, fixture]))
+    elif tail == '5AC4':
+        put(0, rng.randrange(6))
+        put(1, rng.choice([0, 0, 1, 0x100, 0x101]))
+        put(2, rng.choice([0, 1, 2, 3, 0xFF, 0x101]))
+    elif tail == '958D':
+        put(0, rng.randrange(6))
+        put(1, rng.choice([0, 0, 1, 2, 9]))
+        put(2, rng.choice([0, 1, 1, 0x100]))
+        keys = rng.sample([32, 0xAE, 0xAF, 0xB6, 0xB7, 65], rng.randrange(0, 4)) + [27]
+        out.append(f'poke 1771:9629 {ds(0xA976):#x} ' + ' '.join(map(str, keys)))
+    else:
+        put(0, parent)
+        put(1, rng.choice([0, 1, 1, 0x100]))
+    out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(rng.choice([2, 3, 5]))))
+    out.append('script ' + ' '.join(str(rng.choice([0, 0, 1, 1, 2, 3, 5, 9, 22, 0x100, 0x101, 0xFF, 0xFFFF])) for _ in range(200)))
     return out
 
 

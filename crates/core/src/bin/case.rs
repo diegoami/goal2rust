@@ -32,6 +32,8 @@ use goal2_core::wave_bench;
 use goal2_core::wave_foul;
 use goal2_core::wave_goal;
 use goal2_core::wave_goal_listing;
+use goal2_core::wave_view;
+use goal2_core::wave_view_listing;
 use goal2_core::wave_listing;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
@@ -290,6 +292,14 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_goal::RECORD_GOAL | wave_goal::COMPUTER_TACTIC_SHIFT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
         wave_goal::GOAL_SCORED | wave_goal::COMPUTER_TACTIC_CHANGE | wave_goal::UPDATE_COMPUTER_TACTICS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_goal_listing::LISTING_B3B7 | wave_goal_listing::LISTING_C01A | wave_goal_listing::LISTING_C0DF => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_view::COMPETITION_HEADER_MEMORY | wave_view::COMPETITION_GROUPS_MEMORY | wave_view_listing::LISTING_883F | wave_view_listing::LISTING_89C1 | wave_view_listing::LISTING_89FE | wave_view_listing::LISTING_91CE | wave_view_listing::LISTING_937C | wave_view_listing::LISTING_8D84 | wave_view_listing::LISTING_9028 | wave_view_listing::LISTING_9509 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_view::GROUP_ROWS_MEMORY | wave_view_listing::LISTING_8A5D => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_view::COMPETITION_STAGE_HEADER_MEMORY => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_view::FIXTURE_ROW_MEMORY | wave_view::COMPETITION_FIXTURE_MEMORY => EntryInfo { far: false, pop: 8, return_stack_delta: 0, long: false },
+        wave_view_listing::LISTING_8CCF => EntryInfo { far: false, pop: 12, return_stack_delta: 0, long: false },
+        wave_view_listing::LISTING_5C94 | wave_view_listing::LISTING_5CCB => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_view::COMPETITION_VIEW_MEMORY => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_view::FIXTURE_SCORE_MEMORY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_foul::INJURE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_foul::FOUL_DISPATCH => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_foul::BIND_PITCH_PLAYER | wave_foul::INITIALIZE_PITCH_PLAYER => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
@@ -546,6 +556,29 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_goal_listing::LISTING_B3B7 => Box::pin(wave_goal_listing::listing_0791_b3b7(cx)),
         wave_goal_listing::LISTING_C01A => Box::pin(wave_goal_listing::listing_0791_c01a(cx)),
         wave_goal_listing::LISTING_C0DF => Box::pin(wave_goal_listing::listing_0791_c0df(cx)),
+        // T67: a listing's `omit` variant returns at once, as its port does
+        wave_view_listing::LISTING_5C94 | wave_view_listing::LISTING_5CCB | wave_view_listing::LISTING_883F | wave_view_listing::LISTING_89C1 | wave_view_listing::LISTING_89FE | wave_view_listing::LISTING_8A5D | wave_view_listing::LISTING_8CCF | wave_view_listing::LISTING_91CE | wave_view_listing::LISTING_937C | wave_view_listing::LISTING_8D84 | wave_view_listing::LISTING_9028 | wave_view_listing::LISTING_9509
+            if variant.is_some() => Box::pin(async { Ok(None) }),
+        wave_view_listing::LISTING_5C94 => Box::pin(wave_view_listing::listing_1771_5c94(cx)),
+        wave_view_listing::LISTING_5CCB => Box::pin(wave_view_listing::listing_1771_5ccb(cx)),
+        wave_view_listing::LISTING_883F => Box::pin(wave_view_listing::listing_1771_883f(cx)),
+        wave_view_listing::LISTING_89C1 => Box::pin(wave_view_listing::listing_1771_89c1(cx)),
+        wave_view_listing::LISTING_89FE => Box::pin(wave_view_listing::listing_1771_89fe(cx)),
+        wave_view_listing::LISTING_8A5D => Box::pin(wave_view_listing::listing_1771_8a5d(cx)),
+        wave_view_listing::LISTING_8CCF => Box::pin(wave_view_listing::listing_1771_8ccf(cx)),
+        wave_view_listing::LISTING_91CE => Box::pin(wave_view_listing::listing_1771_91ce(cx)),
+        wave_view_listing::LISTING_937C => Box::pin(wave_view_listing::listing_1771_937c(cx)),
+        wave_view_listing::LISTING_8D84 => Box::pin(wave_view_listing::listing_1771_8d84(cx)),
+        wave_view_listing::LISTING_9028 => Box::pin(wave_view_listing::listing_1771_9028(cx)),
+        wave_view_listing::LISTING_9509 => Box::pin(wave_view_listing::listing_1771_9509(cx)),
+        wave_view::FIXTURE_SCORE_MEMORY => Box::pin(wave_view::fixture_score_memory(cx, variant)),
+        wave_view::FIXTURE_ROW_MEMORY => Box::pin(wave_view::fixture_row_memory(cx, variant)),
+        wave_view::COMPETITION_FIXTURE_MEMORY => Box::pin(wave_view::competition_fixture_memory(cx, variant)),
+        wave_view::COMPETITION_STAGE_HEADER_MEMORY => Box::pin(wave_view::competition_stage_header_memory(cx, variant)),
+        wave_view::COMPETITION_HEADER_MEMORY => Box::pin(wave_view::competition_header_memory(cx, variant)),
+        wave_view::GROUP_ROWS_MEMORY => Box::pin(wave_view::group_rows_memory(cx, variant)),
+        wave_view::COMPETITION_GROUPS_MEMORY => Box::pin(wave_view::competition_groups_memory(cx, variant)),
+        wave_view::COMPETITION_VIEW_MEMORY => Box::pin(wave_view::competition_view_memory(cx, variant)),
         wave_foul::INJURE => Box::pin(wave_foul::injure(cx)),
         wave_foul::FOUL_DISPATCH => Box::pin(wave_foul::foul_dispatch(cx)),
         wave_foul::BIND_PITCH_PLAYER => Box::pin(wave_foul::bind_pitch_player(cx)),
