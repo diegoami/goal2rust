@@ -1,0 +1,357 @@
+{
+ "chain": {
+  "0791:34C1": {
+   "case_digest": "0c449b31b532f95318eb999c500fb6a3c5ec6566ab7dd0bd8078dacceab398a4",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 234,
+    "stopped": 262
+   },
+   "differences": [],
+   "distinct_call_sequences": 44,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "8": 4,
+    "9": 61
+   },
+   "name": "launch_ball",
+   "same": 500
+  },
+  "0791:3B15": {
+   "case_digest": "85f20ac998ead64d53fa8aca7f15f366565f500bf8a544cb4b729b5460f87fe6",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 227
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "7": 65
+   },
+   "name": "long_ball_target",
+   "same": 500
+  },
+  "0791:3B9E": {
+   "case_digest": "ad76df98a0189f781117f05ca75764fd30dbb0af225e1d0cc34b39ba75f1be39",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 183,
+    "stopped": 189
+   },
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "5": 128
+   },
+   "name": "launch_to_slot_with_half_event",
+   "same": 500
+  },
+  "0791:3C3F": {
+   "case_digest": "2c848be0a0bb89fadfb29584045c444cf609cfb41609bb978d03c0199b1200ae",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 216,
+    "stopped": 232
+   },
+   "differences": [],
+   "distinct_call_sequences": 38,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 71,
+    "4": 56,
+    "5": 13,
+    "6": 52,
+    "7": 10,
+    "8": 11,
+    "9": 31
+   },
+   "name": "shot_or_header",
+   "same": 500
+  },
+  "0791:3D38": {
+   "case_digest": "853c61d808d930c3132bad31ce70534bf9453bcc5063a70afc7386453ed201de",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 207,
+    "stopped": 232
+   },
+   "differences": [],
+   "distinct_call_sequences": 41,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 151,
+    "3": 70,
+    "4": 50,
+    "5": 14,
+    "6": 53,
+    "7": 2,
+    "8": 2,
+    "9": 35
+   },
+   "name": "find_cross_target",
+   "same": 500
+  },
+  "0791:3DF6": {
+   "case_digest": "0de2a023c853665312af50d46c15d7eb80cb926dcddc0be47b7c3d36da5e8978",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 199,
+    "stopped": 211
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "5": 50,
+    "6": 38,
+    "7": 40
+   },
+   "name": "cross_to_candidate_or_random_point",
+   "same": 500
+  },
+  "0791:3EC5": {
+   "case_digest": "c56e9a0ba57e679c5236319c5c9b60de453ba92f14f404d67574c8814362fb32",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 67,
+    "stopped": 56
+   },
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "take_shot",
+   "same": 500
+  },
+  "0791:3EDF": {
+   "case_digest": "a4e6044d0285e695fb1beeb7b160923b0398c40366602a116d12ea74dd5a98d4",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 67,
+    "stopped": 56
+   },
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "take_header",
+   "same": 500
+  },
+  "0791:3EF8": {
+   "case_digest": "bebf2bf818783e975595fe8d889574e203b0af817c55fd169a8421c14aaff3f9",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 227
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "7": 65
+   },
+   "name": "long_kick_target",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:34C1",
+   "0791:3B15",
+   "0791:3B9E",
+   "0791:3C3F",
+   "0791:3D38",
+   "0791:3DF6",
+   "0791:3EC5",
+   "0791:3EDF",
+   "0791:3EF8"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:34C1": {
+   "case_digest": "0563329cd090180d375bf9b96960f7109f0793abe29360553dc7c656efb28112",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 17,
+   "errors": {},
+   "guest_calls_per_case": {
+    "8": 52,
+    "9": 238,
+    "10": 121,
+    "11": 28,
+    "12": 60,
+    "14": 1
+   },
+   "name": "launch_ball",
+   "same": 500
+  },
+  "0791:3B15": {
+   "case_digest": "d7152b6413fde11cb687e2addbe3f2bb832d062d223b7cd926b9f04c433d9381",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "7": 500
+   },
+   "name": "long_ball_target",
+   "same": 500
+  },
+  "0791:3B9E": {
+   "case_digest": "20185d279803dd1ad3f10ebc9f28d76d4de7799a9e5100f0876b3cf4e8e518fe",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "5": 500
+   },
+   "name": "launch_to_slot_with_half_event",
+   "same": 500
+  },
+  "0791:3C3F": {
+   "case_digest": "fd0cc40c039b2f7eb941a4fc2ccbdad7e971d077b05e0763beeff00379dc4246",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 40,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 21,
+    "4": 40,
+    "5": 68,
+    "6": 89,
+    "7": 90,
+    "8": 96,
+    "9": 51,
+    "10": 28,
+    "11": 17
+   },
+   "name": "shot_or_header",
+   "same": 500
+  },
+  "0791:3D38": {
+   "case_digest": "76c76461645ae9d62a8bb597d3726279e42377047fd9778995f40192af61e2c1",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 248,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 41,
+    "3": 35,
+    "4": 18,
+    "5": 61,
+    "6": 24,
+    "7": 24,
+    "8": 19,
+    "9": 16,
+    "10": 26,
+    "11": 27,
+    "12": 33,
+    "13": 29,
+    "14": 27,
+    "15": 23,
+    "16": 27,
+    "17": 24,
+    "18": 21,
+    "19": 7,
+    "20": 5,
+    "21": 3,
+    "22": 3,
+    "23": 1,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "30": 1,
+    "34": 1
+   },
+   "name": "find_cross_target",
+   "same": 500
+  },
+  "0791:3DF6": {
+   "case_digest": "597f2c24c4ceef992b3736845cb14ae3ba8945e04042017062b0b192d1bb3eac",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "5": 200,
+    "7": 300
+   },
+   "name": "cross_to_candidate_or_random_point",
+   "same": 500
+  },
+  "0791:3EC5": {
+   "case_digest": "57222d6b831fe80c194f2b69b520c7ebefc506b802f961fb67bfcf9ad6774e0b",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "take_shot",
+   "same": 500
+  },
+  "0791:3EDF": {
+   "case_digest": "18a152a763eb3b532f987d9749db15c3d86e1bc3a61593fe09c75874096c56a0",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 500
+   },
+   "name": "take_header",
+   "same": 500
+  },
+  "0791:3EF8": {
+   "case_digest": "c12497ba66681d6bb9fecf2949fed380e417e724dd3e06d9675ba330bd3b5da9",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "7": 500
+   },
+   "name": "long_kick_target",
+   "same": 500
+  }
+ }
+}

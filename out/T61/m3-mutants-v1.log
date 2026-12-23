@@ -1,0 +1,222 @@
+wave_kick.rs T61 launch_ball: six bytes of locals                                   differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the event argument                                    differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: state 5 on the record                                 differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the record byte +0xF                                  differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the target kept at BP - 2                             differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: DS:8302 set                                           differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the holder is the launcher                            differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the launcher's slot byte                              differing cases {'0791:34C1': 118}
+wave_kick.rs T61 launch_ball: the offset from the ball                              differing cases {'0791:34C1': 118}
+wave_kick.rs T61 launch_ball: the ball y byte DS:82F7                               differing cases {'0791:34C1': 109}
+wave_kick.rs T61 launch_ball: the velocity x cleared                                differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the velocity y cleared                                differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: x leads only when longer                              differing cases {'0791:34C1': 21}
+wave_kick.rs T61 launch_ball: the launch-reverse-x variant is ignored               differing cases {'0791:34C1 (variant:launch-reverse-x)': 42}
+wave_kick.rs T61 launch_ball: the x-led velocity x                                  differing cases {'0791:34C1': 73}
+wave_kick.rs T61 launch_ball: the x-led speed adds y                                differing cases {'0791:34C1': 43}
+wave_kick.rs T61 launch_ball: half the longer side                                  differing cases {'0791:34C1': 110}
+wave_kick.rs T61 launch_ball: the minor side from half                              differing cases {'0791:34C1': 21}
+wave_kick.rs T61 launch_ball: CX takes 2 for the half                               differing cases {'0791:34C1': 110}
+wave_kick.rs T61 launch_ball: the x-led velocity y                                  differing cases {'0791:34C1': 43}
+wave_kick.rs T61 launch_ball: the x-led speed adds y                                differing cases {'0791:34C1': 43}
+wave_kick.rs T61 launch_ball: the y-led velocity y                                  differing cases {'0791:34C1': 47}
+wave_kick.rs T61 launch_ball: the y-led speed adds x                                differing cases {'0791:34C1': 22}
+wave_kick.rs T61 launch_ball: no x velocity without an x offset                     differing cases {'0791:34C1': 10}
+wave_kick.rs T61 launch_ball: the y-led velocity x                                  differing cases {'0791:34C1': 22}
+wave_kick.rs T61 launch_ball: the y-led speed adds x                                differing cases {'0791:34C1': 22}
+wave_kick.rs T61 launch_ball: the y velocity doubled                                differing cases {'0791:34C1': 21}
+wave_kick.rs T61 launch_ball: the step of a sign is strict                          differing cases {'0791:34C1': 9}
+wave_kick.rs T61 launch_ball: event 6 is judged                                     differing cases {'0791:34C1': 37}
+wave_kick.rs T61 launch_ball: over 20 it is event 7                                 differing cases {'0791:34C1': 2}
+wave_kick.rs T61 launch_ball: event 7                                               differing cases {'0791:34C1': 10}
+wave_kick.rs T61 launch_ball: the caller's event word                               differing cases {'0791:34C1': 9}
+wave_kick.rs T61 launch_ball: the keeper's event 8                                  differing cases {'0791:34C1': 9}
+wave_kick.rs T61 launch_ball: the keeper test return                                differing cases {'0791:34C1': 13}
+wave_kick.rs T61 launch_ball: the goal test is of the ball                          differing cases {'0791:34C1': 10}
+wave_kick.rs T61 launch_ball: the event at DS:8327                                  differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the first set 0791:3481                               differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the second set 0791:34A1                              differing cases {'0791:34C1': 83}
+wave_kick.rs T61 launch_ball: kind 2 of the second set                              differing cases {'0791:34C1': 10}
+wave_kick.rs T61 launch_ball: the bound is the speed plus 5                         differing cases {'0791:34C1': 47}
+wave_kick.rs T61 launch_ball: the skill of the event DS:779                         differing cases {'0791:34C1': 36}
+wave_kick.rs T61 launch_ball: kind 1 adds the record's +0x11                        differing cases {'0791:34C1': 36}
+wave_kick.rs T61 launch_ball: a third of the skill                                  differing cases {'0791:34C1': 36}
+wave_kick.rs T61 launch_ball: the held bound dropped                                differing cases {'0791:34C1': 47}
+wave_kick.rs T61 launch_ball: the lesser of bound and skill                         differing cases {'0791:34C1': 47}
+wave_kick.rs T61 launch_ball: the plain branch is not the header                    differing cases {'0791:34C1': 11}
+wave_kick.rs T61 launch_ball: a speed over 1                                        differing cases {'0791:34C1': 3}
+wave_kick.rs T61 launch_ball: only toward another                                   differing cases {'0791:34C1': 61}
+wave_kick.rs T61 launch_ball: the miscue test's return                              differing cases {'0791:34C1': 53}
+wave_kick.rs T61 launch_ball: the miscue clears the other                           differing cases {'0791:34C1': 22}
+wave_kick.rs T61 launch_ball: a keeper has no miscue                                differing cases {'0791:34C1': 4}
+wave_kick.rs T61 launch_ball: DS:8323 slows too                                     differing cases {'0791:34C1': 1}
+wave_kick.rs T61 launch_ball: straight only without x                               differing cases {'0791:34C1': 6}
+wave_kick.rs T61 launch_ball: the draw on half the speed                            differing cases {'0791:34C1': 5}
+wave_kick.rs T61 launch_ball: the speed less the draw                               differing cases {'0791:34C1': 3}
+wave_kick.rs T61 launch_ball: a drawn x direction                                   differing cases {'0791:34C1': 3}
+wave_kick.rs T61 launch_ball: y kept positive or not                                differing cases {'0791:34C1': 3}
+wave_kick.rs T61 launch_ball: y grows by a step                                     differing cases {'0791:34C1': 1}
+wave_kick.rs T61 launch_ball: a y of 1 is dropped                                   differing cases {'0791:34C1': 4}
+wave_kick.rs T61 launch_ball: the dropped y is 0                                    differing cases {'0791:34C1': 3}
+wave_kick.rs T61 launch_ball: a drawn y direction                                   differing cases {'0791:34C1': 2}
+wave_kick.rs T61 launch_ball: DS:8323 cleared                                       differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the long 2 pushed                                     differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the sum of the two velocities                         differing cases {'0791:34C1': 82}
+wave_kick.rs T61 launch_ball: the operands of the long division                     differing cases {'0791:34C1': 114}
+wave_kick.rs T61 launch_ball: the lesser of 2 and the quotient                      differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the speed written                                     differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the ball point DS:8313                                differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the y move added to DS:8314                           differing cases {'0791:34C1': 79}
+wave_kick.rs T61 launch_ball: the x move added to DS:8313                           differing cases {'0791:34C1': 68}
+wave_kick.rs T61 launch_ball: the move is y then x                                  differing cases {'0791:34C1': 102}
+wave_kick.rs T61 launch_ball: the sound of 10                                       differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the offside candidate takes the frame                 differing cases {'0791:34C1': 120}
+wave_kick.rs T61 launch_ball: the other copied to DS:830D                           differing cases {'0791:34C1': 120}
+wave_kick.rs T61 long_ball_target: the floor of 30                                  differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: skill 2                                          differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: a quarter of the skill                           differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the draw return                                  differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the floor popped low first                       differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the direction return                             differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the long multiply return                         differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the target y moved                               differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: no other player                                  differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: event 10                                         differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: DS:8303 set                                      differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the commentary table DS:78A                      differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the commentary by the other                      differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the commentary return                            differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the other cleared                                differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: two bytes of locals                              differing cases {'0791:3B15': 120}
+wave_kick.rs T61 long_ball_target: the ball point kept                              differing cases {'0791:3B15': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: no locals                          differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the slot is the other              differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the slot argument                  differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the record stride                  differing cases {'0791:3B9E': 117}
+wave_kick.rs T61 launch_to_slot_with_half_event: the slot's point                   differing cases {'0791:3B9E': 67}
+wave_kick.rs T61 launch_to_slot_with_half_event: the half test return               differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the event table DS:78C             differing cases {'0791:3B9E': 79}
+wave_kick.rs T61 launch_to_slot_with_half_event: AH cleared on the event            differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the launch order                   differing cases {'0791:3B9E': 88}
+wave_kick.rs T61 launch_to_slot_with_half_event: commentary 3                       differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the commentary return              differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the coin return                    differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the keeper coin kept               differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the chase return                   differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the chase of the record            differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 launch_to_slot_with_half_event: the launch is far                  differing cases {'0791:3B9E': 120}
+wave_kick.rs T61 shot_or_header: the other cleared                                  differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: a header is not jittered                           differing cases {'0791:3C3F': 42}
+wave_kick.rs T61 shot_or_header: the shot-skip-jitter variant is ignored            differing cases {'0791:3C3F (variant:shot-skip-jitter)': 49}
+wave_kick.rs T61 shot_or_header: the difference of two coins                        differing cases {'0791:3C3F': 37}
+wave_kick.rs T61 shot_or_header: the jitter on the ball x                           differing cases {'0791:3C3F': 98}
+wave_kick.rs T61 shot_or_header: the second coin return                             differing cases {'0791:3C3F': 98}
+wave_kick.rs T61 shot_or_header: no test while DS:8324                              differing cases {'0791:3C3F': 21}
+wave_kick.rs T61 shot_or_header: a header's skill row                               differing cases {'0791:3C3F': 35}
+wave_kick.rs T61 shot_or_header: the skill table DS:78E                             differing cases {'0791:3C3F': 82}
+wave_kick.rs T61 shot_or_header: the draw of 4                                      differing cases {'0791:3C3F': 49}
+wave_kick.rs T61 shot_or_header: the third test return                              differing cases {'0791:3C3F': 33}
+wave_kick.rs T61 shot_or_header: a passed skill test skips the draws                differing cases {'0791:3C3F': 12}
+wave_kick.rs T61 shot_or_header: on target kept at DS:80FB                          differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the goal mouth word DS:646                         differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the aim return                                     differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the launch takes the aim                           differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the caller's commentary                            differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the commentary return                              differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: no statistic in a shoot-out                        differing cases {'0791:3C3F': 27}
+wave_kick.rs T61 shot_or_header: the side test return                               differing cases {'0791:3C3F': 63}
+wave_kick.rs T61 shot_or_header: ten bytes a side                                   differing cases {'0791:3C3F': 26}
+wave_kick.rs T61 shot_or_header: the statistic DS:7B81                              differing cases {'0791:3C3F': 63}
+wave_kick.rs T61 shot_or_header: one more                                           differing cases {'0791:3C3F': 63}
+wave_kick.rs T61 shot_or_header: a header always gives a chance                     differing cases {'0791:3C3F': 42}
+wave_kick.rs T61 shot_or_header: the coin counts for event 4                        differing cases {'0791:3C3F': 17}
+wave_kick.rs T61 shot_or_header: the draw of 3                                      differing cases {'0791:3C3F': 87}
+wave_kick.rs T61 shot_or_header: the chance kept at DS:8303                         differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 shot_or_header: the launch event                                   differing cases {'0791:3C3F': 120}
+wave_kick.rs T61 find_cross_target: eight bytes of locals                           differing cases {'0791:3D38': 120}
+wave_kick.rs T61 find_cross_target: the slot to skip                                differing cases {'0791:3D38': 67}
+wave_kick.rs T61 find_cross_target: the last is base + 11                           differing cases {'0791:3D38': 120}
+wave_kick.rs T61 find_cross_target: the last kept at BP - 4                         differing cases {'0791:3D38': 120}
+wave_kick.rs T61 find_cross_target: the first is base + 2                           differing cases {'0791:3D38': 120}
+wave_kick.rs T61 find_cross_target: an empty range is skipped                       differing cases {'0791:3D38': 21}
+wave_kick.rs T61 find_cross_target: the sides' bases DS:668                         differing cases {'0791:3D38': 85}
+wave_kick.rs T61 find_cross_target: the record stride                               differing cases {'0791:3D38': 115}
+wave_kick.rs T61 find_cross_target: the pitch records                               differing cases {'0791:3D38': 115}
+wave_kick.rs T61 find_cross_target: the record segment kept                         differing cases {'0791:3D38': 115}
+wave_kick.rs T61 find_cross_target: the skipped slot                                differing cases {'0791:3D38': 115}
+wave_kick.rs T61 find_cross_target: the record's slot byte                          differing cases {'0791:3D38': 65}
+wave_kick.rs T61 find_cross_target: the player word +0xD                            differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: twenty bytes a player                           differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: the player table DS:A91B                        differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: the player's element                            differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: the set at 0791:3D18                            differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: only a member                                   differing cases {'0791:3D38': 111}
+wave_kick.rs T61 find_cross_target: the availability return                         differing cases {'0791:3D38': 105}
+wave_kick.rs T61 find_cross_target: an available one                                differing cases {'0791:3D38': 105}
+wave_kick.rs T61 find_cross_target: the marking test takes the point                differing cases {'0791:3D38': 91}
+wave_kick.rs T61 find_cross_target: a clear one is chosen                           differing cases {'0791:3D38': 21}
+wave_kick.rs T61 find_cross_target: the point written is the record's               differing cases {'0791:3D38': 63}
+wave_kick.rs T61 find_cross_target: written through the argument                    differing cases {'0791:3D38': 63}
+wave_kick.rs T61 find_cross_target: the write site                                  differing cases {'0791:3D38': 63}
+wave_kick.rs T61 find_cross_target: ends at the last                                differing cases {'0791:3D38': 52}
+wave_kick.rs T61 find_cross_target: one at a time                                   differing cases {'0791:3D38': 89}
+wave_kick.rs T61 cross_to_candidate_or_random_point: two bytes of locals            differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the point starts empty         differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the point at BP - 2            differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the crosser is skipped         differing cases {'0791:3DF6': 118}
+wave_kick.rs T61 cross_to_candidate_or_random_point: a drawn point only with none   differing cases {'0791:3DF6': 37}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the draw return                differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: a quarter                      differing cases {'0791:3DF6': 40}
+wave_kick.rs EQUIVALENT: T61 cross_to_candidate_or_random_point: the remainder (the remainder of the divide by 4 in DX is overwritten by `r.dx = r.ax` two lines on, before anything reads it) differing cases {'0791:3DF6': 0}
+wave_kick.rs T61 cross_to_candidate_or_random_point: plus 4                         differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the side of x                  differing cases {'0791:3DF6': 8}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the x written low              differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: a draw of 10                   differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: plus 24                        differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the side of y                  differing cases {'0791:3DF6': 9}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the y written high             differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the product                    differing cases {'0791:3DF6': 68}
+wave_kick.rs T61 cross_to_candidate_or_random_point: no other player                differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: event 5                        differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the commentary table DS:794    differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the commentary return          differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the other cleared              differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: a draw of 8                    differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the chance unless the draw     differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 cross_to_candidate_or_random_point: the chase return               differing cases {'0791:3DF6': 120}
+wave_kick.rs T61 take_shot: the commentary argument                                 differing cases {'0791:3EC5': 119}
+wave_kick.rs T61 take_shot: no locals                                               differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: AL is the commentary                                    differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: event 1                                                 differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: AX takes 1                                              differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: the record order                                        differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: the return address                                      differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: ES:DI at the record                                     differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_shot: the call is far                                         differing cases {'0791:3EC5': 120}
+wave_kick.rs T61 take_header: commentary 0x14                                       differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: event 2                                               differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: no locals                                             differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: AX takes 2                                            differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: the record order                                      differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: the return address                                    differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: ES:DI at the record                                   differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 take_header: the call is far                                       differing cases {'0791:3EDF': 120}
+wave_kick.rs T61 long_kick_target: four bytes of locals                             differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the other cleared                                differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the mode of event 9                              differing cases {'0791:3EF8': 73}
+wave_kick.rs T61 long_kick_target: the floor table DS:79C                           differing cases {'0791:3EF8': 118}
+wave_kick.rs T61 long_kick_target: the divisor table DS:798                         differing cases {'0791:3EF8': 118}
+wave_kick.rs T61 long_kick_target: the skill table DS:796                           differing cases {'0791:3EF8': 109}
+wave_kick.rs T61 long_kick_target: the quotient                                     differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the skill return                                 differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the floor order                                  differing cases {'0791:3EF8': 118}
+wave_kick.rs T61 long_kick_target: the direction return                             differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the long multiply return                         differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the distance added to y                          differing cases {'0791:3EF8': 80}
+wave_kick.rs T61 long_kick_target: the event table DS:79A                           differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the launch order                                 differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: DS:8303 set                                      differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: commentary 0x17 or 0x18                          differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the two return addresses                         differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the mode kept at BP - 3                          differing cases {'0791:3EF8': 120}
+wave_kick.rs T61 long_kick_target: the ball point kept                              differing cases {'0791:3EF8': 120}

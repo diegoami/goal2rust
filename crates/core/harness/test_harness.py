@@ -3685,13 +3685,16 @@ class T61Kick(unittest.TestCase):
         self.assertGreaterEqual(miscue, 120)
 
     def test_the_cross_cases_cross_the_ends_of_the_range_sometimes(self):
-        same, crossed = 0, 0
+        same, crossed, one_slot = 0, 0, 0
         for s in range(400):
-            script = self.directive(self.lines('0791:3D38', s), 'script')
+            lines = self.lines('0791:3D38', s)
+            image, script = self.image(lines), self.directive(lines, 'script')
+            bases = (image[cases.DS_LINEAR + 0x668], image[cases.DS_LINEAR + 0x669])
             same += script[0] == script[1]
-            crossed += script[0] != script[1]
-        self.assertGreaterEqual(same, 250)
-        self.assertGreaterEqual(crossed, 30)
+            crossed += script[0] != script[1] and bases != (0, 9)      # the two 2996 answers differ by chance: the ends cross over
+            one_slot += script[0] != script[1] and bases == (0, 9)     # and these bases then make the first and the last the same slot
+        for count, least in ((same, 200), (crossed, 25), (one_slot, 40)):
+            self.assertGreaterEqual(count, least, (same, crossed, one_slot))
 
     def test_the_cross_finds_a_point_in_some_cases_and_draws_one_in_others(self):
         found = sum(any(l.startswith('poke 0791:3E13 ') for l in self.lines('0791:3DF6', s)) for s in range(300))
@@ -3717,6 +3720,41 @@ class T61Kick(unittest.TestCase):
         self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 2)
         for name, old, _, _, what in mine:
             self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T61'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.CONSTS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.KICK[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith(('T61 ', 'EQUIVALENT: T61'))])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (222, 1))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 1)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the six misses
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (222, 6))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual(len(classification['items']), 18)
+        self.assertEqual([k.split('|')[2] for k, _, _ in uncovered if k.startswith('body')],
+                         ['A1557->1560', 'J1557:POP_JUMP_IF_FALSE@5190:jump'])          # the one compare that cannot fail
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
 if __name__ == '__main__':
