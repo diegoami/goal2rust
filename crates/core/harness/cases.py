@@ -171,6 +171,12 @@ SWAP = {'0791:230C': ('resort_pitch_and_bench', False), '0791:BEC7': ('listing_0
         '0791:C2A8': ('listing_0791_C2A8', False), '0791:C406': ('listing_0791_C406', False), '0791:C48D': ('listing_0791_C48D', False)}
 SWAP_GUEST = tuple(SWAP)
 ENTRIES.update({a: far for a, (_, far) in SWAP.items()})
+# T65: the foul, injury and substitution routines
+FOUL = {'0791:7D56': ('injure', True), '0791:7EEF': ('foul_dispatch', False), '0791:A260': ('bind_pitch_player', True),
+        '0791:A2E6': ('initialize_pitch_player', True), '0791:A9B8': ('pick_best_bench_keeper', False), '0791:AAE8': ('pick_bench_by_formation', False),
+        '0791:C5DC': ('refresh_pitch_slot', False), '0791:C7EB': ('map_bench_roles', False), '0791:C88D': ('substitute_player', False)}
+FOUL_GUEST = tuple(FOUL)
+ENTRIES.update({a: far for a, (_, far) in FOUL.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -335,6 +341,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(leaf_lines(routine, seed, sp))
     if routine in SWAP and hand:
         lines.extend(swap_lines(routine, seed, sp))
+    if routine in FOUL and hand:
+        lines.extend(foul_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3368,6 +3376,140 @@ def swap_lines(routine, seed, sp):
     else:                                                              # 0791:C24D, 0791:C406
         parent()
     out.append('zf ' + ' '.join(map(str, zf)))
+    out.append('script ' + ' '.join(str(a) for a in answers))
+    return out
+
+
+def foul_lines(routine, seed, sp):
+    """T65: extra case lines for the foul, injury and substitution routines, in a stream of their own: the countries (their words are player numbers),
+    the players, the pitch records, the sides, the substitution counts, the formation rows and the bench map, the tables the routines read, their
+    arguments and the scripted answers."""
+    rng = random.Random(seed * 15551 + 65)
+    far = FOUL[routine][1]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def pair(lin):
+        j = rng.choice([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    countries, players = 0x50000, 0x52000
+    link(0xA917, countries)
+    link(0xA91B, players)
+    squad = bytearray(rng.randrange(256) for _ in range(0x14 * 64))
+    for n in range(64):
+        at = 0x14 * n
+        squad[at + 0] = rng.randrange(6)
+        squad[at + 6] = rng.choice([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+        squad[at + 7] = rng.randrange(14)
+        squad[at + 0xE] = rng.choice([0, 0, 1, 2, 5, 0x7F, 0x80, 0xFF])
+        squad[at + 0x10] = rng.randrange(256)
+    blob(players, squad)
+    squads = {}
+    for k in range(3):
+        numbers = rng.sample(range(1, 64), 32)
+        squads[k] = numbers
+        blob(countries + 0xBF * k, b''.join(n.to_bytes(2, 'little') for n in numbers))
+    home, away = rng.sample(range(3), 2)
+    words(ds(0x9B34), home)
+    words(ds(0x9B36), away)
+    firsts = rng.choice([[0, 11], [0, 11], [11, 0]])
+    blob(ds(0x668), firsts)
+    pitch = []
+    for slot in range(23):
+        data = bytearray(rng.randrange(256) for _ in range(0x16))
+        number = rng.randrange(1, 64)
+        data[6] = rng.choice([slot, slot, slot, 0, rng.randrange(23)])
+        data[0xD:0xF] = number.to_bytes(2, 'little')
+        pitch.append(data)
+    for slot, data in enumerate(pitch):
+        blob(ds(0x80E8 + 0x16 * slot), data)
+    byte(ds(0x830B), rng.randrange(23))
+    byte(ds(0x830C), rng.randrange(23))
+    for side in range(2):
+        byte(ds(0x9B3A + side), rng.choice([0, 0, 1, 2, 3]))
+        words(ds(0x9978 + 10 * side), rng.randrange(1, 64))
+        byte(ds(0x7B87 + 10 * side), rng.choice([0, 1, 5, 0xFF]))
+    byte(ds(0x9A3E), rng.choice([0, 0, 0, 1]))
+    words(ds(0x8321), rng.choice([0, 1, 4, 5, 6, 0x8000]))
+    point = rng.randrange(1 << 16)
+    words(ds(0x640), point)
+    words(ds(0x644), rng.randrange(1 << 16))
+    words(ds(0x63E), rng.randrange(1 << 16))
+    blob(ds(0x832E), [rng.randrange(256) for _ in range(4)])
+    blob(ds(0x8D5), [rng.choice([0, 1, 2, 3, 5, 9, 9, 200, rng.randrange(256)]) for _ in range(14 * 15)])
+    for position in range(14):                                          # a formation row: how many roles, then the roles
+        count = rng.choice([0, 1, 2, 3, 5, 7])
+        blob(ds(0x99A + 8 * position), [count] + [rng.randrange(14) for _ in range(7)])
+    bench = [rng.choice([0, 0, 12, 13, 15, 20]) for _ in range(14)]
+    blob(ds(0x99A2), bench)
+
+    def record(at):
+        """A pitch record, far pointer in the argument words `at` and `at` + 1."""
+        lin = rng.choice([ds(0x80E8 + 0x16 * rng.randrange(23)), 0x56000 + 2 * rng.randrange(64)])
+        seg, off = pair(lin)
+        put(at, off)
+        put(at + 1, seg)
+        data = bytearray(rng.randrange(256) for _ in range(0x16))
+        data[6] = rng.choice([0, 1, 2, 11, 12, 13, 22])
+        data[0xD:0xF] = rng.randrange(1, 64).to_bytes(2, 'little')
+        blob(lin, data)
+
+    def squad_args(at_off, side):
+        """The far pointer to a side's country words."""
+        lin = countries + 0xBF * [home, away][side]
+        seg, off = pair(lin)
+        return off, seg
+
+    side = rng.randrange(2)
+    slot = firsts[side] + rng.randrange(1, 12)
+    answers = [rng.choice([0, 0, 0, 1, 1, 2, 3, 4, 5, 0x100, 0x101, 0xFF, 0xFFFF]) for _ in range(120)]
+    if routine == '0791:7D56':
+        record(0)
+    elif routine == '0791:7EEF':
+        answers = [rng.choice([0, 0, 1, 1, 1, 2, 3, 4, 5, 0x100, 0x101, 0xFF, 0xFFFF]) for _ in range(120)]
+    elif routine in ('0791:A260', '0791:A2E6'):
+        record(0)
+        put(2, rng.choice([1, 2, 11, 12, 13, 22]))
+    elif routine == '0791:A9B8':
+        put(0, rng.choice([0x14, 0x14, 0x14, 0xC, 0xD, 0x10, 0xB, 0]))
+        put(1, rng.randrange(14))
+        put(2, rng.randrange(3))
+    elif routine == '0791:AAE8':
+        off, seg = squad_args(0, side)
+        put(0, off)
+        put(1, seg)
+        number = rng.randrange(1, 64)
+        put(2, number)
+        for _ in range(4):                                               # a role whose bench slot is 1: set, and the least a set one can be
+            byte(ds(0x99A2 + rng.randrange(14)), 1)
+    elif routine == '0791:C5DC':
+        if rng.random() < 0.3:                                           # the outgoing player already off the pitch: his point is the bench's
+            words(ds(0x80E8 + 0x16 * slot + 2), point)
+        put(0, rng.randrange(12, 21))
+        put(1, slot)
+        put(2, rng.choice([0, 0x100]) | side)
+    elif routine == '0791:C7EB':
+        parent = rng.randrange(0x9000, 0x9400) & ~1
+        put(0, parent)
+        off, seg = squad_args(0, side)
+        for at, v in ((6, side), (8, slot), (0xA, off), (0xC, seg)):
+            words(SS * 16 + ((parent + at) & 0xFFFF), v)
+    else:                                                              # 0791:C88D
+        off, seg = squad_args(0, side)
+        for k, v in enumerate((rng.choice([0, 0, 1]), side, slot, off, seg)):
+            put(k, v)
     out.append('script ' + ' '.join(str(a) for a in answers))
     return out
 

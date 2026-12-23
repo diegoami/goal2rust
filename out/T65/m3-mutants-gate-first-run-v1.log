@@ -1,0 +1,223 @@
+wave_foul.rs T65 injure: four bytes of locals                                       differing cases {'0791:7D56': 120}
+wave_foul.rs T65 injure: the side call                                              differing cases {'0791:7D56': 35}
+wave_foul.rs T65 injure: the line 0x34                                              differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the form down 2                                            differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the count goes up                                          differing cases {'0791:7D56': 17}
+wave_foul.rs T65 injure: the player kept                                            differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: unmanaged substitutes                                      differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the arguments of the substitution                          differing cases {'0791:7D56': 4}
+wave_foul.rs T65 injure: the notice byte                                            differing cases {'0791:7D56': 12}
+wave_foul.rs T65 foul_dispatch: the record kept                                     differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 foul_dispatch: the status byte                                     differing cases {'0791:7EEF': 74}
+wave_foul.rs T65 foul_dispatch: the booking call                                    differing cases {'0791:7EEF': 12}
+wave_foul.rs T65 foul_dispatch: the second draw of 1                                differing cases {'0791:7EEF': 45}
+wave_foul.rs T65 foul_dispatch: the harder is not injured                           differing cases {'0791:7EEF': 8}
+wave_foul.rs T65 slot_word: the player word +0xD                                    differing cases {'0791:7EEF': 33}
+wave_foul.rs T65 bind_pitch_player: the slot byte +6                                differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the side call                                   differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: his nation                                      differing cases {'0791:A260': 117}
+wave_foul.rs T65 bind_pitch_player: the rating call                                 differing cases {'0791:A260': 120}
+wave_foul.rs T65 squad_of_side: two bytes to a side                                 differing cases {'0791:A260': 15}
+wave_foul.rs T65 initialize_pitch_player: the slot word                             differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the point at +0                           differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: a keeper's colours                        differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the speed at +0xB                         differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the direction 5                           differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the side call                             differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the squad kept                             differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the string dropped                         differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: unavailable skipped                        differing cases {'0791:A9B8': 79}
+wave_foul.rs T65 pick_best_bench_keeper: the values at 8D5                          differing cases {'0791:A9B8': 55}
+wave_foul.rs T65 pick_best_bench_keeper: the left foot is over 3                    differing cases {'0791:A9B8': 2}
+wave_foul.rs T65 pick_best_bench_keeper: the first of equals                        differing cases {'0791:A9B8': 15}
+wave_foul.rs T65 word_at: words are from 1                                          differing cases {'0791:A9B8': 79}
+wave_foul.rs T65 pick_bench_by_formation: the rows at 99A                           differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 pick_bench_by_formation: the temporary                             differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 pick_bench_by_formation: the foot is over 3                        differing cases {'0791:AAE8': 12}
+wave_foul.rs T65 pick_bench_by_formation: a two-footed player is taken              differing cases {'0791:AAE8': 67}
+wave_foul.rs T65 pick_bench_by_formation: the answer                                differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 word: doubled                                                      differing cases {'0791:AAE8': 67}
+wave_foul.rs T65 refresh_pitch_slot: the frame                                      differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the status element 3                           differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: unmanaged announces                            differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the outgoing word                              differing cases {'0791:C5DC': 24}
+wave_foul.rs T65 refresh_pitch_slot: the line call                                  differing cases {'0791:C5DC': 42}
+wave_foul.rs T65 refresh_pitch_slot: the point kept                                 differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the tactics call                               differing cases {'0791:C5DC': 42}
+wave_foul.rs T65 refresh_pitch_slot: the first squad word                           differing cases {'0791:C5DC': 92}
+wave_foul.rs T65 refresh_pitch_slot: the word cleared                               differing cases {'0791:C5DC': 92}
+wave_foul.rs T65 first_slot: the first slots 668                                    differing cases {'0791:C5DC': 38}
+wave_foul.rs T65 map_bench_roles: the parent side byte                              differing cases {'0791:C7EB': 59}
+wave_foul.rs T65 map_bench_roles: the outgoing word                                 differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: his role +7                                       differing cases {'0791:C7EB': 113}
+wave_foul.rs T65 squad_word: the squad offset                                       differing cases {'0791:C7EB': 116}
+wave_foul.rs T65 substitute_player: the frame                                       differing cases {'0791:C88D': 120}
+wave_foul.rs T65 substitute_player: the energy under 1                              differing cases {'0791:C88D': 107}
+wave_foul.rs T65 substitute_player: the mapping call                                differing cases {'0791:C88D': 91}
+wave_foul.rs T65 substitute_player: the flag asks a keeper                          differing cases {'0791:C88D': 11}
+wave_foul.rs T65 substitute_player: the position is the outgoing's                  differing cases {'0791:C88D': 78}
+wave_foul.rs T65 substitute_player: the side table 9A3E                             differing cases {'0791:C88D': 78}
+wave_foul.rs T65 substitute_player: one byte swaps                                  differing cases {'0791:C88D': 78}
+wave_foul.rs T65 foul_dispatch: the booked record                                   differing cases {'0791:7EEF': 12}
+wave_foul.rs T65 foul_dispatch: the chance call                                     differing cases {'0791:7EEF': 46}
+wave_foul.rs T65 bind_pitch_player: the binding returns                             differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the nation call                                 differing cases {'0791:A260': 120}
+wave_foul.rs T65 initialize_pitch_player: the point copied from +0                  differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 pick_bench_by_formation: the player kept                           differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 map_bench_roles: the parent word                                   differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: the first slots 668                               differing cases {'0791:C7EB': 100}
+wave_foul.rs T65 squad_word: the squad segment                                      differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 substitute_player: the map call                                    differing cases {'0791:C88D': 91}
+wave_foul.rs T65 substitute_player: the second swap call                            differing cases {'0791:C88D': 78}
+wave_foul.rs T65 outgoing_record: the outgoing word                                 differing cases {'0791:C88D': 88}
+wave_foul.rs T65 rb_word: the high byte of a byte word                              differing cases {'0791:7D56': 28}
+wave_foul.rs T65 pick_best_bench_keeper: the foot call                              differing cases {'0791:A9B8': 19}
+wave_foul.rs T65 refresh_pitch_slot: the rebinding takes the slot                   differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 injure: the availability test                                      differing cases {'0791:7D56': 120}
+wave_foul.rs T65 injure: the may-lose test takes AX                                 differing cases {'0791:7D56': 35}
+wave_foul.rs T65 injure: the energy cleared                                         differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the shadow flag                                            differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: ten bytes to a side                                        differing cases {'0791:7D56': 18}
+wave_foul.rs T65 injure: the nation word                                            differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the three words dropped                                    differing cases {'0791:7D56': 4}
+wave_foul.rs T65 injure: a keeper gets the notice                                   differing cases {'0791:7D56': 3}
+wave_foul.rs T65 foul_dispatch: four bytes of locals                                differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 foul_dispatch: below 4 books                                       differing cases {'0791:7EEF': 14}
+wave_foul.rs T65 foul_dispatch: the set test                                        differing cases {'0791:7EEF': 74}
+wave_foul.rs T65 foul_dispatch: one in 32                                           differing cases {'0791:7EEF': 46}
+wave_foul.rs T65 foul_dispatch: the fouler's hardness                               differing cases {'0791:7EEF': 31}
+wave_foul.rs T65 foul_dispatch: who is injured                                      differing cases {'0791:7EEF': 31}
+wave_foul.rs T65 bind_pitch_player: no locals                                       differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the place in the side                           differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the word before                                 differing cases {'0791:A260': 43}
+wave_foul.rs T65 bind_pitch_player: the keeping extra plus 0x20                     differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the rating at +0x13                             differing cases {'0791:A260': 120}
+wave_foul.rs T65 country_record: 191 bytes to a country                             differing cases {'0791:A260': 26}
+wave_foul.rs T65 initialize_pitch_player: the binding call                          differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the second point at +2                    differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the glyph at +5                           differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the status cleared                        differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the variant ignored                       differing cases {'0791:A2E6 (variant:run-direction-4)': 60}
+wave_foul.rs T65 pick_best_bench_keeper: the frame                                  differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the temporary                              differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: from slot 12                               differing cases {'0791:A9B8': 79}
+wave_foul.rs T65 pick_best_bench_keeper: the player's role +7                       differing cases {'0791:A9B8': 61}
+wave_foul.rs T65 pick_best_bench_keeper: no foot for position 0                     differing cases {'0791:A9B8': 8}
+wave_foul.rs T65 pick_best_bench_keeper: the wrong foot halves                      differing cases {'0791:A9B8': 19}
+wave_foul.rs T65 pick_best_bench_keeper: the best slot kept                         differing cases {'0791:A9B8': 60}
+wave_foul.rs T65 pick_bench_by_formation: the frame                                 differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 pick_bench_by_formation: the row kept                              differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 pick_bench_by_formation: the feet set                              differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 pick_bench_by_formation: the count byte                            differing cases {'0791:AAE8': 111}
+wave_foul.rs T65 pick_bench_by_formation: his foot is the side                      differing cases {'0791:AAE8': 41}
+wave_foul.rs T65 role: the role byte                                                differing cases {'0791:AAE8': 94}
+wave_foul.rs T65 word: words are from 1                                             differing cases {'0791:AAE8': 67}
+wave_foul.rs T65 refresh_pitch_slot: the arguments                                  differing cases {'0791:C5DC': 113}
+wave_foul.rs T65 refresh_pitch_slot: the status at +0x10                            differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the other side                                 differing cases {'0791:C5DC': 42}
+wave_foul.rs T65 refresh_pitch_slot: the notice call                                differing cases {'0791:C5DC': 24}
+wave_foul.rs T65 refresh_pitch_slot: off the pitch DS:640                           differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the mark +0x12                                 differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the captain words 9978                         differing cases {'0791:C5DC': 110}
+wave_foul.rs T65 refresh_pitch_slot: the word set                                   differing cases {'0791:C5DC': 92}
+wave_foul.rs T65 refresh_pitch_slot: a substitution used                            differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 map_bench_roles: two bytes of locals                               differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: the parent slot word                              differing cases {'0791:C7EB': 116}
+wave_foul.rs T65 map_bench_roles: not the outgoing one                              differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: the map written                                   differing cases {'0791:C7EB': 114}
+wave_foul.rs T65 squad_word: words are from 1                                       differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 substitute_player: the flag and the side                           differing cases {'0791:C88D': 68}
+wave_foul.rs T65 substitute_player: the forced swap call                            differing cases {'0791:C88D': 29}
+wave_foul.rs T65 substitute_player: the pick by formation                           differing cases {'0791:C88D': 91}
+wave_foul.rs T65 substitute_player: a keeper is position 0                          differing cases {'0791:C88D': 2}
+wave_foul.rs T65 substitute_player: the incoming word                               differing cases {'0791:C88D': 78}
+wave_foul.rs T65 substitute_player: forty bytes to a side                           differing cases {'0791:C88D': 44}
+wave_foul.rs T65 substitute_player: the refresh takes the pick                      differing cases {'0791:C88D': 78}
+wave_foul.rs T65 foul_dispatch: the sending off                                     differing cases {'0791:7EEF': 62}
+wave_foul.rs T65 foul_dispatch: the injury call                                     differing cases {'0791:7EEF': 33}
+wave_foul.rs T65 bind_pitch_player: the high byte cleared                           differing cases {'0791:A260': 120}
+wave_foul.rs T65 initialize_pitch_player: no locals                                 differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the keeper test takes the slot            differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 pick_bench_by_formation: the arguments                             differing cases {'0791:AAE8': 120}
+wave_foul.rs T65 map_bench_roles: the counter kept                                  differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: the slot minus the first                          differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 substitute_player: the argument words                              differing cases {'0791:C88D': 120}
+wave_foul.rs T65 substitute_player: the keeper pick kept                            differing cases {'0791:C88D': 14}
+wave_foul.rs T65 substitute_player: the third swap call                             differing cases {'0791:C88D': 78}
+wave_foul.rs T65 in_side_doubled: doubled                                           differing cases {'0791:C88D': 107}
+wave_foul.rs T65 pick_best_bench_keeper: the character call                         differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the value kept                             differing cases {'0791:A9B8': 61}
+wave_foul.rs T65 injure: go only when available                                     differing cases {'0791:7D56': 120}
+wave_foul.rs T65 injure: refused stops                                              differing cases {'0791:7D56': 35}
+wave_foul.rs T65 injure: the walk off takes the slot                                differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: injuries counted below 5                                   differing cases {'0791:7D56': 4}
+wave_foul.rs T65 injure: the side injuries                                          differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: managed or not                                             differing cases {'0791:7D56': 28}
+wave_foul.rs T65 injure: the flag of the substitution                               differing cases {'0791:7D56': 4}
+wave_foul.rs T65 injure: substitutions left                                         differing cases {'0791:7D56': 3}
+wave_foul.rs T65 foul_dispatch: the fouler DS:830C                                  differing cases {'0791:7EEF': 112}
+wave_foul.rs T65 foul_dispatch: the set element 5                                   differing cases {'0791:7EEF': 0}
+wave_foul.rs T65 foul_dispatch: a booking sends off                                 differing cases {'0791:7EEF': 74}
+wave_foul.rs T65 foul_dispatch: the chance sends off                                differing cases {'0791:7EEF': 46}
+wave_foul.rs T65 foul_dispatch: the victim's hardness                               differing cases {'0791:7EEF': 31}
+wave_foul.rs T65 slot_of_byte: the pitch records at 80E8                            differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 bind_pitch_player: the slot argument                               differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: doubled                                         differing cases {'0791:A260': 85}
+wave_foul.rs T65 bind_pitch_player: the player word +0xD                            differing cases {'0791:A260': 120}
+wave_foul.rs T65 bind_pitch_player: the extra at +0x11                              differing cases {'0791:A260': 120}
+wave_foul.rs T65 squad_of_side: the sides DS:9B34                                   differing cases {'0791:A260': 48}
+wave_foul.rs T65 player_of_ax: 20 bytes to a player                                 differing cases {'0791:A260': 43}
+wave_foul.rs T65 initialize_pitch_player: the point DS:644                          differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the keeper test                           differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the speed DS:63E                          differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the last word cleared                     differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the record byte +6 read                   differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the arguments                              differing cases {'0791:A9B8': 113}
+wave_foul.rs T65 pick_best_bench_keeper: the feet set DS:8CE                        differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_best_bench_keeper: the range is inclusive                     differing cases {'0791:A9B8': 12}
+wave_foul.rs T65 pick_best_bench_keeper: 14 roles to a position                     differing cases {'0791:A9B8': 57}
+wave_foul.rs T65 pick_best_bench_keeper: two-footed keeps the value                 differing cases {'0791:A9B8': 47}
+wave_foul.rs T65 pick_best_bench_keeper: halved                                     differing cases {'0791:A9B8': 11}
+wave_foul.rs T65 pick_best_bench_keeper: the answer is the best                     differing cases {'0791:A9B8': 120}
+wave_foul.rs T65 pick_bench_by_formation: eight bytes to a row                      differing cases {'0791:AAE8': 112}
+wave_foul.rs T65 pick_bench_by_formation: the position character                    differing cases {'0791:AAE8': 113}
+wave_foul.rs T65 pick_bench_by_formation: a foot only for some positions            differing cases {'0791:AAE8': 11}
+wave_foul.rs T65 pick_bench_by_formation: from the first entry                      differing cases {'0791:AAE8': 66}
+wave_foul.rs T65 pick_bench_by_formation: the found slot kept                       differing cases {'0791:AAE8': 65}
+wave_foul.rs T65 slot: the bench map 99A2                                           differing cases {'0791:AAE8': 78}
+wave_foul.rs T65 set: an unset role is skipped                                      differing cases {'0791:AAE8': 0}
+wave_foul.rs T65 refresh_pitch_slot: the pitch record                               differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: managed kept                                   differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: a watched match only                           differing cases {'0791:C5DC': 5}
+wave_foul.rs T65 refresh_pitch_slot: the place in the side                          differing cases {'0791:C5DC': 42}
+wave_foul.rs T65 refresh_pitch_slot: the bench point DS:644                         differing cases {'0791:C5DC': 36}
+wave_foul.rs T65 refresh_pitch_slot: own tactics cleared                            differing cases {'0791:C5DC': 42}
+wave_foul.rs T65 refresh_pitch_slot: unavailable captains                           differing cases {'0791:C5DC': 110}
+wave_foul.rs T65 refresh_pitch_slot: the re-sort                                    differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 refresh_pitch_slot: the redraw flag                                differing cases {'0791:C5DC': 120}
+wave_foul.rs T65 map_bench_roles: from slot 12                                      differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: 22 bytes to a record                              differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: available only                                    differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: to slot 20                                        differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 squad_word: doubled                                                differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 substitute_player: none left                                       differing cases {'0791:C88D': 20}
+wave_foul.rs T65 substitute_player: the map cleared                                 differing cases {'0791:C88D': 91}
+wave_foul.rs T65 substitute_player: the pick kept                                   differing cases {'0791:C88D': 91}
+wave_foul.rs T65 substitute_player: to slot 20                                      differing cases {'0791:C88D': 14}
+wave_foul.rs T65 substitute_player: the squad words swap                            differing cases {'0791:C88D': 78}
+wave_foul.rs T65 substitute_player: the second table 9B07                           differing cases {'0791:C88D': 78}
+wave_foul.rs T65 foul_dispatch: the table draw call                                 differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 foul_dispatch: the second table call                               differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 foul_dispatch: the data segment kept                               differing cases {'0791:7EEF': 120}
+wave_foul.rs T65 bind_pitch_player: the index popped                                differing cases {'0791:A260': 68}
+wave_foul.rs T65 initialize_pitch_player: the binding takes the slot                differing cases {'0791:A2E6': 120}
+wave_foul.rs T65 initialize_pitch_player: the colour table index                    differing cases {'0791:A2E6': 111}
+wave_foul.rs T65 pick_bench_by_formation: the two-footed call                       differing cases {'0791:AAE8': 67}
+wave_foul.rs T65 map_bench_roles: the availability call                             differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 map_bench_roles: the counter in the frame                          differing cases {'0791:C7EB': 120}
+wave_foul.rs T65 substitute_player: the slot word                                   differing cases {'0791:C88D': 118}
+wave_foul.rs T65 substitute_player: the country kept                                differing cases {'0791:C88D': 78}
+wave_foul.rs T65 substitute_player: the refresh call                                differing cases {'0791:C88D': 78}
+wave_foul.rs T65 row_of: the column added                                           differing cases {'0791:C88D': 78}
+wave_foul.rs T65 pick_best_bench_keeper: the two-footed call                        differing cases {'0791:A9B8': 47}
+wave_foul.rs T65 pick_bench_by_formation: the count kept                            differing cases {'0791:AAE8': 120}

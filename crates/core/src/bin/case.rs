@@ -29,6 +29,7 @@ use goal2_core::wave_kick;
 use goal2_core::wave_pass;
 use goal2_core::wave_leaf;
 use goal2_core::wave_bench;
+use goal2_core::wave_foul;
 use goal2_core::wave_listing;
 use goal2_core::wave_rt;
 use goal2_core::wave_ui;
@@ -283,6 +284,12 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_stop::OFFSIDE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_stop::MOVE_REFEREE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_stop::ADJUST_PLAYER_FORM => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_foul::INJURE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_foul::FOUL_DISPATCH => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_foul::BIND_PITCH_PLAYER | wave_foul::INITIALIZE_PITCH_PLAYER => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_foul::PICK_BEST_BENCH_KEEPER | wave_foul::PICK_BENCH_BY_FORMATION | wave_foul::REFRESH_PITCH_SLOT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_foul::MAP_BENCH_ROLES => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_foul::SUBSTITUTE_PLAYER => EntryInfo { far: false, pop: 0xA, return_stack_delta: 0, long: false },
         wave_bench::RESORT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_listing::LISTING_BEC7 | wave_listing::LISTING_C2A8 => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_listing::LISTING_C24D | wave_listing::LISTING_C406 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
@@ -522,6 +529,15 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_shoot::SHOOTOUT_KICK => Box::pin(wave_shoot::shootout_kick(cx)),
         wave_shoot::SETUP_SCREEN => Box::pin(wave_shoot::setup_screen(cx)),
         wave_shoot::SHOOTOUT => Box::pin(wave_shoot::shootout(cx)),
+        wave_foul::INJURE => Box::pin(wave_foul::injure(cx)),
+        wave_foul::FOUL_DISPATCH => Box::pin(wave_foul::foul_dispatch(cx)),
+        wave_foul::BIND_PITCH_PLAYER => Box::pin(wave_foul::bind_pitch_player(cx)),
+        wave_foul::INITIALIZE_PITCH_PLAYER => Box::pin(wave_foul::initialize_pitch_player(cx, variant)),
+        wave_foul::PICK_BEST_BENCH_KEEPER => Box::pin(wave_foul::pick_best_bench_keeper(cx)),
+        wave_foul::PICK_BENCH_BY_FORMATION => Box::pin(wave_foul::pick_bench_by_formation(cx)),
+        wave_foul::REFRESH_PITCH_SLOT => Box::pin(wave_foul::refresh_pitch_slot(cx)),
+        wave_foul::MAP_BENCH_ROLES => Box::pin(wave_foul::map_bench_roles(cx)),
+        wave_foul::SUBSTITUTE_PLAYER => Box::pin(wave_foul::substitute_player(cx)),
         wave_bench::RESORT => Box::pin(wave_bench::resort_pitch_and_bench(cx, variant)),
         wave_listing::LISTING_BEC7 => Box::pin(wave_listing::listing_0791_bec7(cx)),
         wave_listing::LISTING_C24D => Box::pin(wave_listing::listing_0791_c24d(cx)),

@@ -1,0 +1,18 @@
+0791:7D56 injure                     500/500 equal  sequences   5  guest calls per case {1: 349, 3: 39, 8: 6, 9: 79, 10: 27}
+0791:7EEF foul_dispatch              500/500 equal  sequences   8  guest calls per case {3: 33, 4: 353, 6: 16, 7: 98}
+0791:A260 bind_pitch_player          500/500 equal  sequences   1  guest calls per case {4: 500}
+0791:A2E6 initialize_pitch_player    500/500 equal  sequences   1  guest calls per case {3: 500}
+0791:A9B8 pick_best_bench_keeper     500/500 equal  sequences 169  guest calls per case {2: 126, 3: 37, 4: 55, 5: 16, 6: 10, 7: 20, 8: 13, 9: 9, 10: 5, 11: 56, 12: 19, 13: 30, 14: 29, 15: 36, 16: 17, 17: 14, 18: 4, 19: 3, 20: 1}
+0791:AAE8 pick_bench_by_formation    500/500 equal  sequences  65  guest calls per case {2: 197, 3: 64, 4: 60, 5: 52, 6: 29, 7: 23, 8: 32, 9: 15, 10: 13, 11: 10, 12: 3, 13: 1, 14: 1}
+0791:C5DC refresh_pitch_slot         500/500 equal  sequences  12  guest calls per case {6: 30, 7: 150, 8: 171, 10: 3, 11: 40, 12: 66, 13: 40}
+0791:C7EB map_bench_roles            500/500 equal  sequences   2  guest calls per case {8: 85, 9: 415}
+0791:C88D substitute_player          500/500 equal  sequences   5  guest calls per case {1: 99, 3: 56, 4: 7, 7: 308, 8: 30}
+0791:7D56 injure                     chain 500/500 equal  sequences   6  guest calls per case {1: 385, 2: 44, 3: 27, 4: 12, 6: 15, 9: 17}  ends {'not-returned': 110, 'stopped': 113}
+0791:7EEF foul_dispatch              chain 500/500 equal  sequences  17  guest calls per case {1: 123, 2: 133, 3: 72, 4: 145, 6: 15, 7: 12}  ends {'not-returned': 188, 'stopped': 194}
+0791:A260 bind_pitch_player          chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 62, 4: 182}  ends {'not-returned': 183, 'stopped': 189}
+0791:A2E6 initialize_pitch_player    chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 133, 3: 244}  ends {'not-returned': 158, 'stopped': 160}
+0791:A9B8 pick_best_bench_keeper     chain 500/500 equal  sequences  37  guest calls per case {1: 123, 2: 192, 3: 58, 4: 49, 5: 5, 6: 37, 7: 2, 8: 4, 9: 30}  ends {'not-returned': 187, 'stopped': 211}
+0791:AAE8 pick_bench_by_formation    chain 500/500 equal  sequences  24  guest calls per case {1: 123, 2: 234, 3: 65, 4: 35, 5: 12, 6: 20, 7: 3, 8: 2, 9: 6}  ends {'not-returned': 168, 'stopped': 168}
+0791:C5DC refresh_pitch_slot         chain 500/500 equal  sequences  17  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 66, 7: 22, 8: 20, 9: 20}  ends {'not-returned': 220, 'stopped': 235}
+0791:C7EB map_bench_roles            chain 500/500 equal  sequences   7  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 8: 11, 9: 54}  ends {'not-returned': 231, 'stopped': 258}
+0791:C88D substitute_player          chain 500/500 equal  sequences  10  guest calls per case {1: 202, 2: 105, 3: 67, 4: 39, 6: 41, 7: 42, 8: 4}  ends {'not-returned': 170, 'stopped': 184}

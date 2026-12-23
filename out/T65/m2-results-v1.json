@@ -1,0 +1,372 @@
+{
+ "chain": {
+  "0791:7D56": {
+   "case_digest": "b42b7d66fea46f463281ff7dcf6a99d4867b9f3b5704204b382937e19b79c8f7",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 110,
+    "stopped": 113
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 385,
+    "2": 44,
+    "3": 27,
+    "4": 12,
+    "6": 15,
+    "9": 17
+   },
+   "name": "injure",
+   "same": 500
+  },
+  "0791:7EEF": {
+   "case_digest": "81575fff87914c24fb499db688ae71ec213fa8fa3f53db60c5cfeb05f01be95b",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 188,
+    "stopped": 194
+   },
+   "differences": [],
+   "distinct_call_sequences": 17,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 72,
+    "4": 145,
+    "6": 15,
+    "7": 12
+   },
+   "name": "foul_dispatch",
+   "same": 500
+  },
+  "0791:A260": {
+   "case_digest": "94c72a17fae6e66a9c38d6264e305e76d9f7216cac38f8ca38bd5de76bd7b9d6",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 183,
+    "stopped": 189
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 182
+   },
+   "name": "bind_pitch_player",
+   "same": 500
+  },
+  "0791:A2E6": {
+   "case_digest": "51eac946b3a34350b3bf0947fc8ceefd713d3bba3538c4979a4941cdd3f9c892",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 158,
+    "stopped": 160
+   },
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 244
+   },
+   "name": "initialize_pitch_player",
+   "same": 500
+  },
+  "0791:A9B8": {
+   "case_digest": "bba867b6df70e94ef32137cc7ee1bd6346efb92132c889d1f326e5133f0e2812",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 187,
+    "stopped": 211
+   },
+   "differences": [],
+   "distinct_call_sequences": 37,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 192,
+    "3": 58,
+    "4": 49,
+    "5": 5,
+    "6": 37,
+    "7": 2,
+    "8": 4,
+    "9": 30
+   },
+   "name": "pick_best_bench_keeper",
+   "same": 500
+  },
+  "0791:AAE8": {
+   "case_digest": "64688d2d422e9106413725108e98e9129c03922c18eb9af4da9f8107f7df6c33",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 168,
+    "stopped": 168
+   },
+   "differences": [],
+   "distinct_call_sequences": 24,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 234,
+    "3": 65,
+    "4": 35,
+    "5": 12,
+    "6": 20,
+    "7": 3,
+    "8": 2,
+    "9": 6
+   },
+   "name": "pick_bench_by_formation",
+   "same": 500
+  },
+  "0791:C5DC": {
+   "case_digest": "2cc592dbf045e33d0122f03675d21df0973cdfa4aaeb06c42e88cf4288dcfdfa",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 220,
+    "stopped": 235
+   },
+   "differences": [],
+   "distinct_call_sequences": 17,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 66,
+    "7": 22,
+    "8": 20,
+    "9": 20
+   },
+   "name": "refresh_pitch_slot",
+   "same": 500
+  },
+  "0791:C7EB": {
+   "case_digest": "afbd90244462bc7920725eb47d46c48ab82bad2e0a92dee1a40e89fa3b683311",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 231,
+    "stopped": 258
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "8": 11,
+    "9": 54
+   },
+   "name": "map_bench_roles",
+   "same": 500
+  },
+  "0791:C88D": {
+   "case_digest": "a74495788a8a7c79899e02231e159b4b8b1eb9458d2e39f77fdb35b7072efd7a",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 170,
+    "stopped": 184
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 202,
+    "2": 105,
+    "3": 67,
+    "4": 39,
+    "6": 41,
+    "7": 42,
+    "8": 4
+   },
+   "name": "substitute_player",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "0791:7D56",
+   "0791:7EEF",
+   "0791:A260",
+   "0791:A2E6",
+   "0791:A9B8",
+   "0791:AAE8",
+   "0791:C5DC",
+   "0791:C7EB",
+   "0791:C88D"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "0791:7D56": {
+   "case_digest": "f8f77a59bcf5954c57ce5e4884dcd2889019b1235f93d2922030a9800938b2c8",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 349,
+    "3": 39,
+    "8": 6,
+    "9": 79,
+    "10": 27
+   },
+   "name": "injure",
+   "same": 500
+  },
+  "0791:7EEF": {
+   "case_digest": "21db8afcb45e574af5d06c4cee17178daed4f8958721026b7f42bf9ddba3b63b",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 33,
+    "4": 353,
+    "6": 16,
+    "7": 98
+   },
+   "name": "foul_dispatch",
+   "same": 500
+  },
+  "0791:A260": {
+   "case_digest": "c02c104f9ff78b54a3eabc4e169e8ac4cb488aab9e9f44ff028660b266d22b51",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "4": 500
+   },
+   "name": "bind_pitch_player",
+   "same": 500
+  },
+  "0791:A2E6": {
+   "case_digest": "09b5c21eb8defbbefc38dd1b682d7dc4930c75f16a3f7f1109098b229a1fb5e6",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 500
+   },
+   "name": "initialize_pitch_player",
+   "same": 500
+  },
+  "0791:A9B8": {
+   "case_digest": "096ab72b8c9ab9d8dacc6766149793591b1ae0289a5d15117491da4be0347563",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 169,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 126,
+    "3": 37,
+    "4": 55,
+    "5": 16,
+    "6": 10,
+    "7": 20,
+    "8": 13,
+    "9": 9,
+    "10": 5,
+    "11": 56,
+    "12": 19,
+    "13": 30,
+    "14": 29,
+    "15": 36,
+    "16": 17,
+    "17": 14,
+    "18": 4,
+    "19": 3,
+    "20": 1
+   },
+   "name": "pick_best_bench_keeper",
+   "same": 500
+  },
+  "0791:AAE8": {
+   "case_digest": "a58dcb6ad76529a6fd60bcefd7a7440061344e4c3ea3de10d751fd695aa5997f",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 65,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 197,
+    "3": 64,
+    "4": 60,
+    "5": 52,
+    "6": 29,
+    "7": 23,
+    "8": 32,
+    "9": 15,
+    "10": 13,
+    "11": 10,
+    "12": 3,
+    "13": 1,
+    "14": 1
+   },
+   "name": "pick_bench_by_formation",
+   "same": 500
+  },
+  "0791:C5DC": {
+   "case_digest": "d6c0263a0c993eea55cdd042a0a003fb227615f13f3e26720f376708a1801752",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 12,
+   "errors": {},
+   "guest_calls_per_case": {
+    "6": 30,
+    "7": 150,
+    "8": 171,
+    "10": 3,
+    "11": 40,
+    "12": 66,
+    "13": 40
+   },
+   "name": "refresh_pitch_slot",
+   "same": 500
+  },
+  "0791:C7EB": {
+   "case_digest": "9691e015cc4e36617e64b8d1f4a24629927c55d06bc001856de89480175d7710",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "8": 85,
+    "9": 415
+   },
+   "name": "map_bench_roles",
+   "same": 500
+  },
+  "0791:C88D": {
+   "case_digest": "edb50d82bf217ce91a5fde6941157b2ea6c327c11d7aa8be2ec185b62f36eec8",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 99,
+    "3": 56,
+    "4": 7,
+    "7": 308,
+    "8": 30
+   },
+   "name": "substitute_player",
+   "same": 500
+  }
+ }
+}
