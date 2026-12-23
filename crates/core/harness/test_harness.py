@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL:       # T46 to T66 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW:       # T46 to T67 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2516,6 +2516,24 @@ class WithOracleAndCore(unittest.TestCase):
         import listing_to_rust
         written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_goal_listing.rs').read_text()
         self.assertEqual(listing_to_rust.module(['0791:B3B7', '0791:C01A', '0791:C0DF']), written)
+
+    def test_the_view_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T67View.consts().items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_converted_view_listings_are_what_the_converter_writes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+        import listing_to_rust
+        written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_view_listing.rs').read_text()
+        self.assertEqual(listing_to_rust.module(['1771:' + a for a in T67View.LISTINGS]), written)
 
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
@@ -4511,6 +4529,90 @@ class T66Goal(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T67View(unittest.TestCase):
+    """T67: the competition view (20: eight display routines, twelve converted listings): where they are registered, what the generator lays out on
+    the paths that matter (the fixtures, also the second finals' far up the table, the callers' frames, the keys that end the view's loop), the
+    variants, the mutants, and the receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    LISTINGS = ('5C94', '5CCB', '883F', '89C1', '89FE', '8A5D', '8CCF', '91CE', '937C', '8D84', '9028', '9509')
+    HAND = {'76FA': 'FIXTURE_SCORE_MEMORY', '77C3': 'FIXTURE_ROW_MEMORY', '8CA2': 'COMPETITION_FIXTURE_MEMORY',
+            '5AC4': 'COMPETITION_STAGE_HEADER_MEMORY', '8939': 'COMPETITION_HEADER_MEMORY', '8A87': 'GROUP_ROWS_MEMORY',
+            '8E9A': 'COMPETITION_GROUPS_MEMORY', '958D': 'COMPETITION_VIEW_MEMORY'}
+
+    @classmethod
+    def consts(cls):
+        return {**{'1771:' + a: 'wave_view::' + k for a, k in cls.HAND.items()},
+                **{'1771:' + a: 'wave_view_listing::LISTING_' + a for a in cls.LISTINGS}}
+
+    def image(self, routine, seed):
+        image = {}
+        for l in cases.view_lines(routine, seed, 0x2000):
+            if l.startswith('mem '):
+                lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                for i, b in enumerate(data):
+                    image[lin + i] = b
+        return image
+
+    def test_the_twenty_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        consts = self.consts()
+        self.assertEqual(sorted(cases.VIEW), sorted(consts))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], cases.VIEW[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            variants = ('omit-' + address.replace(':', '-').lower(),) + (('table-default-group-two',) if address == '1771:958D' else ())
+            self.assertEqual(run_all.row_variants(address), variants, address)
+            self.assertEqual(oracle_coverage.variants_of(address), variants, address)
+
+    def test_the_fixtures_are_laid_out_where_both_tables_point(self):
+        second = 0x5B000 + 8 * 0x961 - 8
+        played, unplayed = 0, 0
+        for s in range(100):
+            image = self.image('1771:8D84', s)
+            self.assertTrue(all(second + i in image for i in range(8 * 32)), s)
+            firsts = [image[second + 8 * k] for k in range(32)]
+            played += any(v < 0xFE for v in firsts)
+            unplayed += any(v >= 0xFE for v in firsts)
+        self.assertGreaterEqual(min(played, unplayed), 90)
+
+    def test_the_views_keys_end_with_escape_and_hold_the_others(self):
+        seen = set()
+        for s in range(200):
+            pokes = [l.split() for l in cases.view_lines('1771:958D', s, 0x2000) if l.startswith('poke ')]
+            self.assertEqual(len(pokes), 1, s)
+            self.assertEqual((pokes[0][1], int(pokes[0][2], 16), pokes[0][-1]), ('1771:9629', cases.DS_LINEAR + 0xA976, '27'), s)
+            seen.update(int(k) for k in pokes[0][3:])
+        self.assertEqual(seen, {27, 32, 0xAE, 0xAF, 0xB6, 0xB7, 65})
+
+    def test_the_layout_bytes_and_a_round_of_sixteen_are_in_the_cases(self):
+        sixteen, groups = 0, set()
+        for s in range(300):
+            image = self.image('1771:937C', s)
+            word = lambda lin: image[lin] | image[lin + 1] << 8
+            sixteen += (word(0x58028) - word(0x5802A)) & 0xFFFF == 16
+            groups.add(image[cases.DS_LINEAR + 0x1136])
+        self.assertTrue(30 <= sixteen <= 120, sixteen)
+        self.assertEqual(groups, {1, 2, 8, 9, 12})
+
+    def test_the_mutants_cover_the_twenty_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T67 ') or m[4].startswith('EQUIVALENT: T67')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.consts():
+            self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(sum(real.values()), 300)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), 9)      # eight omits and the other first group
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':
