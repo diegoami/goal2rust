@@ -1746,3 +1746,35 @@ Limits, in full. The records, tables and callee answers in the cases are synthet
 
 **Input for the owner.** 234 routines since T46. By the static count, the gaps left are **74 routines, about 7,400 Python lines**, 5 of them called directly by translated ones (the foul path `7EEF`, the goal `67B6`, the ball handling `6188`, the substitution check `8062`, the in-match menu `ED8A`). CI's `core` job now takes over an hour.
 
+## Twenty-eighth sample (T65, closing gaps: foul, injury and substitution)
+
+[confirmed: measured 2026-12-23 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T65/` (README there); task: [T65](tasks/T65.md), within the owner's "Close the gaps".] The injury and the foul (`0791:7D56`, `7EEF`), the binding of a pitch record (`A260`, `A2E6`), the bench picks (`A9B8`, `AAE8`), the substitution of a slot and of a player (`C5DC`, `C7EB`, `C88D`).
+
+### What was translated
+
+`crates/core/src/wave_foul.rs`: 1,152 Rust lines for 765 Python lines (707 in the routines, 58 in 11 same-module helpers, T46's measure): **1.51 Rust per Python line**. No new executor form and no harness change.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **9,000 of 9,000**: 9 main rows and 9 chain rows |
+| Equal at the first run | **18 of 18 rows** (60 cases each), unsteered and steered |
+| Reach (`coverage-v1.json`, 500 cases) | **every line, arc and jump of the 9 bodies**; 16 helper and import-time items, classified |
+| The gate (`m3-mutants-v1.json`, 120 cases) | **222 of 222 real mutants caught**, 1 equivalent; 221 at the first run |
+
+### What the first runs and the gate taught
+
+- **Unsteered cases already agreed**, but one routine's loop bound was random there and every case of it hit the harness's call cap: agreement on capped cases says little. A coherent world (distinct squads, players, pitch, bench map) replaced them before anything was measured.
+- **The one real miss** was a value the cases never held: a bench slot of 1, the least a set one can be.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-23 15:09 to 18:18): **about 190 min wall**, overlapping T64's CI wait for the first 80, of which about 150 min waiting for background runs (estimate), about 40 min working. Per 100 Python lines (765): **0.087** working, 0.41 wall clock.
+
+### What this says, and what it does not
+
+Limits, in full. The countries, players, tables and callee answers in the cases are synthetic. The chain rows end by design at a planted stop or bad return. The hours are this session's wall clock and the split is my estimate. The mutants are mine, written from the same reading as the steering.
+
+**Input for the owner.** 243 routines since T46. By the static count, the gaps left are **65 routines, about 6,700 Python lines**, 4 of them called directly by translated ones (the goal `67B6`, the ball handling `6188`, the substitution check `8062`, the in-match menu `ED8A`).
+
