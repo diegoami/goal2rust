@@ -285,3 +285,26 @@ pub fn store_local<H: crate::host::Host>(h: &mut H, r: &mut Regs, k: i64, width:
     let bp = get(h, r, Reg::Bp)?;
     wr(h, r, ss, bp as i64 + k, width, value, at)
 }
+
+/// `newgame_ui._sub(a, b, w, c)`: (a - b - c, [CF, ZF, SF, OF]).
+pub fn sub_f(a: i64, b: i64, w: u32, c: i64) -> (i64, [i64; 4]) {
+    let (mask, top) = ((1i64 << w) - 1, 1i64 << (w - 1));
+    let v = (a - b - c) & mask;
+    (v, [(a < b + c) as i64, (v == 0) as i64, (v & top != 0) as i64, ((a ^ b) & (a ^ v) & top != 0) as i64])
+}
+/// `newgame_ui._add`.
+pub fn add_f(a: i64, b: i64, w: u32, c: i64) -> (i64, [i64; 4]) {
+    let (mask, top) = ((1i64 << w) - 1, 1i64 << (w - 1));
+    let s = a + b + c;
+    let v = s & mask;
+    (v, [(s > mask) as i64, (v == 0) as i64, (v & top != 0) as i64, (!(a ^ b) & (a ^ v) & top != 0) as i64])
+}
+/// `newgame_ui._logic`.
+pub fn logic_f(v: i64, w: u32) -> (i64, [i64; 4]) {
+    (v, [0, (v == 0) as i64, (v & (1i64 << (w - 1)) != 0) as i64, 0])
+}
+/// `newgame_ui._eflags`: [CF, ZF, SF, OF] as the machine has them.
+pub fn eflags_f<H: Host>(h: &mut H) -> Res<[i64; 4], H> {
+    let e = h.reg(Reg::Eflags)?;
+    Ok([(e & 1) as i64, (e & 0x40 != 0) as i64, (e & 0x80 != 0) as i64, (e & 0x800 != 0) as i64])
+}
