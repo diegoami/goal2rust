@@ -4,3 +4,4 @@
 2026-12-23T23:03:00Z 364 mutants started as three parts, the receipt alongside
 2026-12-24T00:02:00Z four misses in the running first pass: two DX high words overwritten before any read (labelled equivalent); a huge country number (89FE) and fixture number 1 (8CA2, 8CCF) added, both probed caught
 2026-12-24T00:49:00Z more of the same: the country number for 8D84, 9028 and 9509 too, and nonzero bytes at DS:A96E for 9509; four probed caught
+2026-12-24T01:30:00Z first gate run: 355 of 364; all nine misses already handled (two equivalent, seven steered); second run of the six rows steered and the equivalents, the receipt redone
