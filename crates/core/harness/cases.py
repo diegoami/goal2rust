@@ -4109,7 +4109,12 @@ def last_lines(routine, seed, sp):
             for at in (-6, -8):                                         # the high bytes of the words at bp - 7 and bp - 9
                 out.append(f'poke {ret} {own(at):#x} 0')
     elif tail == 'EA09':                                                # every check passing, so that the later ones are asked
-        script = [pick([0, 0, 0, 0, 0, 0, 1, 1, 5]) for _ in range(200)]
+        script = [pick([0] * 40 + [1]) for _ in range(200)]
+        script[2] = 1                                                   # the first side managed: its eleven and every position asked
+        for k in range(-16, -1):                                        # the counts 214B:0018 zeroes; the scripted callee does not
+            out.append(f'poke 0791:EA94 {own(k):#x} 0')
+    elif tail == 'E022':                                                # every check answered "no message": the substitution is made
+        script = [pick([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0x4001]) for _ in range(200)]
     out.append('script ' + ' '.join(map(str, script)))
     return out
 
