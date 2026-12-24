@@ -4522,6 +4522,10 @@ def screens_lines(routine, seed, sp):
             values = [v & 0xFF for v in near] + [0, 1, 0x20, 0xFE, 0xFF]
             out.append(f'mem {region:#x} ' + bytes(pick(values) for _ in range(0x400)).hex())
         link(at, region)
+    below = max(0, sp - 0x800)                                   # what a local holds when only a callee would have written it
+    if sp > below:
+        out.append(f'fill {SS * 16 + below:#x} {sp - below:#x} {seed * 2 + 49} {pick(["sparse", "small", "full"])}')
+    words(0x46C, rng.randrange(1 << 16))                         # the BIOS tick count, read through segment 0
     parent = rng.randrange(0x9000, 0x9100) & ~1
     for off in range(-0x40, 0x20, 2):
         words(SS * 16 + ((parent + off) & 0xFFFF), pick([0, 1, 1, 2, 3, 5, 8, rng.randrange(1 << 16)]))
