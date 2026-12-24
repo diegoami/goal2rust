@@ -1,0 +1,7 @@
+2026-12-24T14:21:00Z T70 started while T69's CI ran: the 129 untranslated ports listed, the 16 called through tables found
+2026-12-24T14:38:00Z spec committed; the converter takes s16/s8
+2026-12-24T15:02:00Z all 31 translated and wired (27 of 31 main rows equal at the first 4-case run); 2,440 of 2,440 equal at 40 cases
+2026-12-24T15:43:27Z a clock in the case format, cases steered until coverage showed the bodies reached, 481 faults written; the gate (three parts, 60 cases) and the 500-case run (two parts) started
+2026-12-24T17:10:14Z 500-case run done
+2026-12-24T17:37:28Z gate done: 481 faults, all build, 474 caught; the 7 others read and found dead writes
+2026-12-24T17:40:00Z the 7 labelled and run again at 500 cases; coverage at 500 cases started

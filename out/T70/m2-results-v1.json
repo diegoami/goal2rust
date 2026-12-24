@@ -1,0 +1,1281 @@
+{
+ "chain": {
+  "000E:0572": {
+   "case_digest": "34d541d0afdd622933dfa0e6d56d4dcc7b53d370292669434fe9562e6aac50cd",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 200,
+    "stopped": 211
+   },
+   "differences": [],
+   "distinct_call_sequences": 21,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 91,
+    "5": 20,
+    "6": 47,
+    "7": 14,
+    "8": 1,
+    "9": 9
+   },
+   "name": "news_celebration",
+   "same": 500
+  },
+  "0791:20E3": {
+   "case_digest": "bf0207508979e08ba17ff77aa2c5d3f709a5b8355497a5535d926d1887337ce7",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 23,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "assign_marking_slots",
+   "same": 500
+  },
+  "0791:4151": {
+   "case_digest": "e4c4369928a72e1f052278efbc0f08e476900b8b2b7d1c92948a5e50cc18185e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 106,
+    "stopped": 103
+   },
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 239,
+    "2": 261
+   },
+   "name": "keeper_clearance_if_in_strip",
+   "same": 500
+  },
+  "0791:539F": {
+   "case_digest": "2c8ef0d3bb1146050b6572fb0e487292a9177f378b75ceaa63b4e7e14506c7c0",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 172,
+    "stopped": 173
+   },
+   "differences": [],
+   "distinct_call_sequences": 13,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 228,
+    "2": 95,
+    "3": 45,
+    "4": 51,
+    "6": 62,
+    "7": 3,
+    "8": 16
+   },
+   "name": "foul_outcome_line",
+   "same": 500
+  },
+  "0791:5474": {
+   "case_digest": "c6ac37ba19e17cb1ea28ba1240b126db3f3f5a377098248fb9e60005238b21a0",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 187,
+    "stopped": 197
+   },
+   "differences": [],
+   "distinct_call_sequences": 9,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 86,
+    "5": 74,
+    "6": 22
+   },
+   "name": "tackle_roll",
+   "same": 500
+  },
+  "0791:5513": {
+   "case_digest": "60e53b75a634f6f8e41f6a03e8e3db47d1ed4c9dc4fa3a335043f8fa0c7dd352",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 131,
+    "stopped": 123
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 239,
+    "2": 86,
+    "3": 175
+   },
+   "name": "challenge_foul_gate",
+   "same": 500
+  },
+  "0791:5565": {
+   "case_digest": "cfd3d930bab6291853fffd503681c494c07dabb641c3f2099b539637e20f6f10",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 109,
+    "stopped": 124
+   },
+   "differences": [],
+   "distinct_call_sequences": 11,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 121,
+    "1": 119,
+    "2": 178,
+    "3": 44,
+    "4": 22,
+    "6": 13,
+    "7": 1,
+    "8": 1,
+    "9": 1
+   },
+   "name": "challenge_duel",
+   "same": 500
+  },
+  "0791:59B3": {
+   "case_digest": "cefb8aaf929c569ea3eabc90eba12c53d1fcb3d4901b9143fb3553ecab377f75",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 94,
+    "stopped": 101
+   },
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 32,
+    "1": 270,
+    "2": 124,
+    "3": 74
+   },
+   "name": "check_woodwork",
+   "same": 500
+  },
+  "0791:61EC": {
+   "case_digest": "700677bbabe47f147b6300dd32575e8265715bb58e26bf478e554c2fca803944",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 183,
+    "stopped": 189
+   },
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 182
+   },
+   "name": "kick_off_to_conceding_side",
+   "same": 500
+  },
+  "0791:6240": {
+   "case_digest": "5b07cf2a703add33715026dc506653c9597f97ae1c0296c551d4f887486a9b26",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 130,
+    "stopped": 134
+   },
+   "differences": [],
+   "distinct_call_sequences": 12,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 221,
+    "2": 178,
+    "3": 90,
+    "4": 11
+   },
+   "name": "kick_off_state",
+   "same": 500
+  },
+  "0791:69BD": {
+   "case_digest": "270ff6e9667226593eeb757981c15cd95694395a7ca8c5bba7ad65dee200538d",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 173,
+    "stopped": 173
+   },
+   "differences": [],
+   "distinct_call_sequences": 9,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 149,
+    "3": 137,
+    "4": 50,
+    "5": 38,
+    "6": 3
+   },
+   "name": "kickoff_placement",
+   "same": 500
+  },
+  "0791:6E11": {
+   "case_digest": "3820fe5c9e5ac9be03b2bd57ce341dcf375c11eba35db1d7ff9da335a8ddeb08",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 166,
+    "stopped": 173
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 112,
+    "1": 98,
+    "2": 101,
+    "3": 49,
+    "4": 42,
+    "6": 98
+   },
+   "name": "dead_ball_throw_in",
+   "same": 500
+  },
+  "0791:7069": {
+   "case_digest": "48bae6faeeea8fee8c9e3d761047597244933874663ef20c7eeaf29249a888fb",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 85,
+    "stopped": 85
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 377,
+    "2": 109,
+    "3": 5,
+    "4": 3,
+    "5": 6
+   },
+   "name": "throw_in_state",
+   "same": 500
+  },
+  "0791:72F2": {
+   "case_digest": "3d9100fbd1cf2fa8cb5936183dc35a22539c6a06d9c9d46b3e39a6eb308f582d",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 112,
+    "stopped": 111
+   },
+   "differences": [],
+   "distinct_call_sequences": 7,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 239,
+    "2": 211,
+    "3": 29,
+    "4": 21
+   },
+   "name": "listing_0791_72F2",
+   "same": 500
+  },
+  "0791:73BA": {
+   "case_digest": "17f0f786e5e114c6e6581f3edbfb48bccc4dfa39c034689e1524dfa83a78a9e3",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 92,
+    "stopped": 92
+   },
+   "differences": [],
+   "distinct_call_sequences": 14,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 377,
+    "2": 50,
+    "3": 53,
+    "4": 7,
+    "5": 13
+   },
+   "name": "listing_0791_73BA",
+   "same": 500
+  },
+  "0791:74C2": {
+   "case_digest": "301a38762e1df3a30df0c8f2eb3c70f2ce84225a0a74374bae98af4988d9adbf",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 108,
+    "stopped": 105
+   },
+   "differences": [],
+   "distinct_call_sequences": 9,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 340,
+    "2": 99,
+    "3": 11,
+    "4": 13,
+    "5": 17,
+    "6": 20
+   },
+   "name": "free_kick_taker",
+   "same": 500
+  },
+  "0791:7621": {
+   "case_digest": "eeda13d8f4fec0a034fa490d48f3519d6b930f9178bfff6bd69a3a7352ef5832",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 179,
+    "stopped": 179
+   },
+   "differences": [],
+   "distinct_call_sequences": 21,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 194,
+    "2": 114,
+    "3": 53,
+    "4": 95,
+    "6": 30,
+    "7": 4,
+    "8": 2,
+    "9": 8
+   },
+   "name": "free_kick_state",
+   "same": 500
+  },
+  "0791:83A2": {
+   "case_digest": "2ad94cac807097f5e88f9d2df18cf826e578f551831123749f8a2962940f4afb",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 188,
+    "stopped": 199
+   },
+   "differences": [],
+   "distinct_call_sequences": 26,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 96,
+    "4": 96,
+    "5": 6,
+    "6": 32,
+    "7": 10,
+    "8": 4
+   },
+   "name": "move_ball",
+   "same": 500
+  },
+  "1771:5EE1": {
+   "case_digest": "06d301dc2921b421470929bf87a8d16a0943e15d058d844101428834591dddc7",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 129,
+    "stopped": 133
+   },
+   "differences": [],
+   "distinct_call_sequences": 18,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 282,
+    "2": 113,
+    "3": 51,
+    "4": 23,
+    "5": 7,
+    "6": 15,
+    "7": 1,
+    "8": 2,
+    "9": 6
+   },
+   "name": "sort_countries_by_points",
+   "same": 500
+  },
+  "1771:602D": {
+   "case_digest": "5a536e477bc50732fefd04ba1c01d32f1c98d33a803beefa59bce70476b6b9d8",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 208,
+    "stopped": 227
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "8": 65
+   },
+   "name": "world_placement_bonuses",
+   "same": 500
+  },
+  "1771:6103": {
+   "case_digest": "0eed6b184106e09b4dc7dea233cff4de7e20f92d5b82f45a49df7d2010b13f59",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "continent_placement_bonuses",
+   "same": 500
+  },
+  "1771:61F8": {
+   "case_digest": "fcc7848165a4b895579d2a91e8d64af5a66b73162b5c38c4bef046ae5d6e6eef",
+   "cases": 500,
+   "chain_ends": {},
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "add_group_points",
+   "same": 500
+  },
+  "1771:63A4": {
+   "case_digest": "7e243b620843661880b36fa22b60e34073a790d44ac1a4095b363e65e851bf6d",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 22,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "recompute_country_ranks",
+   "same": 500
+  },
+  "1771:6617": {
+   "case_digest": "4e10fdb9c9b329750a0e57bffd903327a3916b925c93cb17b5ccd214ab273db7",
+   "cases": 500,
+   "chain_ends": {},
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "mark_group_fixtures_managed",
+   "same": 500
+  },
+  "1771:6730": {
+   "case_digest": "0426bda53399b1b822713d6418cafecf7be41403271f792870df52ffa8b884af",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "stage_qualifying",
+   "same": 500
+  },
+  "1771:6B55": {
+   "case_digest": "11c40c8c847c0fc5033ee0c614fa63608eda9f831124fa7850a4ee1053173ca3",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "stage_continental_finals",
+   "same": 500
+  },
+  "1771:6E59": {
+   "case_digest": "793d1e0e3ae16198b8abd4c5c95723a2f8cb0ec4b80dc909b5c50d9be4864a0d",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 102,
+    "stopped": 119
+   },
+   "differences": [],
+   "distinct_call_sequences": 13,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 258,
+    "1": 59,
+    "2": 59,
+    "3": 29,
+    "4": 30,
+    "6": 27,
+    "8": 21,
+    "9": 17
+   },
+   "name": "stage_continental_knockout",
+   "same": 500
+  },
+  "1771:7090": {
+   "case_digest": "5f75c8d2e3ff0a7ca0835de3627d5a881bcd8df142974a28c19cd31f08a3f628",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "stage_playoffs",
+   "same": 500
+  },
+  "1771:71B2": {
+   "case_digest": "8ac925a45999cc175946b1a0241b5abbeef0b7135fc33128393f55c4a1b84a3e",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 236,
+    "stopped": 264
+   },
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 123,
+    "2": 133,
+    "3": 62,
+    "4": 54,
+    "6": 63,
+    "9": 65
+   },
+   "name": "stage_world_cup_groups",
+   "same": 500
+  },
+  "1771:74BE": {
+   "case_digest": "44f09f6af844977997c233aa20190714ab4e9bc7a61be32b524d5cef2654cc4a",
+   "cases": 500,
+   "chain_ends": {
+    "not-returned": 185,
+    "stopped": 195
+   },
+   "differences": [],
+   "distinct_call_sequences": 18,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 68,
+    "1": 112,
+    "2": 110,
+    "3": 48,
+    "4": 47,
+    "6": 94,
+    "8": 14,
+    "9": 7
+   },
+   "name": "stage_world_cup_knockout",
+   "same": 500
+  }
+ },
+ "meta": {
+  "cases_per_row": 500,
+  "partial": true,
+  "rows": [
+   "000E:0572",
+   "0791:20E3",
+   "0791:4151",
+   "0791:539F",
+   "0791:5474",
+   "0791:5513",
+   "0791:5565",
+   "0791:59B3",
+   "0791:61EC",
+   "0791:6240",
+   "0791:69BD",
+   "0791:6E11",
+   "0791:7069",
+   "0791:72F2",
+   "0791:73BA",
+   "0791:74C2",
+   "0791:7621",
+   "0791:83A2",
+   "1771:5EE1",
+   "1771:602D",
+   "1771:6103",
+   "1771:61F8",
+   "1771:63A4",
+   "1771:6617",
+   "1771:6730",
+   "1771:6B55",
+   "1771:6E59",
+   "1771:7090",
+   "1771:71B2",
+   "1771:74BE",
+   "23E4:11D7"
+  ]
+ },
+ "probes": {},
+ "routines": {
+  "000E:0572": {
+   "case_digest": "8c2445a9eefcc4799537241e6c454cae873aae7a49fde3675f1d535c4f30a4dd",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 17,
+   "errors": {},
+   "guest_calls_per_case": {
+    "10": 6,
+    "11": 12,
+    "12": 2,
+    "13": 6,
+    "4": 119,
+    "5": 111,
+    "6": 112,
+    "7": 88,
+    "8": 17,
+    "9": 27
+   },
+   "name": "news_celebration",
+   "same": 500
+  },
+  "0791:20E3": {
+   "case_digest": "1c74d98c8d493f58576117dbb39aadc288f7502fbad1e9e593dd3822aa91b44c",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 19,
+   "errors": {},
+   "guest_calls_per_case": {
+    "28": 145,
+    "29": 20,
+    "30": 1,
+    "31": 113,
+    "32": 113,
+    "33": 76,
+    "34": 32
+   },
+   "name": "assign_marking_slots",
+   "same": 500
+  },
+  "0791:4151": {
+   "case_digest": "c5161f8f3dc3723f94810a7f71f25500d3ae4aa01f5d88422d1743231cd6e88c",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 143,
+    "2": 357
+   },
+   "name": "keeper_clearance_if_in_strip",
+   "same": 500
+  },
+  "0791:539F": {
+   "case_digest": "5a181d6ccb562bdab5b202417554dee55a5294f7169f96cddfaac3709575a5e8",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 139,
+    "4": 40,
+    "6": 178,
+    "7": 38,
+    "8": 105
+   },
+   "name": "foul_outcome_line",
+   "same": 500
+  },
+  "0791:5474": {
+   "case_digest": "8a24ffae1595db18095a09b05a80b2bfc2fd9fe75d6caa134bd9c416104dd787",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "4": 130,
+    "5": 256,
+    "6": 114
+   },
+   "name": "tackle_roll",
+   "same": 500
+  },
+  "0791:5513": {
+   "case_digest": "6bb0dd5b118a7c12d4c6a5615f0edf6abb410a9e2f37bf44be88ad110b4b8c78",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 143,
+    "3": 357
+   },
+   "name": "challenge_foul_gate",
+   "same": 500
+  },
+  "0791:5565": {
+   "case_digest": "af16ccf8321b0e1e1e0baef57a47af107a94b1c3319e578fc8d34e02c42b6747",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 19,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 121,
+    "1": 36,
+    "10": 4,
+    "11": 4,
+    "12": 5,
+    "13": 2,
+    "2": 185,
+    "3": 62,
+    "4": 28,
+    "6": 32,
+    "7": 9,
+    "8": 9,
+    "9": 3
+   },
+   "name": "challenge_duel",
+   "same": 500
+  },
+  "0791:59B3": {
+   "case_digest": "f0ce9a8241cef9e96c4758a7446f119d1eaaf713188d9f2d283bd92afbd4e7f5",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 4,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 32,
+    "1": 213,
+    "2": 128,
+    "3": 127
+   },
+   "name": "check_woodwork",
+   "same": 500
+  },
+  "0791:61EC": {
+   "case_digest": "437237e60d544d9888c1fb8f90532f227dd9e1a9e3baad1774f05fec73387620",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "4": 500
+   },
+   "name": "kick_off_to_conceding_side",
+   "same": 500
+  },
+  "0791:6240": {
+   "case_digest": "372732f831415267b6d2e27ae652e23e16dbba100f1cd26c3fa38acfbd91f25f",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 10,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 128,
+    "2": 148,
+    "3": 189,
+    "4": 35
+   },
+   "name": "kick_off_state",
+   "same": 500
+  },
+  "0791:69BD": {
+   "case_digest": "f78aec66850e03911691eca34170b8066a772164dfec6ff10b5ab2ddcc772119",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 8,
+   "errors": {},
+   "guest_calls_per_case": {
+    "2": 32,
+    "3": 201,
+    "4": 78,
+    "5": 176,
+    "6": 13
+   },
+   "name": "kickoff_placement",
+   "same": 500
+  },
+  "0791:6E11": {
+   "case_digest": "d1b6dd8d350906a3c3060b944a0652395f6319e62c64e2a209e0fa240d149b9e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 2,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 112,
+    "6": 388
+   },
+   "name": "dead_ball_throw_in",
+   "same": 500
+  },
+  "0791:7069": {
+   "case_digest": "8090483800de4d3df50e26ff4160c43a02e2eb3f47ed97b3b045ae31cca806ec",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 341,
+    "2": 129,
+    "5": 30
+   },
+   "name": "throw_in_state",
+   "same": 500
+  },
+  "0791:72F2": {
+   "case_digest": "16455dc6734a62d679b40f3fe5ea78dcdc5ef80c50f47e914fbfd06654d0503a",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 143,
+    "2": 248,
+    "3": 60,
+    "4": 49
+   },
+   "name": "listing_0791_72F2",
+   "same": 500
+  },
+  "0791:73BA": {
+   "case_digest": "c08ddd33ec619bb5588666b667cb96560dd0c679c280c8af7fbb724a0f2df76f",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 341,
+    "2": 26,
+    "3": 87,
+    "4": 6,
+    "5": 40
+   },
+   "name": "listing_0791_73BA",
+   "same": 500
+  },
+  "0791:74C2": {
+   "case_digest": "15ce9cecf39a4c3ed769d1ec026d751887d8b39b39267780b8efa7dacdb22eff",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 6,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 287,
+    "2": 82,
+    "5": 55,
+    "6": 76
+   },
+   "name": "free_kick_taker",
+   "same": 500
+  },
+  "0791:7621": {
+   "case_digest": "63f43eef1712a0f9426af84fb2af10fc81a65aa9ad415ee6cd9920c54e08dfb5",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 64,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 93,
+    "10": 3,
+    "101": 1,
+    "11": 3,
+    "111": 1,
+    "12": 1,
+    "13": 4,
+    "14": 4,
+    "15": 3,
+    "16": 2,
+    "17": 5,
+    "18": 4,
+    "20": 2,
+    "21": 3,
+    "23": 2,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "3": 8,
+    "30": 3,
+    "31": 1,
+    "33": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "39": 1,
+    "4": 196,
+    "45": 1,
+    "46": 1,
+    "49": 1,
+    "5": 4,
+    "53": 1,
+    "6": 57,
+    "66": 1,
+    "68": 1,
+    "7": 42,
+    "71": 1,
+    "73": 1,
+    "75": 1,
+    "8": 25,
+    "83": 1,
+    "88": 1,
+    "9": 13,
+    "93": 1
+   },
+   "name": "free_kick_state",
+   "same": 500
+  },
+  "0791:83A2": {
+   "case_digest": "c2a201398c35be4be29b6a43540301c939ce1940b576e8ac35e1f87f01ead1b2",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 19,
+   "errors": {},
+   "guest_calls_per_case": {
+    "3": 100,
+    "4": 205,
+    "5": 28,
+    "6": 75,
+    "7": 67,
+    "8": 25
+   },
+   "name": "move_ball",
+   "same": 500
+  },
+  "1771:5EE1": {
+   "case_digest": "ec9367f9ee4fdd1691dcd9c4ea14acf4d3c54e951c51a6ede833018ef6f1bd67",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 40,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1": 205,
+    "10": 11,
+    "1019": 1,
+    "11": 15,
+    "1146": 1,
+    "12": 4,
+    "1236": 1,
+    "1295": 1,
+    "13": 2,
+    "1304": 1,
+    "1544": 1,
+    "1592": 1,
+    "1706": 1,
+    "2": 65,
+    "2187": 1,
+    "2735": 1,
+    "2750": 1,
+    "2884": 1,
+    "3": 54,
+    "3060": 1,
+    "338": 1,
+    "3568": 1,
+    "368": 1,
+    "393": 1,
+    "4": 36,
+    "419": 1,
+    "491": 1,
+    "5": 34,
+    "599": 1,
+    "6": 18,
+    "7": 9,
+    "8": 11,
+    "810": 1,
+    "9": 15
+   },
+   "name": "sort_countries_by_points",
+   "same": 500
+  },
+  "1771:602D": {
+   "case_digest": "a1622f873727e4e82783b6005c46128c17969aabf7285206dde500d41cc28df6",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "8": 500
+   },
+   "name": "world_placement_bonuses",
+   "same": 500
+  },
+  "1771:6103": {
+   "case_digest": "9a4184a46e15204df17af126eb2a4ce641306edc01808e4d8cfe539ac2c8855e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "32": 500
+   },
+   "name": "continent_placement_bonuses",
+   "same": 500
+  },
+  "1771:61F8": {
+   "case_digest": "9b349f09d11852091dd5738267fecb4898799c6e6c676a9a4fa18a51d9ef3332",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "add_group_points",
+   "same": 500
+  },
+  "1771:63A4": {
+   "case_digest": "7b07003dbaa5dae038aa9215b7f42ef1a856c5b843b3cb0a6186c407b13253ce",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 500,
+   "errors": {},
+   "guest_calls_per_case": {
+    "362": 1,
+    "364": 2,
+    "365": 2,
+    "368": 3,
+    "369": 1,
+    "370": 1,
+    "371": 3,
+    "372": 3,
+    "373": 4,
+    "374": 9,
+    "375": 6,
+    "376": 7,
+    "377": 13,
+    "378": 14,
+    "379": 16,
+    "380": 18,
+    "381": 24,
+    "382": 16,
+    "383": 20,
+    "384": 36,
+    "385": 33,
+    "386": 20,
+    "387": 32,
+    "388": 24,
+    "389": 20,
+    "390": 22,
+    "391": 26,
+    "392": 22,
+    "393": 15,
+    "394": 18,
+    "395": 16,
+    "396": 9,
+    "397": 13,
+    "398": 7,
+    "399": 7,
+    "400": 5,
+    "401": 2,
+    "402": 3,
+    "403": 1,
+    "404": 1,
+    "405": 2,
+    "407": 1,
+    "408": 1,
+    "410": 1
+   },
+   "name": "recompute_country_ranks",
+   "same": 500
+  },
+  "1771:6617": {
+   "case_digest": "97b821d9e4dae03b9afeb8bdc9a9098fd5811f779aa968708f06af336ae46a50",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "mark_group_fixtures_managed",
+   "same": 500
+  },
+  "1771:6730": {
+   "case_digest": "b038ab76d2f8a206d18e797864365f7b9f08cda402c3648f9ca424b9888cfcad",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 78,
+   "errors": {},
+   "guest_calls_per_case": {
+    "1031": 1,
+    "1047": 4,
+    "1063": 8,
+    "1079": 12,
+    "1095": 13,
+    "1111": 17,
+    "1127": 17,
+    "1143": 15,
+    "1159": 11,
+    "1175": 7,
+    "1191": 11,
+    "1207": 6,
+    "1239": 3,
+    "1255": 1,
+    "1351": 1,
+    "1399": 1,
+    "1431": 3,
+    "1447": 2,
+    "1463": 2,
+    "1479": 2,
+    "1495": 2,
+    "1511": 3,
+    "1527": 4,
+    "1543": 8,
+    "1559": 7,
+    "1575": 5,
+    "1591": 6,
+    "1607": 7,
+    "1623": 5,
+    "1639": 8,
+    "1655": 13,
+    "1671": 7,
+    "1687": 13,
+    "1703": 5,
+    "1719": 6,
+    "1735": 9,
+    "1751": 2,
+    "1767": 3,
+    "1783": 3,
+    "1799": 2,
+    "1815": 3,
+    "1879": 1,
+    "1895": 1,
+    "743": 240
+   },
+   "name": "stage_qualifying",
+   "same": 500
+  },
+  "1771:6B55": {
+   "case_digest": "ed1d1ccba2ac41437c0e0c6123f6133ecefd8ac035ac6414ea49472ce8bdf394",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 21,
+   "errors": {},
+   "guest_calls_per_case": {
+    "534": 1,
+    "550": 1,
+    "566": 1,
+    "582": 7,
+    "598": 10,
+    "614": 15,
+    "630": 24,
+    "646": 41,
+    "662": 54,
+    "678": 52,
+    "694": 51,
+    "710": 50,
+    "726": 52,
+    "742": 52,
+    "758": 29,
+    "774": 28,
+    "790": 15,
+    "806": 9,
+    "822": 5,
+    "838": 2,
+    "854": 1
+   },
+   "name": "stage_continental_finals",
+   "same": 500
+  },
+  "1771:6E59": {
+   "case_digest": "ecfdd847f6c4af2e50fcc85706271ccb48d324e1b2ed15b81c532b19202c1c3e",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 3,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 258,
+    "24": 114,
+    "8": 128
+   },
+   "name": "stage_continental_knockout",
+   "same": 500
+  },
+  "1771:7090": {
+   "case_digest": "269c8b1b365880410d5ba71a76b232db601714c6802cf2f93ae2964802f89810",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "40": 500
+   },
+   "name": "stage_playoffs",
+   "same": 500
+  },
+  "1771:71B2": {
+   "case_digest": "5956ee9df148a93461f0b03bc43993aa4ea0272ab8e9d677beb29dce8cc0ac18",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "388": 500
+   },
+   "name": "stage_world_cup_groups",
+   "same": 500
+  },
+  "1771:74BE": {
+   "case_digest": "88b371cf58b10f6b24df384dce878c08f2a2d5fe289aa7a3864806bfd4ecbdae",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 5,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 68,
+    "12": 72,
+    "6": 242,
+    "8": 118
+   },
+   "name": "stage_world_cup_knockout",
+   "same": 500
+  },
+  "23E4:11D7": {
+   "case_digest": "e020ec1c37c5569f62b5001ffd9289be8a559a756f017d27404841b1853254ba",
+   "cases": 500,
+   "differences": [],
+   "distinct_call_sequences": 1,
+   "errors": {},
+   "guest_calls_per_case": {
+    "0": 500
+   },
+   "name": "reference_seed_from_registers",
+   "same": 500
+  }
+ }
+}

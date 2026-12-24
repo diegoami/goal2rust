@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW or address in cases.LAST:       # T46 to T68 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW or address in cases.LAST or address in cases.DEAD:       # T46 to T70 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -4957,6 +4957,39 @@ class T70Dead(unittest.TestCase):
         for name, old, _, _, what in mine:
             self.assertEqual(self.source(name).count(old), 1, what)
 
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T70'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(cases.DEAD)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, sorted(cases.DEAD_GUEST)))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.DEAD[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        mine = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T70 ', 'EQUIVALENT: T70'))]
+        self.assertEqual([r['what'] for r in final], mine)
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (481, 7))
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the seven misses
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (481, 7))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        classes = {classification['items'][k]['class'] for k, _, _ in uncovered if k.startswith('body')}
+        self.assertLessEqual(classes, {'unreachable-structure'})
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 if __name__ == '__main__':
     unittest.main()
