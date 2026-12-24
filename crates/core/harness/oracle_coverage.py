@@ -85,6 +85,9 @@ def scope_report(statements, branches, lines_hit, arcs_hit, first, last, path=No
 def entry_functions():
     from original_match.port import load
     ents = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+    from original_match.port.newgame_ui import STUBBED      # T71: as oracle.build
+    for a, e in STUBBED.entries.items():
+        ents.setdefault(a, e)
     ents.update(oracle.probes())
     return ents
 

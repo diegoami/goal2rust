@@ -4996,5 +4996,32 @@ class T70Dead(unittest.TestCase):
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
+class T71Screens(unittest.TestCase):
+    """T71: the 26 other listing-style ports: where they are registered and the converted file. They need neither the oracle's run nor a
+    Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def source(self, name):
+        return (self.ROOT / 'crates' / 'core' / 'src' / name).read_text()
+
+    def test_the_twenty_six_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = self.source('bin/case.rs')
+        consts = {a: n for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source('wave_screens_listing.rs'))}
+        self.assertEqual((len(cases.SCREENS), sorted(cases.SCREENS)), (26, sorted(consts)))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], cases.SCREENS[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count('wave_screens_listing::' + const), 2, const)
+            self.assertEqual(run_all.row_variants(address), run_all.SCREEN_VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), run_all.SCREEN_VARIANTS.get(address, ()), address)
+
+    def test_the_converted_screens_are_what_the_converter_writes(self):
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import listing_to_rust
+        self.assertEqual(listing_to_rust.module(list(cases.SCREENS)), self.source('wave_screens_listing.rs'))
+
+
 if __name__ == '__main__':
     unittest.main()
