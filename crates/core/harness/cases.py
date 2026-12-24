@@ -4076,12 +4076,35 @@ def last_lines(routine, seed, sp):
     elif tail == '52CC':
         put(0, pick([one, other, rng.randrange(6)]))
     for i in range(1, 14):
-        byte(stack(parent + i - 0x10), pick([0, 1, 2, 3, 5]))            # 3EF8's and EA09's strings near the caller's frame
+        v = pick([0, 1, 2, 3, 5])                                        # 3E2F's own string near the caller's frame
+        if tail not in ('DEA6', 'E022', 'E2E6'):                         # not over the fields those three read there
+            byte(stack(parent + i - 0x10), v)
     if tail == '3E2F':
         byte(stack(parent - 0x10), 10)
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5]))))
     answers = [0, 0, 0, 0, 1, 1, 2, 3, 5, 9, 13, 13, 22, 65, 67, 82, 84, 0xA0, 0xAE, 0xAF, 0xB6, 0x100, 0x101, 0xFF, 0x4001, 0xFFFF]
-    out.append('script ' + ' '.join(str(pick(answers)) for _ in range(200)))
+    script = [pick(answers) for _ in range(200)]
+    if tail == '5B36':                                                  # past 2B51 to the duel and the catch; rolls that tie and parries of 1 and 2
+        byte(ds(0x8302), pick([0, 1]))
+        script = [pick([0, 0, 1, 1, 2, 2, 5, 5, 9, 0x100]) for _ in range(200)]
+        script[0] = 0 if rng.random() < 0.85 else 1
+    elif tail == '8206':                                                # the slot byte as a callee leaves it, read again for the fouls count
+        out.append(f'poke 0791:825F {ds(0x830C):#x} {pick([5, 11, 12, 12, 20])}')
+    # branches the coverage run did not reach, in draws after every other one
+    if tail == '8062':                                                  # a callee uses up the last substitution
+        for at in (0x9B3A, 0x9B3B):
+            out.append(f'poke 0791:81DE {ds(at):#x} {pick([0, 1])} {pick([0, 2])}')
+    elif tail == 'DC7E' and rng.random() < 0.15:                        # a pool base whose 80 places wrap: none is searched
+        for m in range(3):
+            words(ds(0x6D18 + 2 * m), 0xFFC0 + m)
+    elif tail == 'ED8A' and rng.random() < 0.5:                         # the tactics editor changes the tactics byte
+        for k in range(8):
+            out.append(f'poke 0791:EFEB {countries + 0xBF * k + 0x2D:#x} {rng.randrange(256)} {rng.randrange(256)}')
+    elif tail == '4B61':                                                # the marking item chosen while the editor runs
+        out.append(f'poke 1771:4BF7 {ds(0xF38):#x} {pick([5, 5, 1, 2])} {pick([5, 0, 4])}')
+    elif tail == 'EA09':                                                # every check passing, so that the later ones are asked
+        script = [pick([0, 0, 0, 0, 0, 0, 1, 1, 5]) for _ in range(200)]
+    out.append('script ' + ' '.join(map(str, script)))
     return out
 
 
