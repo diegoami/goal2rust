@@ -171,24 +171,24 @@
   "file": "wave_ball.rs",
   "what": "T68 duel [5B36]: a record word (line 137, column 35)",
   "routines": {
-   "0791:5B36": 38
+   "0791:5B36": 41
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 duel [5B36]: a test for zero (line 143, column 37)",
   "routines": {
-   "0791:5B36": 38
+   "0791:5B36": 41
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
@@ -200,91 +200,91 @@
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 duel [5B36]: a byte record to AX (line 219, column 34)",
   "routines": {
-   "0791:5B36": 13
+   "0791:5B36": 7
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a test for nonzero (line 233, column 36)",
   "routines": {
-   "0791:5B36": 33
+   "0791:5B36": 38
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a call target (line 298, column 33)",
   "routines": {
-   "0791:5B36": 10
+   "0791:5B36": 11
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a frame local (line 318, column 37)",
   "routines": {
-   "0791:5B36": 12
+   "0791:5B36": 18
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a register value (line 354, column 28)",
   "routines": {
-   "0791:5B36": 8
+   "0791:5B36": 12
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a data word (line 393, column 25)",
   "routines": {
-   "0791:5B36": 7
+   "0791:5B36": 4
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 catch [5B36]: a return site (line 410, column 14)",
   "routines": {
-   "0791:5B36": 7
+   "0791:5B36": 4
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
@@ -296,7 +296,7 @@
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
@@ -308,7 +308,7 @@
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
@@ -320,19 +320,19 @@
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
   "file": "wave_ball.rs",
   "what": "T68 duel_line [5B36]: a local written (line 431, column 30)",
   "routines": {
-   "0791:5B36": 71
+   "0791:5B36": 79
   },
   "cases": 120,
   "equivalent": false,
   "case_digests": {
-   "0791:5B36": "7b233fd17f917e5d3c772d496850a448fbd381eaba022ed5be1ef9c47b3866f3"
+   "0791:5B36": "d10ef45e532d39363f8bf1eba564c9546d9da70b2f4afb04353252484336fd75"
   }
  },
  {
@@ -5781,6 +5781,54 @@
   "equivalent": false,
   "case_digests": {
    "1771:517A (variant:sort-bytes-unswapped)": "dd93dbab3eb542fd341dd2414876574cf016d60ed3e910cd08e64e21d56b431d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a fixture marked 0xFE is still played",
+  "routines": {
+   "1771:85F7": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: the first-leg score written",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a draw on the night is not a win",
+  "routines": {
+   "1771:85F7": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: where the winner is written",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
   }
  }
 ]

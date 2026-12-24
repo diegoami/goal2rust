@@ -1,26 +1,26 @@
 {
  "chain": {
   "0791:5B36": {
-   "case_digest": "f2cae0b1a79c93de3962f6d8e5d9c4c46f66a0838feb4ece5cc6174af60367cc",
+   "case_digest": "8043d249b1e5b3806f8d95f6c1959025fb0a3ab43c82cf8e873027614baea5c2",
    "cases": 500,
    "chain_ends": {
-    "not-returned": 161,
-    "stopped": 173
+    "not-returned": 159,
+    "stopped": 171
    },
    "differences": [],
-   "distinct_call_sequences": 32,
+   "distinct_call_sequences": 30,
    "errors": {},
    "guest_calls_per_case": {
     "0": 112,
-    "1": 108,
-    "2": 105,
-    "3": 60,
-    "4": 37,
-    "5": 1,
-    "6": 41,
-    "7": 8,
-    "8": 5,
-    "9": 23
+    "1": 105,
+    "2": 109,
+    "3": 57,
+    "4": 42,
+    "5": 4,
+    "6": 42,
+    "7": 3,
+    "8": 11,
+    "9": 15
    },
    "name": "duel_line",
    "same": 500
@@ -751,25 +751,25 @@
  "probes": {},
  "routines": {
   "0791:5B36": {
-   "case_digest": "59f1c66e88226bc44338a215ce20e19c09f112f6af5165b261e4dedc2b672016",
+   "case_digest": "422e8e41cfb8c30618bb6beab4ecaea1b1daf19450e37e4502ec1a0591c2783f",
    "cases": 500,
    "differences": [],
-   "distinct_call_sequences": 38,
+   "distinct_call_sequences": 35,
    "errors": {},
    "guest_calls_per_case": {
     "0": 112,
-    "1": 14,
-    "2": 14,
-    "3": 46,
-    "4": 30,
-    "5": 12,
-    "6": 3,
-    "7": 35,
-    "8": 87,
-    "9": 23,
-    "10": 106,
+    "1": 12,
+    "2": 16,
+    "3": 32,
+    "4": 35,
+    "5": 21,
+    "6": 2,
+    "7": 39,
+    "8": 98,
+    "9": 27,
+    "10": 89,
     "11": 3,
-    "12": 7,
+    "12": 6,
     "13": 5,
     "14": 2,
     "15": 1

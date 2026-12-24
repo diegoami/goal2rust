@@ -12,20 +12,20 @@ wave_ball.rs T68 handle_player_at_ball [6188]: a test for zero (line 77, column 
 wave_ball.rs T68 handle_player_at_ball [6188]: a data byte (line 80, column 36)     differing cases {'0791:6188': 4}
 wave_ball.rs T68 handle_player_at_ball [6188]: a record byte (line 83, column 56)   differing cases {'0791:6188': 2}
 wave_ball.rs T68 handle_player_at_ball [6188]: a call target (line 87, column 42)   differing cases {'0791:6188': 2}
-wave_ball.rs T68 duel [5B36]: a record word (line 137, column 35)                   differing cases {'0791:5B36': 38}
-wave_ball.rs T68 duel [5B36]: a test for zero (line 143, column 37)                 differing cases {'0791:5B36': 38}
+wave_ball.rs T68 duel [5B36]: a record word (line 137, column 35)                   differing cases {'0791:5B36': 41}
+wave_ball.rs T68 duel [5B36]: a test for zero (line 143, column 37)                 differing cases {'0791:5B36': 41}
 wave_ball.rs T68 duel [5B36]: a bound (line 176, column 45)                         differing cases {'0791:5B36': 2}
-wave_ball.rs T68 duel [5B36]: a byte record to AX (line 219, column 34)             differing cases {'0791:5B36': 13}
-wave_ball.rs T68 catch [5B36]: a test for nonzero (line 233, column 36)             differing cases {'0791:5B36': 33}
-wave_ball.rs T68 catch [5B36]: a call target (line 298, column 33)                  differing cases {'0791:5B36': 10}
-wave_ball.rs T68 catch [5B36]: a frame local (line 318, column 37)                  differing cases {'0791:5B36': 12}
-wave_ball.rs T68 catch [5B36]: a register value (line 354, column 28)               differing cases {'0791:5B36': 8}
-wave_ball.rs T68 catch [5B36]: a data word (line 393, column 25)                    differing cases {'0791:5B36': 7}
-wave_ball.rs T68 catch [5B36]: a return site (line 410, column 14)                  differing cases {'0791:5B36': 7}
+wave_ball.rs T68 duel [5B36]: a byte record to AX (line 219, column 34)             differing cases {'0791:5B36': 7}
+wave_ball.rs T68 catch [5B36]: a test for nonzero (line 233, column 36)             differing cases {'0791:5B36': 38}
+wave_ball.rs T68 catch [5B36]: a call target (line 298, column 33)                  differing cases {'0791:5B36': 11}
+wave_ball.rs T68 catch [5B36]: a frame local (line 318, column 37)                  differing cases {'0791:5B36': 18}
+wave_ball.rs T68 catch [5B36]: a register value (line 354, column 28)               differing cases {'0791:5B36': 12}
+wave_ball.rs T68 catch [5B36]: a data word (line 393, column 25)                    differing cases {'0791:5B36': 4}
+wave_ball.rs T68 catch [5B36]: a return site (line 410, column 14)                  differing cases {'0791:5B36': 4}
 wave_ball.rs T68 duel_line [5B36]: a locals size (line 417, column 20)              differing cases {'0791:5B36': 88}
 wave_ball.rs T68 duel_line [5B36]: a data byte (line 418, column 21)                differing cases {'0791:5B36': 51}
 wave_ball.rs T68 duel_line [5B36]: a return site (line 421, column 29)              differing cases {'0791:5B36': 88}
-wave_ball.rs T68 duel_line [5B36]: a local written (line 431, column 30)            differing cases {'0791:5B36': 71}
+wave_ball.rs T68 duel_line [5B36]: a local written (line 431, column 30)            differing cases {'0791:5B36': 79}
 wave_ball.rs T68 slot_record [8206]: a sum (line 446, column 25)                    differing cases {'0791:8206': 120}
 wave_ball.rs T68 slot_player [8206]: a table (line 457, column 19)                  differing cases {'0791:8206': 33}
 wave_ball.rs T68 watched_foul_sequence [8206]: a locals size (line 464, column 20)  differing cases {'0791:8206': 120}
@@ -138,7 +138,7 @@ wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the placing first word       
 wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the placing second word                  differing cases {'0791:6ECF': 120}
 wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the line first word                      differing cases {'0791:6ECF': 120}
 wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the line number                          differing cases {'0791:6ECF': 120}
-wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty flag                         differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty flag byte                    differing cases {'0791:6ECF': 120}
 wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty flag byte                    differing cases {'0791:6ECF': 120}
 wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: its write site                           differing cases {'0791:6ECF': 120}
 wave_menu.rs T68 lineup_memory [A75D]: a locals size (line 64, column 20)           differing cases {'0791:A75D': 120}
@@ -480,3 +480,7 @@ wave_sel.rs  T68 [E44F]: the variant request-not-set ignored                    
 wave_sel.rs  T68 [E022]: the variant form-not-swapped ignored                       differing cases {'0791:E022 (variant:form-not-swapped)': 12}
 wave_sel.rs  T68 [EA09]: the variant keeper-check-inverted ignored                  differing cases {'0791:EA09 (variant:keeper-check-inverted)': 51}
 wave_sel.rs  T68 [517A]: the variant sort-bytes-unswapped ignored                   differing cases {'1771:517A (variant:sort-bytes-unswapped)': 60}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a fixture marked 0xFE is still played differing cases {'1771:85F7': 21}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: the first-leg score written      differing cases {'1771:85F7': 70}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a draw on the night is not a win differing cases {'1771:85F7': 3}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: where the winner is written      differing cases {'1771:85F7': 70}

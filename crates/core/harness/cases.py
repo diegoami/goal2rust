@@ -4086,7 +4086,7 @@ def last_lines(routine, seed, sp):
     script = [pick(answers) for _ in range(200)]
     if tail == '5B36':                                                  # past 2B51 to the duel and the catch; rolls that tie and parries of 1 and 2
         byte(ds(0x8302), pick([0, 1]))
-        script = [pick([0, 0, 1, 1, 2, 2, 5, 5, 9, 0x100]) for _ in range(200)]
+        script = [pick([0, 0, 1, 1, 2, 2, 5, 5, 9, 0x100, 0x100, 0x9000, 0xFFFF]) for _ in range(200)]
         script[0] = 0 if rng.random() < 0.85 else 1
     elif tail == '8206':                                                # the slot byte as a callee leaves it, read again for the fouls count
         out.append(f'poke 0791:825F {ds(0x830C):#x} {pick([5, 11, 12, 12, 20])}')

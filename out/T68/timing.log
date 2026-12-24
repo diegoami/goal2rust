@@ -7,3 +7,5 @@
 2026-12-24T05:24:00Z misses so far: seven equivalent (registers overwritten, dead code, an unused argument), two rows' paths too rare (steered); coverage found a generator loop writing over the squad screens' frame fields (fixed) and more branches steered; 30-case runs equal
 2026-12-24T06:11:00Z first gate run done: 482 mutants, all build; 40 caught in no case: 21 equivalent (20 labelled during the run, one after it) and 19 in rows whose cases were then steered; 442 caught; second run of the eleven steered rows and the equivalents, the receipt and the coverage started
 2026-12-24T07:25:00Z second to fourth gate runs done (E022 and EA09 needed zero answers and zeroed counts): 461 real faults, all caught, 21 equivalent; 500-case receipt 34,000 of 34,000; every record's case digests recomputed and current
+2026-12-24T08:28:00Z coverage at 500 cases: in the bodies only what cannot be reached; classification; receipts filed
+2026-12-24T08:31:00Z 85F7 was at 10 real faults after its equivalents, under the 12 of the Done-when: four added by hand, all caught (486 in all, 465 real)

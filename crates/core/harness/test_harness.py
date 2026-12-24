@@ -4783,7 +4783,7 @@ class T68Last(unittest.TestCase):
         final = json.loads((out / 'm3-mutants-v1.json').read_text())
         mine = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T68 ', 'EQUIVALENT: T68'))]
         self.assertEqual([r['what'] for r in final], mine)
-        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (482, 21))
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (486, 21))
         self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 1)
         first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the forty misses
         self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (482, 40))

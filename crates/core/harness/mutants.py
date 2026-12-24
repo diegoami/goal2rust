@@ -4031,6 +4031,10 @@ MUTANTS = [
     ('wave_sel.rs', '    if variant != Some("form-not-swapped") {', '    if variant != Some("form-not-swappedx") {', [('0791:E022', 'variant:form-not-swapped')], 'T68 [E022]: the variant form-not-swapped ignored'),
     ('wave_sel.rs', '                flag(h, &mut r, if variant != Some("keeper-check-inverted") { v > 1 } else { v == 1 })', '                flag(h, &mut r, if variant != Some("keeper-check-invertedx") { v > 1 } else { v == 1 })', [('0791:EA09', 'variant:keeper-check-inverted')], 'T68 [EA09]: the variant keeper-check-inverted ignored'),
     ('wave_sel.rs', '            if variant != Some("sort-bytes-unswapped") {', '            if variant != Some("sort-bytes-unswappedx") {', [('1771:517A', 'variant:sort-bytes-unswapped')], 'T68 [517A]: the variant sort-bytes-unswapped ignored'),
+    ('wave_menu.rs', '            if rb(h, &mut r, 0xFFF8)? >= 0xFE {', '            if rb(h, &mut r, 0xFFF8)? >= 0xFF {', ['1771:85F7'], 'T68 decide_playoff_aggregates [85F7]: a fixture marked 0xFE is still played'),
+    ('wave_menu.rs', '            wb(h, &mut r, 0, v, "1771:86E3")?;', '            wb(h, &mut r, 4, v, "1771:86E3")?;', ['1771:85F7'], 'T68 decide_playoff_aggregates [85F7]: the first-leg score written'),
+    ('wave_menu.rs', '            let mut win = al(h, &mut r)? > rb(h, &mut r, 0)?;', '            let mut win = al(h, &mut r)? >= rb(h, &mut r, 0)?;', ['1771:85F7'], 'T68 decide_playoff_aggregates [85F7]: a draw on the night is not a win'),
+    ('wave_menu.rs', '            wb(h, &mut r, 3, v, "1771:8728")?;', '            wb(h, &mut r, 2, v, "1771:8728")?;', ['1771:85F7'], 'T68 decide_playoff_aggregates [85F7]: where the winner is written'),
 ]
 
 
