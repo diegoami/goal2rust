@@ -4194,6 +4194,8 @@ def dead_lines(routine, seed, sp):
     parent = rng.randrange(0x9000, 0x9300) & ~1
     grand = parent + 0x80
     out.append(f'zf {" ".join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5])))}')
+    if tail == '11D7' and rng.random() < 0.6:                       # a host with a clock (the new game's) and one without
+        out.append(f'clock {rng.randrange(1 << 16)} {rng.randrange(1 << 16)}')
 
     if season:
         out.append(f'fill {countries:#x} 0xC000 {seed * 2 + 31} full')
@@ -4227,9 +4229,10 @@ def dead_lines(routine, seed, sp):
             byte(ds(0x9C7E + a), c)
         for k in range(0, 0x80):
             byte(ds(0x9CFF + k), pick([rng.randrange(1, 129), rng.randrange(1, 129), k + 1]))
-        for off, n, values in ((0x1102, 2, [1, 2, 4, 8, 0]), (0x1104, 4, [0, 1, 2, 3, 4]), (0x1106, 2, [0, 1, 6, 12]),
-                               (0x10C6, 16, [1, 2, 3, 4]), (0x10D5, 20, [1, 2, 3, 4, 8]), (0x10BC, 24, [1, 2, 3, 4]),
-                               (0x0F54, 0x1C0, [1, 2, 3, 4]), (0x10F9, 6, [1, 20, 33, 65, 97]), (0x1087, 0x36, [0, 0, 1, 2, 8])):
+        # the wide block first: the tables after it lie inside it
+        for off, n, values in ((0x0F54, 0x1C0, [1, 2, 3, 4]), (0x1102, 2, [1, 2, 4, 8, 0]), (0x1104, 4, [0, 1, 2, 3, 4]),
+                               (0x1106, 2, [0, 1, 6, 12]), (0x10C6, 16, [1, 2, 3, 4]), (0x10D5, 20, [1, 2, 3, 4, 8]),
+                               (0x10BC, 24, [1, 2, 3, 4]), (0x10F9, 6, [1, 20, 33, 65, 97]), (0x1087, 0x36, [0, 0, 1, 2, 8])):
             for k in range(n):
                 byte(ds(off + k), pick(values))
         for k in range(16):
@@ -4324,7 +4327,15 @@ def dead_lines(routine, seed, sp):
         elif tail == '72F2':
             put(0, parent)
             frame_pointer(parent, record_at)
-        if tail == '5565':
+        if tail == '539F':                                           # both coins and the near test failing: the plain foul line
+            script = [pick([0, 0, 0, 1]) for _ in range(200)]
+        elif tail == '59B3' and rng.random() < 0.6:                  # the ball at the post, dead centre or beside it
+            byte(ds(0x82F6), pick([0, 0, 1, 0xFF]))
+            byte(ds(0x82F7), pick([0x25, 0xDB]))
+            words(ds(0x8300), pick([5, 400]))
+            byte(ds(0x8325), 1)
+            script = [pick([0, 0, 0, 1]) for _ in range(200)]
+        elif tail == '5565':
             script = [pick(zeros) for _ in range(200)]
             script[0] = pick([0, 1, 1])
             script[4] = pick([1, 0xFF, 0])
@@ -4333,11 +4344,23 @@ def dead_lines(routine, seed, sp):
             script = [pick([0, 1, 1, 1, 1, 0xFF, 3, 7, 8, 9, 12]) for _ in range(200)]
             script[0] = pick([0, 0, 0, 1])
             script[2] = pick([script[2], 0, 0])
+            if rng.random() < 0.6:                                   # the ball's two signed bytes near the middle, deep enough to place
+                byte(ds(0x8315), pick([0, 1, 0xFF, 5, 0xFB, 8, 0xF8, 3]))
+                byte(ds(0x8316), pick([0x19, 0x18, 0x12, 0xE8, 0xEE, 0x1A, 0x20, 0x60, 0xA0]))
+                script[0] = 0
+                script[1] = pick([1, 1, 0xFF])
+            if rng.random() < 0.75:                                  # most players are not the holder: the holder goes to 74C2
+                byte(ds(0x830B), subject % 22 + 1)
+            if rng.random() < 0.2:                                   # the player already level with the ball
+                byte(ds(0x8315), slots[subject][7])
+            if rng.random() < 0.3:
+                script = [pick([0, 0, 1, 0xFF, 7]) for _ in range(200)]
+                script[0] = 0
         elif tail == '74C2':
             byte(record_at + 1, pick([0x25, 0xDB, 0x25, 0x24]))
             other = ds(0x80E8 + 0x16 * 1)
             byte(other + 1, pick([0x25, 0xDB, 0x25]))
-            byte(ds(0x80E8 + 0x16 * 12) + 1, pick([0x25, 0xDB, 0x25]))
+            byte(ds(0x80E8 + 0x16 * 12) + 1, pick([0x25, 0xDB, 0x25, 0x10]))
             script = [pick([1, 1, 1, 0, 0, 0x100, 5]) for _ in range(200)]
         elif tail == '6240':
             script = [pick([0, 1, 1, 0xFF, 0, 1, 5]) for _ in range(200)]

@@ -15,6 +15,8 @@ pub struct PlainHost {
     /// T60: the answers of the kit's key poll and key read, in turn (the case lines `polls` and `kitkeys`), and how many of each were taken
     pub polls: Vec<u32>,
     pub kitkeys: Vec<u32>,
+    /// T70: CX and DX as the host's clock answers INT 21h AH=2Ch (the case line `clock`), None on a host without a clock
+    pub clock: Option<(u16, u16)>,
     pub polled: usize,
     pub keyed: usize,
 }
@@ -63,7 +65,7 @@ impl PlainHost {
     pub fn new(load: u16) -> PlainHost {
         let mut regs = [0u32; 14];
         regs[EFLAGS] = 2;
-        PlainHost { memory: vec![0; MEM_SIZE as usize], load, regs, entries: vec![], log: vec![], polls: vec![], kitkeys: vec![], polled: 0, keyed: 0 }
+        PlainHost { memory: vec![0; MEM_SIZE as usize], load, regs, entries: vec![], log: vec![], polls: vec![], kitkeys: vec![], clock: None, polled: 0, keyed: 0 }
     }
 
     fn bounds(&self, linear: u32, n: usize) -> Result<(), String> {
@@ -75,6 +77,9 @@ impl PlainHost {
 }
 
 impl Host for PlainHost {
+    fn dos_time(&mut self) -> Option<(u16, u16)> {
+        self.clock
+    }
     type Err = String;
     fn reg(&mut self, r: Reg) -> Result<u32, String> {
         let (i, mask) = slot(r);

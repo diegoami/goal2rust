@@ -92,6 +92,8 @@ struct Case {
     /// T60: the kit's answers to a key poll and to a key read, in turn
     polls: Vec<u32>,
     kitkeys: Vec<u32>,
+    /// T70: the host clock's answer
+    clock: Option<(u16, u16)>,
 }
 
 /// T46: guest calls answered per case, at most (the same constant in harness/oracle.py)
@@ -764,7 +766,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![] };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], clock: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -800,12 +802,14 @@ fn main() {
                 case.pokes.push(((hex(seg), hex(off)), num(t[2]) as u32, t[3..].iter().map(|x| num(x) as u8).collect()));
             }
             "badret" => case.badret = Some(num(t[1]) as usize),
+            "clock" => case.clock = Some((num(t[1]) as u16, num(t[2]) as u16)),
             _ => {}
         }
     }
     host.load = case.load;
     host.polls = case.polls.clone();
     host.kitkeys = case.kitkeys.clone();
+    host.clock = case.clock;
     for (at, len, seed, mode) in &fills {
         let mut next = xorshift(*seed);
         for i in 0..*len {

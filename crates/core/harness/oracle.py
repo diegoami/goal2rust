@@ -38,7 +38,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[])
+                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[], clock=None)
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -65,6 +65,8 @@ def parse(text):
             case['stop'] = int(t[1], 0)  # T34: the K-th guest call is never answered
         elif t[0] == 'zf':
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
+        elif t[0] == 'clock':
+            case['clock'] = (int(t[1], 0), int(t[2], 0))  # T70: CX and DX as the host's clock answers INT 21h AH=2Ch
         elif t[0] == 'bump':
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
         elif t[0] in ('polls', 'kitkeys'):
@@ -156,6 +158,8 @@ class CaseKeys:
 
     def __init__(self, case, log):
         self.polls, self.kitkeys, self.log, self.polled, self.keyed = case['polls'], case['kitkeys'], log, 0, 0
+        if case.get('clock'):                     # T70: only then: the ports ask for it with getattr(mem.keys, 'dos_time', None)
+            self.dos_time = lambda: case['clock']
 
     def keypressed(self, site):
         self.log.append(f'poll {site}')
