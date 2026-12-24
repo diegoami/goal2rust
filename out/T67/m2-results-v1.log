@@ -1,0 +1,40 @@
+1771:76FA fixture_score_memory       500/500 equal  sequences   3  guest calls per case {0: 250, 1: 86, 5: 164}
+1771:77C3 fixture_row_memory         500/500 equal  sequences   2  guest calls per case {0: 250, 3: 250}
+1771:8CA2 competition_fixture_memory 500/500 equal  sequences   2  guest calls per case {0: 301, 1: 199}
+1771:5AC4 competition_stage_header_memory 500/500 equal  sequences   5  guest calls per case {0: 250, 5: 26, 6: 108, 7: 116}
+1771:8939 competition_header_memory  500/500 equal  sequences   3  guest calls per case {0: 250, 3: 140, 4: 110}
+1771:8A87 group_rows_memory          500/500 equal  sequences   2  guest calls per case {0: 250, 62: 250}
+1771:8E9A competition_groups_memory  500/500 equal  sequences   5  guest calls per case {0: 250, 5: 3, 7: 8, 17: 89, 19: 150}
+1771:958D competition_view_memory    500/500 equal  sequences  54  guest calls per case {0: 125, 3: 89, 4: 103, 5: 64, 6: 30, 7: 29, 8: 15, 9: 15, 10: 4, 11: 11, 12: 15}
+1771:5C94 listing_1771_5C94          500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:5CCB listing_1771_5CCB          500/500 equal  sequences   1  guest calls per case {0: 500}
+1771:883F listing_1771_883F          500/500 equal  sequences   5  guest calls per case {0: 250, 1: 71, 6: 24, 11: 15, 16: 140}
+1771:89C1 listing_1771_89C1          500/500 equal  sequences   2  guest calls per case {0: 250, 2: 250}
+1771:89FE listing_1771_89FE          500/500 equal  sequences   2  guest calls per case {0: 250, 1: 250}
+1771:8A5D listing_1771_8A5D          500/500 equal  sequences   3  guest calls per case {0: 250, 2: 128, 3: 122}
+1771:8CCF listing_1771_8CCF          500/500 equal  sequences   3  guest calls per case {0: 307, 3: 61, 4: 132}
+1771:91CE listing_1771_91CE          500/500 equal  sequences   7  guest calls per case {0: 250, 1: 26, 2: 49, 5: 16, 6: 32, 11: 38, 12: 89}
+1771:937C listing_1771_937C          500/500 equal  sequences  15  guest calls per case {0: 250, 2: 37, 3: 89, 4: 2, 6: 3, 7: 1, 8: 4, 9: 1, 10: 3, 18: 8, 19: 15, 25: 30, 26: 57}
+1771:8D84 listing_1771_8D84          500/500 equal  sequences  15  guest calls per case {0: 296, 12: 1, 13: 3, 14: 17, 15: 40, 16: 143}
+1771:9028 listing_1771_9028          500/500 equal  sequences   7  guest calls per case {0: 250, 7: 14, 9: 17, 11: 45, 12: 33, 13: 64, 14: 77}
+1771:9509 listing_1771_9509          500/500 equal  sequences   3  guest calls per case {0: 250, 5: 250}
+1771:76FA fixture_score_memory       chain 500/500 equal  sequences   5  guest calls per case {1: 243, 2: 89, 3: 43, 4: 37, 5: 88}  ends {'not-returned': 147, 'stopped': 145}
+1771:77C3 fixture_row_memory         chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 133, 3: 244}  ends {'not-returned': 158, 'stopped': 160}
+1771:8CA2 competition_fixture_memory chain 500/500 equal  sequences   2  guest calls per case {0: 93, 1: 407}  ends {'not-returned': 52, 'stopped': 47}
+1771:5AC4 competition_stage_header_memory chain 500/500 equal  sequences  10  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 20, 6: 78, 7: 30}  ends {'not-returned': 204, 'stopped': 221}
+1771:8939 competition_header_memory  chain 500/500 equal  sequences   4  guest calls per case {1: 123, 2: 133, 3: 162, 4: 82}  ends {'not-returned': 173, 'stopped': 174}
+1771:8A87 group_rows_memory          chain 500/500 equal  sequences   6  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 9: 65}  ends {'not-returned': 236, 'stopped': 264}
+1771:8E9A competition_groups_memory  chain 500/500 equal  sequences  15  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 2, 6: 62, 7: 2, 9: 62}  ends {'not-returned': 234, 'stopped': 262}
+1771:958D competition_view_memory    chain 500/500 equal  sequences  34  guest calls per case {1: 123, 2: 133, 3: 111, 4: 84, 5: 14, 6: 16, 7: 6, 8: 3, 9: 10}  ends {'not-returned': 188, 'stopped': 195}
+1771:5C94 listing_1771_5C94          chain 500/500 equal  sequences   1  guest calls per case {0: 500}  ends {}
+1771:5CCB listing_1771_5CCB          chain 500/500 equal  sequences   1  guest calls per case {0: 500}  ends {}
+1771:883F listing_1771_883F          chain 500/500 equal  sequences   6  guest calls per case {1: 229, 2: 109, 3: 38, 4: 38, 6: 44, 9: 42}  ends {'not-returned': 184, 'stopped': 206}
+1771:89C1 listing_1771_89C1          chain 500/500 equal  sequences   2  guest calls per case {1: 123, 2: 377}  ends {'not-returned': 125, 'stopped': 131}
+1771:89FE listing_1771_89FE          chain 500/500 equal  sequences   1  guest calls per case {1: 500}  ends {'not-returned': 67, 'stopped': 56}
+1771:8A5D listing_1771_8A5D          chain 500/500 equal  sequences   3  guest calls per case {1: 123, 2: 250, 3: 127}  ends {'not-returned': 148, 'stopped': 147}
+1771:8CCF listing_1771_8CCF          chain 500/500 equal  sequences   5  guest calls per case {0: 121, 1: 93, 2: 111, 3: 84, 4: 91}  ends {'not-returned': 140, 'stopped': 141}
+1771:91CE listing_1771_91CE          chain 500/500 equal  sequences  12  guest calls per case {1: 161, 2: 170, 3: 44, 4: 35, 5: 5, 6: 48, 9: 37}  ends {'not-returned': 186, 'stopped': 210}
+1771:937C listing_1771_937C          chain 500/500 equal  sequences  12  guest calls per case {1: 123, 2: 169, 3: 110, 4: 35, 5: 1, 6: 30, 9: 32}  ends {'not-returned': 182, 'stopped': 218}
+1771:8D84 listing_1771_8D84          chain 500/500 equal  sequences  14  guest calls per case {0: 95, 1: 102, 2: 109, 3: 53, 4: 44, 6: 44, 9: 53}  ends {'not-returned': 194, 'stopped': 211}
+1771:9028 listing_1771_9028          chain 500/500 equal  sequences  17  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 6: 63, 7: 3, 9: 62}  ends {'not-returned': 234, 'stopped': 263}
+1771:9509 listing_1771_9509          chain 500/500 equal  sequences   8  guest calls per case {1: 123, 2: 133, 3: 62, 4: 54, 5: 128}  ends {'not-returned': 183, 'stopped': 189}

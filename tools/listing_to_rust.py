@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PORT = ROOT / '.cache' / 'goal2-oracle' / 'goal2' / 'engine' / 'original_match' / 'port'
 REGS = {'ax': 'Ax', 'bx': 'Bx', 'cx': 'Cx', 'dx': 'Dx', 'si': 'Si', 'di': 'Di', 'bp': 'Bp', 'sp': 'Sp', 'es': 'Es'}
-LOCALS = {'_v': 'v_', '_a': 'a_', '_b': 'b_', '_off': 'off_', '_seg': 'seg_', 'unsigned': 'unsigned', 'signed': 'signed'}
+LOCALS = {'_v': 'v_', '_a': 'a_', '_b': 'b_', '_off': 'off_', '_seg': 'seg_', '_old': 'old_', '_divisor': 'divisor_', 'unsigned': 'unsigned', 'signed': 'signed'}
 BINARY = {ast.BitAnd: '&', ast.BitOr: '|', ast.BitXor: '^', ast.LShift: '<<', ast.RShift: '>>', ast.Add: '+', ast.Sub: '-', ast.Mult: '*'}
 COMPARE = {ast.Eq: '==', ast.NotEq: '!=', ast.Lt: '<', ast.Gt: '>', ast.LtE: '<=', ast.GtE: '>='}
 EFLAGS_AFTER_CALL = "z = bool(mem.reg('eflags') & 64)"
@@ -64,6 +64,9 @@ class Block:
             return f'!{self.value(node.operand)}'
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return f'-{self.value(node.operand)}'
+        if isinstance(node, ast.IfExp) and isinstance(node.test, ast.BinOp):     # the carry out of a shift: an integer test, constant arms
+            test = self.value(node.test)
+            return f'(if {test} != 0 {{ {self.value(node.body)} }} else {{ {self.value(node.orelse)} }})'
         if isinstance(node, ast.Call):
             name = ast.unparse(node.func)
             if name == '_read':
@@ -127,6 +130,13 @@ class Block:
                 else:
                     raise Unknown(text)
                 return
+            if isinstance(target, ast.Tuple) and isinstance(node.value, ast.Call) and ast.unparse(node.value.func) == 'divmod':
+                if [ast.unparse(t) for t in target.elts] != ['r.ax', 'r.dx'] or not all(isinstance(a, ast.Name) for a in node.value.args):
+                    raise Unknown(text)
+                left, right = (self.value(a) for a in node.value.args)
+                self.lines.append(f'r.set_i(Reg::Ax, {left} / {right});')       # both nonnegative: Rust's / and % are Python's
+                self.lines.append(f'r.set_i(Reg::Dx, {left} % {right});')
+                return
             if isinstance(target, ast.Name) and target.id == 'z':
                 self.lines.append(f'z = {self.value(node.value)};')
                 return
@@ -155,7 +165,7 @@ class Block:
 
 def function(address):
     """(module, name, the FunctionDef, the source lines) of the port registered at `address`."""
-    for module in ('rare', 'quick'):
+    for module in ('rare', 'quick', '_display_finals'):     # T64, T66 and T67's listing ports
         source = (PORT / f'{module}.py').read_text()
         for node in ast.parse(source).body:
             if isinstance(node, ast.FunctionDef) and any(isinstance(d, ast.Call) and d.args and getattr(d.args[0], 'value', None) == address
@@ -193,7 +203,7 @@ def convert(address):
             block.statement(statement)
         arm_code.append(f'0x{pc:04X} => {{\n{indent(block.rust(), 4)}\n}}')
     fn = name.replace('listing_', 'listing_').lower()
-    decls = ''.join(f'    let mut {v} = 0i64;\n' for v in ('v_', 'a_', 'b_', 'off_', 'seg_') if v in used)
+    decls = ''.join(f'    let mut {v} = 0i64;\n' for v in ('v_', 'a_', 'b_', 'off_', 'seg_', 'old_', 'divisor_') if v in used)
     body = indent('\n'.join(arm_code), 12)
     return f'''/// `{module}.{name}`.
 #[allow(unused_assignments, unused_variables, unused_mut, unused_parens, clippy::all)]

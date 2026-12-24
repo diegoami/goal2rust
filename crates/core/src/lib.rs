@@ -74,6 +74,8 @@ pub mod wave_bench;
 pub mod wave_foul;
 pub mod wave_goal;
 pub mod wave_goal_listing;
+pub mod wave_view;
+pub mod wave_view_listing;
 pub mod wave_tak;
 
 pub mod strings;
