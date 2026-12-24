@@ -77,6 +77,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.VIEW.items()],
     # T68: the last gaps (cases.LAST)
     *[(a, far, name) for a, (name, far) in cases.LAST.items()],
+    # T70: the ports translated code calls through tables (cases.DEAD)
+    *[(a, far, name) for a, (name, far) in cases.DEAD.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -116,6 +118,7 @@ CHAIN += list(cases.FOUL_GUEST)
 CHAIN += list(cases.GOAL_GUEST)
 CHAIN += list(cases.VIEW_GUEST)
 CHAIN += list(cases.LAST_GUEST)
+CHAIN += list(cases.DEAD_GUEST)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -209,9 +212,16 @@ LAST_VARIANTS = {
 }
 
 
+DEAD_VARIANTS = {'0791:69BD': ('kickoff-depth-dropped',), '0791:6E11': ('side-swapped',), '0791:7069': ('throw-step-3',),
+                 '1771:6617': ('rounds-of-next-param', 'mark-ff'), '1771:63A4': ('manager-score-reset-dropped',),
+                 '1771:6730': ('qualifying-draw-order-reversed', 'qualifying-group-plus-one'), '1771:6B55': ('continental-host-bound-seven',),
+                 '1771:6E59': ('continental-third-place-opponent',), '1771:71B2': ('world-host-bound-seven',),
+                 '1771:74BE': ('world-third-place-opponent',)}
+
+
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS, **LAST_VARIANTS}.get(address, ())
+    return DEAD_VARIANTS[address] if address in DEAD_VARIANTS else ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS, **LAST_VARIANTS}.get(address, ())
 
 
 def case_texts(address, far, count, chain=False, variants=()):
