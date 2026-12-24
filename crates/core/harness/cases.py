@@ -4515,13 +4515,15 @@ def screens_lines(routine, seed, sp):
     for n, at in enumerate(pointers):
         region = 0x40000 + 0x2000 * n
         out.append(f'fill {region:#x} 0x2000 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
+        if rng.random() < 0.4:                                   # the start of a record holds the values the routine looks for
+            out.append(f'mem {region:#x} ' + bytes(pick(near) & 0xFF for _ in range(0x100)).hex())
         link(at, region)
     parent = rng.randrange(0x9000, 0x9100) & ~1
     for off in range(-0x40, 0x20, 2):
         words(SS * 16 + ((parent + off) & 0xFFFF), pick([0, 1, 1, 2, 3, 5, 8, rng.randrange(1 << 16)]))
-    put(0, pick([parent, parent, 0, 1, 2, 5]))
+    put(0, pick([parent, parent, 0, 1, 2, 3, 4, 5, pick(near)]))
     for k in range(1, 8):
-        put(k, pick([0, 1, 1, 2, 3, 5, 8, 20, 0x100, rng.randrange(1 << 16)]))
+        put(k, pick([0, 1, 1, 2, 3, 4, 5, 8, 20, 0x100, pick(near), pick(near), rng.randrange(1 << 16)]))
     low = [v for v in near if v < 256]
     if tested and rets:                                          # a key or a flag written at a return, so that menus take each arm and end
         for ret in rets:
