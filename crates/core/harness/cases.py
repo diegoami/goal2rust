@@ -3767,8 +3767,10 @@ def view_lines(routine, seed, sp):
     else:
         put(0, parent)
         put(1, rng.choice([0, 1, 1, 0x100]))
-        if tail == '89FE' and rng.random() < 0.25:                        # 191 times this country number leaves a word
+        if tail in ('89FE', '8D84', '9028', '9509') and rng.random() < 0.25:     # 191 times this country number leaves a word
             words(SS * 16 + ((parent - 8) & 0xFFFF), 344 + rng.randrange(3))
+        if tail == '9509':                                                # it passes on the far pointer held at DS:A96E
+            blob(ds(0xA96E), [rng.randrange(1, 256) for _ in range(5)])
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(rng.choice([2, 3, 5]))))
     out.append('script ' + ' '.join(str(rng.choice([0, 0, 1, 1, 2, 3, 5, 9, 22, 0x100, 0x101, 0xFF, 0xFFFF])) for _ in range(200)))
     return out

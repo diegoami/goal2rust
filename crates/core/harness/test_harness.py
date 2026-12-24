@@ -4601,18 +4601,21 @@ class T67View(unittest.TestCase):
 
     def test_some_cases_hold_the_least_fixture_and_a_country_whose_product_leaves_a_word(self):
         ones = {'1771:8CA2': 0, '1771:8CCF': 0}
-        large = 0
+        large = {}
         for s in range(100):
             for address, k in (('1771:8CA2', 3), ('1771:8CCF', 5)):
                 image = self.image(address, s)
                 at = cases.SS * 16 + 0x2002 + 2 * k
                 ones[address] += (image[at] | image[at + 1] << 8) == 1
-            image = self.image('1771:89FE', s)
-            parent = image[cases.SS * 16 + 0x2002] | image[cases.SS * 16 + 0x2003] << 8
-            at = cases.SS * 16 + parent - 8
-            large += 0xBF * (image[at] | image[at + 1] << 8) > 0xFFFF
+            for address in ('1771:89FE', '1771:8D84', '1771:9028', '1771:9509'):
+                image = self.image(address, s)
+                parent = image[cases.SS * 16 + 0x2002] | image[cases.SS * 16 + 0x2003] << 8
+                at = cases.SS * 16 + parent - 8
+                large[address] = large.get(address, 0) + (0xBF * (image[at] | image[at + 1] << 8) > 0xFFFF)
+            image = self.image('1771:9509', s)
+            self.assertTrue(all(image.get(cases.DS_LINEAR + 0xA96E + i) for i in range(5)), s)
         self.assertGreaterEqual(min(ones.values()), 10, ones)
-        self.assertGreaterEqual(large, 10)
+        self.assertGreaterEqual(min(large.values()), 10, large)
 
     def test_the_mutants_cover_the_twenty_and_their_variants(self):
         mine = [m for m in mutants.MUTANTS if m[4].startswith('T67 ') or m[4].startswith('EQUIVALENT: T67')]
