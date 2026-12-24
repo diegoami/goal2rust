@@ -3747,13 +3747,13 @@ def view_lines(routine, seed, sp):
         put(0, parent)
         put(1, rng.choice([1, 40, 58]))
         put(2, rng.choice([1, 8, 20]))
-        put(3, rng.choice([0, fixture, fixture, fixture]))
+        put(3, rng.choice([0, 1, fixture, fixture, fixture]))       # 1: the least number that is drawn
     elif tail == '8CCF':
         for k in range(3):
             put(k, rng.choice([parent, 1, 8, 20]))
         put(3, rng.choice([1, 8, 40]))
         put(4, rng.choice([1, 8, 20]))
-        put(5, rng.choice([0, fixture, fixture, fixture]))
+        put(5, rng.choice([0, 1, fixture, fixture, fixture]))
     elif tail == '5AC4':
         put(0, rng.randrange(6))
         put(1, rng.choice([0, 0, 1, 0x100, 0x101]))
@@ -3767,6 +3767,8 @@ def view_lines(routine, seed, sp):
     else:
         put(0, parent)
         put(1, rng.choice([0, 1, 1, 0x100]))
+        if tail == '89FE' and rng.random() < 0.25:                        # 191 times this country number leaves a word
+            words(SS * 16 + ((parent - 8) & 0xFFFF), 344 + rng.randrange(3))
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(rng.choice([2, 3, 5]))))
     out.append('script ' + ' '.join(str(rng.choice([0, 0, 1, 1, 2, 3, 5, 9, 22, 0x100, 0x101, 0xFF, 0xFFFF])) for _ in range(200)))
     return out

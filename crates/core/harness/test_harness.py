@@ -4599,6 +4599,21 @@ class T67View(unittest.TestCase):
         self.assertTrue(30 <= sixteen <= 120, sixteen)
         self.assertEqual(groups, {1, 2, 8, 9, 12})
 
+    def test_some_cases_hold_the_least_fixture_and_a_country_whose_product_leaves_a_word(self):
+        ones = {'1771:8CA2': 0, '1771:8CCF': 0}
+        large = 0
+        for s in range(100):
+            for address, k in (('1771:8CA2', 3), ('1771:8CCF', 5)):
+                image = self.image(address, s)
+                at = cases.SS * 16 + 0x2002 + 2 * k
+                ones[address] += (image[at] | image[at + 1] << 8) == 1
+            image = self.image('1771:89FE', s)
+            parent = image[cases.SS * 16 + 0x2002] | image[cases.SS * 16 + 0x2003] << 8
+            at = cases.SS * 16 + parent - 8
+            large += 0xBF * (image[at] | image[at + 1] << 8) > 0xFFFF
+        self.assertGreaterEqual(min(ones.values()), 10, ones)
+        self.assertGreaterEqual(large, 10)
+
     def test_the_mutants_cover_the_twenty_and_their_variants(self):
         mine = [m for m in mutants.MUTANTS if m[4].startswith('T67 ') or m[4].startswith('EQUIVALENT: T67')]
         real = {}
