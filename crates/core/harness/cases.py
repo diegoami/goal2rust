@@ -4487,6 +4487,9 @@ SCREEN_STEER = {'000E:68A4': ([278], [],
                 '214B:1343', '214B:1360'])}
 
 
+SCREEN_STRINGS = {'000E:721E': 1, '1771:1C85': 1, '214B:1086': 4}    # the first of the two argument words
+
+
 def screens_lines(routine, seed, sp):
     """T71: extra case lines for the listing ports of the new game's screens and two of quick, in a stream of their own: the data segment,
     what its far pointers hold, the arguments, a caller's frame and the scripted answers, keys and flags."""
@@ -4515,8 +4518,9 @@ def screens_lines(routine, seed, sp):
     for n, at in enumerate(pointers):
         region = 0x40000 + 0x2000 * n
         out.append(f'fill {region:#x} 0x2000 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
-        if rng.random() < 0.4:                                   # the start of a record holds the values the routine looks for
-            out.append(f'mem {region:#x} ' + bytes(pick(near) & 0xFF for _ in range(0x100)).hex())
+        if rng.random() < 0.5:                                   # the first records hold the values the routine looks for
+            values = [v & 0xFF for v in near] + [0, 1, 0x20, 0xFE, 0xFF]
+            out.append(f'mem {region:#x} ' + bytes(pick(values) for _ in range(0x400)).hex())
         link(at, region)
     parent = rng.randrange(0x9000, 0x9100) & ~1
     for off in range(-0x40, 0x20, 2):
@@ -4531,6 +4535,12 @@ def screens_lines(routine, seed, sp):
                 at, _ = pick(tested)
                 values = [pick(low) for _ in range(pick([1, 2, 4, 7]))] + [pick([27, 27, 13, 0, 1])]
                 out.append(f'poke {ret} {ds(at):#x} ' + ' '.join(map(str, values)))
+    if routine in SCREEN_STRINGS:                                # an argument that is a far pointer to a string, with blanks in it
+        k = SCREEN_STRINGS[routine]
+        text = 0x60000 + 2 * rng.randrange(8)
+        out.append(f'mem {text:#x} ' + bytes(pick([0x20, 0x20, 65, 66, 97, 0, 46]) for _ in range(0x60)).hex())
+        put(k, text & 0xF)
+        put(k + 1, text >> 4)
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5]))))
     out.append('polls ' + ' '.join(str(pick([0, 0, 1])) for _ in range(pick([3, 5, 8]))) + ' 1')
     out.append('kitkeys ' + ' '.join(str(pick(low + [13, 27, 32, 8, 65, 72, 80])) for _ in range(12)))
