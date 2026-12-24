@@ -278,6 +278,34 @@ DEAD = {'0791:4151': ('keeper_clearance_if_in_strip', False),
         '1771:74BE': ('stage_world_cup_knockout', False)}
 DEAD_GUEST = tuple(a for a in DEAD if a != '23E4:11D7')
 ENTRIES.update({a: far for a, (_, far) in DEAD.items()})
+# T71: the other listing-style ports, the new game's screens and two of quick (address: (name, far))
+SCREENS = {'000E:68A4': ('listing_000E_68A4', True),
+           '000E:715E': ('listing_000E_715E', False),
+           '000E:721E': ('listing_000E_721E', False),
+           '000E:724A': ('listing_000E_724A', False),
+           '000E:7439': ('listing_000E_7439', True),
+           '0791:B19D': ('listing_0791_B19D', False),
+           '0791:D733': ('listing_0791_D733', False),
+           '1771:09A0': ('listing_1771_09A0', True),
+           '1771:101A': ('listing_1771_101A', False),
+           '1771:1934': ('listing_1771_1934', False),
+           '1771:1A7D': ('listing_1771_1A7D', False),
+           '1771:1C85': ('listing_1771_1C85', False),
+           '1771:1D5C': ('listing_1771_1D5C', False),
+           '1771:25EA': ('listing_1771_25EA', False),
+           '1771:26B9': ('listing_1771_26B9', True),
+           '1771:2D15': ('listing_1771_2D15', True),
+           '1771:78BA': ('listing_1771_78BA', False),
+           '1771:793F': ('listing_1771_793F', False),
+           '1771:7A9A': ('listing_1771_7A9A', False),
+           '1771:7BA2': ('listing_1771_7BA2', True),
+           '1771:9873': ('listing_1771_9873', False),
+           '1771:98C4': ('listing_1771_98C4', True),
+           '214B:0D90': ('listing_214B_0D90', False),
+           '214B:0E41': ('listing_214B_0E41', False),
+           '214B:0FB5': ('listing_214B_0FB5', False),
+           '214B:1086': ('listing_214B_1086', True)}
+ENTRIES.update({a: far for a, (_, far) in SCREENS.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -452,6 +480,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(last_lines(routine, seed, sp))
     if routine in DEAD and hand:
         lines.extend(dead_lines(routine, seed, sp))
+    if routine in SCREENS and hand:
+        lines.extend(screens_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -4394,6 +4424,41 @@ def dead_lines(routine, seed, sp):
                 byte(ds(0x764 + k), rng.randrange(12))
             script = [pick([0, 0, 1, 1, 2, 5, 11, 12, 13, 40, 0x100]) for _ in range(200)]
     out.append('script ' + ' '.join(map(str, script)))
+    return out
+
+
+def screens_lines(routine, seed, sp):
+    """T71: extra case lines for the listing ports of the new game's screens and two of quick, in a stream of their own: the data segment,
+    what its far pointers hold, the arguments, a caller's frame and the scripted answers, keys and flags."""
+    rng = random.Random(seed * 15013 + 71)
+    first = (sp + (4 if SCREENS[routine][1] else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    pick = rng.choice
+
+    def link(at, lin):
+        j = pick([0, 0, 1, 7, 0x100])
+        out.append(f'mem {ds(at):#x} {word((lin & 0xF) + 16 * j)}{word((lin >> 4) - j)}')
+
+    out.append(f'fill {ds(0):#x} 0xA900 {seed * 2 + 51} {["sparse", "small", "full"][seed % 3]}')      # first: what follows lies inside it
+    for n, at in enumerate((0x9B56, 0x9B68, 0x9B74, 0x9B78, 0xA917, 0xA91B, 0xA91F, 0xA923, 0xA927, 0xA92B, 0xA92F, 0xA937, 0xA93B, 0xA96A, 0xA96E, 0xA972)):
+        region = 0x40000 + 0x2000 * n
+        out.append(f'fill {region:#x} 0x2000 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
+        link(at, region)
+    parent = rng.randrange(0x9000, 0x9100) & ~1
+    for off in range(-0x40, 0x20, 2):
+        words(SS * 16 + ((parent + off) & 0xFFFF), pick([0, 1, 1, 2, 3, 5, 8, rng.randrange(1 << 16)]))
+    put(0, pick([parent, parent, 0, 1, 2, 5]))
+    for k in range(1, 8):
+        put(k, pick([0, 1, 1, 2, 3, 5, 8, 20, 0x100, rng.randrange(1 << 16)]))
+    out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5]))))
+    out.append('polls ' + ' '.join(str(pick([0, 0, 1])) for _ in range(pick([3, 5, 8]))) + ' 1')
+    out.append('kitkeys ' + ' '.join(str(pick([13, 27, 32, 0, 8, 65, 49, 72, 80, 59])) for _ in range(12)))
+    out.append('script ' + ' '.join(str(pick([0, 0, 1, 1, 2, 3, 5, 8, 13, 27, 32, 0x100, 0x101, 0xFF, 0xFFFF])) for _ in range(200)))
     return out
 
 

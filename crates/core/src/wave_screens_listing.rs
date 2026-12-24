@@ -3,7 +3,7 @@
 use crate::frame::{Cx, Machine, Value};
 use crate::host::Reg;
 use crate::idiom::*;
-use crate::listing::{add_f, eflags_f, lcall, logic_f, pop_w, rd, sub_f, wr};
+use crate::listing::{add_f, lcall, lcall_f, logic_f, pop_w, rd, sub_f, wr};
 use crate::regs::Regs;
 
 pub const LISTING_68A4: &str = "000E:68A4";
@@ -62,11 +62,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 68AB call 0x38e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:038E", 0, "000E:68AE", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:038E", 0, "000E:68AE", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 68AE mov ax, 1
                     r.set_i(Reg::Ax, 1);
                     // 68B1 push ax
@@ -111,11 +110,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 68C1 call 0x70b
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:070B", 3, "000E:68C4", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:070B", 3, "000E:68C4", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 68C4 mov ax, 2
                     r.set_i(Reg::Ax, 2);
                     // 68C7 push ax
@@ -132,11 +130,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 68CD call 0x70b
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:070B", 3, "000E:68D0", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:070B", 3, "000E:68D0", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 68D0 mov ax, 3
                     r.set_i(Reg::Ax, 3);
                     // 68D3 push ax
@@ -153,11 +150,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 68D9 call 0x70b
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:070B", 3, "000E:68DC", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:070B", 3, "000E:68DC", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 68DC lea di, [bp - 0x115]
                     let t25 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t25 - 0x115) & 0xFFFF));
@@ -215,11 +211,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 68F7 call far 1771:0947
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0947", 1, "000E:68FC", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0947", 1, "000E:68FC", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 68FC lea di, [bp - 0x15]
                     let t48 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t48 - 0x15) & 0xFFFF));
@@ -237,11 +232,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 6905 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "000E:690A", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "000E:690A", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 690A mov di, 0x687f
                     r.set_i(Reg::Di, 0x687F);
                     // 690D push cs
@@ -279,11 +273,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 691F call far 23E4:062A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:062A", 2, "000E:6924", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:062A", 2, "000E:6924", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 6924 mov di, 0x688e
                     r.set_i(Reg::Di, 0x688E);
                     // 6927 push cs
@@ -295,19 +288,17 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 6929 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "000E:692E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "000E:692E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 692E call 0x62f
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:062F", 6, "000E:6931", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:062F", 6, "000E:6931", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 6931 lea di, [bp - 0x115]
                     let t64 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t64 - 0x115) & 0xFFFF));
@@ -328,11 +319,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 693C call far 23E4:062A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:062A", 2, "000E:6941", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:062A", 2, "000E:6941", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 6941 lea di, [bp - 0x15]
                     let t69 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t69 - 0x15) & 0xFFFF));
@@ -345,11 +335,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 6946 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "000E:694B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "000E:694B", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 694B mov di, 0x6896
                     r.set_i(Reg::Di, 0x6896);
                     // 694E push cs
@@ -369,11 +358,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 6955 call 0x75f
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:075F", 6, "000E:6958", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:075F", 6, "000E:6958", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 6958 mov al, 0
                     let t76 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t76 & 0xFF00) | ((0 & 0xFF) << 0)));
@@ -395,11 +383,10 @@ pub async fn listing_000e_68a4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 6961 call 0x5f6
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:05F6", 3, "000E:6964", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:05F6", 3, "000E:6964", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 6964 mov sp, bp
                     let t82 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Sp, t82);
@@ -632,11 +619,10 @@ pub async fn listing_000e_715e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 71BC call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "000E:71C1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "000E:71C1", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 71C1 mov al, byte ptr [bp - 2]
                     let t55 = get(h, &mut r, Reg::Ax)? as i64;
                     let t56 = r.ss(h)? as i64;
@@ -690,11 +676,10 @@ pub async fn listing_000e_715e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 71D8 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "000E:71DD", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "000E:71DD", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 71DD mov al, byte ptr [bp + 6]
                     let t78 = get(h, &mut r, Reg::Ax)? as i64;
                     let t79 = r.ss(h)? as i64;
@@ -721,11 +706,10 @@ pub async fn listing_000e_715e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 71E9 call far 214B:0205
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0205", 7, "000E:71EE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0205", 7, "000E:71EE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 71EE lea di, [bp - 0x106]
                     let t87 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t87 - 0x106) & 0xFFFF));
@@ -770,11 +754,10 @@ pub async fn listing_000e_715e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7201 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "000E:7206", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "000E:7206", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7206 mov ax, word ptr [bp + 6]
                     let t105 = r.ss(h)? as i64;
                     let t106 = get(h, &mut r, Reg::Bp)? as i64;
@@ -808,13 +791,9 @@ pub async fn listing_000e_715e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7213 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "000E:7218", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "000E:7218", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7218;
             }
             0x7218 => {
@@ -909,13 +888,9 @@ pub async fn listing_000e_721e<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 723A call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "000E:723F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "000E:723F", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x723F;
             }
             0x723F => {
@@ -1129,13 +1104,9 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 72A1 call far 1771:0F58
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0F58", 3, "000E:72A6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0F58", 3, "000E:72A6", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x72A6;
             }
             0x72A6 => {
@@ -1180,11 +1151,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 72B9 call far 1771:0947
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0947", 1, "000E:72BE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0947", 1, "000E:72BE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 72BE mov al, 8
                     let t17 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t17 & 0xFF00) | ((8 & 0xFF) << 0)));
@@ -1208,11 +1178,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 72C9 call far 214B:026D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "000E:72CE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "000E:72CE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 72CE les di, ptr [bp - 0x1d]
                     let t23 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t23 - 0x1D) & 0xFFFF);
@@ -1254,19 +1223,17 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 72E3 call far 1771:0AF8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0AF8", 3, "000E:72E8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0AF8", 3, "000E:72E8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 72E8 call 0x7072
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:7072", 0, "000E:72EB", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:7072", 0, "000E:72EB", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 72EB push ax
                     let t38 = get(h, &mut r, Reg::Ax)? as i64;
                     r.push(h, (t38) as u32 & 0xFFFF)?;
@@ -1284,11 +1251,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 72F2 call 0x721e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:721E", 4, "000E:72F5", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:721E", 4, "000E:72F5", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 72F5 or al, al
                     let t42 = get(h, &mut r, Reg::Ax)? as i64;
                     let t43 = get(h, &mut r, Reg::Ax)? as i64;
@@ -1360,11 +1326,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7312 call 0x721e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:721E", 4, "000E:7315", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:721E", 4, "000E:7315", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7315 or al, al
                     let t26 = get(h, &mut r, Reg::Ax)? as i64;
                     let t27 = get(h, &mut r, Reg::Ax)? as i64;
@@ -1401,19 +1366,17 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7324 call 0x715e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:715E", 3, "000E:7327", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:715E", 3, "000E:7327", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7327 call far 1771:55FC
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:55FC", 0, "000E:732C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:55FC", 0, "000E:732C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 732C or al, al
                     let t6 = get(h, &mut r, Reg::Ax)? as i64;
                     let t7 = get(h, &mut r, Reg::Ax)? as i64;
@@ -1574,11 +1537,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7376 call far 1771:0F58
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0F58", 3, "000E:737B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0F58", 3, "000E:737B", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 737B push word ptr [bp - 4]
                     let t20 = r.ss(h)? as i64;
                     let t21 = get(h, &mut r, Reg::Bp)? as i64;
@@ -1595,11 +1557,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7383 call 0x715e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:715E", 3, "000E:7386", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:715E", 3, "000E:7386", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7386 lea di, [bp - 0x121]
                     let t25 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t25 - 0x121) & 0xFFFF));
@@ -1656,11 +1617,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 73A0 call far 1771:580B
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:580B", 1, "000E:73A5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:580B", 1, "000E:73A5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 73A5 lea di, [bp - 0x19]
                     let t47 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t47 - 0x19) & 0xFFFF));
@@ -1678,11 +1638,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 73AE call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "000E:73B3", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "000E:73B3", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 73B3 les di, ptr [bp - 0x21]
                     let t51 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t51 - 0x21) & 0xFFFF);
@@ -1728,11 +1687,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 73C7 call far 1771:59D8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:59D8", 0, "000E:73CC", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:59D8", 0, "000E:73CC", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 73CC or al, al
                     let t1 = get(h, &mut r, Reg::Ax)? as i64;
                     let t2 = get(h, &mut r, Reg::Ax)? as i64;
@@ -1767,11 +1725,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 73DB call far 23E4:062A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:062A", 2, "000E:73E0", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:062A", 2, "000E:73E0", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 73E0 mov di, 0x7248
                     r.set_i(Reg::Di, 0x7248);
                     // 73E3 push cs
@@ -1783,11 +1740,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 73E5 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "000E:73EA", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "000E:73EA", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 73EA les di, ptr [bp - 0x21]
                     let t9 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t9 - 0x21) & 0xFFFF);
@@ -1865,11 +1821,10 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 740A call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "000E:740F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "000E:740F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 740F lea di, [bp - 0x19]
                     let t10 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t10 - 0x19) & 0xFFFF));
@@ -1887,13 +1842,9 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7418 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "000E:741D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "000E:741D", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x741D;
             }
             0x741D => {
@@ -1936,13 +1887,9 @@ pub async fn listing_000e_724a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7430 call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "000E:7435", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "000E:7435", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7435;
             }
             0x7435 => {
@@ -2017,19 +1964,17 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 744A call far 214B:05DB
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:05DB", 0, "000E:744F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:05DB", 0, "000E:744F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 744F call far 1771:5BF6
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:5BF6", 0, "000E:7454", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:5BF6", 0, "000E:7454", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7454 mov di, 0x649a
                     r.set_i(Reg::Di, 0x649A);
                     // 7457 push ds
@@ -2049,11 +1994,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 745E call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "000E:7463", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "000E:7463", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7463 mov di, 0x5aba
                     r.set_i(Reg::Di, 0x5ABA);
                     // 7466 push ds
@@ -2073,11 +2017,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 746D call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "000E:7472", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "000E:7472", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7472 mov di, 0x5788
                     r.set_i(Reg::Di, 0x5788);
                     // 7475 push ds
@@ -2097,11 +2040,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 747C call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "000E:7481", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "000E:7481", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7481 les di, ptr [bp - 6]
                     let t13 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t13 - 6) & 0xFFFF);
@@ -2158,13 +2100,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 749A call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "000E:749F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "000E:749F", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x749F;
             }
             0x749F => {
@@ -2237,19 +2175,17 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 74BC call far 1771:4D8A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:4D8A", 1, "000E:74C1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:4D8A", 1, "000E:74C1", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 74C1 call 0x724a
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:724A", 0, "000E:74C4", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:724A", 0, "000E:74C4", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 74C4 les di, ptr [bp - 6]
                     let t30 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t30 - 6) & 0xFFFF);
@@ -2544,11 +2480,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 754B call far 1771:0947
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0947", 1, "000E:7550", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0947", 1, "000E:7550", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7550 mov ax, word ptr [bp - 2]
                     let t9 = r.ss(h)? as i64;
                     let t10 = get(h, &mut r, Reg::Bp)? as i64;
@@ -2578,13 +2513,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 755F call far 214B:026D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "000E:7564", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "000E:7564", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7564;
             }
             0x7564 => {
@@ -2660,11 +2591,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7589 call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "000E:758E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "000E:758E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 758E cmp word ptr [0xb0], 6
                     let t22 = h.ds() as i64;
                     let t23 = rd(h, &mut r, t22 as u32, (0xB0 & 0xFFFF), 16)? as i64;
@@ -2740,13 +2670,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 75B2 call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "000E:75B7", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "000E:75B7", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x75B7;
             }
             0x75B7 => {
@@ -2787,19 +2713,17 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 75C7 call far 23E4:025D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:025D", 5, "000E:75CC", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:025D", 5, "000E:75CC", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 75CC call far 214B:08DD
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:08DD", 0, "000E:75D1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:08DD", 0, "000E:75D1", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 75D1 mov di, 0xb0
                     r.set_i(Reg::Di, 0xB0);
                     // 75D4 push ds
@@ -2816,11 +2740,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 75DA call far 214B:1507
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1507", 3, "000E:75DF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1507", 3, "000E:75DF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 75DF mov al, byte ptr [0xa976]
                     let t15 = get(h, &mut r, Reg::Ax)? as i64;
                     let t16 = h.ds() as i64;
@@ -2971,13 +2894,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7620 call far 0791:E44F
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "0791:E44F", 1, "000E:7625", true).await?;
+                let (next, ff) = lcall_f(cx, r, "0791:E44F", 1, "000E:7625", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7625;
             }
             0x7625 => {
@@ -3124,13 +3043,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7662 call far 1771:1981
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1981", 1, "000E:7667", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1981", 1, "000E:7667", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7667;
             }
             0x7667 => {
@@ -3181,11 +3096,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 767D call far 1771:26B9
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:26B9", 1, "000E:7682", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:26B9", 1, "000E:7682", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7682 jmp 0x77cb
                     Ok(())
                 })?;
@@ -3206,11 +3120,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 768A call 0
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:0000", 0, "000E:768D", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:0000", 0, "000E:768D", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 768D jmp 0x77cb
                     Ok(())
                 })?;
@@ -3352,11 +3265,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 76CA call far 1771:958D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:958D", 3, "000E:76CF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:958D", 3, "000E:76CF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 76CF jmp 0x77cb
                     Ok(())
                 })?;
@@ -3382,11 +3294,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 76DB call far 1771:26B9
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:26B9", 1, "000E:76E0", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:26B9", 1, "000E:76E0", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 76E0 jmp 0x77cb
                     Ok(())
                 })?;
@@ -3519,13 +3430,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 771A call far 0791:E44F
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "0791:E44F", 1, "000E:771F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "0791:E44F", 1, "000E:771F", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x771F;
             }
             0x771F => {
@@ -3557,11 +3464,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 772A call 0x7072
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:7072", 0, "000E:772D", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:7072", 0, "000E:772D", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 772D or al, al
                     let t1 = get(h, &mut r, Reg::Ax)? as i64;
                     let t2 = get(h, &mut r, Reg::Ax)? as i64;
@@ -3781,11 +3687,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7785 call 0x57e5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:57E5", 1, "000E:7788", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:57E5", 1, "000E:7788", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7788 or al, al
                     let t30 = get(h, &mut r, Reg::Ax)? as i64;
                     let t31 = get(h, &mut r, Reg::Ax)? as i64;
@@ -3867,11 +3772,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 77A9 call 0x5cf4
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:5CF4", 1, "000E:77AC", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:5CF4", 1, "000E:77AC", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 77AC or al, al
                     let t30 = get(h, &mut r, Reg::Ax)? as i64;
                     let t31 = get(h, &mut r, Reg::Ax)? as i64;
@@ -3925,11 +3829,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 77BF call 0x70b9
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "000E:70B9", 0, "000E:77C2", false).await?;
+                let (next, ff) = lcall_f(cx, r, "000E:70B9", 0, "000E:77C2", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 77C2 jmp 0x77cb
                     Ok(())
                 })?;
@@ -3984,11 +3887,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 77D1 call far 16D6:0945
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "16D6:0945", 0, "000E:77D6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "16D6:0945", 0, "000E:77D6", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 77D6 jmp 0x781b
                     Ok(())
                 })?;
@@ -4047,11 +3949,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 77F1 call far 1771:09A0
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:09A0", 3, "000E:77F6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:09A0", 3, "000E:77F6", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 77F6 jmp 0x781b
                     Ok(())
                 })?;
@@ -4082,11 +3983,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7800 call far 0791:112C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "0791:112C", 0, "000E:7805", true).await?;
+                let (next, ff) = lcall_f(cx, r, "0791:112C", 0, "000E:7805", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7805 jmp 0x781b
                     Ok(())
                 })?;
@@ -4107,11 +4007,10 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 780B call far 1771:08B5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:08B5", 0, "000E:7810", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:08B5", 0, "000E:7810", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7810 jmp 0x781b
                     Ok(())
                 })?;
@@ -4132,13 +4031,9 @@ pub async fn listing_000e_7439<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7816 call far 1771:090F
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:090F", 0, "000E:781B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:090F", 0, "000E:781B", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x781B;
             }
             0x781B => {
@@ -6891,11 +6786,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 09BC call 0
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0000", 0, "1771:09BF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0000", 0, "1771:09BF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 09BF mov dl, al
                     let t1 = get(h, &mut r, Reg::Dx)? as i64;
                     let t2 = get(h, &mut r, Reg::Ax)? as i64;
@@ -6975,13 +6869,9 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 09E6 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:09EB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:09EB", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x09EB;
             }
             0x09EB => {
@@ -7003,11 +6893,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 09F5 call 0x947
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0947", 1, "1771:09F8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0947", 1, "1771:09F8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 09F8 lea di, [bp - 0x10]
                     let t7 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t7 - 0x10) & 0xFFFF));
@@ -7025,11 +6914,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A01 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:0A06", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:0A06", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A06 lea di, [bp - 0x10]
                     let t11 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t11 - 0x10) & 0xFFFF));
@@ -7078,11 +6966,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A1D call far 214B:1086
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1086", 6, "1771:0A22", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1086", 6, "1771:0A22", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A22 lea di, [bp - 0x10]
                     let t31 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t31 - 0x10) & 0xFFFF));
@@ -7109,19 +6996,17 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A31 call 0x947
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0947", 1, "1771:0A34", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0947", 1, "1771:0A34", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A34 call far 23E4:072F
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:072F", 4, "1771:0A39", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:072F", 4, "1771:0A39", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A39 jne 0xa3d
                     Ok(())
                 })?;
@@ -7230,11 +7115,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A65 call far 23E4:07DB
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:07DB", 4, "1771:0A6A", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:07DB", 4, "1771:0A6A", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A6A cmp byte ptr [bp - 0x10], 0
                     let t6 = r.ss(h)? as i64;
                     let t7 = get(h, &mut r, Reg::Bp)? as i64;
@@ -7266,11 +7150,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A76 call far 23E4:19B2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:19B2", 1, "1771:0A7B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:19B2", 1, "1771:0A7B", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A7B mov byte ptr [bp - 0xf], al
                     let t6 = r.ss(h)? as i64;
                     let t7 = get(h, &mut r, Reg::Bp)? as i64;
@@ -7329,11 +7212,10 @@ pub async fn listing_1771_09a0<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0A97 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:0A9C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:0A9C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0A9C mov byte ptr [0xc1a], 1
                     let t27 = h.ds() as i64;
                     wr(h, &mut r, t27 as u32, (0xC1A & 0xFFFF), 8, (1) as u32, "1771:0A9C")?;
@@ -7441,11 +7323,10 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1039 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:103E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:103E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 103E lea di, [bp - 0x10]
                     let t22 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t22 - 0x10) & 0xFFFF));
@@ -7482,11 +7363,10 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 104F call far 214B:1086
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1086", 6, "1771:1054", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1086", 6, "1771:1054", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1054 cmp byte ptr [bp - 0x10], 0
                     let t33 = r.ss(h)? as i64;
                     let t34 = get(h, &mut r, Reg::Bp)? as i64;
@@ -7601,11 +7481,10 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1083 call far 23E4:072F
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:072F", 4, "1771:1088", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:072F", 4, "1771:1088", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1088 jne 0x10b8
                     Ok(())
                 })?;
@@ -7661,11 +7540,10 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 109F call far 23E4:062A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:062A", 2, "1771:10A4", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:062A", 2, "1771:10A4", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10A4 mov di, 0x100a
                     r.set_i(Reg::Di, 0x100A);
                     // 10A7 push cs
@@ -7677,19 +7555,17 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10A9 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:10AE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:10AE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10AE call far 214B:04F8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:04F8", 2, "1771:10B3", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:04F8", 2, "1771:10B3", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10B3 mov word ptr [bp - 0x12], 0x80
                     let t20 = r.ss(h)? as i64;
                     let t21 = get(h, &mut r, Reg::Bp)? as i64;
@@ -7765,11 +7641,10 @@ pub async fn listing_1771_101a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10D7 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:10DC", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:10DC", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10DC mov byte ptr [0xc1a], 1
                     let t19 = h.ds() as i64;
                     wr(h, &mut r, t19 as u32, (0xC1A & 0xFFFF), 8, (1) as u32, "1771:10DC")?;
@@ -7841,11 +7716,10 @@ pub async fn listing_1771_1934<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1944 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:1949", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:1949", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1949 mov word ptr [bp - 2], 1
                     let t8 = r.ss(h)? as i64;
                     let t9 = get(h, &mut r, Reg::Bp)? as i64;
@@ -7943,11 +7817,10 @@ pub async fn listing_1771_1934<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1972 call 0xf58
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0F58", 3, "1771:1975", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0F58", 3, "1771:1975", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1975 cmp word ptr [bp - 2], 0x10
                     let t28 = r.ss(h)? as i64;
                     let t29 = get(h, &mut r, Reg::Bp)? as i64;
@@ -8055,11 +7928,10 @@ pub async fn listing_1771_1a7d<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1AA0 call far 214B:1452
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1452", 3, "1771:1AA5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1452", 3, "1771:1AA5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1AA5 mov ax, word ptr [bp + 4]
                     let t19 = r.ss(h)? as i64;
                     let t20 = get(h, &mut r, Reg::Bp)? as i64;
@@ -8463,11 +8335,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1CCA call far 23E4:0279
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0279", 0, "1771:1CCF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0279", 0, "1771:1CCF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1CCF mov cx, ax
                     let t45 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Cx, t45);
@@ -8577,11 +8448,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D07 call far 23E4:12F6
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:12F6", 6, "1771:1D0C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:12F6", 6, "1771:1D0C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D0C cmp byte ptr [bp - 0xa], 0x20
                     let t88 = r.ss(h)? as i64;
                     let t89 = get(h, &mut r, Reg::Bp)? as i64;
@@ -8645,11 +8515,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D28 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1D2D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1D2D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D2D mov di, 0x1c83
                     r.set_i(Reg::Di, 0x1C83);
                     // 1D30 push cs
@@ -8661,11 +8530,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D32 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:1D37", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:1D37", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D37 lea di, [bp - 0xb]
                     let t17 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t17 - 0xB) & 0xFFFF));
@@ -8678,11 +8546,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D3C call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:1D41", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:1D41", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D41 les di, ptr [bp + 6]
                     let t20 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t20 + 6) & 0xFFFF);
@@ -8706,11 +8573,10 @@ pub async fn listing_1771_1c85<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D4A call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "1771:1D4F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "1771:1D4F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D4F mov sp, bp
                     let t27 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Sp, t27);
@@ -8816,11 +8682,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D83 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:1D88", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:1D88", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D88 mov di, 0x26f2
                     r.set_i(Reg::Di, 0x26F2);
                     // 1D8B push ds
@@ -8840,11 +8705,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1D92 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:1D97", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:1D97", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1D97 mov di, 0x1af6
                     r.set_i(Reg::Di, 0x1AF6);
                     // 1D9A push ds
@@ -8864,11 +8728,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1DA1 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:1DA6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:1DA6", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1DA6 push word ptr [bp + 4]
                     let t34 = r.ss(h)? as i64;
                     let t35 = get(h, &mut r, Reg::Bp)? as i64;
@@ -8887,11 +8750,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1DB2 call 0xf58
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0F58", 3, "1771:1DB5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0F58", 3, "1771:1DB5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1DB5 les di, ptr [bp - 0x9e]
                     let t39 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t39 - 0x9E) & 0xFFFF);
@@ -9067,11 +8929,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1E00 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1E05", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1E05", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1E05 mov al, byte ptr [bp - 0xd]
                     let t34 = get(h, &mut r, Reg::Ax)? as i64;
                     let t35 = r.ss(h)? as i64;
@@ -9118,11 +8979,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1E1D call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:1E22", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:1E22", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1E22 cmp word ptr [bp - 4], 4
                     let t55 = r.ss(h)? as i64;
                     let t56 = get(h, &mut r, Reg::Bp)? as i64;
@@ -9420,11 +9280,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1EA9 call 0x1c85
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1C85", 1, "1771:1EAC", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1C85", 1, "1771:1EAC", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1EAC mov al, byte ptr [bp - 8]
                     let t31 = get(h, &mut r, Reg::Ax)? as i64;
                     let t32 = r.ss(h)? as i64;
@@ -9451,11 +9310,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1EB8 call far 214B:026D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "1771:1EBD", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "1771:1EBD", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1EBD mov ax, word ptr [bp - 0xa]
                     let t40 = r.ss(h)? as i64;
                     let t41 = get(h, &mut r, Reg::Bp)? as i64;
@@ -9532,11 +9390,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1EE1 call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "1771:1EE6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "1771:1EE6", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1EE6 jmp 0x1f38
                     Ok(())
                 })?;
@@ -9644,11 +9501,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F18 call far 23E4:075A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:075A", 1, "1771:1F1D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:075A", 1, "1771:1F1D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F1D mov di, 0x1d58
                     r.set_i(Reg::Di, 0x1D58);
                     // 1F20 push cs
@@ -9660,11 +9516,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F22 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:1F27", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:1F27", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F27 mov al, byte ptr [bp - 8]
                     let t10 = get(h, &mut r, Reg::Ax)? as i64;
                     let t11 = r.ss(h)? as i64;
@@ -9691,13 +9546,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F33 call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "1771:1F38", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "1771:1F38", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x1F38;
             }
             0x1F38 => {
@@ -9780,11 +9631,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F5F call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1F64", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1F64", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F64 mov al, byte ptr [bp - 8]
                     let t37 = get(h, &mut r, Reg::Ax)? as i64;
                     let t38 = r.ss(h)? as i64;
@@ -9811,11 +9661,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F70 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:1F75", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:1F75", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F75 lea di, [bp - 0x1a2]
                     let t46 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t46 - 0x1A2) & 0xFFFF));
@@ -9860,11 +9709,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F89 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1F8E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1F8E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F8E mov al, byte ptr [bp - 8]
                     let t64 = get(h, &mut r, Reg::Ax)? as i64;
                     let t65 = r.ss(h)? as i64;
@@ -9891,11 +9739,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1F9A call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:1F9F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:1F9F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1F9F lea di, [bp - 0x1a2]
                     let t73 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t73 - 0x1A2) & 0xFFFF));
@@ -9940,11 +9787,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1FB3 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1FB8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1FB8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1FB8 mov al, byte ptr [bp - 8]
                     let t91 = get(h, &mut r, Reg::Ax)? as i64;
                     let t92 = r.ss(h)? as i64;
@@ -9971,11 +9817,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1FC4 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:1FC9", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:1FC9", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1FC9 lea di, [bp - 0x1a2]
                     let t100 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t100 - 0x1A2) & 0xFFFF));
@@ -10020,11 +9865,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1FDD call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:1FE2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:1FE2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1FE2 mov al, byte ptr [bp - 8]
                     let t118 = get(h, &mut r, Reg::Ax)? as i64;
                     let t119 = r.ss(h)? as i64;
@@ -10051,11 +9895,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1FEE call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:1FF3", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:1FF3", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1FF3 lea di, [bp - 0x1a2]
                     let t127 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t127 - 0x1A2) & 0xFFFF));
@@ -10100,11 +9943,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2007 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:200C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:200C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 200C mov al, byte ptr [bp - 8]
                     let t145 = get(h, &mut r, Reg::Ax)? as i64;
                     let t146 = r.ss(h)? as i64;
@@ -10131,11 +9973,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2018 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:201D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:201D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 201D lea di, [bp - 0x1a2]
                     let t154 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t154 - 0x1A2) & 0xFFFF));
@@ -10172,11 +10013,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 202E call 0x580b
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:580B", 1, "1771:2031", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:580B", 1, "1771:2031", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2031 mov al, byte ptr [bp - 8]
                     let t169 = get(h, &mut r, Reg::Ax)? as i64;
                     let t170 = r.ss(h)? as i64;
@@ -10203,11 +10043,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 203D call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:2042", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:2042", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2042 cmp word ptr [bp - 4], 1
                     let t178 = r.ss(h)? as i64;
                     let t179 = get(h, &mut r, Reg::Bp)? as i64;
@@ -10513,11 +10352,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 20CA call 0x76fa
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:76FA", 4, "1771:20CD", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:76FA", 4, "1771:20CD", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 20CD mov byte ptr [bp - 0xe], 0
                     let t54 = r.ss(h)? as i64;
                     let t55 = get(h, &mut r, Reg::Bp)? as i64;
@@ -10682,13 +10520,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2116 call 0xf58
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0F58", 3, "1771:2119", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0F58", 3, "1771:2119", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2119;
             }
             0x2119 => {
@@ -10944,11 +10778,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2187 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:218C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:218C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 218C mov al, 3
                     let t65 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t65 & 0xFF00) | ((3 & 0xFF) << 0)));
@@ -10975,11 +10808,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2198 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:219D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:219D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 219D lea di, [bp - 0x19e]
                     let t74 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t74 - 0x19E) & 0xFFFF));
@@ -11063,11 +10895,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 21C4 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:21C9", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:21C9", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 21C9 mov al, 4
                     let t109 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t109 & 0xFF00) | ((4 & 0xFF) << 0)));
@@ -11094,11 +10925,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 21D5 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:21DA", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:21DA", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 21DA lea di, [bp - 0x19e]
                     let t118 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t118 - 0x19E) & 0xFFFF));
@@ -11182,11 +11012,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2201 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:2206", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:2206", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2206 mov al, 5
                     let t153 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t153 & 0xFF00) | ((5 & 0xFF) << 0)));
@@ -11213,11 +11042,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2212 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:2217", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:2217", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2217 lea di, [bp - 0x19e]
                     let t162 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t162 - 0x19E) & 0xFFFF));
@@ -11301,11 +11129,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 223E call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:2243", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:2243", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2243 mov al, 6
                     let t197 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t197 & 0xFF00) | ((6 & 0xFF) << 0)));
@@ -11332,11 +11159,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 224F call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:2254", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:2254", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2254 cmp word ptr [bp - 4], 2
                     let t206 = r.ss(h)? as i64;
                     let t207 = get(h, &mut r, Reg::Bp)? as i64;
@@ -11386,11 +11212,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 226F call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:2272", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:2272", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2272 or al, al
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     let t6 = get(h, &mut r, Reg::Ax)? as i64;
@@ -11508,11 +11333,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 22AB call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:22B0", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:22B0", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 22B0 push word ptr [bp + 4]
                     let t20 = r.ss(h)? as i64;
                     let t21 = get(h, &mut r, Reg::Bp)? as i64;
@@ -11521,11 +11345,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 22B4 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:22B7", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:22B7", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 22B7 or al, al
                     let t23 = get(h, &mut r, Reg::Ax)? as i64;
                     let t24 = get(h, &mut r, Reg::Ax)? as i64;
@@ -11595,13 +11418,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 22D6 call far 214B:0018
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0018", 4, "1771:22DB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0018", 4, "1771:22DB", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x22DB;
             }
             0x22DB => {
@@ -11679,11 +11498,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 22FB call 0x1b2e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1B2E", 3, "1771:22FE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1B2E", 3, "1771:22FE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 22FE cmp word ptr [bp - 4], 0x14
                     let t19 = r.ss(h)? as i64;
                     let t20 = get(h, &mut r, Reg::Bp)? as i64;
@@ -11704,11 +11522,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2308 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:230B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:230B", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 230B or al, al
                     let t4 = get(h, &mut r, Reg::Ax)? as i64;
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
@@ -11849,11 +11666,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 234B call 0x1b2e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1B2E", 3, "1771:234E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1B2E", 3, "1771:234E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 234E mov ax, word ptr [bp - 4]
                     let t18 = r.ss(h)? as i64;
                     let t19 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12021,11 +11837,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23A0 call far 23E4:075A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:075A", 1, "1771:23A5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:075A", 1, "1771:23A5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 23A5 mov di, 0x1d5a
                     r.set_i(Reg::Di, 0x1D5A);
                     // 23A8 push cs
@@ -12037,11 +11852,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23AA call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:23AF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:23AF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 23AF les di, ptr [bp - 0xa2]
                     let t15 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t15 - 0xA2) & 0xFFFF);
@@ -12064,11 +11878,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23B9 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:23BE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:23BE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 23BE mov ax, word ptr [bp - 4]
                     let t22 = r.ss(h)? as i64;
                     let t23 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12098,11 +11911,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23CD call far 214B:026D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "1771:23D2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "1771:23D2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 23D2 lea di, [bp - 0x1a2]
                     let t31 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t31 - 0x1A2) & 0xFFFF));
@@ -12140,11 +11952,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23E4 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:23E9", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:23E9", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 23E9 mov ax, word ptr [bp - 4]
                     let t45 = r.ss(h)? as i64;
                     let t46 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12174,13 +11985,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 23F8 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:23FD", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:23FD", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x23FD;
             }
             0x23FD => {
@@ -12264,11 +12071,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2429 call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:242E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:242E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 242E mov ax, word ptr [bp - 0xc]
                     let t21 = r.ss(h)? as i64;
                     let t22 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12326,11 +12132,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 244C call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:2451", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:2451", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2451 push word ptr [bp + 4]
                     let t40 = r.ss(h)? as i64;
                     let t41 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12339,11 +12144,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2455 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:2458", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:2458", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2458 or al, al
                     let t43 = get(h, &mut r, Reg::Ax)? as i64;
                     let t44 = get(h, &mut r, Reg::Ax)? as i64;
@@ -12413,13 +12217,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2477 call far 214B:0018
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0018", 4, "1771:247C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0018", 4, "1771:247C", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x247C;
             }
             0x247C => {
@@ -12497,11 +12297,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 249C call 0x1b2e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1B2E", 3, "1771:249F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1B2E", 3, "1771:249F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 249F cmp word ptr [bp - 4], 0x14
                     let t19 = r.ss(h)? as i64;
                     let t20 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12522,11 +12321,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 24A9 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:24AC", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:24AC", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 24AC or al, al
                     let t4 = get(h, &mut r, Reg::Ax)? as i64;
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
@@ -12667,11 +12465,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 24EC call 0x1b2e
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1B2E", 3, "1771:24EF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1B2E", 3, "1771:24EF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 24EF mov ax, word ptr [bp - 4]
                     let t18 = r.ss(h)? as i64;
                     let t19 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12839,11 +12636,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2541 call far 23E4:075A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:075A", 1, "1771:2546", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:075A", 1, "1771:2546", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2546 mov di, 0x1d5a
                     r.set_i(Reg::Di, 0x1D5A);
                     // 2549 push cs
@@ -12855,11 +12651,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 254B call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:2550", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:2550", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2550 les di, ptr [bp - 0xa2]
                     let t15 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t15 - 0xA2) & 0xFFFF);
@@ -12882,11 +12677,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 255A call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:255F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:255F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 255F mov ax, word ptr [bp - 4]
                     let t22 = r.ss(h)? as i64;
                     let t23 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12916,11 +12710,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 256E call far 214B:026D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "1771:2573", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "1771:2573", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2573 lea di, [bp - 0x1a2]
                     let t31 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Di, ((t31 - 0x1A2) & 0xFFFF));
@@ -12958,11 +12751,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2585 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:258A", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:258A", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 258A mov ax, word ptr [bp - 4]
                     let t45 = r.ss(h)? as i64;
                     let t46 = get(h, &mut r, Reg::Bp)? as i64;
@@ -12992,13 +12784,9 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2599 call far 214B:01A3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:01A3", 6, "1771:259E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:01A3", 6, "1771:259E", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x259E;
             }
             0x259E => {
@@ -13079,11 +12867,10 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 25C5 call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:25CA", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:25CA", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 25CA les di, ptr [0xa96e]
                     off_ = (0xA96E & 0xFFFF);
                     let t20 = h.ds() as i64;
@@ -13120,19 +12907,17 @@ pub async fn listing_1771_1d5c<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 25DA call far 23E4:025D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:025D", 5, "1771:25DF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:025D", 5, "1771:25DF", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 25DF call far 214B:08DD
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:08DD", 0, "1771:25E4", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:08DD", 0, "1771:25E4", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 25E4 mov sp, bp
                     let t31 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Sp, t31);
@@ -13596,11 +13381,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 26DE call far 23E4:08DF
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:08DF", 3, "1771:26E3", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:08DF", 3, "1771:26E3", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 26E3 jne 0x2707
                     Ok(())
                 })?;
@@ -13678,13 +13462,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2704 call 0x25ea
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:25EA", 2, "1771:2707", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:25EA", 2, "1771:2707", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2707;
             }
             0x2707 => {
@@ -13757,13 +13537,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2723 call 0x1d5c
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1D5C", 1, "1771:2726", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1D5C", 1, "1771:2726", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2726;
             }
             0x2726 => {
@@ -13838,11 +13614,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2750 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:2755", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:2755", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2755 mov di, 0x26f2
                     r.set_i(Reg::Di, 0x26F2);
                     // 2758 push ds
@@ -13862,11 +13637,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 275F call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:2764", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:2764", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2764 cmp byte ptr [bp - 1], 0
                     let t9 = r.ss(h)? as i64;
                     let t10 = get(h, &mut r, Reg::Bp)? as i64;
@@ -13898,11 +13672,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2774 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:2779", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:2779", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2779 jmp 0x2835
                     Ok(())
                 })?;
@@ -13957,11 +13730,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2792 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:2797", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:2797", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2797 mov al, byte ptr [0xdb6]
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     let t6 = h.ds() as i64;
@@ -14018,11 +13790,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 27AE call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:27B1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:27B1", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 27B1 or al, al
                     let t28 = get(h, &mut r, Reg::Ax)? as i64;
                     let t29 = get(h, &mut r, Reg::Ax)? as i64;
@@ -14055,13 +13826,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 27BF call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:27C4", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:27C4", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x27C4;
             }
             0x27C4 => {
@@ -14104,11 +13871,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 27D6 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:27DB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:27DB", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 27DB jmp 0x2835
                     Ok(())
                 })?;
@@ -14147,11 +13913,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 27ED call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:27F2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:27F2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 27F2 jmp 0x2835
                     Ok(())
                 })?;
@@ -14190,11 +13955,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2804 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:2809", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:2809", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2809 mov al, 0x70
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t5 & 0xFF00) | ((0x70 & 0xFF) << 0)));
@@ -14244,11 +14008,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2820 call far 214B:09DA
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "1771:2825", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "1771:2825", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2825 mov al, 1
                     let t24 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t24 & 0xFF00) | ((1 & 0xFF) << 0)));
@@ -14272,13 +14035,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2830 call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "1771:2835", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "1771:2835", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2835;
             }
             0x2835 => {
@@ -14290,11 +14049,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2839 call 0x1934
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1934", 1, "1771:283C", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1934", 1, "1771:283C", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 283C cmp byte ptr [bp - 3], 0
                     let t3 = r.ss(h)? as i64;
                     let t4 = get(h, &mut r, Reg::Bp)? as i64;
@@ -14325,11 +14083,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 284E call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "1771:2853", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "1771:2853", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2853 jmp 0x2866
                     Ok(())
                 })?;
@@ -14355,13 +14112,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2861 call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "1771:2866", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "1771:2866", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2866;
             }
             0x2866 => {
@@ -14397,11 +14150,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2877 call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "1771:287C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "1771:287C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 287C mov al, byte ptr [0xdb6]
                     let t11 = get(h, &mut r, Reg::Ax)? as i64;
                     let t12 = h.ds() as i64;
@@ -14458,11 +14210,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2892 call 0x157d
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:157D", 1, "1771:2895", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:157D", 1, "1771:2895", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2895 cmp word ptr [bp + 6], 2
                     let t34 = r.ss(h)? as i64;
                     let t35 = get(h, &mut r, Reg::Bp)? as i64;
@@ -14537,11 +14288,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 28B5 call 0x10e7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:10E7", 1, "1771:28B8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:10E7", 1, "1771:28B8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 28B8 cdq
                     let t26 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Dx, (if (t26 & 0x8000) != 0 { 0xFFFF } else { 0 }));
@@ -14607,13 +14357,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 28D6 call far 214B:02C8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:02C8", 7, "1771:28DB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:02C8", 7, "1771:28DB", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x28DB;
             }
             0x28DB => {
@@ -14654,19 +14400,17 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 28EB call far 23E4:025D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:025D", 5, "1771:28F0", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:025D", 5, "1771:28F0", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 28F0 call far 214B:08DD
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:08DD", 0, "1771:28F5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:08DD", 0, "1771:28F5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 28F5 mov al, byte ptr [0xa976]
                     let t12 = get(h, &mut r, Reg::Ax)? as i64;
                     let t13 = h.ds() as i64;
@@ -14678,11 +14422,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 28F9 call far 23E4:19B2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:19B2", 1, "1771:28FE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:19B2", 1, "1771:28FE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 28FE mov byte ptr [0xa976], al
                     let t16 = h.ds() as i64;
                     let t17 = get(h, &mut r, Reg::Ax)? as i64;
@@ -15136,11 +14879,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 29E1 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:29E4", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:29E4", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 29E4 or al, al
                     let t24 = get(h, &mut r, Reg::Ax)? as i64;
                     let t25 = get(h, &mut r, Reg::Ax)? as i64;
@@ -15173,11 +14915,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 29F2 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:29F7", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:29F7", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 29F7 mov al, byte ptr [0xdb6]
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     let t6 = h.ds() as i64;
@@ -15234,13 +14975,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2A0E call 0x1981
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1981", 1, "1771:2A11", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1981", 1, "1771:2A11", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2A11;
             }
             0x2A11 => {
@@ -15346,11 +15083,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2A3F call 0x1934
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1934", 1, "1771:2A42", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1934", 1, "1771:2A42", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2A42 mov al, byte ptr [0xdb6]
                     let t3 = get(h, &mut r, Reg::Ax)? as i64;
                     let t4 = h.ds() as i64;
@@ -15407,11 +15143,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2A59 call 0x1981
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1981", 1, "1771:2A5C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1981", 1, "1771:2A5C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2A5C jmp 0x2a88
                     Ok(())
                 })?;
@@ -15513,13 +15248,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2A85 call 0x1a7d
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1A7D", 2, "1771:2A88", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1A7D", 2, "1771:2A88", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2A88;
             }
             0x2A88 => {
@@ -15634,11 +15365,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2ABE call 0x50f1
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:50F1", 2, "1771:2AC1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:50F1", 2, "1771:2AC1", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2AC1 jmp 0x2d06
                     Ok(())
                 })?;
@@ -15765,11 +15495,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2AF4 call 0x101a
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:101A", 1, "1771:2AF7", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:101A", 1, "1771:2AF7", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2AF7 jmp 0x2d06
                     Ok(())
                 })?;
@@ -15890,11 +15619,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2B2E call 0x9a0
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:09A0", 3, "1771:2B31", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:09A0", 3, "1771:2B31", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2B31 jmp 0x2d06
                     Ok(())
                 })?;
@@ -16118,11 +15846,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2B99 call far 214B:007B
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:007B", 5, "1771:2B9E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:007B", 5, "1771:2B9E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2B9E jmp 0x2be7
                     Ok(())
                 })?;
@@ -16268,13 +15995,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2BE2 call far 214B:007B
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:007B", 5, "1771:2BE7", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:007B", 5, "1771:2BE7", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2BE7;
             }
             0x2BE7 => {
@@ -16335,11 +16058,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2C01 call far 214B:007B
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:007B", 5, "1771:2C06", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:007B", 5, "1771:2C06", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2C06 mov ax, word ptr [bp - 7]
                     let t22 = r.ss(h)? as i64;
                     let t23 = get(h, &mut r, Reg::Bp)? as i64;
@@ -16376,11 +16098,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2C16 call 0x97cc
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:97CC", 1, "1771:2C19", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:97CC", 1, "1771:2C19", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2C19 mov ax, word ptr [bp - 5]
                     let t38 = r.ss(h)? as i64;
                     let t39 = get(h, &mut r, Reg::Bp)? as i64;
@@ -16417,11 +16138,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2C29 call 0x97cc
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:97CC", 1, "1771:2C2C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:97CC", 1, "1771:2C2C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2C2C mov byte ptr [bp - 1], 0
                     let t54 = r.ss(h)? as i64;
                     let t55 = get(h, &mut r, Reg::Bp)? as i64;
@@ -16511,11 +16231,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2C5A call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:2C5D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:2C5D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2C5D push ax
                     let t29 = get(h, &mut r, Reg::Ax)? as i64;
                     r.push(h, (t29) as u32 & 0xFFFF)?;
@@ -16530,11 +16249,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2C63 call far 214B:1765
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1765", 3, "1771:2C68", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1765", 3, "1771:2C68", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2C68 or al, al
                     let t32 = get(h, &mut r, Reg::Ax)? as i64;
                     let t33 = get(h, &mut r, Reg::Ax)? as i64;
@@ -16818,11 +16536,10 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2CE2 call 0x7ba2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:7BA2", 1, "1771:2CE5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:7BA2", 1, "1771:2CE5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2CE5 jmp 0x2d06
                     Ok(())
                 })?;
@@ -16898,13 +16615,9 @@ pub async fn listing_1771_26b9<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2D03 call 0x1d5c
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:1D5C", 1, "1771:2D06", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:1D5C", 1, "1771:2D06", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2D06;
             }
             0x2D06 => {
@@ -17095,11 +16808,10 @@ pub async fn listing_1771_2d15<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2D52 call 0x26b9
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:26B9", 1, "1771:2D55", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:26B9", 1, "1771:2D55", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2D55 mov ax, word ptr [bp - 2]
                     let t13 = r.ss(h)? as i64;
                     let t14 = get(h, &mut r, Reg::Bp)? as i64;
@@ -17154,13 +16866,9 @@ pub async fn listing_1771_2d15<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2D6E call far 23E4:00D8
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:00D8", 0, "1771:2D73", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:00D8", 0, "1771:2D73", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x2D73;
             }
             0x2D73 => {
@@ -17333,11 +17041,10 @@ pub async fn listing_1771_2d15<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2DC2 call 0x114b
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:114B", 1, "1771:2DC5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:114B", 1, "1771:2DC5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2DC5 mov dl, al
                     let t75 = get(h, &mut r, Reg::Dx)? as i64;
                     let t76 = get(h, &mut r, Reg::Ax)? as i64;
@@ -17462,19 +17169,17 @@ pub async fn listing_1771_2d15<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 2E02 call 0x9a0
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:09A0", 3, "1771:2E05", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:09A0", 3, "1771:2E05", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2E06 call 0x98c4
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:98C4", 0, "1771:2E09", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:98C4", 0, "1771:2E09", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 2E09 mov ax, word ptr [bp - 2]
                     let t132 = r.ss(h)? as i64;
                     let t133 = get(h, &mut r, Reg::Bp)? as i64;
@@ -17759,11 +17464,10 @@ pub async fn listing_1771_78ba<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7919 call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:791E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:791E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 791E mov ax, word ptr [bp + 6]
                     let t36 = r.ss(h)? as i64;
                     let t37 = get(h, &mut r, Reg::Bp)? as i64;
@@ -17949,11 +17653,10 @@ pub async fn listing_1771_793f<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 796D call far 214B:003C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:003C", 5, "1771:7972", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:003C", 5, "1771:7972", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7972 mov di, word ptr [bp + 4]
                     let t32 = r.ss(h)? as i64;
                     let t33 = get(h, &mut r, Reg::Bp)? as i64;
@@ -18482,11 +18185,10 @@ pub async fn listing_1771_793f<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7A6B call far 214B:007B
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:007B", 5, "1771:7A70", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:007B", 5, "1771:7A70", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7A70 dec word ptr [bp - 2]
                     let t45 = r.ss(h)? as i64;
                     let t46 = get(h, &mut r, Reg::Bp)? as i64;
@@ -18566,11 +18268,10 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7AAB call 0x26b9
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:26B9", 1, "1771:7AAE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:26B9", 1, "1771:7AAE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7AAE cmp word ptr [0x9b66], 0
                     let t9 = h.ds() as i64;
                     let t10 = rd(h, &mut r, t9 as u32, (0x9B66 & 0xFFFF), 16)? as i64;
@@ -18744,11 +18445,10 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7AFF call far 23E4:062A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:062A", 2, "1771:7B04", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:062A", 2, "1771:7B04", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7B04 mov di, 0x7a7c
                     r.set_i(Reg::Di, 0x7A7C);
                     // 7B07 push cs
@@ -18760,19 +18460,17 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7B09 call far 23E4:06B7
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:06B7", 2, "1771:7B0E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:06B7", 2, "1771:7B0E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7B0E call far 214B:1765
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:1765", 3, "1771:7B13", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:1765", 3, "1771:7B13", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7B13 or al, al
                     let t20 = get(h, &mut r, Reg::Ax)? as i64;
                     let t21 = get(h, &mut r, Reg::Ax)? as i64;
@@ -18909,11 +18607,10 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7B57 call 0x78ba
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:78BA", 2, "1771:7B5A", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:78BA", 2, "1771:7B5A", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7B5A jmp 0x7b69
                     Ok(())
                 })?;
@@ -18943,13 +18640,9 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7B66 call 0x78ba
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:78BA", 2, "1771:7B69", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:78BA", 2, "1771:7B69", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7B69;
             }
             0x7B69 => {
@@ -18962,11 +18655,10 @@ pub async fn listing_1771_7a9a<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7B6C call 0x793f
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:793F", 1, "1771:7B6F", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:793F", 1, "1771:7B6F", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7B6F les di, ptr [bp - 4]
                     let t4 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t4 - 4) & 0xFFFF);
@@ -19361,11 +19053,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C24 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7C29", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7C29", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C29 mov di, 0x5796
                     r.set_i(Reg::Di, 0x5796);
                     // 7C2C push ds
@@ -19385,11 +19076,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C33 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7C38", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7C38", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C38 mov di, 0x1af6
                     r.set_i(Reg::Di, 0x1AF6);
                     // 7C3B push ds
@@ -19409,11 +19099,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C42 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7C47", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7C47", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C47 mov ax, word ptr [bp - 0xa]
                     let t45 = r.ss(h)? as i64;
                     let t46 = get(h, &mut r, Reg::Bp)? as i64;
@@ -19475,11 +19164,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C66 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:7C69", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:7C69", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C69 or al, al
                     let t71 = get(h, &mut r, Reg::Ax)? as i64;
                     let t72 = get(h, &mut r, Reg::Ax)? as i64;
@@ -19510,11 +19198,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C75 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:7C78", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:7C78", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C78 or al, al
                     let t8 = get(h, &mut r, Reg::Ax)? as i64;
                     let t9 = get(h, &mut r, Reg::Ax)? as i64;
@@ -19560,11 +19247,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7C89 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:7C8C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:7C8C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7C8C or al, al
                     let t7 = get(h, &mut r, Reg::Ax)? as i64;
                     let t8 = get(h, &mut r, Reg::Ax)? as i64;
@@ -19639,11 +19325,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7CAD call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7CB2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7CB2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7CB2 jmp 0x7ccd
                     Ok(())
                 })?;
@@ -19691,13 +19376,9 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7CC8 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7CCD", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7CCD", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7CCD;
             }
             0x7CCD => {
@@ -19761,11 +19442,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7CE8 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7CED", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7CED", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7CED jmp 0x7d07
                     Ok(())
                 })?;
@@ -19813,13 +19493,9 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7D02 call far 214B:0329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "1771:7D07", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "1771:7D07", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7D07;
             }
             0x7D07 => {
@@ -19860,11 +19536,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7D18 call far 214B:0D1C
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0D1C", 4, "1771:7D1D", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0D1C", 4, "1771:7D1D", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7D1D mov word ptr [bp - 0x16], ax
                     let t13 = r.ss(h)? as i64;
                     let t14 = get(h, &mut r, Reg::Bp)? as i64;
@@ -20020,11 +19695,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7D63 call 0x7812
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:7812", 4, "1771:7D66", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:7812", 4, "1771:7D66", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7D66 inc word ptr [bp - 2]
                     let t39 = r.ss(h)? as i64;
                     let t40 = get(h, &mut r, Reg::Bp)? as i64;
@@ -20080,11 +19754,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7D80 call far 214B:13C5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:13C5", 3, "1771:7D85", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:13C5", 3, "1771:7D85", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7D85 les di, ptr [0xa96e]
                     off_ = (0xA96E & 0xFFFF);
                     let t8 = h.ds() as i64;
@@ -20121,19 +19794,17 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7D95 call far 23E4:025D
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:025D", 5, "1771:7D9A", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:025D", 5, "1771:7D9A", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7D9A call far 214B:08DD
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:08DD", 0, "1771:7D9F", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:08DD", 0, "1771:7D9F", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7D9F cmp byte ptr [0xa976], 0x1b
                     let t19 = h.ds() as i64;
                     let t20 = rd(h, &mut r, t19 as u32, (0xA976 & 0xFFFF), 8)? as i64;
@@ -20200,11 +19871,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7DC1 call far 214B:15B1
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:15B1", 6, "1771:7DC6", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:15B1", 6, "1771:7DC6", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7DC6 mov ax, word ptr [bp - 0xa]
                     let t12 = r.ss(h)? as i64;
                     let t13 = get(h, &mut r, Reg::Bp)? as i64;
@@ -20368,11 +20038,10 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7E12 call 0xb77
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:0B77", 1, "1771:7E15", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:0B77", 1, "1771:7E15", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 7E15 or al, al
                     let t4 = get(h, &mut r, Reg::Ax)? as i64;
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
@@ -20454,13 +20123,9 @@ pub async fn listing_1771_7ba2<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 7E38 call 0x7a9a
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:7A9A", 1, "1771:7E3B", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:7A9A", 1, "1771:7E3B", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x7E3B;
             }
             0x7E3B => {
@@ -20650,11 +20315,10 @@ pub async fn listing_1771_9873<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 98BB call 0x96d3
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:96D3", 4, "1771:98BE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:96D3", 4, "1771:98BE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 98BE mov sp, bp
                     let t60 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Sp, t60);
@@ -20997,11 +20661,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 994C call 0x9873
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:9873", 2, "1771:994F", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:9873", 2, "1771:994F", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 994F cmp word ptr [bp - 6], 4
                     let t5 = r.ss(h)? as i64;
                     let t6 = get(h, &mut r, Reg::Bp)? as i64;
@@ -21171,11 +20834,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 999A call 0x9873
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:9873", 2, "1771:999D", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:9873", 2, "1771:999D", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 999D mov ax, word ptr [bp - 2]
                     let t32 = r.ss(h)? as i64;
                     let t33 = get(h, &mut r, Reg::Bp)? as i64;
@@ -21248,11 +20910,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 99C0 call far 214B:06B1
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:06B1", 1, "1771:99C5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:06B1", 1, "1771:99C5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 99C5 mov dx, ax
                     let t60 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Dx, t60);
@@ -21365,11 +21026,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 99F8 call 0x32eb
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:32EB", 1, "1771:99FB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:32EB", 1, "1771:99FB", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 99FB cmp word ptr [bp - 4], 0x14
                     let t31 = r.ss(h)? as i64;
                     let t32 = get(h, &mut r, Reg::Bp)? as i64;
@@ -21494,11 +21154,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 9A2F call 0x9873
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:9873", 2, "1771:9A32", false).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:9873", 2, "1771:9A32", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 9A32 cmp word ptr [bp - 4], 9
                     let t32 = r.ss(h)? as i64;
                     let t33 = get(h, &mut r, Reg::Bp)? as i64;
@@ -21514,11 +21173,10 @@ pub async fn listing_1771_98c4<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 9A39 call 0x5532
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "1771:5532", 0, "1771:9A3C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "1771:5532", 0, "1771:9A3C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 9A3C mov sp, bp
                     let t1 = get(h, &mut r, Reg::Bp)? as i64;
                     r.set_i(Reg::Sp, t1);
@@ -21630,11 +21288,10 @@ pub async fn listing_214b_0d90<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0DB6 call 0x723
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0723", 0, "214B:0DB9", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0723", 0, "214B:0DB9", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0DB9 or al, al
                     let t1 = get(h, &mut r, Reg::Ax)? as i64;
                     let t2 = get(h, &mut r, Reg::Ax)? as i64;
@@ -21969,11 +21626,10 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0E59 call far 23E4:19B2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:19B2", 1, "214B:0E5E", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:19B2", 1, "214B:0E5E", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0E5E mov di, word ptr [bp + 4]
                     let t17 = r.ss(h)? as i64;
                     let t18 = get(h, &mut r, Reg::Bp)? as i64;
@@ -22061,11 +21717,10 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0E89 call 0xd56
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0D56", 4, "214B:0E8C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0D56", 4, "214B:0E8C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0E8C mov di, word ptr [bp + 4]
                     let t54 = r.ss(h)? as i64;
                     let t55 = get(h, &mut r, Reg::Bp)? as i64;
@@ -22174,11 +21829,10 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0EC3 call far 23E4:0676
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0676", 4, "214B:0EC8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0676", 4, "214B:0EC8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0EC8 mov di, word ptr [bp + 4]
                     let t35 = r.ss(h)? as i64;
                     let t36 = get(h, &mut r, Reg::Bp)? as i64;
@@ -22218,13 +21872,9 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0EDE call 0x26d
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "214B:0EE1", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "214B:0EE1", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x0EE1;
             }
             0x0EE1 => {
@@ -22422,13 +22072,9 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0F46 call 0x26d
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "214B:0F49", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "214B:0F49", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x0F49;
             }
             0x0F49 => {
@@ -22621,11 +22267,10 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0FA2 call 0xd1c
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0D1C", 4, "214B:0FA5", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0D1C", 4, "214B:0FA5", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 0FA5 push ax
                     let t68 = get(h, &mut r, Reg::Ax)? as i64;
                     r.push(h, (t68) as u32 & 0xFFFF)?;
@@ -22640,13 +22285,9 @@ pub async fn listing_214b_0e41<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 0FAC call 0x26d
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:026D", 6, "214B:0FAF", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:026D", 6, "214B:0FAF", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x0FAF;
             }
             0x0FAF => {
@@ -22841,11 +22482,10 @@ pub async fn listing_214b_0fb5<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1007 call far 23E4:075A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:075A", 1, "214B:100C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:075A", 1, "214B:100C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 100C mov di, word ptr [bp + 4]
                     let t9 = r.ss(h)? as i64;
                     let t10 = get(h, &mut r, Reg::Bp)? as i64;
@@ -22884,11 +22524,10 @@ pub async fn listing_214b_0fb5<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1020 call far 23E4:0787
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0787", 6, "214B:1025", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0787", 6, "214B:1025", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1025 jmp 0x103d
                     Ok(())
                 })?;
@@ -23115,11 +22754,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10AD call 0x18
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0018", 4, "214B:10B0", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0018", 4, "214B:10B0", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10B0 les di, ptr [bp + 0xe]
                     let t29 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t29 + 0xE) & 0xFFFF);
@@ -23152,11 +22790,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10BF call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "214B:10C4", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "214B:10C4", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10C4 mov word ptr [bp - 4], 1
                     let t39 = r.ss(h)? as i64;
                     let t40 = get(h, &mut r, Reg::Bp)? as i64;
@@ -23196,11 +22833,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10DF call 0x329
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0329", 4, "214B:10E2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0329", 4, "214B:10E2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10E2 mov al, 0xe
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t5 & 0xFF00) | ((0xE & 0xFF) << 0)));
@@ -23242,11 +22878,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 10F5 call 0x9da
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:09DA", 2, "214B:10F8", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:09DA", 2, "214B:10F8", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 10F8 mov al, 0x19
                     let t21 = get(h, &mut r, Reg::Ax)? as i64;
                     r.set_i(Reg::Ax, ((t21 & 0xFF00) | ((0x19 & 0xFF) << 0)));
@@ -23270,13 +22905,9 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1104 call 0x205
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0205", 7, "214B:1107", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0205", 7, "214B:1107", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x1107;
             }
             0x1107 => {
@@ -23287,11 +22918,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1108 call 0xe41
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0E41", 1, "214B:110B", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0E41", 1, "214B:110B", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 110B mov al, byte ptr [bp + 6]
                     let t2 = get(h, &mut r, Reg::Ax)? as i64;
                     let t3 = r.ss(h)? as i64;
@@ -23355,19 +22985,17 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1124 call 0xd90
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0D90", 3, "214B:1127", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0D90", 3, "214B:1127", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1128 call 0x8dd
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:08DD", 0, "214B:112B", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:08DD", 0, "214B:112B", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 112B mov al, byte ptr [0xa976]
                     let t33 = get(h, &mut r, Reg::Ax)? as i64;
                     let t34 = h.ds() as i64;
@@ -23425,22 +23053,20 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1147 call far 23E4:19B2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:19B2", 1, "214B:114C", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:19B2", 1, "214B:114C", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 114C push ax
                     let t8 = get(h, &mut r, Reg::Ax)? as i64;
                     r.push(h, (t8) as u32 & 0xFFFF)?;
                     // 114D call far 23E4:075A
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:075A", 1, "214B:1152", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:075A", 1, "214B:1152", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1152 les di, ptr [bp + 0xe]
                     let t9 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t9 + 0xE) & 0xFFFF);
@@ -23464,11 +23090,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 115B call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "214B:1160", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "214B:1160", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1160 jmp 0x1189
                     Ok(())
                 })?;
@@ -23526,11 +23151,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1175 call far 23E4:19B2
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:19B2", 1, "214B:117A", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:19B2", 1, "214B:117A", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 117A push ax
                     let t5 = get(h, &mut r, Reg::Ax)? as i64;
                     r.push(h, (t5) as u32 & 0xFFFF)?;
@@ -23540,11 +23164,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 117C call 0xfb5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0FB5", 2, "214B:117F", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0FB5", 2, "214B:117F", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 117F jmp 0x1189
                     Ok(())
                 })?;
@@ -23566,13 +23189,9 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1186 call 0xfb5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0FB5", 2, "214B:1189", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0FB5", 2, "214B:1189", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x1189;
             }
             0x1189 => {
@@ -23675,11 +23294,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 11AD call far 23E4:07DB
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:07DB", 4, "214B:11B2", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:07DB", 4, "214B:11B2", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 11B2 jmp 0x12fe
                     Ok(())
                 })?;
@@ -23755,11 +23373,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 11CE call far 23E4:07DB
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:07DB", 4, "214B:11D3", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:07DB", 4, "214B:11D3", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 11D3 jmp 0x12fe
                     Ok(())
                 })?;
@@ -23809,11 +23426,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 11E9 call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "214B:11EE", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "214B:11EE", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 11EE jmp 0x12fe
                     Ok(())
                 })?;
@@ -24094,13 +23710,9 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1259 call 0xfb5
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0FB5", 2, "214B:125C", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0FB5", 2, "214B:125C", false).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x125C;
             }
             0x125C => {
@@ -24537,11 +24149,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 12F8 call 0xd1c
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0D1C", 4, "214B:12FB", true).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0D1C", 4, "214B:12FB", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 12FB mov word ptr [bp - 4], ax
                     let t27 = r.ss(h)? as i64;
                     let t28 = get(h, &mut r, Reg::Bp)? as i64;
@@ -24576,11 +24187,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 130C call far 23E4:08DF
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:08DF", 3, "214B:1311", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:08DF", 3, "214B:1311", true).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1311 jne 0x1316
                     Ok(())
                 })?;
@@ -24701,11 +24311,10 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 1340 call 0xe41
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "214B:0E41", 1, "214B:1343", false).await?;
+                let (next, ff) = lcall_f(cx, r, "214B:0E41", 1, "214B:1343", false).await?;
                 r = next;
-                z = zf;
+                f = ff;
                 cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
                     // 1343 les di, ptr [bp + 0xe]
                     let t4 = get(h, &mut r, Reg::Bp)? as i64;
                     off_ = ((t4 + 0xE) & 0xFFFF);
@@ -24759,13 +24368,9 @@ pub async fn listing_214b_1086<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
                     // 135B call far 23E4:0644
                     Ok(())
                 })?;
-                let (next, zf) = lcall(cx, r, "23E4:0644", 5, "214B:1360", true).await?;
+                let (next, ff) = lcall_f(cx, r, "23E4:0644", 5, "214B:1360", true).await?;
                 r = next;
-                z = zf;
-                cx.with(|h| -> Res<(), H> {
-                    f = eflags_f(h)?;
-                    Ok(())
-                })?;
+                f = ff;
                 pc = 0x1360;
             }
             0x1360 => {
