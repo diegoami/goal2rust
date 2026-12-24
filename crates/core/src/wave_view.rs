@@ -34,7 +34,7 @@ fn far_ds<H: Machine>(h: &mut H, r: &mut Regs, seg_at: u32, off_at: u32) -> Res<
     Ok((es, di))
 }
 /// `r.es, r.di = pair`.
-fn point(r: &mut Regs, pair: (u32, u32)) {
+pub(crate) fn point(r: &mut Regs, pair: (u32, u32)) {
     r.set(Reg::Es, pair.0);
     r.set(Reg::Di, pair.1);
 }
@@ -65,7 +65,7 @@ fn frame8<H: Machine>(h: &mut H, r: &mut Regs, frame: u32, k: i32) -> Res<u32, H
     ss8(h, r, frame.wrapping_add(k as u32) & M)
 }
 /// `(r.bp + k) & 65535` as a far destination: `r.di = …; r.push(r.ss); r.push(r.di)`; returns (ss, di).
-fn push_local<H: Machine>(h: &mut H, r: &mut Regs, di: u32) -> Res<(u32, u32), H> {
+pub(crate) fn push_local<H: Machine>(h: &mut H, r: &mut Regs, di: u32) -> Res<(u32, u32), H> {
     r.set(Reg::Di, di);
     let ss = u32::from(r.ss(h)?);
     r.push(h, ss)?;
@@ -88,7 +88,7 @@ async fn copy<H: Machine>(cx: &Cx<H>, mut r: Regs, from: u32, ret: &str) -> Res<
 }
 
 /// `write_buffer_text`: DI := the buffer, `held` bytes of pushed words dropped, then the text call.
-async fn text<H: Machine>(cx: &Cx<H>, mut r: Regs, source: (u32, u32), row: u32, column: u32, target: &str, ret: &str, colour: Option<u32>,
+pub(crate) async fn text<H: Machine>(cx: &Cx<H>, mut r: Regs, source: (u32, u32), row: u32, column: u32, target: &str, ret: &str, colour: Option<u32>,
                           held: u32) -> Res<Regs, H> {
     let args = cx.with(|h| -> Res<Vec<u32>, H> {
         r.set(Reg::Di, BUFFER);

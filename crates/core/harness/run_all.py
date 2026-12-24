@@ -75,6 +75,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.GOAL.items()],
     # T67: the competition view screen (cases.VIEW)
     *[(a, far, name) for a, (name, far) in cases.VIEW.items()],
+    # T68: the last gaps (cases.LAST)
+    *[(a, far, name) for a, (name, far) in cases.LAST.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -113,6 +115,7 @@ CHAIN += list(cases.SWAP_GUEST)
 CHAIN += list(cases.FOUL_GUEST)
 CHAIN += list(cases.GOAL_GUEST)
 CHAIN += list(cases.VIEW_GUEST)
+CHAIN += list(cases.LAST_GUEST)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -186,9 +189,27 @@ VIEW_VARIANTS = {a: ('omit-' + a.replace(':', '-').lower(),) for a in cases.VIEW
 VIEW_VARIANTS['1771:958D'] += ('table-default-group-two',)
 
 
+LAST_VARIANTS = {
+    '0791:DC7E': ('swap-omitted', 'ties-replace'),
+    '1771:3E2F': ('mark-hi-excl',),
+    '0791:A75D': ('omit-0791-a75d',),
+    '1771:4E22': ('omit-1771-4e22',),
+    '1771:157D': ('omit-1771-157d',),
+    '1771:1981': ('tactics-adjacent-bit',),
+    '0791:ED8A': ('menu-tactics-wrong-country', 'tactics-change-unflagged'),
+    '1771:82BD': ('group-points-bonus', 'group-points-one'),
+    '0791:DEA6': ('pool-gate-omitted', 'pool-index-off-by-one', 'pool-scroll-omitted', 'squad-mark-clear-omitted', 'squad-word-swap-omitted'),
+    '0791:E2E6': ('pool-view-base-omitted', 'pool-view-cursor-attribute-off-by-one', 'pool-view-highlight-omitted', 'pool-view-return-ax-clobbered', 'pool-view-row-off-by-one'),
+    '0791:E44F': ('request-not-set',),
+    '0791:E022': ('form-not-swapped',),
+    '0791:EA09': ('keeper-check-inverted',),
+    '1771:517A': ('sort-bytes-unswapped',),
+}
+
+
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS}.get(address, ())
+    return ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS, **LAST_VARIANTS}.get(address, ())
 
 
 def case_texts(address, far, count, chain=False, variants=()):
