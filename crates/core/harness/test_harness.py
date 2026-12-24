@@ -4862,5 +4862,101 @@ class T69Shards(unittest.TestCase):
             self.assertIn(step, jobs['core'], step)
 
 
+class T70Dead(unittest.TestCase):
+    """T70: the 31 ports translated code calls through tables: where they are registered, the converted file, the host clock of a case, the
+    cases that reach the season's round counts and the free kick's states, and the mutants. They need neither the oracle's run nor a Rust build,
+    but for the oracle's case parser."""
+    ROOT = Path(__file__).resolve().parents[3]
+    THROUGH_TABLES = {'000E:0572', '0791:20E3', '0791:5565', '0791:59B3', '0791:6240', '0791:69BD', '0791:7069', '0791:73BA', '0791:7621',
+                      '0791:83A2', '1771:6730', '1771:6B55', '1771:6E59', '1771:7090', '1771:71B2', '1771:74BE'}
+
+    def source(self, name):
+        return (self.ROOT / 'crates' / 'core' / 'src' / name).read_text()
+
+    def consts(self):
+        out = {}
+        for module in ('wave_dead', 'wave_dead_listing', 'wave_stages'):
+            for name, address in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source(module + '.rs')):
+                out[address] = module + '::' + name
+        return out
+
+    def test_the_thirty_one_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = self.source('bin/case.rs')
+        consts = self.consts()
+        self.assertEqual((len(cases.DEAD), sorted(cases.DEAD)), (31, sorted(consts)))
+        self.assertTrue(self.THROUGH_TABLES <= set(cases.DEAD))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], cases.DEAD[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertEqual(address in run_all.CHAIN, address != '23E4:11D7', address)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), run_all.DEAD_VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), run_all.DEAD_VARIANTS.get(address, ()), address)
+
+    def test_the_sixteen_are_named_in_tables_of_translated_code(self):
+        """The correction to T68's report: each is named by a string in a Rust source other than its own module."""
+        own = ('wave_dead.rs', 'wave_dead_listing.rs', 'wave_stages.rs')
+        others = [p.read_text() for p in (self.ROOT / 'crates' / 'core' / 'src').glob('*.rs') if p.name not in own]
+        for address in sorted(self.THROUGH_TABLES):
+            self.assertTrue(any(f'"{address}"' in text for text in others), address)
+
+    def test_the_converted_file_is_what_the_converter_writes(self):
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import listing_to_rust
+        self.assertEqual(listing_to_rust.module(['0791:72F2', '0791:73BA']), self.source('wave_dead_listing.rs'))
+
+    def test_a_case_can_give_the_host_a_clock(self):
+        import oracle
+        bare = oracle.parse('routine 23E4:11D7')
+        timed = oracle.parse('routine 23E4:11D7\nclock 0x1234 0x5678')
+        self.assertEqual((bare['clock'], timed['clock']), (None, (0x1234, 0x5678)))
+        self.assertIsNone(getattr(oracle.CaseKeys(bare, []), 'dos_time', None))
+        self.assertEqual(oracle.CaseKeys(timed, []).dos_time(), (0x1234, 0x5678))
+        clocks = {any(l.startswith('clock ') for l in cases.dead_lines('23E4:11D7', s, 0x2000)) for s in range(40)}
+        self.assertEqual(clocks, {True, False})
+
+    def test_the_season_cases_keep_their_round_counts_and_the_free_kick_cases_leave_the_holder(self):
+        def image(routine, seed):
+            out = {}
+            for l in cases.dead_lines(routine, seed, 0x2000):
+                if l.startswith('mem '):
+                    lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                    out.update({lin + i: b for i, b in enumerate(data)})
+            return out
+        ds = cases.DS_LINEAR
+        groups, rounds = set(), set()
+        for seed in range(80):
+            data = image('1771:61F8', seed)
+            groups.add(data[ds + 0x1102])
+            rounds.add(data[ds + 0x1104])
+        self.assertIn(0, groups)                                     # no group at all: the inner loop's test fails
+        self.assertIn(8, groups)
+        self.assertIn(0, rounds)
+        others = 0
+        for seed in range(80):
+            data = image('0791:7621', seed)
+            seg_off = [data[cases.SS * 16 + 0x2000 + k] | data[cases.SS * 16 + 0x2001 + k] << 8 for k in (4, 6)]
+            record = (seg_off[1] * 16 + seg_off[0]) & 0xFFFFF
+            others += data[record + 6] != data[ds + 0x830B]
+        self.assertGreater(others, 40)
+
+    def test_the_mutants_cover_the_thirty_one_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T70 ') or m[4].startswith('EQUIVALENT: T70')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in cases.DEAD:
+            self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(sum(real.values()), 450)
+        planted = {(r[0], r[1]) for m in mine for r in m[3] if not isinstance(r, str)}
+        self.assertEqual(planted, {(a, 'variant:' + v) for a, vs in run_all.DEAD_VARIANTS.items() for v in vs})
+        for name, old, _, _, what in mine:
+            self.assertEqual(self.source(name).count(old), 1, what)
+
+
 if __name__ == '__main__':
     unittest.main()
