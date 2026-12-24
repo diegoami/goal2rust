@@ -122,9 +122,11 @@ CHAIN += list(cases.PILOT)
 CHAIN += list(cases.SHAPE2)
 
 
-def receipt_meta(count, only):
-    """T36 review F12: what a receipt says about itself. A run restricted by ROWS is `partial` and names its rows."""
-    return {'cases_per_row': count, 'partial': bool(only), 'rows': sorted(only) if only else 'all'}
+def receipt_meta(count, only, spec=''):
+    """T36 review F12: what a receipt says about itself. A run restricted by ROWS is `partial` and names its rows; one of a SHARD (T69) is
+    `partial` and names the shard."""
+    meta = {'cases_per_row': count, 'partial': bool(only) or bool(spec), 'rows': sorted(only) if only else 'all'}
+    return {**meta, 'shard': spec} if spec else meta
 
 
 # T50: the port variant of each row of the display and stage batch that has one (the `omit` ones do nothing; the others change one test)
@@ -257,34 +259,43 @@ def one(address, far, name, count, tmp, chain=False, variants=()):
     return row, bool(diffs)
 
 
+def all_rows(only=()):
+    """The rows of a whole run, in the order they run: (section of the receipt, address, far, name)."""
+    names = {a: n for a, _, n in ROUTINES + PROBES}
+    rows = [('routines', address, far, name) for address, far, name in ROUTINES]
+    rows += [('probes', address, far, name) for address, far, name in PROBES]
+    rows += [('chain', address, cases.ENTRIES[address], names[address]) for address in CHAIN]
+    return [row for row in rows if not only or row[1] in only]
+
+
+def shard(spec, rows):
+    """T69: `k/n` keeps every n-th row from the k-th, so the n shards partition the rows; no spec keeps them all."""
+    if not spec:
+        return rows
+    k, _, n = spec.partition('/')
+    k, n = int(k), int(n)
+    if not 0 <= k < n:
+        raise ValueError(f'SHARD {spec}: want k/n with 0 <= k < n')
+    return rows[k::n]
+
+
 def main(count, out):
     only = set(os.environ.get('ROWS', '').split(',')) - {''}     # T36: ROWS=addr,addr runs only those rows (a re-run after a generator change)
+    spec = os.environ.get('SHARD', '')                           # T69: SHARD=k/n runs one of n disjoint parts of them (CI's `cases` job)
     report = {'routines': {}, 'probes': {}, 'chain': {}}
     failed = False
-    names = {a: n for a, _, n in ROUTINES + PROBES}
     with tempfile.TemporaryDirectory() as tmp:
-        for address, far, name in ROUTINES:
-            if only and address not in only:
-                continue
-            assert cases.ENTRIES.get(address, far) == far, address
-            row, bad = one(address, far, name, count, tmp, variants=row_variants(address))
-            report['routines'][address] = row
-            failed |= bad
-        for address, far, name in PROBES:
-            if only and address not in only:
-                continue
-            row, bad = one(address, far, name, count, tmp, variants=row_variants(address))
-            report['probes'][address] = row
-            failed |= bad
-        for address in CHAIN:
-            if only and address not in only:
-                continue
-            far = cases.ENTRIES[address]
-            row, bad = one(address, far, names[address], count, tmp, chain=True)
-            report['chain'][address] = row
+        for section, address, far, name in shard(spec, all_rows(only)):
+            if section == 'routines':
+                assert cases.ENTRIES.get(address, far) == far, address
+            if section == 'chain':
+                row, bad = one(address, far, name, count, tmp, chain=True)
+            else:
+                row, bad = one(address, far, name, count, tmp, variants=row_variants(address))
+            report[section][address] = row
             failed |= bad
     # T36 review F12: a receipt says whether it is a whole run or a ROWS subset (the older receipts have no such key)
-    report['meta'] = receipt_meta(count, only)
+    report['meta'] = receipt_meta(count, only, spec)
     with open(out, 'x') as f:
         json.dump(report, f, indent=1, sort_keys=True)
     sys.exit(1 if failed else 0)

@@ -72,11 +72,6 @@ jobs:
           test "$(cargo tree --locked | grep -ci pyo3)" = 0
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
-      - name: the translated routines, the probes and the chain cases against the oracle (generated cases)
-        env:
-          PYTHONHASHSEED: "0"
-          PYTHONPATH: .cache/goal2-oracle/goal2/engine
-        run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"
       - name: no warnings in the core (PR #79 review F9)
         run: RUSTFLAGS="-D warnings" cargo check --locked -p goal2-core --all-targets
       - name: coverage.py for the oracle-coverage tool (T37)
@@ -93,6 +88,39 @@ jobs:
           PYTHONHASHSEED: "0"
           PYTHONPATH: .cache/goal2-oracle/goal2/engine
         run: python crates/core/harness/t37_report.py out/T37/coverage-before-v1.json out/T37/coverage-after-v1.json out/T37/classification-v1.json "$RUNNER_TEMP"
+  cases:
+    # T69: the rows of run_all.py (the translated routines, the probes and the chain cases against the oracle), split into six disjoint parts
+    # run at once; test_harness.T69Shards holds that the parts of this matrix are exactly the rows of a whole run.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          # the oracle: goal2's vendored original_match at the commit of oracle/pin.json (tools/oracle.py verifies it)
+          repository: diegoami/goal2
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
+          path: .cache/goal2-oracle
+          sparse-checkout: goal2/engine/original_match
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: build the core (native, locked)
+        working-directory: crates/core
+        run: cargo build --locked --release
+      - name: the oracle is the pinned file set
+        run: python tools/oracle.py verify
+      - name: this shard's rows against the oracle (generated cases)
+        env:
+          PYTHONHASHSEED: "0"
+          PYTHONPATH: .cache/goal2-oracle/goal2/engine
+          SHARD: ${{ matrix.shard }}/6
+        run: python crates/core/harness/run_all.py 60 "$RUNNER_TEMP/m2-results.json"
   t35:
     # T35: the guard that binds a campaign step to the pinned oracle (tools/oracle_bind.py, out/T35). Synthetic fixtures
     # and the fetched oracle only; no private data.
