@@ -1,0 +1,486 @@
+wave_ball.rs T68 handle_player_at_ball [6188]: a locals size (line 58, column 20)   differing cases {'0791:6188': 65}
+wave_ball.rs T68 handle_player_at_ball [6188]: a data byte (line 59, column 19)     differing cases {'0791:6188': 25}
+wave_ball.rs T68 handle_player_at_ball [6188]: a record byte (line 63, column 26)   differing cases {'0791:6188': 30}
+wave_ball.rs T68 handle_player_at_ball [6188]: a return site (line 66, column 29)   differing cases {'0791:6188': 65}
+wave_ball.rs T68 handle_player_at_ball [6188]: a test for nonzero (line 67, column 39) differing cases {'0791:6188': 65}
+wave_ball.rs T68 handle_player_at_ball [6188]: a byte record to AX (line 70, column 34) differing cases {'0791:6188': 52}
+wave_ball.rs T68 handle_player_at_ball [6188]: a call target (line 72, column 34)   differing cases {'0791:6188': 52}
+wave_ball.rs T68 handle_player_at_ball [6188]: a test for nonzero (line 73, column 43) differing cases {'0791:6188': 52}
+wave_ball.rs T68 handle_player_at_ball [6188]: a return site (line 74, column 45)   differing cases {'0791:6188': 42}
+wave_ball.rs T68 handle_player_at_ball [6188]: a test for zero (line 77, column 41) differing cases {'0791:6188': 4}
+wave_ball.rs T68 handle_player_at_ball [6188]: a test for zero (line 77, column 65) differing cases {'0791:6188': 9}
+wave_ball.rs T68 handle_player_at_ball [6188]: a data byte (line 80, column 36)     differing cases {'0791:6188': 4}
+wave_ball.rs T68 handle_player_at_ball [6188]: a record byte (line 83, column 56)   differing cases {'0791:6188': 2}
+wave_ball.rs T68 handle_player_at_ball [6188]: a call target (line 87, column 42)   differing cases {'0791:6188': 2}
+wave_ball.rs T68 duel [5B36]: a record word (line 137, column 35)                   differing cases {'0791:5B36': 41}
+wave_ball.rs T68 duel [5B36]: a test for zero (line 143, column 37)                 differing cases {'0791:5B36': 41}
+wave_ball.rs T68 duel [5B36]: a bound (line 176, column 45)                         differing cases {'0791:5B36': 2}
+wave_ball.rs T68 duel [5B36]: a byte record to AX (line 219, column 34)             differing cases {'0791:5B36': 7}
+wave_ball.rs T68 catch [5B36]: a test for nonzero (line 233, column 36)             differing cases {'0791:5B36': 38}
+wave_ball.rs T68 catch [5B36]: a call target (line 298, column 33)                  differing cases {'0791:5B36': 11}
+wave_ball.rs T68 catch [5B36]: a frame local (line 318, column 37)                  differing cases {'0791:5B36': 18}
+wave_ball.rs T68 catch [5B36]: a register value (line 354, column 28)               differing cases {'0791:5B36': 12}
+wave_ball.rs T68 catch [5B36]: a data word (line 393, column 25)                    differing cases {'0791:5B36': 4}
+wave_ball.rs T68 catch [5B36]: a return site (line 410, column 14)                  differing cases {'0791:5B36': 4}
+wave_ball.rs T68 duel_line [5B36]: a locals size (line 417, column 20)              differing cases {'0791:5B36': 88}
+wave_ball.rs T68 duel_line [5B36]: a data byte (line 418, column 21)                differing cases {'0791:5B36': 51}
+wave_ball.rs T68 duel_line [5B36]: a return site (line 421, column 29)              differing cases {'0791:5B36': 88}
+wave_ball.rs T68 duel_line [5B36]: a local written (line 431, column 30)            differing cases {'0791:5B36': 79}
+wave_ball.rs T68 slot_record [8206]: a sum (line 446, column 25)                    differing cases {'0791:8206': 120}
+wave_ball.rs T68 slot_player [8206]: a table (line 457, column 19)                  differing cases {'0791:8206': 33}
+wave_ball.rs T68 watched_foul_sequence [8206]: a locals size (line 464, column 20)  differing cases {'0791:8206': 120}
+wave_ball.rs T68 watched_foul_sequence [8206]: a return site (line 468, column 28)  differing cases {'0791:8206': 120}
+wave_ball.rs T68 watched_foul_sequence [8206]: a local written (line 472, column 22) differing cases {'0791:8206': 120}
+wave_ball.rs T68 watched_foul_sequence [8206]: a record word (line 476, column 34)  differing cases {'0791:8206': 120}
+wave_ball.rs T68 watched_foul_sequence [8206]: a data byte (line 490, column 34)    differing cases {'0791:8206': 28}
+wave_ball.rs T68 watched_foul_sequence [8206]: a lower bound (line 490, column 42)  differing cases {'0791:8206': 17}
+wave_ball.rs T68 watched_foul_sequence [8206]: a factor (line 493, column 26)       differing cases {'0791:8206': 15}
+wave_ball.rs T68 watched_foul_sequence [8206]: a data word (line 500, column 28)    differing cases {'0791:8206': 47}
+wave_ball.rs T68 watched_foul_sequence [8206]: a call target (line 510, column 26)  differing cases {'0791:8206': 47}
+wave_ball.rs T68 watched_foul_sequence [8206]: a test for nonzero (line 511, column 15) differing cases {'0791:8206': 47}
+wave_ball.rs T68 watched_foul_sequence [8206]: a byte record to AX (line 518, column 30) differing cases {'0791:8206': 33}
+wave_ball.rs T68 watched_foul_sequence [8206]: a test for zero (line 521, column 39) differing cases {'0791:8206': 33}
+wave_ball.rs T68 check_substitutions [8062]: a return site (line 568, column 22)    differing cases {'0791:8062': 120}
+wave_ball.rs T68 check_substitutions [8062]: a call target (line 568, column 30)    differing cases {'0791:8062': 120}
+wave_ball.rs T68 check_substitutions [8062]: a sum (line 573, column 37)            differing cases {'0791:8062': 116}
+wave_ball.rs T68 check_substitutions [8062]: a factor (line 574, column 34)         differing cases {'0791:8062': 116}
+wave_ball.rs T68 check_substitutions [8062]: a table (line 578, column 31)          differing cases {'0791:8062': 116}
+wave_ball.rs T68 check_substitutions [8062]: a data byte (line 585, column 27)      differing cases {'0791:8062': 68}
+wave_ball.rs T68 check_substitutions [8062]: a test for nonzero (line 594, column 52) differing cases {'0791:8062': 10}
+wave_ball.rs T68 check_substitutions [8062]: a local written (line 638, column 34)  differing cases {'0791:8062': 31}
+wave_ball.rs EQUIVALENT: T68 check_substitutions [8062]: a register value (line 639, column 36) (the AX set to 6 is overwritten by the status byte before any call; the 6 pushed is a constant) differing cases {'0791:8062': 0}
+wave_ball.rs T68 check_substitutions [8062]: a byte record to AX (line 640, column 58) differing cases {'0791:8062': 31}
+wave_ball.rs T68 check_substitutions [8062]: a test for zero (line 643, column 47)  differing cases {'0791:8062': 31}
+wave_ball.rs T68 check_substitutions [8062]: a record byte (line 647, column 53)    differing cases {'0791:8062': 9}
+wave_ball.rs T68 check_substitutions [8062]: a data word (line 651, column 41)      differing cases {'0791:8062': 10}
+wave_ball.rs T68 check_substitutions [8062]: a record word (line 660, column 47)    differing cases {'0791:8062': 7}
+wave_ball.rs T68 recommend_squad [DC7E]: a locals size (line 746, column 20)        differing cases {'0791:DC7E': 120}
+wave_ball.rs T68 recommend_squad [DC7E]: a factor (line 753, column 26)             differing cases {'0791:DC7E': 120}
+wave_ball.rs T68 recommend_squad [DC7E]: a byte record to AX (line 756, column 40)  differing cases {'0791:DC7E': 107}
+wave_ball.rs T68 recommend_squad [DC7E]: a return site (line 761, column 18)        differing cases {'0791:DC7E': 120}
+wave_ball.rs T68 recommend_squad [DC7E]: a test for nonzero (line 767, column 15)   differing cases {'0791:DC7E': 120}
+wave_ball.rs T68 recommend_squad [DC7E]: a local written (line 774, column 30)      differing cases {'0791:DC7E': 98}
+wave_ball.rs EQUIVALENT: T68 recommend_squad [DC7E]: a bound (line 786, column 48) (the first pool place is the base and the last is the base plus 0x4F, never equal) differing cases {'0791:DC7E': 0}
+wave_ball.rs T68 recommend_squad [DC7E]: a record byte (line 805, column 51)        differing cases {'0791:DC7E': 88}
+wave_ball.rs T68 recommend_squad [DC7E]: a call target (line 819, column 50)        differing cases {'0791:DC7E': 88}
+wave_ball.rs T68 recommend_squad [DC7E]: a return site (line 819, column 72)        differing cases {'0791:DC7E': 88}
+wave_ball.rs T68 recommend_squad [DC7E]: a lower bound (line 823, column 70)        differing cases {'0791:DC7E': 86}
+wave_ball.rs T68 recommend_squad [DC7E]: a frame local (line 829, column 52)        differing cases {'0791:DC7E': 88}
+wave_ball.rs T68 recommend_squad [DC7E]: a register value (line 837, column 48)     differing cases {'0791:DC7E': 88}
+wave_ball.rs T68 recommend_squad [DC7E]: a sum (line 880, column 39)                differing cases {'0791:DC7E': 98}
+wave_ball.rs T68 in_match_menu [ED8A]: a return site (line 931, column 48)          differing cases {'0791:ED8A': 44}
+wave_ball.rs T68 in_match_menu [ED8A]: a test for nonzero (line 936, column 35)     differing cases {'0791:ED8A': 120}
+wave_ball.rs T68 in_match_menu [ED8A]: a data word (line 939, column 40)            differing cases {'0791:ED8A': 30}
+wave_ball.rs T68 in_match_menu [ED8A]: an AL value (line 978, column 47)            differing cases {'0791:ED8A': 41}
+wave_ball.rs T68 in_match_menu [ED8A]: a register value (line 979, column 32)       differing cases {'0791:ED8A': 41}
+wave_ball.rs T68 in_match_menu [ED8A]: a call target (line 984, column 34)          differing cases {'0791:ED8A': 41}
+wave_ball.rs T68 in_match_menu [ED8A]: a record byte (line 1002, column 35)         differing cases {'0791:ED8A': 120}
+wave_ball.rs T68 in_match_menu [ED8A]: a data byte (line 1021, column 65)           differing cases {'0791:ED8A': 74}
+wave_ball.rs T68 in_match_menu [ED8A]: a table (line 1060, column 42)               differing cases {'0791:ED8A': 32}
+wave_ball.rs T68 in_match_menu [ED8A]: a local written (line 1062, column 34)       differing cases {'0791:ED8A': 33}
+wave_ball.rs T68 in_match_menu [ED8A]: a test for zero (line 1071, column 55)       differing cases {'0791:ED8A': 32}
+wave_ball.rs T68 in_match_menu [ED8A]: a template (line 1087, column 37)            differing cases {'0791:ED8A': 17}
+wave_ball.rs T68 in_match_menu [ED8A]: a byte record to AX (line 1102, column 46)   differing cases {'0791:ED8A': 17}
+wave_ball.rs T68 in_match_menu [ED8A]: a frame local (line 1142, column 40)         differing cases {'0791:ED8A': 114}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1206, column 34)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1211, column 34)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1212, column 27)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a bound (line 1221, column 35)             differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1221, column 42)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1221, column 63)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a test for nonzero (line 1225, column 21)  differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1231, column 38)       differing cases {'1771:0E6C': 107}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1235, column 44)       differing cases {'1771:0E6C': 107}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1242, column 22)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1246, column 51)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1251, column 70)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1256, column 22)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 formation_label [0E6C]: a return site (line 1261, column 65)       differing cases {'1771:0E6C': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1274, column 34)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1282, column 51)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1282, column 72)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1285, column 55)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1285, column 76)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a lower bound (line 1289, column 18)      differing cases {'1771:3E2F': 111}
+wave_ball.rs T68 pick_mark_target [3E2F]: a bound (line 1292, column 18)            differing cases {'1771:3E2F': 105}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1296, column 30)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1297, column 35)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1302, column 72)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1304, column 83)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1307, column 45)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1312, column 54)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 pick_mark_target [3E2F]: a return site (line 1313, column 45)      differing cases {'1771:3E2F': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a return site (line 1343, column 33)     differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for zero (line 1356, column 34)   differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a return site (line 1359, column 49)     differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a return site (line 1376, column 68)     differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for nonzero (line 1387, column 37) differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for nonzero (line 1391, column 37) differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a return site (line 1395, column 51)     differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for nonzero (line 1411, column 29) differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for zero (line 1429, column 25)   differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for zero (line 1462, column 29)   differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a return site (line 1469, column 49)     differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for nonzero (line 1470, column 25) differing cases {'1771:3EF8': 120}
+wave_ball.rs T68 set_marking_words [3EF8]: a test for zero (line 1475, column 25)   differing cases {'1771:3EF8': 119}
+wave_ball.rs T68 set_marking_words [3EF8]: a bound (line 1480, column 24)           differing cases {'1771:3EF8': 3}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 29, column 69)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 38, column 63)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 45, column 63)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 52, column 63)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 73, column 63)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 92, column 63)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: a return site (line 98, column 70)       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the offside flag cleared                 differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the offside flag byte                    differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty marker                       differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the placing first word                   differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the placing second word                  differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the line first word                      differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the line number                          differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty flag byte                    differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: the penalty flag byte                    differing cases {'0791:6ECF': 120}
+wave_ball_listing.rs T68 listing_0791_6ecf [6ECF]: its write site                           differing cases {'0791:6ECF': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a locals size (line 64, column 20)           differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a register value (line 65, column 24)        differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a return site (line 69, column 18)           differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a call target (line 69, column 26)           differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a local written (line 79, column 26)         differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a local written (line 80, column 26)         differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a table (line 85, column 41)                 differing cases {'0791:A75D': 118}
+wave_menu.rs T68 lineup_memory [A75D]: a register value (line 86, column 28)        differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: an AL value (line 94, column 43)             differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a call target (line 105, column 30)          differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a return site (line 105, column 55)          differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: an AL value (line 107, column 40)            differing cases {'0791:A75D': 120}
+wave_menu.rs T68 lineup_memory [A75D]: a table (line 109, column 34)                differing cases {'0791:A75D': 89}
+wave_menu.rs T68 lineup_memory [A75D]: an AX value (line 140, column 44)            differing cases {'0791:A75D': 120}
+wave_menu.rs T68 squad_screen_memory [4E22]: a locals size (line 153, column 20)    differing cases {'1771:4E22': 120}
+wave_menu.rs T68 squad_screen_memory [4E22]: a frame local (line 155, column 36)    differing cases {'1771:4E22': 87}
+wave_menu.rs EQUIVALENT: T68 squad_screen_memory [4E22]: a return site (line 160, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:4E22': 0}
+wave_menu.rs T68 squad_screen_memory [4E22]: a template (line 164, column 29)       differing cases {'1771:4E22': 62}
+wave_menu.rs T68 squad_screen_memory [4E22]: a return site (line 168, column 37)    differing cases {'1771:4E22': 23}
+wave_menu.rs T68 squad_screen_memory [4E22]: a data byte (line 170, column 27)      differing cases {'1771:4E22': 56}
+wave_menu.rs T68 squad_screen_memory [4E22]: a test for zero (line 170, column 35)  differing cases {'1771:4E22': 120}
+wave_menu.rs T68 squad_screen_memory [4E22]: a test for nonzero (line 174, column 50) differing cases {'1771:4E22': 62}
+wave_menu.rs T68 squad_screen_memory [4E22]: a register value (line 193, column 28) differing cases {'1771:4E22': 47}
+wave_menu.rs T68 squad_screen_memory [4E22]: an AL value (line 198, column 40)      differing cases {'1771:4E22': 47}
+wave_menu.rs T68 squad_screen_memory [4E22]: a call target (line 212, column 26)    differing cases {'1771:4E22': 120}
+wave_menu.rs T68 squad_screen_memory [4E22]: a bound (line 214, column 42)          differing cases {'1771:4E22': 20}
+wave_menu.rs T68 squad_screen_memory [4E22]: a data word (line 218, column 32)      differing cases {'1771:4E22': 120}
+wave_menu.rs T68 squad_screen_memory [4E22]: an AX value (line 222, column 43)      differing cases {'1771:4E22': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a frame local (line 236, column 39)      differing cases {'1771:157D': 112}
+wave_menu.rs T68 team_panel_memory [157D]: a template (line 242, column 25)         differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a return site (line 242, column 33)      differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: an AX value (line 245, column 40)        differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a call target (line 282, column 30)      differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a register value (line 344, column 28)   differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a byte record to AX (line 364, column 39) differing cases {'1771:157D': 119}
+wave_menu.rs T68 team_panel_memory [157D]: an AL value (line 395, column 38)        differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a data byte (line 401, column 48)        differing cases {'1771:157D': 18}
+wave_menu.rs T68 team_panel_memory [157D]: a test for nonzero (line 401, column 55) differing cases {'1771:157D': 47}
+wave_menu.rs T68 team_panel_memory [157D]: a data word (line 403, column 29)        differing cases {'1771:157D': 21}
+wave_menu.rs T68 team_panel_memory [157D]: a test for zero (line 430, column 36)    differing cases {'1771:157D': 120}
+wave_menu.rs T68 team_panel_memory [157D]: a local written (line 433, column 30)    differing cases {'1771:157D': 84}
+wave_menu.rs T68 team_panel_memory [157D]: a factor (line 438, column 34)           differing cases {'1771:157D': 54}
+wave_menu.rs T68 list_scroll [15B1]: a locals size (line 469, column 20)            differing cases {'214B:15B1': 39}
+wave_menu.rs T68 list_scroll [15B1]: a frame local (line 471, column 36)            differing cases {'214B:15B1': 12}
+wave_menu.rs T68 list_scroll [15B1]: a record word (line 476, column 31)            differing cases {'214B:15B1': 114}
+wave_menu.rs T68 list_scroll [15B1]: a local written (line 480, column 22)          differing cases {'214B:15B1': 120}
+wave_menu.rs T68 list_scroll [15B1]: a data byte (line 481, column 24)              differing cases {'214B:15B1': 107}
+wave_menu.rs T68 list_scroll [15B1]: a return site (line 496, column 60)            differing cases {'214B:15B1': 2}
+wave_menu.rs T68 list_scroll [15B1]: a bound (line 520, column 34)                  differing cases {'214B:15B1': 3}
+wave_menu.rs T68 list_scroll [15B1]: an AX value (line 529, column 55)              differing cases {'214B:15B1': 1}
+wave_menu.rs T68 list_scroll [15B1]: a return site (line 529, column 60)            differing cases {'214B:15B1': 1}
+wave_menu.rs T68 list_scroll [15B1]: a frame local (line 544, column 32)            differing cases {'214B:15B1': 1}
+wave_menu.rs T68 list_scroll [15B1]: a record word (line 546, column 35)            differing cases {'214B:15B1': 1}
+wave_menu.rs T68 list_scroll [15B1]: a register value (line 561, column 32)         differing cases {'214B:15B1': 3}
+wave_menu.rs T68 list_scroll [15B1]: a key (line 569, column 22)                    differing cases {'214B:15B1': 5}
+wave_menu.rs T68 list_scroll [15B1]: a register value (line 582, column 28)         differing cases {'214B:15B1': 5}
+wave_menu.rs T68 edit_team_tactics [1981]: a locals size (line 618, column 20)      differing cases {'1771:1981': 120}
+wave_menu.rs EQUIVALENT: T68 edit_team_tactics [1981]: a return site (line 625, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:1981': 0}
+wave_menu.rs T68 edit_team_tactics [1981]: a data byte (line 627, column 57)        differing cases {'1771:1981': 46}
+wave_menu.rs T68 edit_team_tactics [1981]: a test for nonzero (line 631, column 38) differing cases {'1771:1981': 120}
+wave_menu.rs EQUIVALENT: T68 edit_team_tactics [1981]: a return site (line 638, column 22) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:1981': 0}
+wave_menu.rs T68 edit_team_tactics [1981]: a data word (line 641, column 43)        differing cases {'1771:1981': 37}
+wave_menu.rs T68 edit_team_tactics [1981]: a bound (line 641, column 50)            differing cases {'1771:1981': 17}
+wave_menu.rs T68 edit_team_tactics [1981]: a register value (line 656, column 28)   differing cases {'1771:1981': 120}
+wave_menu.rs T68 edit_team_tactics [1981]: a data word (line 667, column 33)        differing cases {'1771:1981': 27}
+wave_menu.rs T68 edit_team_tactics [1981]: a table (line 670, column 38)            differing cases {'1771:1981': 30}
+wave_menu.rs T68 edit_team_tactics [1981]: a frame local (line 674, column 36)      differing cases {'1771:1981': 40}
+wave_menu.rs T68 edit_team_tactics [1981]: a test for zero (line 682, column 30)    differing cases {'1771:1981': 73}
+wave_menu.rs T68 edit_team_tactics [1981]: a table (line 688, column 29)            differing cases {'1771:1981': 16}
+wave_menu.rs T68 edit_team_tactics [1981]: a data byte (line 693, column 31)        differing cases {'1771:1981': 60}
+wave_menu.rs T68 edit_position [4952]: a locals size (line 705, column 20)          differing cases {'1771:4952': 92}
+wave_menu.rs T68 edit_position [4952]: a test for nonzero (line 711, column 12)     differing cases {'1771:4952': 120}
+wave_menu.rs T68 edit_position [4952]: a data byte (line 713, column 28)            differing cases {'1771:4952': 79}
+wave_menu.rs EQUIVALENT: T68 edit_position [4952]: a return site (line 716, column 22) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:4952': 0}
+wave_menu.rs T68 edit_position [4952]: a frame local (line 719, column 36)          differing cases {'1771:4952': 1}
+wave_menu.rs T68 edit_position [4952]: a record byte (line 720, column 39)          differing cases {'1771:4952': 1}
+wave_menu.rs T68 edit_position [4952]: a frame local (line 722, column 36)          differing cases {'1771:4952': 1}
+wave_menu.rs T68 edit_position [4952]: a frame local (line 727, column 32)          differing cases {'1771:4952': 91}
+wave_menu.rs EQUIVALENT: T68 edit_position [4952]: a return site (line 732, column 26) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:4952': 0}
+wave_menu.rs T68 edit_position [4952]: a data byte (line 735, column 23)            differing cases {'1771:4952': 41}
+wave_menu.rs T68 edit_position [4952]: a test for nonzero (line 735, column 30)     differing cases {'1771:4952': 92}
+wave_menu.rs T68 edit_position [4952]: a return site (line 736, column 36)          differing cases {'1771:4952': 37}
+wave_menu.rs T68 edit_position [4952]: a data byte (line 738, column 23)            differing cases {'1771:4952': 43}
+wave_menu.rs T68 edit_position [4952]: a test for nonzero (line 738, column 30)     differing cases {'1771:4952': 92}
+wave_menu.rs T68 cycle_marking [49B8]: a locals size (line 763, column 20)          differing cases {'1771:49B8': 120}
+wave_menu.rs T68 cycle_marking [49B8]: a data word (line 768, column 35)            differing cases {'1771:49B8': 18}
+wave_menu.rs EQUIVALENT: T68 cycle_marking [49B8]: a return site (line 773, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:49B8': 0}
+wave_menu.rs T68 cycle_marking [49B8]: a local written (line 798, column 22)        differing cases {'1771:49B8': 120}
+wave_menu.rs T68 cycle_marking [49B8]: a table (line 804, column 31)                differing cases {'1771:49B8': 115}
+wave_menu.rs T68 cycle_marking [49B8]: a record byte (line 809, column 40)          differing cases {'1771:49B8': 44}
+wave_menu.rs T68 cycle_marking [49B8]: a lower bound (line 809, column 43)          differing cases {'1771:49B8': 8}
+wave_menu.rs T68 cycle_marking [49B8]: an AX value (line 821, column 44)            differing cases {'1771:49B8': 85}
+wave_menu.rs T68 cycle_marking [49B8]: a frame local (line 822, column 32)          differing cases {'1771:49B8': 85}
+wave_menu.rs T68 cycle_marking [49B8]: a byte record to AX (line 823, column 43)    differing cases {'1771:49B8': 85}
+wave_menu.rs T68 cycle_marking [49B8]: a test for zero (line 871, column 43)        differing cases {'1771:49B8': 66}
+wave_menu.rs T68 cycle_marking [49B8]: a register value (line 876, column 28)       differing cases {'1771:49B8': 85}
+wave_menu.rs T68 cycle_marking [49B8]: a test for nonzero (line 881, column 37)     differing cases {'1771:49B8': 85}
+wave_menu.rs T68 cycle_marking [49B8]: a bound (line 884, column 21)                differing cases {'1771:49B8': 17}
+wave_menu.rs T68 edit_own_tactics [4B61]: a locals size (line 910, column 20)       differing cases {'1771:4B61': 98}
+wave_menu.rs T68 edit_own_tactics [4B61]: a frame local (line 911, column 36)       differing cases {'1771:4B61': 110}
+wave_menu.rs T68 edit_own_tactics [4B61]: a data byte (line 921, column 19)         differing cases {'1771:4B61': 43}
+wave_menu.rs T68 edit_own_tactics [4B61]: a record byte (line 925, column 26)       differing cases {'1771:4B61': 14}
+wave_menu.rs T68 edit_own_tactics [4B61]: a bound (line 925, column 29)             differing cases {'1771:4B61': 3}
+wave_menu.rs EQUIVALENT: T68 edit_own_tactics [4B61]: a return site (line 929, column 22) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:4B61': 0}
+wave_menu.rs T68 edit_own_tactics [4B61]: a register value (line 946, column 28)    differing cases {'1771:4B61': 98}
+wave_menu.rs T68 edit_own_tactics [4B61]: a sum (line 955, column 33)               differing cases {'1771:4B61': 98}
+wave_menu.rs T68 edit_own_tactics [4B61]: a test for nonzero (line 962, column 34)  differing cases {'1771:4B61': 66}
+wave_menu.rs T68 toggle [4B61]: a return site (line 1010, column 38)                differing cases {'1771:4B61': 43}
+wave_menu.rs T68 toggle [4B61]: a data word (line 1018, column 35)                  differing cases {'1771:4B61': 14}
+wave_menu.rs T68 toggle [4B61]: a test for zero (line 1029, column 35)              differing cases {'1771:4B61': 35}
+wave_menu.rs T68 toggle [4B61]: a byte record to AX (line 1052, column 26)          differing cases {'1771:4B61': 35}
+wave_menu.rs T68 toggle [4B61]: a factor (line 1053, column 26)                     differing cases {'1771:4B61': 31}
+wave_menu.rs T68 sort_group_table [82BD]: a locals size (line 1076, column 20)      differing cases {'1771:82BD': 120}
+wave_menu.rs T68 sort_group_table [82BD]: a data word (line 1077, column 29)        differing cases {'1771:82BD': 120}
+wave_menu.rs T68 sort_group_table [82BD]: a data word (line 1077, column 47)        differing cases {'1771:82BD': 71}
+wave_menu.rs T68 sort_group_table [82BD]: a frame local (line 1081, column 40)      differing cases {'1771:82BD': 120}
+wave_menu.rs T68 sort_group_table [82BD]: a register value (line 1104, column 28)   differing cases {'1771:82BD': 120}
+wave_menu.rs EQUIVALENT: T68 sort_group_table [82BD]: a return site (line 1107, column 22) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:82BD': 0}
+wave_menu.rs T68 sort_group_table [82BD]: a call target (line 1107, column 30)      differing cases {'1771:82BD': 120}
+wave_menu.rs T68 sort_group_table [82BD]: a test for zero (line 1111, column 54)    differing cases {'1771:82BD': 120}
+wave_menu.rs T68 sort_group_table [82BD]: a record word (line 1138, column 77)      differing cases {'1771:82BD': 99}
+wave_menu.rs T68 sort_group_table [82BD]: a record byte (line 1145, column 67)      differing cases {'1771:82BD': 117}
+wave_menu.rs T68 sort_group_table [82BD]: a local written (line 1169, column 30)    differing cases {'1771:82BD': 119}
+wave_menu.rs T68 sort_group_table [82BD]: a bound (line 1223, column 61)            differing cases {'1771:82BD': 14}
+wave_menu.rs EQUIVALENT: T68 sort_group_table [82BD]: a return site (line 1249, column 30) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:82BD': 0}
+wave_menu.rs T68 sort_group_table [82BD]: a call target (line 1249, column 38)      differing cases {'1771:82BD': 114}
+wave_menu.rs EQUIVALENT: T68 decide_playoff_aggregates [85F7]: a locals size (line 1311, column 20) (the routine calls nothing, and leave puts SP back) differing cases {'1771:85F7': 0}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a data word (line 1312, column 29) differing cases {'1771:85F7': 120}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a data word (line 1312, column 47) differing cases {'1771:85F7': 71}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a local written (line 1315, column 22) differing cases {'1771:85F7': 120}
+wave_menu.rs EQUIVALENT: T68 decide_playoff_aggregates [85F7]: a register value (line 1316, column 24) (AX is set again before any call or the return reads it) differing cases {'1771:85F7': 0}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a bound (line 1343, column 21)   differing cases {'1771:85F7': 46}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a record word (line 1343, column 38) differing cases {'1771:85F7': 86}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a record byte (line 1349, column 30) differing cases {'1771:85F7': 33}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a sum (line 1358, column 33)     differing cases {'1771:85F7': 70}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a local written (line 1363, column 26) differing cases {'1771:85F7': 70}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a return site (line 1372, column 33) differing cases {'1771:85F7': 70}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a return site (line 1380, column 33) differing cases {'1771:85F7': 70}
+wave_menu.rs EQUIVALENT: T68 decide_playoff_aggregates [85F7]: a record byte (line 1393, column 51) (dead code: it needs the first home score equal after it was already not at least equal) differing cases {'1771:85F7': 0}
+wave_menu.rs EQUIVALENT: T68 decide_playoff_aggregates [85F7]: a test for nonzero (line 1398, column 40) (dead code: it needs the first home score equal after it was already not at least equal) differing cases {'1771:85F7': 0}
+wave_menu.rs T68 update_group_tables [8757]: a locals size (line 1419, column 20)   differing cases {'1771:8757': 120}
+wave_menu.rs T68 update_group_tables [8757]: a data word (line 1420, column 29)     differing cases {'1771:8757': 120}
+wave_menu.rs T68 update_group_tables [8757]: a data word (line 1420, column 47)     differing cases {'1771:8757': 71}
+wave_menu.rs EQUIVALENT: T68 update_group_tables [8757]: a return site (line 1431, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:8757': 0}
+wave_menu.rs T68 update_group_tables [8757]: a call target (line 1431, column 26)   differing cases {'1771:8757': 120}
+wave_menu.rs T68 update_group_tables [8757]: a table (line 1437, column 34)         differing cases {'1771:8757': 42}
+wave_menu.rs T68 update_group_tables [8757]: a register value (line 1440, column 28) differing cases {'1771:8757': 9}
+wave_menu.rs T68 update_group_tables [8757]: a record byte (line 1447, column 49)   differing cases {'1771:8757': 13}
+wave_menu.rs T68 update_group_tables [8757]: a table (line 1449, column 38)         differing cases {'1771:8757': 34}
+wave_menu.rs T68 update_group_tables [8757]: a local written (line 1451, column 30) differing cases {'1771:8757': 37}
+wave_menu.rs T68 update_group_tables [8757]: a factor (line 1471, column 38)        differing cases {'1771:8757': 24}
+wave_menu.rs T68 update_group_tables [8757]: a call target (line 1491, column 38)   differing cases {'1771:8757': 27}
+wave_menu.rs T68 update_group_tables [8757]: a return site (line 1491, column 55)   differing cases {'1771:8757': 27}
+wave_menu.rs T68 update_group_tables [8757]: a record byte (line 1499, column 26)   differing cases {'1771:8757': 34}
+wave_menu.rs T68 show_updated_group_tables [E929]: a locals size (line 1510, column 28) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a return site (line 1511, column 18) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a call target (line 1511, column 26) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a return site (line 1511, column 44) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a frame local (line 1513, column 33) differing cases {'0791:E929': 98}
+wave_menu.rs T68 show_updated_group_tables [E929]: a data byte (line 1516, column 24) differing cases {'0791:E929': 93}
+wave_menu.rs T68 show_updated_group_tables [E929]: a frame local (line 1518, column 42) differing cases {'0791:E929': 111}
+wave_menu.rs T68 show_updated_group_tables [E929]: a return site (line 1520, column 18) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a call target (line 1520, column 26) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: a return site (line 1520, column 43) differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: the mode is a byte               differing cases {'0791:E929': 27}
+wave_menu.rs T68 show_updated_group_tables [E929]: the order of the words           differing cases {'0791:E929': 89}
+wave_menu.rs T68 show_updated_group_tables [E929]: the view is near                 differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: the update is near               differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: no frame                         differing cases {'0791:E929': 120}
+wave_menu.rs T68 show_updated_group_tables [E929]: the country argument             differing cases {'0791:E929': 102}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a data byte (line 146, column 19)     differing cases {'0791:DEA6': 31}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a locals size (line 153, column 20)   differing cases {'0791:DEA6': 114}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a return site (line 164, column 22)   differing cases {'0791:DEA6': 74}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a call target (line 164, column 30)   differing cases {'0791:DEA6': 74}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a test for zero (line 168, column 30) differing cases {'0791:DEA6': 74}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a test for nonzero (line 179, column 14) differing cases {'0791:DEA6': 100}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a register value (line 185, column 28) differing cases {'0791:DEA6': 32}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a frame local (line 192, column 39)   differing cases {'0791:DEA6': 32}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a return site (line 200, column 42)   differing cases {'0791:DEA6': 32}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a data byte (line 231, column 28)     differing cases {'0791:DEA6': 15}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a call target (line 236, column 34)   differing cases {'0791:DEA6': 15}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a byte record to AX (line 284, column 38) differing cases {'0791:DEA6': 24}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a record word (line 288, column 43)   differing cases {'0791:DEA6': 25}
+wave_sel.rs  T68 swap_pre_match_squad [DEA6]: a record word (line 295, column 43)   differing cases {'0791:DEA6': 25}
+wave_sel.rs  T68 swap_in_match [E022]: a locals size (line 328, column 20)          differing cases {'0791:E022': 120}
+wave_sel.rs  T68 swap_in_match [E022]: a return site (line 337, column 22)          differing cases {'0791:E022': 47}
+wave_sel.rs  T68 swap_in_match [E022]: a record word (line 350, column 45)          differing cases {'0791:E022': 7}
+wave_sel.rs  T68 swap_in_match [E022]: a return site (line 357, column 47)          differing cases {'0791:E022': 47}
+wave_sel.rs  T68 swap_in_match [E022]: a frame local (line 359, column 50)          differing cases {'0791:E022': 36}
+wave_sel.rs  T68 swap_in_match [E022]: a call target (line 360, column 34)          differing cases {'0791:E022': 36}
+wave_sel.rs  T68 swap_in_match [E022]: a lower bound (line 382, column 42)          differing cases {'0791:E022': 9}
+wave_sel.rs  T68 swap_in_match [E022]: a data word (line 398, column 29)            differing cases {'0791:E022': 56}
+wave_sel.rs  T68 swap_in_match [E022]: a factor (line 442, column 26)               differing cases {'0791:E022': 45}
+wave_sel.rs  T68 swap_in_match [E022]: a register value (line 464, column 24)       differing cases {'0791:E022': 39}
+wave_sel.rs  T68 swap_in_match [E022]: a byte record to AX (line 470, column 26)    differing cases {'0791:E022': 13}
+wave_sel.rs  T68 swap_in_match [E022]: a test for nonzero (line 483, column 35)     differing cases {'0791:E022': 39}
+wave_sel.rs  T68 swap_in_match [E022]: a test for zero (line 489, column 41)        differing cases {'0791:E022': 15}
+wave_sel.rs  T68 swap_in_match [E022]: a table (line 546, column 30)                differing cases {'0791:E022': 29}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a factor (line 603, column 26)              differing cases {'0791:E2E6': 103}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a return site (line 611, column 33)         differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a template (line 612, column 25)            differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a record word (line 622, column 35)         differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a test for zero (line 624, column 17)       differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a sum (line 626, column 37)                 differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a local written (line 628, column 30)       differing cases {'0791:E2E6': 120}
+wave_sel.rs  EQUIVALENT: T68 draw_pool_view [E2E6]: a bound (line 634, column 36) (the first row is the top and the last is the top plus 0x14, never equal) differing cases {'0791:E2E6': 0}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a frame local (line 649, column 41)         differing cases {'0791:E2E6': 110}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a byte record to AX (line 652, column 34)   differing cases {'0791:E2E6': 105}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a table (line 661, column 35)               differing cases {'0791:E2E6': 102}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a register value (line 709, column 32)      differing cases {'0791:E2E6': 56}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a data byte (line 731, column 24)           differing cases {'0791:E2E6': 58}
+wave_sel.rs  T68 draw_pool_view [E2E6]: a call target (line 753, column 26)         differing cases {'0791:E2E6': 120}
+wave_sel.rs  T68 select_team [E44F]: a frame local (line 802, column 28)            differing cases {'0791:E44F': 120}
+wave_sel.rs  T68 select_team [E44F]: a return site (line 804, column 29)            differing cases {'0791:E44F': 120}
+wave_sel.rs  T68 select_team [E44F]: a data byte (line 849, column 31)              differing cases {'0791:E44F': 72}
+wave_sel.rs  T68 select_team [E44F]: a template (line 851, column 37)               differing cases {'0791:E44F': 15}
+wave_sel.rs  T68 select_team [E44F]: a data word (line 888, column 39)              differing cases {'0791:E44F': 8}
+wave_sel.rs  T68 select_team [E44F]: a factor (line 898, column 34)                 differing cases {'0791:E44F': 25}
+wave_sel.rs  T68 select_team [E44F]: a register value (line 905, column 32)         differing cases {'0791:E44F': 25}
+wave_sel.rs  T68 select_team [E44F]: a table (line 979, column 49)                  differing cases {'0791:E44F': 4}
+wave_sel.rs  T68 select_team [E44F]: a local written (line 997, column 38)          differing cases {'0791:E44F': 11}
+wave_sel.rs  T68 select_team [E44F]: a test for zero (line 1002, column 62)         differing cases {'0791:E44F': 54}
+wave_sel.rs  T68 select_team [E44F]: a record word (line 1026, column 39)           differing cases {'0791:E44F': 40}
+wave_sel.rs  T68 select_team [E44F]: a record byte (line 1055, column 38)           differing cases {'0791:E44F': 7}
+wave_sel.rs  T68 select_team [E44F]: a call target (line 1058, column 42)           differing cases {'0791:E44F': 7}
+wave_sel.rs  T68 select_team [E44F]: a byte record to AX (line 1073, column 42)     differing cases {'0791:E44F': 5}
+wave_sel.rs  T68 open_selection [E949]: a locals size (line 562, column 20)         differing cases {'0791:E949': 120}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 565, column 18)         differing cases {'0791:E949': 120}
+wave_sel.rs  T68 open_selection [E949]: a call target (line 565, column 26)         differing cases {'0791:E949': 120}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 565, column 51)         differing cases {'0791:E949': 120}
+wave_sel.rs  T68 open_selection [E949]: a test for zero (line 566, column 35)       differing cases {'0791:E949': 120}
+wave_sel.rs  T68 open_selection [E949]: a register value (line 569, column 28)      differing cases {'0791:E949': 24}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 572, column 22)         differing cases {'0791:E949': 24}
+wave_sel.rs  T68 open_selection [E949]: a call target (line 572, column 30)         differing cases {'0791:E949': 24}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 572, column 47)         differing cases {'0791:E949': 24}
+wave_sel.rs  T68 open_selection [E949]: a byte record to AX (line 577, column 30)   differing cases {'0791:E949': 21}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 582, column 33)         differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 585, column 22)         differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: a call target (line 585, column 30)         differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: a return site (line 585, column 50)         differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: the manager less 0x80                       differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: the manager byte                            differing cases {'0791:E949': 96}
+wave_sel.rs  T68 open_selection [E949]: the squad view is for one                   differing cases {'0791:E949': 24}
+wave_sel.rs  T68 open_selection [E949]: the team screen is near                     differing cases {'0791:E949': 96}
+wave_sel.rs  T68 note_answer [EA09]: a test for zero (line 1141, column 32)         differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a locals size (line 1160, column 20)      differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a table (line 1178, column 23)            differing cases {'0791:EA09': 118}
+wave_sel.rs  T68 first_team_valid [EA09]: a return site (line 1182, column 22)      differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a call target (line 1182, column 30)      differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a register value (line 1208, column 28)   differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a return site (line 1213, column 47)      differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a local written (line 1234, column 34)    differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a byte record to AX (line 1255, column 42) differing cases {'0791:EA09': 120}
+wave_sel.rs  T68 first_team_valid [EA09]: a data byte (line 1268, column 27)        differing cases {'0791:EA09': 56}
+wave_sel.rs  T68 first_team_valid [EA09]: a test for nonzero (line 1277, column 38) differing cases {'0791:EA09': 73}
+wave_sel.rs  T68 first_team_valid [EA09]: a frame local (line 1278, column 49)      differing cases {'0791:EA09': 10}
+wave_sel.rs  T68 first_team_valid [EA09]: a bound (line 1310, column 80)            differing cases {'0791:EA09': 39}
+wave_sel.rs  T68 first_team_valid [EA09]: a sum (line 1350, column 40)              differing cases {'0791:EA09': 112}
+wave_sel.rs  T68 quicksort_words [517A]: a locals size (line 1396, column 20)       differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a frame local (line 1404, column 34)       differing cases {'1771:517A': 81}
+wave_sel.rs  T68 quicksort_words [517A]: a local written (line 1407, column 22)     differing cases {'1771:517A': 84}
+wave_sel.rs  T68 quicksort_words [517A]: a register value (line 1410, column 24)    differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a byte record to AX (line 1416, column 38) differing cases {'1771:517A': 111}
+wave_sel.rs  T68 quicksort_words [517A]: a bound (line 1427, column 52)             differing cases {'1771:517A': 92}
+wave_sel.rs  T68 quicksort_words [517A]: a return site (line 1447, column 38)       differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a frame local (line 1455, column 42)       differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a register value (line 1461, column 28)    differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a call target (line 1467, column 38)       differing cases {'1771:517A': 120}
+wave_sel.rs  T68 quicksort_words [517A]: a local written (line 1471, column 30)     differing cases {'1771:517A': 113}
+wave_sel.rs  T68 quicksort_words [517A]: a return site (line 1488, column 61)       differing cases {'1771:517A': 57}
+wave_sel.rs  T68 quicksort_words [517A]: a lower bound (line 1491, column 9)        differing cases {'1771:517A': 33}
+wave_sel.rs  T68 quicksort_words [517A]: a call target (line 1492, column 30)       differing cases {'1771:517A': 58}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a locals size (line 1501, column 20) differing cases {'1771:52CC': 120}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a frame local (line 1502, column 39) differing cases {'1771:52CC': 112}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a local written (line 1504, column 22) differing cases {'1771:52CC': 120}
+wave_sel.rs  EQUIVALENT: T68 sort_squad_by_position [52CC]: a return site (line 1508, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:52CC': 0}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a call target (line 1508, column 26) differing cases {'1771:52CC': 120}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a local written (line 1531, column 26) differing cases {'1771:52CC': 120}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a record byte (line 1543, column 43) differing cases {'1771:52CC': 117}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a test for nonzero (line 1548, column 42) differing cases {'1771:52CC': 119}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a call target (line 1552, column 42) differing cases {'1771:52CC': 102}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a return site (line 1552, column 64) differing cases {'1771:52CC': 102}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a test for nonzero (line 1554, column 42) differing cases {'1771:52CC': 102}
+wave_sel.rs  EQUIVALENT: T68 sort_squad_by_position [52CC]: a return site (line 1570, column 22) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:52CC': 0}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a call target (line 1570, column 30) differing cases {'1771:52CC': 120}
+wave_sel.rs  T68 sort_squad_by_position [52CC]: a local written (line 1573, column 26) differing cases {'1771:52CC': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a locals size (line 1626, column 20)        differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a register value (line 1637, column 24)     differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a local written (line 1644, column 22)      differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a frame local (line 1655, column 41)        differing cases {'1771:53E8': 62}
+wave_sel.rs  T68 pool_quicksort [53E8]: a sum (line 1656, column 39)                differing cases {'1771:53E8': 63}
+wave_sel.rs  T68 pool_quicksort [53E8]: a local written (line 1665, column 30)      differing cases {'1771:53E8': 58}
+wave_sel.rs  T68 pool_quicksort [53E8]: a return site (line 1683, column 33)        differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a register value (line 1701, column 28)     differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a call target (line 1705, column 34)        differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a sum (line 1708, column 39)                differing cases {'1771:53E8': 120}
+wave_sel.rs  T68 pool_quicksort [53E8]: a bound (line 1717, column 40)              differing cases {'1771:53E8': 17}
+wave_sel.rs  T68 pool_quicksort [53E8]: a return site (line 1732, column 47)        differing cases {'1771:53E8': 68}
+wave_sel.rs  T68 pool_quicksort [53E8]: a frame local (line 1740, column 34)        differing cases {'1771:53E8': 57}
+wave_sel.rs  T68 pool_quicksort [53E8]: a call target (line 1743, column 30)        differing cases {'1771:53E8': 57}
+wave_sel.rs  EQUIVALENT: T68 sort_pool [5532]: a bound (line 1753, column 17) (at the first place the counter is written again with the 1 it already holds) differing cases {'1771:5532': 0}
+wave_sel.rs  T68 sort_pool [5532]: a local written (line 1754, column 26)           differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a locals size (line 1761, column 20)             differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a byte record to AX (line 1763, column 26)       differing cases {'1771:5532': 114}
+wave_sel.rs  T68 sort_pool [5532]: a table (line 1767, column 31)                   differing cases {'1771:5532': 112}
+wave_sel.rs  T68 sort_pool [5532]: a local written (line 1771, column 22)           differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a frame local (line 1774, column 32)             differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a record byte (line 1775, column 35)             differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a test for zero (line 1782, column 73)           differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a frame local (line 1783, column 36)             differing cases {'1771:5532': 118}
+wave_sel.rs  T68 sort_pool [5532]: a return site (line 1784, column 38)             differing cases {'1771:5532': 118}
+wave_sel.rs  EQUIVALENT: T68 sort_pool [5532]: a return site (line 1790, column 18) (the segment given to a call whose target and return both name their own is not used) differing cases {'1771:5532': 0}
+wave_sel.rs  T68 sort_pool [5532]: a call target (line 1790, column 26)             differing cases {'1771:5532': 120}
+wave_sel.rs  T68 sort_pool [5532]: a return site (line 1803, column 33)             differing cases {'1771:5532': 120}
+wave_ball.rs T68 [DC7E]: the variant swap-omitted ignored                           differing cases {'0791:DC7E (variant:swap-omitted)': 43}
+wave_ball.rs T68 [DC7E]: the variant ties-replace ignored                           differing cases {'0791:DC7E (variant:ties-replace)': 41}
+wave_ball.rs T68 [3E2F]: the variant mark-hi-excl ignored                           differing cases {'1771:3E2F (variant:mark-hi-excl)': 54}
+wave_menu.rs T68 [A75D]: the variant omit-0791-a75d ignored                         differing cases {'0791:A75D (variant:omit-0791-a75d)': 60}
+wave_menu.rs T68 [4E22]: the variant omit-1771-4e22 ignored                         differing cases {'1771:4E22 (variant:omit-1771-4e22)': 60}
+wave_menu.rs T68 [157D]: the variant omit-1771-157d ignored                         differing cases {'1771:157D (variant:omit-1771-157d)': 60}
+wave_menu.rs T68 [1981]: the variant tactics-adjacent-bit ignored                   differing cases {'1771:1981 (variant:tactics-adjacent-bit)': 24}
+wave_ball.rs T68 [ED8A]: the variant menu-tactics-wrong-country ignored             differing cases {'0791:ED8A (variant:menu-tactics-wrong-country)': 5}
+wave_ball.rs T68 [ED8A]: the variant tactics-change-unflagged ignored               differing cases {'0791:ED8A (variant:tactics-change-unflagged)': 5}
+wave_menu.rs T68 [82BD]: the variant group-points-bonus ignored                     differing cases {'1771:82BD (variant:group-points-bonus)': 59}
+wave_menu.rs T68 [82BD]: the variant group-points-one ignored                       differing cases {'1771:82BD (variant:group-points-one)': 55}
+wave_sel.rs  T68 [DEA6]: the variant pool-gate-omitted ignored                      differing cases {'0791:DEA6 (variant:pool-gate-omitted)': 44}
+wave_sel.rs  T68 [DEA6]: the variant pool-index-off-by-one ignored                  differing cases {'0791:DEA6 (variant:pool-index-off-by-one)': 21}
+wave_sel.rs  T68 [DEA6]: the variant pool-scroll-omitted ignored                    differing cases {'0791:DEA6 (variant:pool-scroll-omitted)': 13}
+wave_sel.rs  T68 [DEA6]: the variant squad-mark-clear-omitted ignored               differing cases {'0791:DEA6 (variant:squad-mark-clear-omitted)': 14}
+wave_sel.rs  T68 [DEA6]: the variant squad-word-swap-omitted ignored                differing cases {'0791:DEA6 (variant:squad-word-swap-omitted)': 14}
+wave_sel.rs  T68 [E2E6]: the variant pool-view-base-omitted ignored                 differing cases {'0791:E2E6 (variant:pool-view-base-omitted)': 32}
+wave_sel.rs  T68 [E2E6]: the variant pool-view-cursor-attribute-off-by-one ignored  differing cases {'0791:E2E6 (variant:pool-view-cursor-attribute-off-by-one)': 60}
+wave_sel.rs  T68 [E2E6]: the variant pool-view-highlight-omitted ignored            differing cases {'0791:E2E6 (variant:pool-view-highlight-omitted)': 21}
+wave_sel.rs  T68 [E2E6]: the variant pool-view-return-ax-clobbered ignored          differing cases {'0791:E2E6 (variant:pool-view-return-ax-clobbered)': 60}
+wave_sel.rs  T68 [E2E6]: the variant pool-view-row-off-by-one ignored               differing cases {'0791:E2E6 (variant:pool-view-row-off-by-one)': 51}
+wave_sel.rs  T68 [E44F]: the variant request-not-set ignored                        differing cases {'0791:E44F (variant:request-not-set)': 3}
+wave_sel.rs  T68 [E022]: the variant form-not-swapped ignored                       differing cases {'0791:E022 (variant:form-not-swapped)': 12}
+wave_sel.rs  T68 [EA09]: the variant keeper-check-inverted ignored                  differing cases {'0791:EA09 (variant:keeper-check-inverted)': 51}
+wave_sel.rs  T68 [517A]: the variant sort-bytes-unswapped ignored                   differing cases {'1771:517A (variant:sort-bytes-unswapped)': 60}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a fixture marked 0xFE is still played differing cases {'1771:85F7': 21}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: the first-leg score written      differing cases {'1771:85F7': 70}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: a draw on the night is not a win differing cases {'1771:85F7': 3}
+wave_menu.rs T68 decide_playoff_aggregates [85F7]: where the winner is written      differing cases {'1771:85F7': 70}

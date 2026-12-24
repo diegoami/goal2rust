@@ -207,6 +207,43 @@ VIEW = {'1771:76FA': ('fixture_score_memory', True),
         '1771:9509': ('listing_1771_9509', False)}
 VIEW_GUEST = tuple(VIEW)
 ENTRIES.update({a: far for a, (_, far) in VIEW.items()})
+# T68: the last gaps: screens, menus, squad selection, the in-match menu and the ball at a player
+LAST = {'0791:5B36': ('duel_line', True),
+        '0791:6188': ('handle_player_at_ball', True),
+        '0791:8062': ('check_substitutions', False),
+        '0791:8206': ('watched_foul_sequence', False),
+        '0791:DC7E': ('recommend_squad', False),
+        '0791:ED8A': ('in_match_menu', False),
+        '0791:6ECF': ('listing_0791_6ECF', False),
+        '1771:0E6C': ('formation_label', True),
+        '1771:3E2F': ('pick_mark_target', False),
+        '1771:3EF8': ('set_marking_words', True),
+        '0791:A75D': ('lineup_memory', False),
+        '1771:4E22': ('squad_screen_memory', True),
+        '1771:157D': ('team_panel_memory', False),
+        '214B:15B1': ('list_scroll', True),
+        '1771:1981': ('edit_team_tactics', True),
+        '1771:4952': ('edit_position', True),
+        '1771:49B8': ('cycle_marking', False),
+        '1771:4B61': ('edit_own_tactics', True),
+        '1771:82BD': ('sort_group_table', False),
+        '1771:85F7': ('decide_playoff_aggregates', False),
+        '1771:8757': ('update_group_tables', True),
+        '0791:E929': ('show_updated_group_tables', True),
+        '1771:0AF8': ('manager_name_stub', True),
+        '1771:1527': ('country_nickname_stub', False),
+        '0791:DEA6': ('swap_pre_match_squad', False),
+        '0791:E022': ('swap_in_match', False),
+        '0791:E2E6': ('draw_pool_view', False),
+        '0791:E44F': ('select_team', True),
+        '0791:E949': ('open_selection', False),
+        '0791:EA09': ('first_team_valid', False),
+        '1771:517A': ('quicksort_words', False),
+        '1771:52CC': ('sort_squad_by_position', True),
+        '1771:53E8': ('pool_quicksort', False),
+        '1771:5532': ('sort_pool', True)}
+LAST_GUEST = tuple(LAST)
+ENTRIES.update({a: far for a, (_, far) in LAST.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -377,6 +414,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(goal_lines(routine, seed, sp))
     if routine in VIEW and hand:
         lines.extend(view_lines(routine, seed, sp))
+    if routine in LAST and hand:
+        lines.extend(last_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -3773,6 +3812,310 @@ def view_lines(routine, seed, sp):
             blob(ds(0xA96E), [rng.randrange(1, 256) for _ in range(5)])
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(rng.choice([2, 3, 5]))))
     out.append('script ' + ' '.join(str(rng.choice([0, 0, 1, 1, 2, 3, 5, 9, 22, 0x100, 0x101, 0xFF, 0xFFFF])) for _ in range(200)))
+    return out
+
+
+def last_lines(routine, seed, sp):
+    """T68: extra case lines for the last gaps, in a stream of their own: the countries, players, managers, pool, game record, fixtures and
+    tables behind their DS pointers, the pitch records and flags, the caller's frame a nested routine reads, the arguments, the keys (pokes
+    at a return, so that each loop ends) and the scripted answers. The scripted callee leaves DX = (7 AX + 3) / 8, so an answer read as a far
+    pointer lands in low memory, which the selection rows fill."""
+    rng = random.Random(seed * 19001 + 68)
+    far = ENTRIES[routine]
+    first = (sp + (4 if far else 2)) & 0xFFFF
+    arg = lambda k: SS * 16 + ((first + 2 * k) & 0xFFFF)
+    word = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    ds = lambda off: DS_LINEAR + off
+    out = []
+    put = lambda k, v: out.append(f'mem {arg(k):#x} {word(v)}')
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    words = lambda lin, v: out.append(f'mem {lin:#x} {word(v)}')
+    blob = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    stack = lambda off: SS * 16 + (off & 0xFFFF)
+    own = lambda k: stack(sp - 2 + k)                                    # the routine's own frame: push bp; mov bp, sp
+    pick = rng.choice
+
+    def pair(lin):
+        j = pick([0, 0, 1, 7, 0x100])
+        return (lin >> 4) - j, (lin & 0xF) + 16 * j
+
+    def link(at, lin):
+        seg, off = pair(lin)
+        out.append(f'mem {ds(at):#x} {word(off)}{word(seg)}')
+
+    countries, players, managers, pool, game = 0x50000, 0x52000, 0x4E000, 0x4C000, 0x58000
+    fixtures, tables, season, rows, names, names2 = 0x5B000, 0x60000, 0x64000, 0x65000, 0x69000, 0x6A000
+    for at, lin in ((0xA917, countries), (0xA91B, players), (0xA91F, managers), (0xA923, game), (0xA927, pool), (0xA92B, fixtures), (0xA92F, season),
+                    (0xA933, tables), (0xA96A, 0x66000), (0xA96E, 0x68000), (0xA972, 0x67000), (0x9B68, names), (0x9B6C, names2), (0x7C2A, 0x6B000)):
+        link(at, lin)
+    # the DS tables: random first, then the values a branch tests
+    out.append(f'fill {ds(0x600):#x} 0xB80 {seed * 2 + 21} {["small", "full", "sparse"][seed % 3]}')
+    out.append(f'fill {ds(0x6800):#x} 0x700 {seed * 2 + 23} full')
+    out.append(f'fill {ds(0x7880):#x} 0x100 {seed * 2 + 25} full')
+    out.append(f'fill {tables:#x} 0x3000 {seed * 2 + 27} {["full", "small", "sparse"][seed % 3]}')
+
+    number = lambda: pick([0, 1, 2, 3, 0]) if rng.random() < 0.12 else rng.randrange(1, 100)
+    squad = bytearray(rng.randrange(256) for _ in range(0x14 * 130))
+    for n in range(130):
+        at = 0x14 * n
+        squad[at] = rng.randrange(6)
+        squad[at + 1] = rng.randrange(16, 40)
+        squad[at + 6] = pick([0, 0, 1, 2, 3, 4, 5, 6, 8, 12, 13])
+        squad[at + 7] = rng.randrange(12)
+        squad[at + 0xE] = pick([0, 0, 1, 1, 5, 40, 0x80, 0xFF])
+    blob(players, squad)
+    one, other = rng.sample(range(6), 2)
+    if rng.random() < 0.1:
+        other = one
+    for k in range(8):
+        data = bytearray(rng.randrange(256) for _ in range(0xBF))
+        for i in range(22):
+            data[2 * i:2 * i + 2] = number().to_bytes(2, 'little')
+        data[0x2C] = pick([0, 1, 2, 3, 3, 4, 5])
+        data[0x2E] = 0x80 + rng.randrange(3)
+        blob(countries + 0xBF * k, data)
+    for m in range(6):
+        blob(managers + 3 * (0x80 + m), [rng.randrange(6), pick([0, 1, 2, 9, 17]), rng.randrange(256)])
+        blob(managers + 3 * m, [rng.randrange(6), pick([0, 0, 1, 2, 9, 17]), rng.randrange(256)])
+    blob(pool, b''.join(number().to_bytes(2, 'little') for _ in range(0x140)))
+    manager = rng.randrange(3)
+    record = bytearray(rng.randrange(256) for _ in range(0x70))
+    record[1] = manager
+    low = pick([0, 1, 2, 4])
+    record[0x26:0x28] = pick([0, low, low + 1, low + 3, low + 6, low + 8]).to_bytes(2, 'little')
+    for at in range(0x28, 0x3C, 2):
+        record[at:at + 2] = pick([0, 0, 1, 2, 3, 4]).to_bytes(2, 'little')
+    record[0x2C:0x2E] = low.to_bytes(2, 'little')
+    record[0x38:0x3A] = pick([0, 1, 2]).to_bytes(2, 'little')
+    record[0x3C] = pick([1, 3, 3, 6, 6, 7, 7, 8])
+    record[0x40] = pick([0, 0, 1])
+    record[0x41] = pick([0, 1])
+    record[0x47] = pick([0, 0, 1])
+    for m in range(3):
+        top = pick([1, 2, 5, 20, 30, 40, 1, 2, 0xFFF0])
+        record[0x52 + 2 * m:0x54 + 2 * m] = top.to_bytes(2, 'little')
+        record[0x5E + 2 * m:0x60 + 2 * m] = pick([1, 2, 5, 12, 20, 21]).to_bytes(2, 'little')
+    blob(game, record)
+    matches = bytearray()
+    for _ in range(0x60):
+        matches += bytes([pick([0, 1, 1, 2, 2, 3, 200, 253, 254, 255]), pick([0, 1, 1, 2, 2, 3]), pick([record[0x3C], record[0x3C], 1, 6]), pick([0, 1, 1, 3])])
+        matches += pick([one, rng.randrange(6)]).to_bytes(2, 'little') + pick([one, other, rng.randrange(6)]).to_bytes(2, 'little')
+    blob(fixtures, matches)
+    blob(fixtures + 8 * 0x961 - 8, matches[:8 * 24])
+    blob(season, b''.join(pick([0, 0, 1, 2, 3, 5, 9, 17, 30]).to_bytes(2, 'little') for _ in range(0x48 * 8 // 2)))
+    group = bytearray()
+    for _ in range(4):
+        group += rng.randrange(6).to_bytes(2, 'little') + bytes(rng.randrange(4) for _ in range(6))
+    blob(rows, group)
+
+    words(ds(0x9B34), one)
+    words(ds(0x9B36), other)
+    for m in range(3):
+        words(ds(0x6D18 + 2 * m), pick([0, 80, 160]))
+    blob(ds(0x668), pick([[0, 11], [0, 11], [11, 0]]))
+    for slot in range(23):
+        data = bytearray(rng.randrange(256) for _ in range(0x16))
+        data[0:2] = bytes([rng.randrange(256), pick([0, 0, 1, 0xFF])])
+        data[6] = slot
+        data[0xD:0xF] = rng.randrange(1, 100).to_bytes(2, 'little')
+        data[0x10] = rng.randrange(256)
+        data[0x12:0x14] = pick([0, 5, 0x0D, 30, 60, 89, 100, 0xFFF0, 0x8000]).to_bytes(2, 'little')
+        blob(ds(0x80E8 + 0x16 * slot), data)
+    byte(ds(0x830B), rng.randrange(1, 23))
+    byte(ds(0x830C), pick([0, 0, rng.randrange(23)]))
+    for at, choices in ((0x66D, [0, 0, 1]), (0x8302, [0, 0, 1]), (0x8303, [0, 1]), (0x8324, [0, 0, 1]), (0x8325, [0, 1, 1]), (0x8326, [0, 0, 0, 1]),
+                        (0x8327, [0, 1, 4, 5, 9]), (0x9976, [0, 1, 9]), (0x9A3E + 0x60, [0]), (0x9B3A, [0, 1, 1, 2, 3]), (0x9B3B, [0, 1, 1, 3]),
+                        (0x9B40, [0, 1]), (0x9B41, [0, 0, 1]), (0xA964, [0, 0, 1]), (0xA976, [27, 13, 32, 67, 82, 65, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB6]),
+                        (0xA977, [0x1B, 0x1B, 0x0D]), (0xC1E, [0, 1]), (0xC1F, [0, 0, 1]), (0xC20, [0, 0, 1]), (0xC21, [0, 1]), (0x9A3E + 0x61, [0]),
+                        (0x9B55, [0])):
+        byte(ds(at), pick(choices))
+    words(ds(0x82F6), rng.randrange(1 << 16))
+    for at in (0x82FC, 0x82FE):
+        words(ds(at), pick([0, 1, 100, 0x7FFF, 0x8000, 0xFFFF]))
+    words(ds(0x8300), pick([0, 0, 5, 40, 400, 4000, 0xFFFF]))
+    words(ds(0x831B), pick([0, 1, 2, 10, 30, 34, 35, 40, 89]))
+    words(ds(0x8321), pick([0, 0, 45]))
+    words(ds(0xC1B), pick([1, 3, 11, 12, 13, 18]))
+    words(ds(0xD8E), pick([0, 1, 3, 4, 5, 7]))
+    words(ds(0xF38), pick([0, 1, 2, 4, 5, 5, 6]))
+    for g, lo in enumerate((pick([1, 1, 2, 12]), pick([1, 12, 12, 14]))):
+        byte(ds(0xF3A + g), lo)
+        byte(ds(0xF3C + g), lo + pick([0, 1, 4, 9, 10]) if rng.random() < 0.9 else lo - 1)
+    for i in range(0, 12):
+        byte(ds(0x6BBF + i), pick([0, 1, 2, 3, 8, 8, 9]))
+    blob(ds(0xD5C), [rng.randrange(4) for _ in range(0x20)])
+    blob(ds(0xAC2), [pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) for _ in range(4)])
+    for i, v in enumerate((3, 2, 2, 1)):
+        byte(ds(0x1110 + i), pick([0, 1, v, v]))
+    for t in range(2):
+        for k in range(12):
+            words(ds(0x9A3E + 0x28 * t + 2 * k), number())
+
+    def frame(at, fields, bytes_=()):
+        for off, v in fields:
+            words(stack(at + off), v)
+        for off, v in bytes_:
+            byte(stack(at + off), v)
+
+    parent = rng.randrange(0x9000, 0x9400) & ~1
+    keys = None
+    tail = routine.split(':')[1]
+    if routine in ('0791:5B36', '0791:6188'):
+        slot = rng.randrange(23)
+        lin = ds(0x80E8 + 0x16 * slot)
+        seg, off = pair(lin)
+        put(0, off)
+        put(1, seg)
+        if rng.random() < 0.2:
+            byte(lin + 0x12, 0x0D)
+        if tail == '6188':
+            byte(ds(0x9A3E), pick([0, 0, 0, 1]))
+            byte(ds(0x830B), pick([slot, rng.randrange(1, 23)]))
+    elif tail == '8206':
+        put(0, pick([rng.randrange(23), 0x100 + rng.randrange(23)]))
+    elif tail == 'ED8A':
+        put(0, pick([0, 1, 0x100]))
+        chosen = rng.sample([0x0D, 0x0D, 0xAB, 0xB0, 0xAE, 0xAF, 0xB6, 0x20, 0x41], rng.randrange(1, 6)) + [0x1B]
+        out.append(f'poke 0791:EE9F {ds(0xA976):#x} ' + ' '.join(map(str, chosen)))
+        out.append(f'poke 0791:EE9F {ds(0xC1F):#x} ' + ' '.join([str(pick([0, 1])) for _ in chosen[:-1]] + ['1']))
+    elif tail == '0E6C':
+        put(0, rng.randrange(6))
+        put(1, rng.randrange(0x100))
+        put(2, 0x6C00)
+    elif tail == '3E2F':
+        hi_lo = pick([(0xD, 0xC), (0xB, 9), (8, 5), (1, 1), (4, 2)])
+        put(0, parent)
+        put(1, hi_lo[0])
+        put(2, hi_lo[1])
+        frame(parent, (), [(j - 0x1C, pick([0, 1, hi_lo[0], hi_lo[1], hi_lo[0] - 1, rng.randrange(14)])) for j in range(2, 12)])
+    elif tail == '4E22':
+        put(0, pick([0, 1, 2, 2]))
+        put(1, pick([one, other]))
+    elif tail in ('157D', '1981'):
+        put(0, pick([one, other, rng.randrange(6)]))
+        if tail == '1981':
+            chosen = rng.sample([0x0D, 0x0D, 0x41, 0xAE], rng.randrange(0, 4)) + [0x1B]
+            out.append(f'poke 1771:1A24 {ds(0xA976):#x} ' + ' '.join(map(str, chosen)))
+    elif tail == '15B1':
+        count, page = pick([1, 5, 20, 21, 22, 40, 60]), pick([1, 5, 20, 21])
+        top, cursor = 0x6D000, 0x6D010
+        words(top, pick([1, 1, 2, count - page + 1, max(1, count - page), count, rng.randrange(1, 40)]))
+        words(cursor, pick([1, 1, 2, page - 1, page, page, rng.randrange(1, page + 1)]))
+        put(0, count)
+        put(1, page)
+        for k, lin in ((2, top), (4, cursor)):
+            seg, off = pair(lin)
+            put(k, off)
+            put(k + 1, seg)
+    elif tail == '4952':
+        put(0, pick([0, 1, 2, rng.randrange(1, 100), rng.randrange(1, 100)]))
+    elif tail == '49B8':
+        put(0, parent)
+        frame(parent, [(8, rng.randrange(1, 100))])
+    elif tail == '4B61':
+        put(0, pick([0, 1, 1, 0x100]))
+        put(1, pick([0, 1, rng.randrange(1, 100), rng.randrange(1, 100), rng.randrange(1, 100)]))
+        chosen = rng.sample([0x0D, 0x0D, 0x0D, 0x41], rng.randrange(0, 4)) + [0x1B]
+        out.append(f'poke 1771:4C0A {ds(0xA976):#x} ' + ' '.join(map(str, chosen)))
+    elif tail == '82BD':
+        seg, off = pair(rows)
+        put(0, off)
+        put(1, seg)
+        for k in range(4):
+            country = rng.randrange(6)
+            blob(rows + 8 * k, country.to_bytes(2, 'little') + bytes(rng.randrange(3) for _ in range(6)))
+        blob(season, b''.join(pick([0, 1, 2, 3, 4, 5, 6, 7, 8]).to_bytes(2, 'little') for _ in range(0x48 * 7 // 2)))
+        for n in range(1, 9):
+            home, away = rng.randrange(6), rng.randrange(6)
+            data = bytes([pick([0, 1, 2, 3, 254, 255]), pick([0, 1, 2, 3]), pick([record[0x3C], record[0x3C], record[0x3C], 1]), pick([0, 1])])
+            blob(fixtures + 8 * n - 8, data + home.to_bytes(2, 'little') + away.to_bytes(2, 'little'))
+    elif tail == 'E929':
+        put(0, pick([0, 1, 0x100, 0x1FF]))
+        put(1, rng.randrange(6))
+    elif tail == '0AF8':
+        put(0, pick([1, 20, 40]))
+        put(1, pick([1, 12, 20, 0x100]))
+        put(2, pick([0, 1, 2, 3, 5]))
+    elif tail == '1527':
+        put(0, pick([1, 24, 40]))
+        put(1, pick([8, 12, 0x100]))
+        put(2, rng.randrange(6))
+    elif tail in ('DEA6', 'E022', 'E2E6', 'E949', 'EA09'):
+        out.append(f'fill 0x0 0x8000 {seed * 2 + 29} {["small", "small", "sparse"][seed % 3]}')
+        put(0, parent)
+        pane = pick([1, 2, 2])
+        frame(parent, [(-5, pane if tail in ('DEA6', 'E022', 'E2E6') else pick([one, other, rng.randrange(6)])), (6, pick([one, other])),
+                       (-7, pick([1, 2])), (-9, pick([0, 1, 5, 11, 12, 13, 18])), (-11, pick([0, 1, 2, 3, 5, 20, 21]))],
+              [(-1, pick([0, 0, 1])), (-3, pick([0, 1]))] if tail in ('DEA6', 'E022') else ())
+        if tail == 'E022':
+            frame(parent, (), [(-1, pick([0, 1, 1])), (-3, pick([0, 1]))])
+        if tail == 'DEA6':
+            byte(ds(0xC1F), 1 if rng.random() < 0.05 else 0)
+    elif tail == 'E44F':
+        out.append(f'fill 0x0 0x8000 {seed * 2 + 29} {["small", "small", "sparse"][seed % 3]}')
+        put(0, pick([one, other]))
+        chosen = [pick([0x41, 0x0D, 0x1B, 0xAE]) for _ in range(rng.randrange(0, 4))] + [0x1B, 0x1B]
+        out.append(f'poke 0791:E61F {ds(0xA976):#x} ' + ' '.join(map(str, chosen)))
+        # the frame's bytes that only its near callees write: the mark, and the selected places
+        for at, values in ((-1, [pick([0, 0, 1]), 0, pick([0, 1])]), (-7, [pick([0, 1]), 1]), (-9, [pick([0, 1, 12, 13, 18]), pick([1, 11])]),
+                           (-3, [pick([0, 1])])):
+            for ret in ('0791:E4D2', '0791:E4D8'):
+                out.append(f'poke {ret} {own(at):#x} ' + ' '.join(map(str, values)))
+    elif tail == '517A':
+        put(0, parent)
+        lo = pick([1, 1, 2, 12])
+        put(1, lo + pick([0, 1, 4, 9, 10]))
+        put(2, lo)
+        frame(parent, [(6, pick([one, other]))])
+    elif tail == '53E8':
+        put(0, parent)
+        lo = pick([0, 80, 160])
+        put(1, lo + pick([0, 1, 7, 30, 79]))
+        put(2, lo)
+        frame(parent, [(-84, lo)])
+    elif tail == '52CC':
+        put(0, pick([one, other, rng.randrange(6)]))
+    for i in range(1, 14):
+        v = pick([0, 1, 2, 3, 5])                                        # 3E2F's own string near the caller's frame
+        if tail not in ('DEA6', 'E022', 'E2E6'):                         # not over the fields those three read there
+            byte(stack(parent + i - 0x10), v)
+    if tail == '3E2F':
+        byte(stack(parent - 0x10), 10)
+    out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5]))))
+    answers = [0, 0, 0, 0, 1, 1, 2, 3, 5, 9, 13, 13, 22, 65, 67, 82, 84, 0xA0, 0xAE, 0xAF, 0xB6, 0x100, 0x101, 0xFF, 0x4001, 0xFFFF]
+    script = [pick(answers) for _ in range(200)]
+    if tail == '5B36':                                                  # past 2B51 to the duel and the catch; rolls that tie and parries of 1 and 2
+        byte(ds(0x8302), pick([0, 1]))
+        script = [pick([0, 0, 1, 1, 2, 2, 5, 5, 9, 0x100, 0x100, 0x9000, 0xFFFF]) for _ in range(200)]
+        script[0] = 0 if rng.random() < 0.85 else 1
+    elif tail == '8206':                                                # the slot byte as a callee leaves it, read again for the fouls count
+        out.append(f'poke 0791:825F {ds(0x830C):#x} {pick([5, 11, 12, 12, 20])}')
+    # branches the coverage run did not reach, in draws after every other one
+    if tail == '8062':                                                  # a callee uses up the last substitution
+        for at in (0x9B3A, 0x9B3B):
+            out.append(f'poke 0791:81DE {ds(at):#x} {pick([0, 1])} {pick([0, 2])}')
+    elif tail == 'DC7E' and rng.random() < 0.15:                        # a pool base whose 80 places wrap: none is searched
+        for m in range(3):
+            words(ds(0x6D18 + 2 * m), 0xFFC0 + m)
+    elif tail == 'ED8A' and rng.random() < 0.5:                         # the tactics editor changes the tactics byte
+        for k in range(8):
+            out.append(f'poke 0791:EFEB {countries + 0xBF * k + 0x2D:#x} {rng.randrange(256)} {rng.randrange(256)}')
+    elif tail == '4B61':                                                # the marking item chosen while the editor runs
+        out.append(f'poke 1771:4BF7 {ds(0xF38):#x} {pick([5, 5, 1, 2])} {pick([5, 0, 4])}')
+    elif tail == 'E44F':                                                # the keys of the marked place and the request; small words in the frame
+        script = [pick([13, 13, 13, 0xB6, 0xB6, 0xB6, 0xAE, 0xAF, 0xA0, 82, 67, 84, 0x41, 0]) for _ in range(200)]
+        byte(ds(0xC1F), pick([0, 1]))
+        for ret in ('0791:E4D2', '0791:E4D8'):
+            for at in (-6, -8):                                         # the high bytes of the words at bp - 7 and bp - 9
+                out.append(f'poke {ret} {own(at):#x} 0')
+    elif tail == 'EA09':                                                # every check passing, so that the later ones are asked
+        script = [pick([0] * 40 + [1]) for _ in range(200)]
+        script[2] = 1                                                   # the first side managed: its eleven and every position asked
+        for k in range(-16, -1):                                        # the counts 214B:0018 zeroes; the scripted callee does not
+            out.append(f'poke 0791:EA94 {own(k):#x} 0')
+    elif tail == 'E022':                                                # every check answered "no message": the substitution is made
+        script = [pick([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0x4001]) for _ in range(200)]
+    out.append('script ' + ' '.join(map(str, script)))
     return out
 
 

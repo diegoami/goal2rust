@@ -1,0 +1,5786 @@
+[
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a locals size (line 58, column 20)",
+  "routines": {
+   "0791:6188": 65
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a return site (line 66, column 29)",
+  "routines": {
+   "0791:6188": 65
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a call target (line 72, column 34)",
+  "routines": {
+   "0791:6188": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a test for zero (line 77, column 41)",
+  "routines": {
+   "0791:6188": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a record byte (line 83, column 56)",
+  "routines": {
+   "0791:6188": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel [5B36]: a test for zero (line 143, column 37)",
+  "routines": {
+   "0791:5B36": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a test for nonzero (line 233, column 36)",
+  "routines": {
+   "0791:5B36": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a register value (line 354, column 28)",
+  "routines": {
+   "0791:5B36": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel_line [5B36]: a locals size (line 417, column 20)",
+  "routines": {
+   "0791:5B36": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel_line [5B36]: a local written (line 431, column 30)",
+  "routines": {
+   "0791:5B36": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a locals size (line 464, column 20)",
+  "routines": {
+   "0791:8206": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a record word (line 476, column 34)",
+  "routines": {
+   "0791:8206": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a factor (line 493, column 26)",
+  "routines": {
+   "0791:8206": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a test for nonzero (line 511, column 15)",
+  "routines": {
+   "0791:8206": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a return site (line 568, column 22)",
+  "routines": {
+   "0791:8062": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a factor (line 574, column 34)",
+  "routines": {
+   "0791:8062": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a test for nonzero (line 594, column 52)",
+  "routines": {
+   "0791:8062": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a byte record to AX (line 640, column 58)",
+  "routines": {
+   "0791:8062": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a data word (line 651, column 41)",
+  "routines": {
+   "0791:8062": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a factor (line 753, column 26)",
+  "routines": {
+   "0791:DC7E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a test for nonzero (line 767, column 15)",
+  "routines": {
+   "0791:DC7E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a record byte (line 805, column 51)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a lower bound (line 823, column 70)",
+  "routines": {
+   "0791:DC7E": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a sum (line 880, column 39)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a data word (line 939, column 40)",
+  "routines": {
+   "0791:ED8A": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a call target (line 984, column 34)",
+  "routines": {
+   "0791:ED8A": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a table (line 1060, column 42)",
+  "routines": {
+   "0791:ED8A": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a template (line 1087, column 37)",
+  "routines": {
+   "0791:ED8A": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1206, column 34)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a bound (line 1221, column 35)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a test for nonzero (line 1225, column 21)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1242, column 22)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1256, column 22)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1282, column 51)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1285, column 76)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1296, column 30)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1304, column 83)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1313, column 45)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a return site (line 1359, column 49)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for nonzero (line 1391, column 37)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for zero (line 1429, column 25)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for nonzero (line 1470, column 25)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 29, column 69)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 52, column 63)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 98, column 70)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the penalty marker",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the line first word",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the penalty flag byte",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a register value (line 65, column 24)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a local written (line 79, column 26)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a register value (line 86, column 28)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a return site (line 105, column 55)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: an AX value (line 140, column 44)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a return site (line 160, column 18)",
+  "routines": {
+   "1771:4E22": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a data byte (line 170, column 27)",
+  "routines": {
+   "1771:4E22": 56
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a register value (line 193, column 28)",
+  "routines": {
+   "1771:4E22": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a bound (line 214, column 42)",
+  "routines": {
+   "1771:4E22": 20
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a frame local (line 236, column 39)",
+  "routines": {
+   "1771:157D": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: an AX value (line 245, column 40)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a byte record to AX (line 364, column 39)",
+  "routines": {
+   "1771:157D": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a test for nonzero (line 401, column 55)",
+  "routines": {
+   "1771:157D": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a local written (line 433, column 30)",
+  "routines": {
+   "1771:157D": 84
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a frame local (line 471, column 36)",
+  "routines": {
+   "214B:15B1": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a data byte (line 481, column 24)",
+  "routines": {
+   "214B:15B1": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: an AX value (line 529, column 55)",
+  "routines": {
+   "214B:15B1": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a record word (line 546, column 35)",
+  "routines": {
+   "214B:15B1": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a register value (line 582, column 28)",
+  "routines": {
+   "214B:15B1": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a data byte (line 627, column 57)",
+  "routines": {
+   "1771:1981": 46
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a data word (line 641, column 43)",
+  "routines": {
+   "1771:1981": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a data word (line 667, column 33)",
+  "routines": {
+   "1771:1981": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a test for zero (line 682, column 30)",
+  "routines": {
+   "1771:1981": 73
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a locals size (line 705, column 20)",
+  "routines": {
+   "1771:4952": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a return site (line 716, column 22)",
+  "routines": {
+   "1771:4952": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a frame local (line 722, column 36)",
+  "routines": {
+   "1771:4952": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a data byte (line 735, column 23)",
+  "routines": {
+   "1771:4952": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a data byte (line 738, column 23)",
+  "routines": {
+   "1771:4952": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a data word (line 768, column 35)",
+  "routines": {
+   "1771:49B8": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a table (line 804, column 31)",
+  "routines": {
+   "1771:49B8": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: an AX value (line 821, column 44)",
+  "routines": {
+   "1771:49B8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a test for zero (line 871, column 43)",
+  "routines": {
+   "1771:49B8": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a bound (line 884, column 21)",
+  "routines": {
+   "1771:49B8": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a data byte (line 921, column 19)",
+  "routines": {
+   "1771:4B61": 43
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a return site (line 929, column 22)",
+  "routines": {
+   "1771:4B61": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a test for nonzero (line 962, column 34)",
+  "routines": {
+   "1771:4B61": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 toggle [4B61]: a test for zero (line 1029, column 35)",
+  "routines": {
+   "1771:4B61": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a locals size (line 1076, column 20)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a frame local (line 1081, column 40)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a call target (line 1107, column 30)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a record byte (line 1145, column 67)",
+  "routines": {
+   "1771:82BD": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a return site (line 1249, column 30)",
+  "routines": {
+   "1771:82BD": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a data word (line 1312, column 29)",
+  "routines": {
+   "1771:85F7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a register value (line 1316, column 24)",
+  "routines": {
+   "1771:85F7": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a record byte (line 1349, column 30)",
+  "routines": {
+   "1771:85F7": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a return site (line 1372, column 33)",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a test for nonzero (line 1398, column 40)",
+  "routines": {
+   "1771:85F7": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a data word (line 1420, column 47)",
+  "routines": {
+   "1771:8757": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a table (line 1437, column 34)",
+  "routines": {
+   "1771:8757": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a table (line 1449, column 38)",
+  "routines": {
+   "1771:8757": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a call target (line 1491, column 38)",
+  "routines": {
+   "1771:8757": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a locals size (line 1510, column 28)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a return site (line 1511, column 44)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a frame local (line 1518, column 42)",
+  "routines": {
+   "0791:E929": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a return site (line 1520, column 43)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: the view is near",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: the country argument",
+  "routines": {
+   "0791:E929": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a return site (line 164, column 22)",
+  "routines": {
+   "0791:DEA6": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a test for nonzero (line 179, column 14)",
+  "routines": {
+   "0791:DEA6": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a return site (line 200, column 42)",
+  "routines": {
+   "0791:DEA6": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a byte record to AX (line 284, column 38)",
+  "routines": {
+   "0791:DEA6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a locals size (line 328, column 20)",
+  "routines": {
+   "0791:E022": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a return site (line 357, column 47)",
+  "routines": {
+   "0791:E022": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a lower bound (line 382, column 42)",
+  "routines": {
+   "0791:E022": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a register value (line 464, column 24)",
+  "routines": {
+   "0791:E022": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a test for zero (line 489, column 41)",
+  "routines": {
+   "0791:E022": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a return site (line 611, column 33)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a test for zero (line 624, column 17)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a bound (line 634, column 36)",
+  "routines": {
+   "0791:E2E6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a table (line 661, column 35)",
+  "routines": {
+   "0791:E2E6": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a call target (line 753, column 26)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a data byte (line 849, column 31)",
+  "routines": {
+   "0791:E44F": 72
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a factor (line 898, column 34)",
+  "routines": {
+   "0791:E44F": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a local written (line 997, column 38)",
+  "routines": {
+   "0791:E44F": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a record byte (line 1055, column 38)",
+  "routines": {
+   "0791:E44F": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a locals size (line 562, column 20)",
+  "routines": {
+   "0791:E949": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 565, column 51)",
+  "routines": {
+   "0791:E949": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 572, column 22)",
+  "routines": {
+   "0791:E949": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a byte record to AX (line 577, column 30)",
+  "routines": {
+   "0791:E949": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a call target (line 585, column 30)",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: the manager byte",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 note_answer [EA09]: a test for zero (line 1141, column 32)",
+  "routines": {
+   "0791:EA09": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a return site (line 1182, column 22)",
+  "routines": {
+   "0791:EA09": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a return site (line 1213, column 47)",
+  "routines": {
+   "0791:EA09": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a data byte (line 1268, column 27)",
+  "routines": {
+   "0791:EA09": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a bound (line 1310, column 80)",
+  "routines": {
+   "0791:EA09": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a frame local (line 1404, column 34)",
+  "routines": {
+   "1771:517A": 81
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a byte record to AX (line 1416, column 38)",
+  "routines": {
+   "1771:517A": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a frame local (line 1455, column 42)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a local written (line 1471, column 30)",
+  "routines": {
+   "1771:517A": 113
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a call target (line 1492, column 30)",
+  "routines": {
+   "1771:517A": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a local written (line 1504, column 22)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a local written (line 1531, column 26)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a call target (line 1552, column 42)",
+  "routines": {
+   "1771:52CC": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a return site (line 1570, column 22)",
+  "routines": {
+   "1771:52CC": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a locals size (line 1626, column 20)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a frame local (line 1655, column 41)",
+  "routines": {
+   "1771:53E8": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a return site (line 1683, column 33)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a sum (line 1708, column 39)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a frame local (line 1740, column 34)",
+  "routines": {
+   "1771:53E8": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a local written (line 1754, column 26)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a table (line 1767, column 31)",
+  "routines": {
+   "1771:5532": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a record byte (line 1775, column 35)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a return site (line 1784, column 38)",
+  "routines": {
+   "1771:5532": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a return site (line 1803, column 33)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 [3E2F]: the variant mark-hi-excl ignored",
+  "routines": {
+   "1771:3E2F (variant:mark-hi-excl)": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F (variant:mark-hi-excl)": "a3908e6f5b6b281b8cf4997cdefc161e8ffb9cd85b853988e4a69c3240d9d2f7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [157D]: the variant omit-1771-157d ignored",
+  "routines": {
+   "1771:157D (variant:omit-1771-157d)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D (variant:omit-1771-157d)": "127b9c31b01705e75b5fe8b44bd907b0cc4b69175b33d803981e26899d077a4f"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 [ED8A]: the variant tactics-change-unflagged ignored",
+  "routines": {
+   "0791:ED8A (variant:tactics-change-unflagged)": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A (variant:tactics-change-unflagged)": "595f1492f1a9e0dd9936abd0d36493256d6129a6ac1c78cb7e45fb1b1721bdd0"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [DEA6]: the variant pool-gate-omitted ignored",
+  "routines": {
+   "0791:DEA6 (variant:pool-gate-omitted)": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6 (variant:pool-gate-omitted)": "d8b28cde8d972052c530ba05ded68fa0eab556956d9926fa616e50e31f40c9f2"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [DEA6]: the variant squad-mark-clear-omitted ignored",
+  "routines": {
+   "0791:DEA6 (variant:squad-mark-clear-omitted)": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6 (variant:squad-mark-clear-omitted)": "82e9c38f9cc053229ceb0459b265b0ff0ecbf515d8c8bfbe0ee6a2ca6f66d26d"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E2E6]: the variant pool-view-cursor-attribute-off-by-one ignored",
+  "routines": {
+   "0791:E2E6 (variant:pool-view-cursor-attribute-off-by-one)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6 (variant:pool-view-cursor-attribute-off-by-one)": "e3c80f0be0d85d55f2a0c99f7cd35b597d373eb6c149bdd7bf3046c2a83f2fd6"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E2E6]: the variant pool-view-row-off-by-one ignored",
+  "routines": {
+   "0791:E2E6 (variant:pool-view-row-off-by-one)": 51
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6 (variant:pool-view-row-off-by-one)": "e5de657a4f2c9d58666e4f28cba06a3376b35f7974bdabb8528685ddffa1309a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [EA09]: the variant keeper-check-inverted ignored",
+  "routines": {
+   "0791:EA09 (variant:keeper-check-inverted)": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09 (variant:keeper-check-inverted)": "4a1fa9bbe486ebfb2f8dd974fa42e89963b19e5145072cf43cf2541997f265dd"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a data byte (line 59, column 19)",
+  "routines": {
+   "0791:6188": 25
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a test for nonzero (line 67, column 39)",
+  "routines": {
+   "0791:6188": 65
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a test for nonzero (line 73, column 43)",
+  "routines": {
+   "0791:6188": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a test for zero (line 77, column 65)",
+  "routines": {
+   "0791:6188": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a call target (line 87, column 42)",
+  "routines": {
+   "0791:6188": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel [5B36]: a bound (line 176, column 45)",
+  "routines": {
+   "0791:5B36": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a call target (line 298, column 33)",
+  "routines": {
+   "0791:5B36": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a data word (line 393, column 25)",
+  "routines": {
+   "0791:5B36": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel_line [5B36]: a data byte (line 418, column 21)",
+  "routines": {
+   "0791:5B36": 51
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 slot_record [8206]: a sum (line 446, column 25)",
+  "routines": {
+   "0791:8206": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a return site (line 468, column 28)",
+  "routines": {
+   "0791:8206": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a data byte (line 490, column 34)",
+  "routines": {
+   "0791:8206": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a data word (line 500, column 28)",
+  "routines": {
+   "0791:8206": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a byte record to AX (line 518, column 30)",
+  "routines": {
+   "0791:8206": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a call target (line 568, column 30)",
+  "routines": {
+   "0791:8062": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a table (line 578, column 31)",
+  "routines": {
+   "0791:8062": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a local written (line 638, column 34)",
+  "routines": {
+   "0791:8062": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a test for zero (line 643, column 47)",
+  "routines": {
+   "0791:8062": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a record word (line 660, column 47)",
+  "routines": {
+   "0791:8062": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a byte record to AX (line 756, column 40)",
+  "routines": {
+   "0791:DC7E": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a local written (line 774, column 30)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a call target (line 819, column 50)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a frame local (line 829, column 52)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a return site (line 931, column 48)",
+  "routines": {
+   "0791:ED8A": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: an AL value (line 978, column 47)",
+  "routines": {
+   "0791:ED8A": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a record byte (line 1002, column 35)",
+  "routines": {
+   "0791:ED8A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a local written (line 1062, column 34)",
+  "routines": {
+   "0791:ED8A": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a byte record to AX (line 1102, column 46)",
+  "routines": {
+   "0791:ED8A": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1211, column 34)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1221, column 42)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1231, column 38)",
+  "routines": {
+   "1771:0E6C": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1246, column 51)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1261, column 65)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1282, column 72)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a lower bound (line 1289, column 18)",
+  "routines": {
+   "1771:3E2F": 111
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1297, column 35)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1307, column 45)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a return site (line 1343, column 33)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a return site (line 1376, column 68)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a return site (line 1395, column 51)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for zero (line 1462, column 29)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for zero (line 1475, column 25)",
+  "routines": {
+   "1771:3EF8": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 38, column 63)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 73, column 63)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the offside flag cleared",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the placing first word",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the line number",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: its write site",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a return site (line 69, column 18)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a local written (line 80, column 26)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: an AL value (line 94, column 43)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: an AL value (line 107, column 40)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a locals size (line 153, column 20)",
+  "routines": {
+   "1771:4E22": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a template (line 164, column 29)",
+  "routines": {
+   "1771:4E22": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a test for zero (line 170, column 35)",
+  "routines": {
+   "1771:4E22": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: an AL value (line 198, column 40)",
+  "routines": {
+   "1771:4E22": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a data word (line 218, column 32)",
+  "routines": {
+   "1771:4E22": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a template (line 242, column 25)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a call target (line 282, column 30)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: an AL value (line 395, column 38)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a data word (line 403, column 29)",
+  "routines": {
+   "1771:157D": 21
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a factor (line 438, column 34)",
+  "routines": {
+   "1771:157D": 54
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a record word (line 476, column 31)",
+  "routines": {
+   "214B:15B1": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a return site (line 496, column 60)",
+  "routines": {
+   "214B:15B1": 2
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a return site (line 529, column 60)",
+  "routines": {
+   "214B:15B1": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a register value (line 561, column 32)",
+  "routines": {
+   "214B:15B1": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a locals size (line 618, column 20)",
+  "routines": {
+   "1771:1981": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a test for nonzero (line 631, column 38)",
+  "routines": {
+   "1771:1981": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a bound (line 641, column 50)",
+  "routines": {
+   "1771:1981": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a table (line 670, column 38)",
+  "routines": {
+   "1771:1981": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a table (line 688, column 29)",
+  "routines": {
+   "1771:1981": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a test for nonzero (line 711, column 12)",
+  "routines": {
+   "1771:4952": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a frame local (line 719, column 36)",
+  "routines": {
+   "1771:4952": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a frame local (line 727, column 32)",
+  "routines": {
+   "1771:4952": 91
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a test for nonzero (line 735, column 30)",
+  "routines": {
+   "1771:4952": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a test for nonzero (line 738, column 30)",
+  "routines": {
+   "1771:4952": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a return site (line 773, column 18)",
+  "routines": {
+   "1771:49B8": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a record byte (line 809, column 40)",
+  "routines": {
+   "1771:49B8": 44
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a frame local (line 822, column 32)",
+  "routines": {
+   "1771:49B8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a register value (line 876, column 28)",
+  "routines": {
+   "1771:49B8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a locals size (line 910, column 20)",
+  "routines": {
+   "1771:4B61": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a record byte (line 925, column 26)",
+  "routines": {
+   "1771:4B61": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a register value (line 946, column 28)",
+  "routines": {
+   "1771:4B61": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 toggle [4B61]: a return site (line 1010, column 38)",
+  "routines": {
+   "1771:4B61": 66
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 toggle [4B61]: a byte record to AX (line 1052, column 26)",
+  "routines": {
+   "1771:4B61": 53
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a data word (line 1077, column 29)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a register value (line 1104, column 28)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a test for zero (line 1111, column 54)",
+  "routines": {
+   "1771:82BD": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a local written (line 1169, column 30)",
+  "routines": {
+   "1771:82BD": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a call target (line 1249, column 38)",
+  "routines": {
+   "1771:82BD": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a data word (line 1312, column 47)",
+  "routines": {
+   "1771:85F7": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a bound (line 1343, column 21)",
+  "routines": {
+   "1771:85F7": 46
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a sum (line 1358, column 33)",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a return site (line 1380, column 33)",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a locals size (line 1419, column 20)",
+  "routines": {
+   "1771:8757": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a return site (line 1431, column 18)",
+  "routines": {
+   "1771:8757": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a register value (line 1440, column 28)",
+  "routines": {
+   "1771:8757": 9
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a local written (line 1451, column 30)",
+  "routines": {
+   "1771:8757": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a return site (line 1491, column 55)",
+  "routines": {
+   "1771:8757": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a return site (line 1511, column 18)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a frame local (line 1513, column 33)",
+  "routines": {
+   "0791:E929": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a return site (line 1520, column 18)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: the mode is a byte",
+  "routines": {
+   "0791:E929": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: the update is near",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a data byte (line 146, column 19)",
+  "routines": {
+   "0791:DEA6": 31
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a call target (line 164, column 30)",
+  "routines": {
+   "0791:DEA6": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a register value (line 185, column 28)",
+  "routines": {
+   "0791:DEA6": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a data byte (line 231, column 28)",
+  "routines": {
+   "0791:DEA6": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a record word (line 288, column 43)",
+  "routines": {
+   "0791:DEA6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a return site (line 337, column 22)",
+  "routines": {
+   "0791:E022": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a frame local (line 359, column 50)",
+  "routines": {
+   "0791:E022": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a data word (line 398, column 29)",
+  "routines": {
+   "0791:E022": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a byte record to AX (line 470, column 26)",
+  "routines": {
+   "0791:E022": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a table (line 546, column 30)",
+  "routines": {
+   "0791:E022": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a template (line 612, column 25)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a sum (line 626, column 37)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a frame local (line 649, column 41)",
+  "routines": {
+   "0791:E2E6": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a register value (line 709, column 32)",
+  "routines": {
+   "0791:E2E6": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a frame local (line 802, column 28)",
+  "routines": {
+   "0791:E44F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a template (line 851, column 37)",
+  "routines": {
+   "0791:E44F": 15
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a register value (line 905, column 32)",
+  "routines": {
+   "0791:E44F": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a test for zero (line 1002, column 62)",
+  "routines": {
+   "0791:E44F": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a call target (line 1058, column 42)",
+  "routines": {
+   "0791:E44F": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 565, column 18)",
+  "routines": {
+   "0791:E949": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a test for zero (line 566, column 35)",
+  "routines": {
+   "0791:E949": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a call target (line 572, column 30)",
+  "routines": {
+   "0791:E949": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 582, column 33)",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 585, column 50)",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: the squad view is for one",
+  "routines": {
+   "0791:E949": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a locals size (line 1160, column 20)",
+  "routines": {
+   "0791:EA09": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a call target (line 1182, column 30)",
+  "routines": {
+   "0791:EA09": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a local written (line 1234, column 34)",
+  "routines": {
+   "0791:EA09": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a test for nonzero (line 1277, column 38)",
+  "routines": {
+   "0791:EA09": 69
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a sum (line 1350, column 40)",
+  "routines": {
+   "0791:EA09": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a local written (line 1407, column 22)",
+  "routines": {
+   "1771:517A": 84
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a bound (line 1427, column 52)",
+  "routines": {
+   "1771:517A": 92
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a register value (line 1461, column 28)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a return site (line 1488, column 61)",
+  "routines": {
+   "1771:517A": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a locals size (line 1501, column 20)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a return site (line 1508, column 18)",
+  "routines": {
+   "1771:52CC": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a record byte (line 1543, column 43)",
+  "routines": {
+   "1771:52CC": 117
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a return site (line 1552, column 64)",
+  "routines": {
+   "1771:52CC": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a call target (line 1570, column 30)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a register value (line 1637, column 24)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a sum (line 1656, column 39)",
+  "routines": {
+   "1771:53E8": 63
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a register value (line 1701, column 28)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a bound (line 1717, column 40)",
+  "routines": {
+   "1771:53E8": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a call target (line 1743, column 30)",
+  "routines": {
+   "1771:53E8": 57
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a locals size (line 1761, column 20)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a local written (line 1771, column 22)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a test for zero (line 1782, column 73)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a return site (line 1790, column 18)",
+  "routines": {
+   "1771:5532": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 [DC7E]: the variant swap-omitted ignored",
+  "routines": {
+   "0791:DC7E (variant:swap-omitted)": 49
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E (variant:swap-omitted)": "c401fcd266333a8ee13b78b250266dd6162be89b091ebc45281639c0fb976e05"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [A75D]: the variant omit-0791-a75d ignored",
+  "routines": {
+   "0791:A75D (variant:omit-0791-a75d)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D (variant:omit-0791-a75d)": "040331f1a15f750d24f6ebcda00aab2fc81509e70de88d07168eb73851918e32"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [1981]: the variant tactics-adjacent-bit ignored",
+  "routines": {
+   "1771:1981 (variant:tactics-adjacent-bit)": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981 (variant:tactics-adjacent-bit)": "fa3cce5a538fa3727bfa0b2e39b2fa38f0a995ca34ebaeab231ba7ee642fc850"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [82BD]: the variant group-points-bonus ignored",
+  "routines": {
+   "1771:82BD (variant:group-points-bonus)": 59
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD (variant:group-points-bonus)": "5093b64a6510579a974b2108465932440062b564ee241bb4ce4f90dade94979d"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [DEA6]: the variant pool-index-off-by-one ignored",
+  "routines": {
+   "0791:DEA6 (variant:pool-index-off-by-one)": 27
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6 (variant:pool-index-off-by-one)": "e8e250ac8f4ed96956781891755d45d4d4b212c4399662b7219ea659e492f1f7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [DEA6]: the variant squad-word-swap-omitted ignored",
+  "routines": {
+   "0791:DEA6 (variant:squad-word-swap-omitted)": 17
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6 (variant:squad-word-swap-omitted)": "7ec0275f0b83e6b1f30f9cc8ad37c928342fc77f5dcacf6531dd8f0e2572749a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E2E6]: the variant pool-view-highlight-omitted ignored",
+  "routines": {
+   "0791:E2E6 (variant:pool-view-highlight-omitted)": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6 (variant:pool-view-highlight-omitted)": "6683b57b917498482114895c39180577bcaae247fe038f39e813f64bc5247e1a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E44F]: the variant request-not-set ignored",
+  "routines": {
+   "0791:E44F (variant:request-not-set)": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F (variant:request-not-set)": "7d3ee7ac8b2b8d0ee0e222d73586139e7dd1762c669e7deeb530d295ce3901d3"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [517A]: the variant sort-bytes-unswapped ignored",
+  "routines": {
+   "1771:517A (variant:sort-bytes-unswapped)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A (variant:sort-bytes-unswapped)": "dd93dbab3eb542fd341dd2414876574cf016d60ed3e910cd08e64e21d56b431d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a record byte (line 63, column 26)",
+  "routines": {
+   "0791:6188": 30
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a byte record to AX (line 70, column 34)",
+  "routines": {
+   "0791:6188": 52
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a return site (line 74, column 45)",
+  "routines": {
+   "0791:6188": 42
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 handle_player_at_ball [6188]: a data byte (line 80, column 36)",
+  "routines": {
+   "0791:6188": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6188": "2dfcca66bd9c352b3203ce8ce581930101420109587053a61bb0205da47e4713"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel [5B36]: a record word (line 137, column 35)",
+  "routines": {
+   "0791:5B36": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel [5B36]: a byte record to AX (line 219, column 34)",
+  "routines": {
+   "0791:5B36": 6
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a frame local (line 318, column 37)",
+  "routines": {
+   "0791:5B36": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 catch [5B36]: a return site (line 410, column 14)",
+  "routines": {
+   "0791:5B36": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 duel_line [5B36]: a return site (line 421, column 29)",
+  "routines": {
+   "0791:5B36": 88
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:5B36": "bb09bee56f90d38d7903af45dc9390702a45d43ef0466a7e65fa599e976f3005"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 slot_player [8206]: a table (line 457, column 19)",
+  "routines": {
+   "0791:8206": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a local written (line 472, column 22)",
+  "routines": {
+   "0791:8206": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a lower bound (line 490, column 42)",
+  "routines": {
+   "0791:8206": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a call target (line 510, column 26)",
+  "routines": {
+   "0791:8206": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 watched_foul_sequence [8206]: a test for zero (line 521, column 39)",
+  "routines": {
+   "0791:8206": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8206": "b01e9f3d101df2a21a8169bc9a349eb120716106afbcf8abe184c074ea8f5dce"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a sum (line 573, column 37)",
+  "routines": {
+   "0791:8062": 115
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a data byte (line 585, column 27)",
+  "routines": {
+   "0791:8062": 67
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a register value (line 639, column 36)",
+  "routines": {
+   "0791:8062": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 check_substitutions [8062]: a record byte (line 647, column 53)",
+  "routines": {
+   "0791:8062": 10
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:8062": "1bb3f0b45c8c4fc10e166239f6f0e9ccbd87b737949e789464fe54dd9e5c4d2d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a locals size (line 746, column 20)",
+  "routines": {
+   "0791:DC7E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a return site (line 761, column 18)",
+  "routines": {
+   "0791:DC7E": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a bound (line 786, column 48)",
+  "routines": {
+   "0791:DC7E": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a return site (line 819, column 72)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 recommend_squad [DC7E]: a register value (line 837, column 48)",
+  "routines": {
+   "0791:DC7E": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E": "1476b7a1e075712532caffb3931e5913dd1bdec42a8606ec09b07b1ff176d16b"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a test for nonzero (line 936, column 35)",
+  "routines": {
+   "0791:ED8A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a register value (line 979, column 32)",
+  "routines": {
+   "0791:ED8A": 41
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a data byte (line 1021, column 65)",
+  "routines": {
+   "0791:ED8A": 74
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a test for zero (line 1071, column 55)",
+  "routines": {
+   "0791:ED8A": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 in_match_menu [ED8A]: a frame local (line 1142, column 40)",
+  "routines": {
+   "0791:ED8A": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A": "ada7c923145ec839b97e77748712bfccbff82d5bdc267aa9f554a19bfbb1c082"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1212, column 27)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1221, column 63)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1235, column 44)",
+  "routines": {
+   "1771:0E6C": 107
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 formation_label [0E6C]: a return site (line 1251, column 70)",
+  "routines": {
+   "1771:0E6C": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:0E6C": "b01480aa230719c98e6f2ad79ac2ba60188c49bc591758f8e14b5d50d9fcd3f7"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1274, column 34)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1285, column 55)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a bound (line 1292, column 18)",
+  "routines": {
+   "1771:3E2F": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1302, column 72)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 pick_mark_target [3E2F]: a return site (line 1312, column 54)",
+  "routines": {
+   "1771:3E2F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3E2F": "17caae09bc328ae82957ac22d8cd7e17ddb6059903f4f9d0aa776492673ff2a5"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for zero (line 1356, column 34)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for nonzero (line 1387, column 37)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a test for nonzero (line 1411, column 29)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a return site (line 1469, column 49)",
+  "routines": {
+   "1771:3EF8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 set_marking_words [3EF8]: a bound (line 1480, column 24)",
+  "routines": {
+   "1771:3EF8": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:3EF8": "6a5e849476e4c2036f0c0ce3e4cb99368b64e2c47383fb53008db0f4d69fb11d"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 45, column 63)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: a return site (line 92, column 63)",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the offside flag byte",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the placing second word",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_ball_listing.rs",
+  "what": "T68 listing_0791_6ecf [6ECF]: the penalty flag",
+  "routines": {
+   "0791:6ECF": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:6ECF": "05149f2e8c0d65344399801cd0e5b8e16ab084d4b135d1f3df63ed7264f13b74"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a locals size (line 64, column 20)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a call target (line 69, column 26)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a table (line 85, column 41)",
+  "routines": {
+   "0791:A75D": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a call target (line 105, column 30)",
+  "routines": {
+   "0791:A75D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 lineup_memory [A75D]: a table (line 109, column 34)",
+  "routines": {
+   "0791:A75D": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:A75D": "1d7f839460eee100ace6494b7ecb15e507710d661ed81ad5f1c1276e4ac99316"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a frame local (line 155, column 36)",
+  "routines": {
+   "1771:4E22": 87
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a return site (line 168, column 37)",
+  "routines": {
+   "1771:4E22": 23
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a test for nonzero (line 174, column 50)",
+  "routines": {
+   "1771:4E22": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: a call target (line 212, column 26)",
+  "routines": {
+   "1771:4E22": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 squad_screen_memory [4E22]: an AX value (line 222, column 43)",
+  "routines": {
+   "1771:4E22": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22": "86631e7a1f8f4af0de57bd2490d11f471b633930883d7a15f7119fa172e2ad4d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a return site (line 242, column 33)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a register value (line 344, column 28)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a data byte (line 401, column 48)",
+  "routines": {
+   "1771:157D": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 team_panel_memory [157D]: a test for zero (line 430, column 36)",
+  "routines": {
+   "1771:157D": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:157D": "cadabe5231953e2d5ebd393199433f000ed3d639b9864a5fa8d84fc8c437adba"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a locals size (line 469, column 20)",
+  "routines": {
+   "214B:15B1": 39
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a local written (line 480, column 22)",
+  "routines": {
+   "214B:15B1": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a bound (line 520, column 34)",
+  "routines": {
+   "214B:15B1": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a frame local (line 544, column 32)",
+  "routines": {
+   "214B:15B1": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 list_scroll [15B1]: a key (line 569, column 22)",
+  "routines": {
+   "214B:15B1": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "214B:15B1": "f87055a57cd53c37bbdd8fca4b0f2a2b9e05114db9bb759a0c02bcc52f480e49"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a return site (line 625, column 18)",
+  "routines": {
+   "1771:1981": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a return site (line 638, column 22)",
+  "routines": {
+   "1771:1981": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a register value (line 656, column 28)",
+  "routines": {
+   "1771:1981": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a frame local (line 674, column 36)",
+  "routines": {
+   "1771:1981": 40
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_team_tactics [1981]: a data byte (line 693, column 31)",
+  "routines": {
+   "1771:1981": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:1981": "4d7ef043b369b6c681f57bc2035f94368df749012304c7b7fedde777f2b8e296"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a data byte (line 713, column 28)",
+  "routines": {
+   "1771:4952": 79
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a record byte (line 720, column 39)",
+  "routines": {
+   "1771:4952": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a return site (line 732, column 26)",
+  "routines": {
+   "1771:4952": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_position [4952]: a return site (line 736, column 36)",
+  "routines": {
+   "1771:4952": 37
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4952": "fe273b6f47f3e925bafb9d7af3e18525456df705c9b9d15b21699ed96db67d73"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a locals size (line 763, column 20)",
+  "routines": {
+   "1771:49B8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a local written (line 798, column 22)",
+  "routines": {
+   "1771:49B8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a lower bound (line 809, column 43)",
+  "routines": {
+   "1771:49B8": 8
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a byte record to AX (line 823, column 43)",
+  "routines": {
+   "1771:49B8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 cycle_marking [49B8]: a test for nonzero (line 881, column 37)",
+  "routines": {
+   "1771:49B8": 85
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:49B8": "a6fae0cc4501eee960937b9fb3dc54a0069d06a17bb43f8debd6f01b343f57ee"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a frame local (line 911, column 36)",
+  "routines": {
+   "1771:4B61": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a bound (line 925, column 29)",
+  "routines": {
+   "1771:4B61": 3
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 edit_own_tactics [4B61]: a sum (line 955, column 33)",
+  "routines": {
+   "1771:4B61": 98
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 toggle [4B61]: a data word (line 1018, column 35)",
+  "routines": {
+   "1771:4B61": 19
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 toggle [4B61]: a factor (line 1053, column 26)",
+  "routines": {
+   "1771:4B61": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4B61": "41d483401222fd7b4efe65f2e385a097fb601bc18ee63454c63d6f5479da3dc7"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a data word (line 1077, column 47)",
+  "routines": {
+   "1771:82BD": 71
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a return site (line 1107, column 22)",
+  "routines": {
+   "1771:82BD": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a record word (line 1138, column 77)",
+  "routines": {
+   "1771:82BD": 99
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 sort_group_table [82BD]: a bound (line 1223, column 61)",
+  "routines": {
+   "1771:82BD": 14
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD": "1cde3995863a8c84ff94c3f72b7672d9556631fd51eef37ea93f9a17d9ec993e"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a locals size (line 1311, column 20)",
+  "routines": {
+   "1771:85F7": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a local written (line 1315, column 22)",
+  "routines": {
+   "1771:85F7": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a record word (line 1343, column 38)",
+  "routines": {
+   "1771:85F7": 86
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a local written (line 1363, column 26)",
+  "routines": {
+   "1771:85F7": 70
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 decide_playoff_aggregates [85F7]: a record byte (line 1393, column 51)",
+  "routines": {
+   "1771:85F7": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:85F7": "01571fd072bfc33fc91c98f0f83689c610b3ec41554fe71a1e2e0c852f8a4827"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a data word (line 1420, column 29)",
+  "routines": {
+   "1771:8757": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a call target (line 1431, column 26)",
+  "routines": {
+   "1771:8757": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a record byte (line 1447, column 49)",
+  "routines": {
+   "1771:8757": 13
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a factor (line 1471, column 38)",
+  "routines": {
+   "1771:8757": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 update_group_tables [8757]: a record byte (line 1499, column 26)",
+  "routines": {
+   "1771:8757": 34
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:8757": "59572de2fc27dd307638b6be8e492924649f4f2db4e7e4583c41cd5570f9152d"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a call target (line 1511, column 26)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a data byte (line 1516, column 24)",
+  "routines": {
+   "0791:E929": 93
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: a call target (line 1520, column 26)",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: the order of the words",
+  "routines": {
+   "0791:E929": 89
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 show_updated_group_tables [E929]: no frame",
+  "routines": {
+   "0791:E929": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E929": "936672ba9735e941d2a98a8ef576b90eb53d26bfb507cc5899fe33ced72246a6"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a locals size (line 153, column 20)",
+  "routines": {
+   "0791:DEA6": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a test for zero (line 168, column 30)",
+  "routines": {
+   "0791:DEA6": 4
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a frame local (line 192, column 39)",
+  "routines": {
+   "0791:DEA6": 36
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a call target (line 236, column 34)",
+  "routines": {
+   "0791:DEA6": 18
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_pre_match_squad [DEA6]: a record word (line 295, column 43)",
+  "routines": {
+   "0791:DEA6": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6": "16dd162f8ece454387fc421632f6a6080542366b7987830deff72a6665168b08"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a record word (line 350, column 45)",
+  "routines": {
+   "0791:E022": 7
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a call target (line 360, column 34)",
+  "routines": {
+   "0791:E022": 12
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a factor (line 442, column 26)",
+  "routines": {
+   "0791:E022": 16
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 swap_in_match [E022]: a test for nonzero (line 483, column 35)",
+  "routines": {
+   "0791:E022": 1
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022": "61d811ef3a4b8f72a9acac958b55eb753145545452e875c55f4782311ef6131a"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a factor (line 603, column 26)",
+  "routines": {
+   "0791:E2E6": 103
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a record word (line 622, column 35)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a local written (line 628, column 30)",
+  "routines": {
+   "0791:E2E6": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a byte record to AX (line 652, column 34)",
+  "routines": {
+   "0791:E2E6": 105
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 draw_pool_view [E2E6]: a data byte (line 731, column 24)",
+  "routines": {
+   "0791:E2E6": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6": "ee6237096782770652df06b01e2b564531a3b21337aa0886cf91f6bd2d8699cc"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a return site (line 804, column 29)",
+  "routines": {
+   "0791:E44F": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a data word (line 888, column 39)",
+  "routines": {
+   "0791:E44F": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a table (line 979, column 49)",
+  "routines": {
+   "0791:E44F": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a record word (line 1026, column 39)",
+  "routines": {
+   "0791:E44F": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 select_team [E44F]: a byte record to AX (line 1073, column 42)",
+  "routines": {
+   "0791:E44F": 8
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E44F": "cb92125290347f34703ae16d4359c1d36c0fd7d992617419b4104bc0a73c30b7"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a call target (line 565, column 26)",
+  "routines": {
+   "0791:E949": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a register value (line 569, column 28)",
+  "routines": {
+   "0791:E949": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 572, column 47)",
+  "routines": {
+   "0791:E949": 24
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: a return site (line 585, column 22)",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: the manager less 0x80",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 open_selection [E949]: the team screen is near",
+  "routines": {
+   "0791:E949": 96
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E949": "9d32039ff07910fcf30b1775ff67c306fdba0fac3c43dfd093f5ec3cd2bda22f"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a table (line 1178, column 23)",
+  "routines": {
+   "0791:EA09": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a register value (line 1208, column 28)",
+  "routines": {
+   "0791:EA09": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a byte record to AX (line 1255, column 42)",
+  "routines": {
+   "0791:EA09": 110
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 first_team_valid [EA09]: a frame local (line 1278, column 49)",
+  "routines": {
+   "0791:EA09": 62
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:EA09": "74d90c8070129f86f7da1321c07f1eb44f013dd3d7e0e7fe69c243d8daadc25e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a locals size (line 1396, column 20)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a register value (line 1410, column 24)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a return site (line 1447, column 38)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a call target (line 1467, column 38)",
+  "routines": {
+   "1771:517A": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 quicksort_words [517A]: a lower bound (line 1491, column 9)",
+  "routines": {
+   "1771:517A": 33
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:517A": "fb2ab5ccc1e0e104316d34d0c34b208747e70184e878be1592d8144099709612"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a frame local (line 1502, column 39)",
+  "routines": {
+   "1771:52CC": 112
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a call target (line 1508, column 26)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a test for nonzero (line 1548, column 42)",
+  "routines": {
+   "1771:52CC": 119
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a test for nonzero (line 1554, column 42)",
+  "routines": {
+   "1771:52CC": 102
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_squad_by_position [52CC]: a local written (line 1573, column 26)",
+  "routines": {
+   "1771:52CC": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:52CC": "17083fc702617065681a0909006bb00c5e2ce06e4d37d5e8b4c5f651cd5f7728"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a local written (line 1644, column 22)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a local written (line 1665, column 30)",
+  "routines": {
+   "1771:53E8": 58
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a call target (line 1705, column 34)",
+  "routines": {
+   "1771:53E8": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 pool_quicksort [53E8]: a return site (line 1732, column 47)",
+  "routines": {
+   "1771:53E8": 68
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:53E8": "2ff2f1dc2e4cc7311b137ac9e9886fa0f412d5642a77a10d0476297b71a1846e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a bound (line 1753, column 17)",
+  "routines": {
+   "1771:5532": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a byte record to AX (line 1763, column 26)",
+  "routines": {
+   "1771:5532": 114
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a frame local (line 1774, column 32)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a frame local (line 1783, column 36)",
+  "routines": {
+   "1771:5532": 118
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 sort_pool [5532]: a call target (line 1790, column 26)",
+  "routines": {
+   "1771:5532": 120
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:5532": "ea7f3bdaeff05270e36104e3105845e509225fc1f14b9ce6dbc5bbee7e777d3e"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 [DC7E]: the variant ties-replace ignored",
+  "routines": {
+   "0791:DC7E (variant:ties-replace)": 47
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DC7E (variant:ties-replace)": "48b1a20fee105fd2b4620eee28070b30b833e7b2d1626ee72c19b2c2d91818cd"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [4E22]: the variant omit-1771-4e22 ignored",
+  "routines": {
+   "1771:4E22 (variant:omit-1771-4e22)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:4E22 (variant:omit-1771-4e22)": "d7ebeb38b805a260e5458e59ffc2a1b275fbc547cfa589896264e739602706c4"
+  }
+ },
+ {
+  "file": "wave_ball.rs",
+  "what": "T68 [ED8A]: the variant menu-tactics-wrong-country ignored",
+  "routines": {
+   "0791:ED8A (variant:menu-tactics-wrong-country)": 5
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:ED8A (variant:menu-tactics-wrong-country)": "13b10d27799a0cf1830e8c4a22da1632fd1a344955bc9dfafd0f72fad91fb380"
+  }
+ },
+ {
+  "file": "wave_menu.rs",
+  "what": "T68 [82BD]: the variant group-points-one ignored",
+  "routines": {
+   "1771:82BD (variant:group-points-one)": 55
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "1771:82BD (variant:group-points-one)": "66bb5bc1ddec72a44c2c7d609ec25eeddd895988e4ea0329e81a61108f805581"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [DEA6]: the variant pool-scroll-omitted ignored",
+  "routines": {
+   "0791:DEA6 (variant:pool-scroll-omitted)": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:DEA6 (variant:pool-scroll-omitted)": "40cdf649cb8bce6a91f3fa6f7f03f5b7d3e1f7464462089ad95b1547463af415"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E2E6]: the variant pool-view-base-omitted ignored",
+  "routines": {
+   "0791:E2E6 (variant:pool-view-base-omitted)": 32
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6 (variant:pool-view-base-omitted)": "8b1128fb9645b128f776ee4bbc79df8c7bf744fe7d1e1d0edf199d1cf43ad184"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E2E6]: the variant pool-view-return-ax-clobbered ignored",
+  "routines": {
+   "0791:E2E6 (variant:pool-view-return-ax-clobbered)": 60
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E2E6 (variant:pool-view-return-ax-clobbered)": "9efda3e1759111090f260ea03f8c1ebd1dd694be5ffde33bda478cc7d19cb5e0"
+  }
+ },
+ {
+  "file": "wave_sel.rs",
+  "what": "T68 [E022]: the variant form-not-swapped ignored",
+  "routines": {
+   "0791:E022 (variant:form-not-swapped)": 0
+  },
+  "cases": 120,
+  "equivalent": false,
+  "case_digests": {
+   "0791:E022 (variant:form-not-swapped)": "972dccc8d4693028c5845ff82d2d957e7b5992f334c1098d171a798307251f52"
+  }
+ }
+]

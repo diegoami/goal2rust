@@ -1,0 +1,151 @@
+{
+ "cases": 500,
+ "coverage": "out/T68/coverage-v1.json",
+ "items": {
+  "body|discipline.py:check_substitutions|J434:POP_JUMP_IF_FALSE@2664:jump": {
+   "class": "unreachable-structure",
+   "reason": "BX is 0 and `cwd` makes DX 0 or FFFF, so when DX is not below BX (signed) it equals it: the branch for DX above BX is never taken.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|A765->766": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|J765:POP_JUMP_IF_FALSE@2166:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|L766": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|L767": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|L768": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|postmatch.py:decide_playoff_aggregates|L769": {
+   "class": "unreachable-structure",
+   "reason": "inside `not win`, where the second home score is below the first: it cannot then equal it.",
+   "source": "T68"
+  },
+  "body|rare.py:listing_0791_6ECF|A23->77": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the assertion after the chain is never reached.",
+   "source": "T68"
+  },
+  "body|rare.py:listing_0791_6ECF|J23:POP_JUMP_IF_FALSE@56:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T68"
+  },
+  "body|rare.py:listing_0791_6ECF|L77": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T68"
+  },
+  "body|selection.py:first_team_valid|J497:POP_JUMP_IF_TRUE@4738:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the first test of the `while`, right after the position counter is set to 1 with no call between: it is never above 13 there.",
+   "source": "T68"
+  },
+  "helper|quick.py:_read|J19:POP_JUMP_IF_FALSE@42:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the byte read of the listing helper: 6ECF, the only routine here that uses it, reads words only.",
+   "source": "T68"
+  },
+  "helper|quick.py:_write|A24->25": {
+   "class": "unreachable-caller",
+   "reason": "the word write of the listing helper: 6ECF, the only routine here that uses it, writes bytes only.",
+   "source": "T68"
+  },
+  "helper|quick.py:_write|J24:POP_JUMP_IF_FALSE@42:jump": {
+   "class": "unreachable-caller",
+   "reason": "the word write of the listing helper: 6ECF, the only routine here that uses it, writes bytes only.",
+   "source": "T68"
+  },
+  "helper|quick.py:_write|L25": {
+   "class": "unreachable-caller",
+   "reason": "the word write of the listing helper: 6ECF, the only routine here that uses it, writes bytes only.",
+   "source": "T68"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the form of `_end` that returns AX: the routines of this batch that use it return nothing.",
+   "source": "T68"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:add_flags|A290->291": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the offsets the pool view adds never cross the signed boundary in these cases.",
+   "source": "T68"
+  },
+  "helper|runtime.py:add_flags|J290:POP_JUMP_IF_FALSE@320:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the offsets the pool view adds never cross the signed boundary in these cases.",
+   "source": "T68"
+  },
+  "helper|runtime.py:add_flags|L291": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the offsets the pool view adds never cross the signed boundary in these cases.",
+   "source": "T68"
+  },
+  "helper|runtime.py:sub_flags|A267->268": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the values these routines compare through it are small.",
+   "source": "T68"
+  },
+  "helper|runtime.py:sub_flags|J267:POP_JUMP_IF_FALSE@312:fallthrough": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the values these routines compare through it are small.",
+   "source": "T68"
+  },
+  "helper|runtime.py:sub_flags|L268": {
+   "class": "not-produced-shared-arithmetic",
+   "reason": "the signed-overflow bit of the shared flag helper: the values these routines compare through it are small.",
+   "source": "T68"
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "a site written without its segment: every word write of this batch through `w16` names `1771:`.",
+   "source": "T68"
+  }
+ }
+}

@@ -33,6 +33,10 @@ use goal2_core::wave_foul;
 use goal2_core::wave_goal;
 use goal2_core::wave_goal_listing;
 use goal2_core::wave_view;
+use goal2_core::wave_ball;
+use goal2_core::wave_ball_listing;
+use goal2_core::wave_menu;
+use goal2_core::wave_sel;
 use goal2_core::wave_view_listing;
 use goal2_core::wave_listing;
 use goal2_core::wave_rt;
@@ -300,6 +304,15 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_view_listing::LISTING_5C94 | wave_view_listing::LISTING_5CCB => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_view::COMPETITION_VIEW_MEMORY => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_view::FIXTURE_SCORE_MEMORY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_ball::CHECK_SUBSTITUTIONS | wave_ball::RECOMMEND_SQUAD | wave_ball_listing::LISTING_6ECF | wave_menu::LINEUP_MEMORY | wave_menu::DECIDE_PLAYOFF_AGGREGATES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_ball::WATCHED_FOUL_SEQUENCE | wave_ball::IN_MATCH_MENU | wave_menu::TEAM_PANEL_MEMORY | wave_menu::CYCLE_MARKING | wave_sel::SWAP_PRE_MATCH_SQUAD | wave_sel::SWAP_IN_MATCH | wave_sel::DRAW_POOL_VIEW | wave_sel::OPEN_SELECTION | wave_sel::FIRST_TEAM_VALID => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_menu::SORT_GROUP_TABLE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_ball::PICK_MARK_TARGET | wave_menu::COUNTRY_NICKNAME | wave_sel::QUICKSORT_WORDS | wave_sel::POOL_QUICKSORT => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_ball::SET_MARKING_WORDS | wave_menu::UPDATE_GROUP_TABLES | wave_sel::SORT_POOL => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_ball::FORMATION_LABEL | wave_menu::EDIT_TEAM_TACTICS | wave_menu::EDIT_POSITION | wave_sel::SELECT_TEAM | wave_sel::SORT_SQUAD_BY_POSITION => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_ball::DUEL_LINE | wave_ball::HANDLE_PLAYER_AT_BALL | wave_menu::SQUAD_SCREEN_MEMORY | wave_menu::EDIT_OWN_TACTICS | wave_menu::SHOW_UPDATED_GROUP_TABLES => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_menu::MANAGER_NAME => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_menu::LIST_SCROLL => EntryInfo { far: true, pop: 12, return_stack_delta: 0, long: false },
         wave_foul::INJURE => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_foul::FOUL_DISPATCH => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_foul::BIND_PITCH_PLAYER | wave_foul::INITIALIZE_PITCH_PLAYER => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
@@ -579,6 +592,39 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_view::GROUP_ROWS_MEMORY => Box::pin(wave_view::group_rows_memory(cx, variant)),
         wave_view::COMPETITION_GROUPS_MEMORY => Box::pin(wave_view::competition_groups_memory(cx, variant)),
         wave_view::COMPETITION_VIEW_MEMORY => Box::pin(wave_view::competition_view_memory(cx, variant)),
+        wave_ball::DUEL_LINE => Box::pin(wave_ball::duel_line(cx)),
+        wave_ball::HANDLE_PLAYER_AT_BALL => Box::pin(wave_ball::handle_player_at_ball(cx)),
+        wave_ball::CHECK_SUBSTITUTIONS => Box::pin(wave_ball::check_substitutions(cx)),
+        wave_ball::WATCHED_FOUL_SEQUENCE => Box::pin(wave_ball::watched_foul_sequence(cx)),
+        wave_ball::RECOMMEND_SQUAD => Box::pin(wave_ball::recommend_squad(cx, variant)),
+        wave_ball::IN_MATCH_MENU => Box::pin(wave_ball::in_match_menu(cx, variant)),
+        wave_ball_listing::LISTING_6ECF => Box::pin(wave_ball_listing::listing_0791_6ecf(cx)),
+        wave_ball::FORMATION_LABEL => Box::pin(wave_ball::formation_label(cx)),
+        wave_ball::PICK_MARK_TARGET => Box::pin(wave_ball::pick_mark_target(cx, variant)),
+        wave_ball::SET_MARKING_WORDS => Box::pin(wave_ball::set_marking_words(cx)),
+        wave_menu::LINEUP_MEMORY => Box::pin(wave_menu::lineup_memory(cx, variant)),
+        wave_menu::SQUAD_SCREEN_MEMORY => Box::pin(wave_menu::squad_screen_memory(cx, variant)),
+        wave_menu::TEAM_PANEL_MEMORY => Box::pin(wave_menu::team_panel_memory(cx, variant)),
+        wave_menu::LIST_SCROLL => Box::pin(wave_menu::list_scroll(cx)),
+        wave_menu::EDIT_TEAM_TACTICS => Box::pin(wave_menu::edit_team_tactics(cx, variant)),
+        wave_menu::EDIT_POSITION => Box::pin(wave_menu::edit_position(cx)),
+        wave_menu::CYCLE_MARKING => Box::pin(wave_menu::cycle_marking(cx)),
+        wave_menu::EDIT_OWN_TACTICS => Box::pin(wave_menu::edit_own_tactics(cx)),
+        wave_menu::SORT_GROUP_TABLE => Box::pin(wave_menu::sort_group_table(cx, variant)),
+        wave_menu::DECIDE_PLAYOFF_AGGREGATES => Box::pin(wave_menu::decide_playoff_aggregates(cx)),
+        wave_menu::UPDATE_GROUP_TABLES => Box::pin(wave_menu::update_group_tables(cx)),
+        wave_menu::SHOW_UPDATED_GROUP_TABLES => Box::pin(wave_menu::show_updated_group_tables(cx)),
+        wave_menu::MANAGER_NAME | wave_menu::COUNTRY_NICKNAME => Box::pin(wave_menu::omitted(cx)),
+        wave_sel::SWAP_PRE_MATCH_SQUAD => Box::pin(wave_sel::swap_pre_match_squad(cx, variant)),
+        wave_sel::SWAP_IN_MATCH => Box::pin(wave_sel::swap_in_match(cx, variant)),
+        wave_sel::DRAW_POOL_VIEW => Box::pin(wave_sel::draw_pool_view(cx, variant)),
+        wave_sel::SELECT_TEAM => Box::pin(wave_sel::select_team(cx, variant)),
+        wave_sel::OPEN_SELECTION => Box::pin(wave_sel::open_selection(cx)),
+        wave_sel::FIRST_TEAM_VALID => Box::pin(wave_sel::first_team_valid(cx, variant)),
+        wave_sel::QUICKSORT_WORDS => Box::pin(wave_sel::quicksort_words(cx, variant)),
+        wave_sel::SORT_SQUAD_BY_POSITION => Box::pin(wave_sel::sort_squad_by_position(cx)),
+        wave_sel::POOL_QUICKSORT => Box::pin(wave_sel::pool_quicksort(cx)),
+        wave_sel::SORT_POOL => Box::pin(wave_sel::sort_pool(cx)),
         wave_foul::INJURE => Box::pin(wave_foul::injure(cx)),
         wave_foul::FOUL_DISPATCH => Box::pin(wave_foul::foul_dispatch(cx)),
         wave_foul::BIND_PITCH_PLAYER => Box::pin(wave_foul::bind_pitch_player(cx)),

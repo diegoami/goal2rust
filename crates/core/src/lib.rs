@@ -76,6 +76,10 @@ pub mod wave_goal;
 pub mod wave_goal_listing;
 pub mod wave_view;
 pub mod wave_view_listing;
+pub mod wave_ball;
+pub mod wave_ball_listing;
+pub mod wave_menu;
+pub mod wave_sel;
 pub mod wave_tak;
 
 pub mod strings;

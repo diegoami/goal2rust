@@ -1,0 +1,12 @@
+2026-12-24T03:00:00Z T68 started while T67's CI ran: the 34 sources read
+2026-12-24T03:16:00Z all 34 translated; cargo check with -D warnings clean
+2026-12-24T03:21:34Z wired; 62 of 68 rows equal at the first 10-case run; the six others were two entries the oracle holds as stubs and one argument read twice in 3E2F
+2026-12-24T03:51:00Z all 68 rows equal at 60 cases; 482 rule-based faults written
+2026-12-24T04:03:00Z gate (three parts) and coverage started
+2026-12-24T04:37:00Z gate too slow (about 2.3 min a fault: a full LTO build twice per fault); restarted with a fast build profile for the fault builds only and without the second rebuild; the 39 results so far kept
+2026-12-24T05:24:00Z misses so far: seven equivalent (registers overwritten, dead code, an unused argument), two rows' paths too rare (steered); coverage found a generator loop writing over the squad screens' frame fields (fixed) and more branches steered; 30-case runs equal
+2026-12-24T06:11:00Z first gate run done: 482 mutants, all build; 40 caught in no case: 21 equivalent (20 labelled during the run, one after it) and 19 in rows whose cases were then steered; 442 caught; second run of the eleven steered rows and the equivalents, the receipt and the coverage started
+2026-12-24T07:25:00Z second to fourth gate runs done (E022 and EA09 needed zero answers and zeroed counts): 461 real faults, all caught, 21 equivalent; 500-case receipt 34,000 of 34,000; every record's case digests recomputed and current
+2026-12-24T08:28:00Z coverage at 500 cases: in the bodies only what cannot be reached; classification; receipts filed
+2026-12-24T08:31:00Z 85F7 was at 10 real faults after its equivalents, under the 12 of the Done-when: four added by hand, all caught (486 in all, 465 real)
+2026-12-24T08:43:00Z checks: cargo test, -D warnings, wasm32, no pyo3, 296 harness tests; report written
