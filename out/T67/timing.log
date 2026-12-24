@@ -7,3 +7,4 @@
 2026-12-24T01:30:00Z first gate run: 355 of 364; all nine misses already handled (two equivalent, seven steered); second run of the six rows steered and the equivalents, the receipt redone
 2026-12-24T02:22:00Z second run: 115 mutants, all caught but the two equivalents; merged record 362 of 362
 2026-12-24T02:52:44Z 500-case receipt 20,000 of 20,000; coverage at 200 and 500; classification
+2026-12-24T02:59:00Z checks: cargo test, -D warnings, wasm32, no pyo3, 288 harness tests; report written
