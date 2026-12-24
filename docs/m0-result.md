@@ -1870,7 +1870,7 @@ Limits, in full. The countries, fixtures, tables, keys and callee answers in the
 
 ### Hours, measured
 
-By the stamps of `timing.log` (UTC, 2026-12-24 03:00 to 08:50): **about 350 min wall**, overlapping T67's CI wait for the first 60, of which about 275 min waiting for background runs (estimate), about 75 min working. Per 100 Python lines (2,511): **0.050** working, 0.23 wall clock.
+By the stamps of `timing.log` (UTC, 2026-12-24 03:00 to 08:43): **about 343 min wall**, overlapping T67's CI wait for the first 60, of which about 270 min waiting for background runs (estimate), about 73 min working. Per 100 Python lines (2,511): **0.048** working, 0.23 wall clock.
 
 ### What this says, and what it does not
 
