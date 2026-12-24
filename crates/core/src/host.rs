@@ -62,6 +62,10 @@ pub trait Host {
     fn store_order(&mut self, inserted: &[Reg]) -> Result<Vec<Reg>, Self::Err>;
     /// The error raised for a routine's own refusal (PortError).
     fn port_error(&self, what: String) -> Self::Err;
+    /// `mem.keys.dos_time()` (T70): CX and DX as INT 21h AH=2Ch answers them, on a host that has a clock (the new game's); none by default.
+    fn dos_time(&mut self) -> Option<(u16, u16)> {
+        None
+    }
     /// `mem.site(address)` (port/mem.py): the listing reaches `address` (`SSSS:OOOO`) inside the routine and the kit's handlers there run. A host
     /// without kit hooks refuses, so that a routine that needs them is never run with the hook skipped.
     fn site(&mut self, at: &str) -> Result<(), Self::Err> {

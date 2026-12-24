@@ -1,0 +1,481 @@
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a locals size (line 105, column 20) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a data byte (line 106, column 24) differing cases {'0791:4151': 59}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a byte local written (line 109, column 22) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a byte local written (line 111, column 22) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a byte local written (line 112, column 21) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a call target (line 120, column 22) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a return site (line 120, column 50) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a test for nonzero (line 121, column 35) differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a register value (line 123, column 28) differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a call target (line 127, column 26) differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a return site (line 127, column 50) differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: a byte local written (line 128, column 33) differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: the segment local             differing cases {'0791:4151': 60}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: the result byte set to 2      differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: the pushed code               differing cases {'0791:4151': 38}
+wave_dead.rs T70 keeper_clearance_if_in_strip [4151]: the point not passed          differing cases {'0791:4151': 56}
+wave_dead.rs T70 foul_outcome_line [539F]: a locals size (line 140, column 20)      differing cases {'0791:539F': 60}
+wave_dead.rs T70 foul_outcome_line [539F]: a call target (line 143, column 22)      differing cases {'0791:539F': 60}
+wave_dead.rs T70 foul_outcome_line [539F]: a data byte (line 148, column 24)        differing cases {'0791:539F': 37}
+wave_dead.rs T70 foul_outcome_line [539F]: a register value (line 155, column 37)   differing cases {'0791:539F': 22}
+wave_dead.rs T70 foul_outcome_line [539F]: a test for zero (line 158, column 36)    differing cases {'0791:539F': 38}
+wave_dead.rs T70 foul_outcome_line [539F]: a return site (line 159, column 44)      differing cases {'0791:539F': 22}
+wave_dead.rs T70 foul_outcome_line [539F]: a test for nonzero (line 160, column 50) differing cases {'0791:539F': 22}
+wave_dead.rs T70 foul_outcome_line [539F]: a register value (line 162, column 41)   differing cases {'0791:539F': 16}
+wave_dead.rs T70 foul_outcome_line [539F]: a nested call target (line 167, column 39) differing cases {'0791:539F': 13}
+wave_dead.rs T70 foul_outcome_line [539F]: a data byte (line 173, column 27)        differing cases {'0791:539F': 12}
+wave_dead.rs T70 foul_outcome_line [539F]: a data word (line 174, column 41)        differing cases {'0791:539F': 16}
+wave_dead.rs T70 foul_outcome_line [539F]: a nested call target (line 177, column 39) differing cases {'0791:539F': 2}
+wave_dead.rs T70 foul_outcome_line [539F]: a return site (line 177, column 52)      differing cases {'0791:539F': 2}
+wave_dead.rs T70 foul_outcome_line [539F]: a call target (line 183, column 22)      differing cases {'0791:539F': 23}
+wave_dead.rs T70 foul_outcome_line [539F]: an AL value (line 184, column 44)        differing cases {'0791:539F': 23}
+wave_dead.rs T70 tackle_roll [5474]: a locals size (line 193, column 20)            differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a byte local written (line 194, column 21)     differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a data byte (line 195, column 24)              differing cases {'0791:5474': 39}
+wave_dead.rs T70 tackle_roll [5474]: a call target (line 205, column 22)            differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a data byte (line 211, column 19)              differing cases {'0791:5474': 34}
+wave_dead.rs T70 tackle_roll [5474]: a test for zero (line 211, column 27)          differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a nested call target (line 215, column 35)     differing cases {'0791:5474': 32}
+wave_dead.rs T70 tackle_roll [5474]: a return site (line 215, column 48)            differing cases {'0791:5474': 32}
+wave_dead.rs T70 tackle_roll [5474]: a test for nonzero (line 216, column 44)       differing cases {'0791:5474': 27}
+wave_dead.rs T70 tackle_roll [5474]: a table by AL (line 220, column 32)            differing cases {'0791:5474': 51}
+wave_dead.rs T70 tackle_roll [5474]: a table by AL (line 226, column 32)            differing cases {'0791:5474': 51}
+wave_dead.rs T70 tackle_roll [5474]: a nested call target (line 230, column 31)     differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a return site (line 238, column 41)            differing cases {'0791:5474': 60}
+wave_dead.rs T70 tackle_roll [5474]: a bound (line 244, column 18)                  differing cases {'0791:5474': 5}
+wave_dead.rs T70 tackle_roll [5474]: a call target (line 247, column 32)            differing cases {'0791:5474': 27}
+wave_dead.rs T70 challenge_foul_gate [5513]: a locals size (line 257, column 20)    differing cases {'0791:5513': 60}
+wave_dead.rs T70 challenge_foul_gate [5513]: a byte local written (line 258, column 21) differing cases {'0791:5513': 60}
+wave_dead.rs T70 challenge_foul_gate [5513]: a nested call target (line 260, column 31) differing cases {'0791:5513': 60}
+wave_dead.rs T70 challenge_foul_gate [5513]: a return site (line 260, column 44)    differing cases {'0791:5513': 60}
+wave_dead.rs T70 challenge_foul_gate [5513]: a test for nonzero (line 261, column 35) differing cases {'0791:5513': 60}
+wave_dead.rs T70 challenge_foul_gate [5513]: a call target (line 262, column 26)    differing cases {'0791:5513': 38}
+wave_dead.rs T70 challenge_foul_gate [5513]: a return site (line 262, column 44)    differing cases {'0791:5513': 38}
+wave_dead.rs T70 challenge_foul_gate [5513]: a test for nonzero (line 263, column 39) differing cases {'0791:5513': 38}
+wave_dead.rs T70 challenge_foul_gate [5513]: a record byte (line 266, column 39)    differing cases {'0791:5513': 26}
+wave_dead.rs T70 challenge_foul_gate [5513]: a call target (line 271, column 30)    differing cases {'0791:5513': 26}
+wave_dead.rs T70 challenge_foul_gate [5513]: a return site (line 271, column 44)    differing cases {'0791:5513': 26}
+wave_dead.rs T70 challenge_foul_gate [5513]: a call target (line 273, column 36)    differing cases {'0791:5513': 12}
+wave_dead.rs T70 challenge_foul_gate [5513]: a return site (line 273, column 44)    differing cases {'0791:5513': 12}
+wave_dead.rs T70 challenge_foul_gate [5513]: a byte local written (line 275, column 33) differing cases {'0791:5513': 38}
+wave_dead.rs T70 duel_body [5565]: a test for zero (line 282, column 36)            differing cases {'0791:5565': 60}
+wave_dead.rs T70 duel_body [5565]: a record word (line 296, column 35)              differing cases {'0791:5565': 10}
+wave_dead.rs T70 duel_body [5565]: a data byte (line 303, column 63)                differing cases {'0791:5565': 19}
+wave_dead.rs T70 duel_body [5565]: a test for nonzero (line 303, column 72)         differing cases {'0791:5565': 33}
+wave_dead.rs T70 duel_body [5565]: a call target (line 307, column 22)              differing cases {'0791:5565': 22}
+wave_dead.rs T70 duel_body [5565]: a nested call target (line 311, column 31)       differing cases {'0791:5565': 15}
+wave_dead.rs T70 duel_body [5565]: a return site (line 315, column 44)              differing cases {'0791:5565': 10}
+wave_dead.rs T70 duel_body [5565]: a bound (line 326, column 31)                    differing cases {'0791:5565': 7}
+wave_dead.rs T70 duel_body [5565]: a register value (line 329, column 37)           differing cases {'0791:5565': 1}
+wave_dead.rs T70 duel_body [5565]: a record byte (line 341, column 31)              differing cases {'0791:5565': 5}
+wave_dead.rs T70 duel_body [5565]: a call target (line 361, column 22)              differing cases {'0791:5565': 3}
+wave_dead.rs T70 duel_body [5565]: a nested call target (line 370, column 31)       differing cases {'0791:5565': 3}
+wave_dead.rs T70 duel_body [5565]: an AL value (line 372, column 48)                differing cases {'0791:5565': 1}
+wave_dead.rs T70 challenge_duel [5565]: a locals size (line 391, column 20)         differing cases {'0791:5565': 51}
+wave_dead.rs T70 challenge_duel [5565]: a byte local written (line 392, column 21)  differing cases {'0791:5565': 60}
+wave_dead.rs T70 check_woodwork [59B3]: a locals size (line 402, column 20)         differing cases {'0791:59B3': 57}
+wave_dead.rs T70 check_woodwork [59B3]: a data byte (line 403, column 43)           differing cases {'0791:59B3': 1}
+wave_dead.rs T70 check_woodwork [59B3]: a test for nonzero (line 403, column 51)    differing cases {'0791:59B3': 4}
+wave_dead.rs T70 check_woodwork [59B3]: a byte local written (line 407, column 25)  differing cases {'0791:59B3': 57}
+wave_dead.rs T70 check_woodwork [59B3]: a call target (line 410, column 26)         differing cases {'0791:59B3': 57}
+wave_dead.rs T70 check_woodwork [59B3]: a return site (line 410, column 43)         differing cases {'0791:59B3': 57}
+wave_dead.rs T70 check_woodwork [59B3]: a test for zero (line 411, column 39)       differing cases {'0791:59B3': 40}
+wave_dead.rs T70 check_woodwork [59B3]: a data word (line 411, column 68)           differing cases {'0791:59B3': 13}
+wave_dead.rs T70 check_woodwork [59B3]: a data byte (line 417, column 32)           differing cases {'0791:59B3': 27}
+wave_dead.rs T70 check_woodwork [59B3]: a test for zero (line 423, column 47)       differing cases {'0791:59B3': 27}
+wave_dead.rs T70 check_woodwork [59B3]: a register value (line 428, column 49)      differing cases {'0791:59B3': 13}
+wave_dead.rs T70 check_woodwork [59B3]: a call target (line 429, column 38)         differing cases {'0791:59B3': 13}
+wave_dead.rs T70 check_woodwork [59B3]: a test for nonzero (line 432, column 47)    differing cases {'0791:59B3': 13}
+wave_dead.rs T70 check_woodwork [59B3]: a table by AL (line 436, column 44)         differing cases {'0791:59B3': 23}
+wave_dead.rs T70 check_woodwork [59B3]: a return site (line 440, column 52)         differing cases {'0791:59B3': 27}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a locals size (line 452, column 20) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a byte written to DS (line 453, column 17) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a call target (line 455, column 22) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a return site (line 455, column 35) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a data byte (line 456, column 39) differing cases {'0791:61EC': 38}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a test for nonzero (line 456, column 48) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a call target (line 459, column 26) differing cases {'0791:61EC': 9}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a return site (line 459, column 39) differing cases {'0791:61EC': 9}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a table by AL (line 470, column 32) differing cases {'0791:61EC': 54}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a byte written to DS (line 475, column 17) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a byte written to DS (line 476, column 17) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a call target (line 478, column 22) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a return site (line 478, column 35) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a frame word (line 479, column 44) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_to_conceding_side [61EC]: a call target (line 480, column 22) differing cases {'0791:61EC': 60}
+wave_dead.rs T70 kick_off_state [6240]: a locals size (line 488, column 20)         differing cases {'0791:6240': 60}
+wave_dead.rs T70 kick_off_state [6240]: a test for nonzero (line 489, column 27)    differing cases {'0791:6240': 60}
+wave_dead.rs T70 kick_off_state [6240]: a call target (line 492, column 26)         differing cases {'0791:6240': 9}
+wave_dead.rs T70 kick_off_state [6240]: a record byte (line 497, column 31)         differing cases {'0791:6240': 51}
+wave_dead.rs T70 kick_off_state [6240]: a data byte (line 499, column 37)           differing cases {'0791:6240': 32}
+wave_dead.rs T70 kick_off_state [6240]: a return site (line 502, column 39)         differing cases {'0791:6240': 18}
+wave_dead.rs T70 kick_off_state [6240]: a table by AL (line 512, column 36)         differing cases {'0791:6240': 5}
+wave_dead.rs T70 kick_off_state [6240]: a record word written (line 529, column 31) differing cases {'0791:6240': 15}
+wave_dead.rs T70 kick_off_state [6240]: a call target (line 541, column 26)         differing cases {'0791:6240': 7}
+wave_dead.rs T70 kick_off_state [6240]: a test for zero (line 542, column 39)       differing cases {'0791:6240': 7}
+wave_dead.rs T70 kick_off_state [6240]: a return site (line 547, column 43)         differing cases {'0791:6240': 31}
+wave_dead.rs T70 kick_off_state [6240]: a test for equality (line 579, column 35)   differing cases {'0791:6240': 5}
+wave_dead.rs T70 kick_off_state [6240]: a lower bound (line 588, column 35)         differing cases {'0791:6240': 2}
+wave_dead.rs T70 kick_off_state [6240]: a register value (line 591, column 24)      differing cases {'0791:6240': 4}
+wave_dead.rs T70 kick_off_state [6240]: a record byte written (line 596, column 23) differing cases {'0791:6240': 4}
+wave_dead.rs T70 toward_own_half [83A2]: a data byte (line 617, column 24)          differing cases {'0791:83A2': 15}
+wave_dead.rs T70 move_ball [83A2]: a test for nonzero (line 653, column 29)         differing cases {'0791:83A2': 60}
+wave_dead.rs T70 move_ball [83A2]: a call target (line 663, column 31)              differing cases {'0791:83A2': 38}
+wave_dead.rs T70 move_ball [83A2]: a bound (line 664, column 20)                    differing cases {'0791:83A2': 5}
+wave_dead.rs T70 move_ball [83A2]: a return site (line 669, column 48)              differing cases {'0791:83A2': 60}
+wave_dead.rs T70 move_ball [83A2]: a test for nonzero (line 670, column 16)         differing cases {'0791:83A2': 60}
+wave_dead.rs T70 move_ball [83A2]: a data byte (line 683, column 27)                differing cases {'0791:83A2': 13}
+wave_dead.rs T70 move_ball [83A2]: a bound (line 686, column 30)                    differing cases {'0791:83A2': 3}
+wave_dead.rs T70 move_ball [83A2]: a lower bound (line 689, column 26)              differing cases {'0791:83A2': 3}
+wave_dead.rs T70 move_ball [83A2]: a call target (line 695, column 31)              differing cases {'0791:83A2': 1}
+wave_dead.rs T70 move_ball [83A2]: a return site (line 695, column 49)              differing cases {'0791:83A2': 1}
+wave_dead.rs T70 move_ball [83A2]: a byte written to DS (line 700, column 17)       differing cases {'0791:83A2': 21}
+wave_dead.rs T70 move_ball [83A2]: a byte written to DS (line 702, column 17)       differing cases {'0791:83A2': 21}
+wave_dead.rs T70 move_ball [83A2]: a lower bound (line 717, column 18)              differing cases {'0791:83A2': 1}
+wave_dead.rs T70 move_ball [83A2]: a call target (line 726, column 43)              differing cases {'0791:83A2': 2}
+wave_dead.rs T70 assign_marking_slots [20E3]: a data word (line 759, column 30)     differing cases {'0791:20E3': 36}
+wave_dead.rs T70 assign_marking_slots [20E3]: a frame write (line 760, column 24)   differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a return site (line 760, column 31)   differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a data word (line 761, column 29)     differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a call target (line 765, column 34)   differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a frame write (line 766, column 31)   differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a test for nonzero (line 767, column 29) differing cases {'0791:20E3': 60}
+wave_dead.rs T70 assign_marking_slots [20E3]: a data byte (line 769, column 43)     differing cases {'0791:20E3': 37}
+wave_dead.rs T70 assign_marking_slots [20E3]: a test for zero (line 769, column 52) differing cases {'0791:20E3': 56}
+wave_dead.rs T70 assign_marking_slots [20E3]: a return site (line 779, column 60)   differing cases {'0791:20E3': 40}
+wave_dead.rs T70 assign_marking_slots [20E3]: a call target (line 783, column 42)   differing cases {'0791:20E3': 37}
+wave_dead.rs T70 assign_marking_slots [20E3]: a test for nonzero (line 783, column 98) differing cases {'0791:20E3': 37}
+wave_dead.rs T70 assign_marking_slots [20E3]: a bound (line 785, column 88)         differing cases {'0791:20E3': 3}
+wave_dead.rs T70 assign_marking_slots [20E3]: a call target (line 789, column 43)   differing cases {'0791:20E3': 31}
+wave_dead.rs T70 assign_marking_slots [20E3]: a return site (line 799, column 36)   differing cases {'0791:20E3': 60}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a return site (line 818, column 22)     differing cases {'0791:6E11': 60}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a data byte (line 819, column 19)       differing cases {'0791:6E11': 42}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a test for nonzero (line 819, column 27) differing cases {'0791:6E11': 60}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a byte written to DS (line 822, column 17) differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a call target (line 828, column 23)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a return site (line 828, column 41)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a call target (line 829, column 31)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a test for nonzero (line 830, column 31) differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a return site (line 840, column 57)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a call target (line 843, column 23)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a data byte (line 845, column 24)       differing cases {'0791:6E11': 45}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a call target (line 852, column 31)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a bound (line 853, column 43)           differing cases {'0791:6E11': 13}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a call target (line 855, column 23)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 dead_ball_throw_in [6E11]: a return site (line 855, column 42)     differing cases {'0791:6E11': 46}
+wave_dead.rs T70 kickoff_placement [69BD]: a locals size (line 863, column 20)      differing cases {'0791:69BD': 60}
+wave_dead.rs T70 kickoff_placement [69BD]: a record byte (line 883, column 35)      differing cases {'0791:69BD': 59}
+wave_dead.rs T70 kickoff_placement [69BD]: a record word (line 886, column 27)      differing cases {'0791:69BD': 59}
+wave_dead.rs T70 kickoff_placement [69BD]: a call target (line 888, column 22)      differing cases {'0791:69BD': 60}
+wave_dead.rs T70 kickoff_placement [69BD]: a return site (line 895, column 35)      differing cases {'0791:69BD': 60}
+wave_dead.rs T70 kickoff_placement [69BD]: a test for equality (line 913, column 13) differing cases {'0791:69BD': 60}
+wave_dead.rs T70 kickoff_placement [69BD]: a record word written (line 922, column 27) differing cases {'0791:69BD': 2}
+wave_dead.rs T70 kickoff_placement [69BD]: a data word (line 933, column 40)        differing cases {'0791:69BD': 41}
+wave_dead.rs T70 kickoff_placement [69BD]: a data byte (line 942, column 27)        differing cases {'0791:69BD': 42}
+wave_dead.rs T70 kickoff_placement [69BD]: a test for zero (line 942, column 36)    differing cases {'0791:69BD': 60}
+wave_dead.rs T70 kickoff_placement [69BD]: a test for nonzero (line 948, column 39) differing cases {'0791:69BD': 46}
+wave_dead.rs T70 kickoff_placement [69BD]: a record byte written (line 958, column 35) differing cases {'0791:69BD': 17}
+wave_dead.rs T70 kickoff_placement [69BD]: a byte written to DS (line 959, column 29) differing cases {'0791:69BD': 17}
+wave_dead.rs T70 kickoff_placement [69BD]: an AL value (line 960, column 40)        differing cases {'0791:69BD': 17}
+wave_dead.rs T70 kickoff_placement [69BD]: a call target (line 962, column 34)      differing cases {'0791:69BD': 17}
+wave_dead.rs T70 throw_in_state [7069]: a locals size (line 1037, column 20)        differing cases {'0791:7069': 60}
+wave_dead.rs T70 throw_in_state [7069]: a record byte (line 1039, column 31)        differing cases {'0791:7069': 60}
+wave_dead.rs T70 throw_in_state [7069]: a test for equality (line 1041, column 27)  differing cases {'0791:7069': 60}
+wave_dead.rs T70 throw_in_state [7069]: a data byte (line 1041, column 38)          differing cases {'0791:7069': 40}
+wave_dead.rs T70 throw_in_state [7069]: a call target (line 1044, column 28)        differing cases {'0791:7069': 41}
+wave_dead.rs T70 throw_in_state [7069]: a record byte (line 1056, column 44)        differing cases {'0791:7069': 5}
+wave_dead.rs T70 throw_in_state [7069]: a return site (line 1059, column 47)        differing cases {'0791:7069': 15}
+wave_dead.rs T70 throw_in_state [7069]: a call target (line 1062, column 22)        differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a signed data byte (line 1072, column 30)   differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a record byte written (line 1082, column 23) differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a call target (line 1084, column 22)        differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a register value (line 1088, column 24)     differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a signed data byte (line 1096, column 30)   differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a record byte written (line 1101, column 23) differing cases {'0791:7069': 4}
+wave_dead.rs T70 throw_in_state [7069]: a return site (line 1101, column 29)        differing cases {'0791:7069': 4}
+wave_dead.rs T70 free_kick_taker [74C2]: a test for zero (line 1112, column 35)     differing cases {'0791:74C2': 60}
+wave_dead.rs T70 free_kick_taker [74C2]: a data byte (line 1115, column 27)         differing cases {'0791:74C2': 12}
+wave_dead.rs T70 free_kick_taker [74C2]: a record byte (line 1119, column 35)       differing cases {'0791:74C2': 15}
+wave_dead.rs T70 free_kick_taker [74C2]: a record byte written (line 1122, column 31) differing cases {'0791:74C2': 8}
+wave_dead.rs T70 free_kick_taker [74C2]: a byte written to DS (line 1125, column 21) differing cases {'0791:74C2': 7}
+wave_dead.rs T70 free_kick_taker [74C2]: a return site (line 1125, column 32)       differing cases {'0791:74C2': 7}
+wave_dead.rs T70 free_kick_taker [74C2]: a call target (line 1130, column 30)       differing cases {'0791:74C2': 7}
+wave_dead.rs T70 free_kick_taker [74C2]: an AX sum (line 1145, column 27)           differing cases {'0791:74C2': 8}
+wave_dead.rs T70 free_kick_taker [74C2]: a test for equality (line 1152, column 35) differing cases {'0791:74C2': 16}
+wave_dead.rs T70 free_kick_taker [74C2]: a byte local written (line 1164, column 22) differing cases {'0791:74C2': 15}
+wave_dead.rs T70 free_kick_taker [74C2]: a nested call target (line 1173, column 35) differing cases {'0791:74C2': 9}
+wave_dead.rs T70 free_kick_taker [74C2]: a test for nonzero (line 1174, column 43)  differing cases {'0791:74C2': 9}
+wave_dead.rs T70 free_kick_taker [74C2]: an AL value (line 1186, column 44)         differing cases {'0791:74C2': 3}
+wave_dead.rs T70 free_kick_taker [74C2]: a register value (line 1187, column 28)    differing cases {'0791:74C2': 3}
+wave_dead.rs T70 free_kick_taker [74C2]: a frame word (line 1198, column 44)        differing cases {'0791:74C2': 15}
+wave_dead.rs T70 free_kick_state [7621]: a test for equality (line 1211, column 27) differing cases {'0791:7621': 60}
+wave_dead.rs T70 free_kick_state [7621]: a call target (line 1214, column 28)       differing cases {'0791:7621': 11}
+wave_dead.rs T70 free_kick_state [7621]: a return site (line 1217, column 43)       differing cases {'0791:7621': 49}
+wave_dead.rs T70 free_kick_state [7621]: a test for zero (line 1219, column 35)     differing cases {'0791:7621': 49}
+wave_dead.rs T70 free_kick_state [7621]: a lower bound (line 1258, column 39)       differing cases {'0791:7621': 1}
+wave_dead.rs T70 free_kick_state [7621]: a bound (line 1262, column 53)             differing cases {'0791:7621': 1}
+wave_dead.rs T70 free_kick_state [7621]: a signed data byte (line 1285, column 38)  differing cases {'0791:7621': 1}
+wave_dead.rs T70 free_kick_state [7621]: a byte local written (line 1322, column 29) differing cases {'0791:7621': 5}
+wave_dead.rs T70 free_kick_state [7621]: a register value (line 1328, column 32)    differing cases {'0791:7621': 5}
+wave_dead.rs T70 free_kick_state [7621]: a table by AL (line 1338, column 40)       differing cases {'0791:7621': 5}
+wave_dead.rs T70 free_kick_state [7621]: an AX sum (line 1346, column 35)           differing cases {'0791:7621': 5}
+wave_dead.rs T70 free_kick_state [7621]: a test for nonzero (line 1378, column 39)  differing cases {'0791:7621': 6}
+wave_dead.rs T70 free_kick_state [7621]: a data byte (line 1402, column 28)         differing cases {'0791:7621': 9}
+wave_dead.rs T70 free_kick_state [7621]: a record byte (line 1423, column 35)       differing cases {'0791:7621': 9}
+wave_dead.rs T70 free_kick_state [7621]: a record byte written (line 1445, column 27) differing cases {'0791:7621': 2}
+wave_dead.rs T70 news_celebration [0572]: a locals size (line 1465, column 20)      differing cases {'000E:0572': 60}
+wave_dead.rs T70 news_celebration [0572]: a register value (line 1466, column 24)   differing cases {'000E:0572': 60}
+wave_dead.rs T70 news_celebration [0572]: a call target (line 1469, column 22)      differing cases {'000E:0572': 60}
+wave_dead.rs T70 news_celebration [0572]: an AL value (line 1477, column 45)        differing cases {'000E:0572': 17}
+wave_dead.rs T70 news_celebration [0572]: a frame word (line 1479, column 42)       differing cases {'000E:0572': 17}
+wave_dead.rs T70 news_celebration [0572]: an AL value (line 1480, column 42)        differing cases {'000E:0572': 17}
+wave_dead.rs T70 news_celebration [0572]: a register value (line 1481, column 28)   differing cases {'000E:0572': 17}
+wave_dead.rs T70 news_celebration [0572]: a return site (line 1484, column 46)      differing cases {'000E:0572': 17}
+wave_dead.rs T70 news_celebration [0572]: a word written to DS (line 1486, column 30) differing cases {'000E:0572': 43}
+wave_dead.rs T70 news_celebration [0572]: a data word (line 1495, column 34)        differing cases {'000E:0572': 15}
+wave_dead.rs T70 news_celebration [0572]: a data word (line 1496, column 34)        differing cases {'000E:0572': 19}
+wave_dead.rs T70 news_celebration [0572]: a record byte (line 1499, column 34)      differing cases {'000E:0572': 11}
+wave_dead.rs T70 news_celebration [0572]: a return site (line 1502, column 41)      differing cases {'000E:0572': 8}
+wave_dead.rs T70 news_celebration [0572]: a call target (line 1509, column 26)      differing cases {'000E:0572': 60}
+wave_dead.rs T70 news_celebration [0572]: a test for nonzero (line 1510, column 39) differing cases {'000E:0572': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: a word written to DS (line 1526, column 14) differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: a return site (line 1526, column 25) differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: a word written to DS (line 1528, column 14) differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: a return site (line 1528, column 25) differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the other half of AX         differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the function number          differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the first word               differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the second word              differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the first register           differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the second register          differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the first write site         differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the second write site        differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the words swapped            differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: nothing stored               differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: a result                     differing cases {'23E4:11D7': 60}
+wave_dead.rs T70 reference_seed_from_registers [11D7]: the clock and the register   differing cases {'23E4:11D7': 29}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a call target (line 56, column 47)       differing cases {'0791:72F2': 60}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a test for zero (line 66, column 28)     differing cases {'0791:72F2': 60}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing address (line 118, column 55)  differing cases {'0791:72F2': 3}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a return site (line 178, column 63)      differing cases {'0791:72F2': 3}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a call target (line 198, column 47)      differing cases {'0791:72F2': 9}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a test for zero (line 208, column 28)    differing cases {'0791:72F2': 9}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing branch (line 212, column 17)   differing cases {'0791:72F2': 9}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing value (line 247, column 38)    differing cases {'0791:72F2': 6}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing address (line 275, column 57)  differing cases {'0791:72F2': 4}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing branch (line 284, column 17)   differing cases {'0791:72F2': 6}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a call target (line 297, column 47)      differing cases {'0791:72F2': 1}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a return site (line 317, column 63)      differing cases {'0791:72F2': 5}
+wave_dead_listing.rs EQUIVALENT: T70 listing_0791_72f2 [72F2]: a test for zero (line 360, column 28): ZF of this instruction is dead: the call that follows (0425) returns ZF and replaces it before any branch differing cases {'0791:72F2': 0}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a listing value (line 362, column 38)    differing cases {'0791:72F2': 26}
+wave_dead_listing.rs T70 listing_0791_72f2 [72F2]: a return site (line 428, column 76)      differing cases {'0791:72F2': 26}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a call target (line 510, column 47)      differing cases {'0791:73BA': 41}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a return site (line 510, column 63)      differing cases {'0791:73BA': 41}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing address (line 523, column 55)  differing cases {'0791:73BA': 11}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing branch (line 585, column 17)   differing cases {'0791:73BA': 15}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a call target (line 654, column 47)      differing cases {'0791:73BA': 6}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a return site (line 691, column 63)      differing cases {'0791:73BA': 6}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing value (line 699, column 38)    differing cases {'0791:73BA': 2}
+wave_dead_listing.rs EQUIVALENT: T70 listing_0791_73ba [73BA]: a test for zero (line 717, column 28): ZF of the ADD (7422) is dead: XOR AH,AH (7432) replaces it before any branch differing cases {'0791:73BA': 0}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing address (line 740, column 57)  differing cases {'0791:73BA': 6}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing value (line 750, column 38)    differing cases {'0791:73BA': 6}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a call target (line 774, column 47)      differing cases {'0791:73BA': 6}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a return site (line 899, column 63)      differing cases {'0791:73BA': 1}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a test for zero (line 909, column 28)    differing cases {'0791:73BA': 1}
+wave_dead_listing.rs EQUIVALENT: T70 listing_0791_73ba [73BA]: a test for zero (line 993, column 28): ZF of the SHL (749A) is dead: the call at 74AD returns ZF and replaces it before any branch differing cases {'0791:73BA': 0}
+wave_dead_listing.rs T70 listing_0791_73ba [73BA]: a listing branch (line 1051, column 17)  differing cases {'0791:73BA': 19}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a locals size (line 313, column 20) differing cases {'1771:5EE1': 60}
+wave_stages.rs EQUIVALENT: T70 sort_countries_by_points [5EE1]: a register value (line 322, column 24): the DX of 0 is replaced by the remainder on the next line but one, with no read of DX between differing cases {'1771:5EE1': 0}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a record word (line 330, column 26) differing cases {'1771:5EE1': 60}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a local written (line 332, column 26) differing cases {'1771:5EE1': 60}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a frame word (line 338, column 41) differing cases {'1771:5EE1': 33}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a record word (line 352, column 34) differing cases {'1771:5EE1': 27}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a frame word (line 356, column 41) differing cases {'1771:5EE1': 27}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a local written (line 357, column 34) differing cases {'1771:5EE1': 27}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a register value (line 368, column 32) differing cases {'1771:5EE1': 60}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a call target (line 374, column 29) differing cases {'1771:5EE1': 60}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a return site (line 374, column 90) differing cases {'1771:5EE1': 60}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a bound (line 384, column 30)     differing cases {'1771:5EE1': 13}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a call target (line 397, column 25) differing cases {'1771:5EE1': 28}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a lower bound (line 401, column 26) differing cases {'1771:5EE1': 13}
+wave_stages.rs T70 sort_countries_by_points [5EE1]: a return site (line 405, column 49) differing cases {'1771:5EE1': 21}
+wave_stages.rs T70 bonus_args [602D]: a frame word (line 418, column 46)              differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a locals size (line 425, column 20) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a kept pointer (line 427, column 25) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a return site (line 430, column 14) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a return site (line 431, column 14) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a return site (line 432, column 14) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a return site (line 433, column 14) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a far local (line 436, column 34)  differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a record word (line 437, column 30) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a call target (line 443, column 25) differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: the first bonus                    differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: the second place                   differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: the third fixture                  differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: the loser for the winner           differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: a bonus return site                differing cases {'1771:602D': 60}
+wave_stages.rs T70 world_placement_bonuses [602D]: the flag of a world cup            differing cases {'1771:602D': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a locals size (line 452, column 20) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a kept pointer (line 454, column 25) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a local written (line 458, column 30) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a factor (line 460, column 30) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a sum (line 463, column 37)    differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a kept pointer (line 464, column 29) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a return site (line 467, column 20) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a return site (line 468, column 20) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a return site (line 469, column 20) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a return site (line 470, column 20) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a far local (line 473, column 38) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: a call target (line 479, column 29) differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: the first bonus                differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: the fourth place               differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: the third fixture word         differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: the flag of a continent        differing cases {'1771:6103': 60}
+wave_stages.rs T70 continent_placement_bonuses [6103]: three continents               differing cases {'1771:6103': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a frame word (line 493, column 19)      differing cases {'1771:61F8': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a far local (line 496, column 21)       differing cases {'1771:61F8': 17}
+wave_stages.rs T70 group_points_entry [61F8]: a test for zero (line 497, column 29)   differing cases {'1771:61F8': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a factor (line 500, column 17)          differing cases {'1771:61F8': 44}
+wave_stages.rs T70 group_points_entry [61F8]: a record byte (line 517, column 17)     differing cases {'1771:61F8': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a record word (line 522, column 28)     differing cases {'1771:61F8': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a record word written (line 525, column 14) differing cases {'1771:61F8': 60}
+wave_stages.rs T70 group_points_entry [61F8]: a return site (line 525, column 56)     differing cases {'1771:61F8': 60}
+wave_stages.rs T70 add_group_points [61F8]: a locals size (line 532, column 20)       differing cases {'1771:61F8': 60}
+wave_stages.rs T70 add_group_points [61F8]: a kept pointer (line 534, column 25)      differing cases {'1771:61F8': 60}
+wave_stages.rs T70 add_group_points [61F8]: a local written (line 540, column 38)     differing cases {'1771:61F8': 60}
+wave_stages.rs T70 add_group_points [61F8]: a sum (line 550, column 33)               differing cases {'1771:61F8': 60}
+wave_stages.rs T70 add_group_points [61F8]: a register value (line 553, column 24)    differing cases {'1771:61F8': 44}
+wave_stages.rs T70 add_group_points [61F8]: a test for equality (line 559, column 46) differing cases {'1771:61F8': 49}
+wave_stages.rs T70 add_group_points [61F8]: a table (line 563, column 45)             differing cases {'1771:61F8': 48}
+wave_stages.rs T70 below [63A4]: a far local (line 616, column 21)                    differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a call target (line 633, column 25) differing cases {'1771:63A4': 16}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a return site (line 635, column 40) differing cases {'1771:63A4': 44}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a word written to DS (line 648, column 18) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a table (line 663, column 49)      differing cases {'1771:63A4': 16}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a sum (line 667, column 41)        differing cases {'1771:63A4': 16}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a kept pointer (line 679, column 29) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a test for nonzero (line 683, column 39) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a record byte (line 689, column 40) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a record byte written (line 695, column 35) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a frame word (line 724, column 41) differing cases {'1771:63A4': 16}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a register value (line 727, column 32) differing cases {'1771:63A4': 16}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a local written (line 764, column 34) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a frame byte (line 766, column 37) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 recompute_country_ranks [63A4]: a record word written (line 784, column 27) differing cases {'1771:63A4': 60}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a locals size (line 199, column 20) differing cases {'1771:6617': 33}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a kept pointer (line 201, column 25) differing cases {'1771:6617': 60}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a local written (line 204, column 26) differing cases {'1771:6617': 60}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a lower bound (line 206, column 17) differing cases {'1771:6617': 12}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a frame byte (line 210, column 36) differing cases {'1771:6617': 39}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a far local (line 216, column 34) differing cases {'1771:6617': 51}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a record byte (line 222, column 43) differing cases {'1771:6617': 15}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a test for nonzero (line 222, column 49) differing cases {'1771:6617': 22}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a sum (line 230, column 45)    differing cases {'1771:6617': 33}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a record byte (line 238, column 42) differing cases {'1771:6617': 38}
+wave_stages.rs EQUIVALENT: T70 mark_group_fixtures_managed [6617]: a register value (line 247, column 32): the AX of 1 is replaced by the round number inside the loop, and by the group number after it, with no read of AX between differing cases {'1771:6617': 0}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a shift (line 253, column 49)  differing cases {'1771:6617': 33}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a factor (line 259, column 42) differing cases {'1771:6617': 33}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a return site (line 284, column 95) differing cases {'1771:6617': 33}
+wave_stages.rs T70 mark_group_fixtures_managed [6617]: a test for equality (line 295, column 17) differing cases {'1771:6617': 51}
+wave_stages.rs T70 stage_qualifying [6730]: a sum (line 869, column 33)               differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a call target (line 872, column 21)       differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a return site (line 872, column 34)       differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a record word written (line 895, column 31) differing cases {'1771:6730': 27}
+wave_stages.rs T70 stage_qualifying [6730]: a record byte (line 903, column 26)       differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a local written (line 935, column 38)     differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a shift (line 972, column 41)             differing cases {'1771:6730': 44}
+wave_stages.rs T70 stage_qualifying [6730]: a far local (line 973, column 38)         differing cases {'1771:6730': 44}
+wave_stages.rs T70 stage_qualifying [6730]: a kept pointer (line 1021, column 37)     differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a frame word (line 1022, column 37)       differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a record word (line 1041, column 43)      differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a frame byte (line 1046, column 49)       differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a record byte written (line 1055, column 39) differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_qualifying [6730]: a table (line 1100, column 49)            differing cases {'1771:6730': 31}
+wave_stages.rs T70 stage_qualifying [6730]: a factor (line 1135, column 42)           differing cases {'1771:6730': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a call target (line 1184, column 21) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a return site (line 1184, column 35) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a factor (line 1193, column 30)   differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a table (line 1218, column 41)    differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a frame byte (line 1239, column 45) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a frame word (line 1249, column 40) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a far local (line 1263, column 42) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a record byte (line 1268, column 42) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a record byte written (line 1274, column 39) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a local written (line 1282, column 38) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a sum (line 1296, column 45)      differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a kept pointer (line 1297, column 37) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a record word (line 1327, column 56) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a record word written (line 1352, column 43) differing cases {'1771:6B55': 60}
+wave_stages.rs T70 stage_continental_finals [6B55]: a shift (line 1358, column 53)    differing cases {'1771:6B55': 60}
+wave_stages.rs T70 host_of_continent [6E59]: a frame word (line 1391, column 19)      differing cases {'1771:6E59': 28}
+wave_stages.rs T70 host_of_continent [6E59]: a shift (line 1392, column 24)           differing cases {'1771:6E59': 28}
+wave_stages.rs T70 host_of_continent [6E59]: a far local (line 1393, column 21)       differing cases {'1771:6E59': 28}
+wave_stages.rs T70 continent_block [6E59]: a factor (line 1400, column 17)            differing cases {'1771:6E59': 60}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a locals size (line 1448, column 20) differing cases {'1771:6E59': 28}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a local written (line 1454, column 30) differing cases {'1771:6E59': 60}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a sum (line 1456, column 37)    differing cases {'1771:6E59': 60}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a kept pointer (line 1457, column 29) differing cases {'1771:6E59': 60}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a record byte (line 1459, column 30) differing cases {'1771:6E59': 60}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a call target (line 1473, column 29) differing cases {'1771:6E59': 16}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a record word (line 1477, column 43) differing cases {'1771:6E59': 16}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a test for equality (line 1485, column 24) differing cases {'1771:6E59': 44}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a return site (line 1487, column 43) differing cases {'1771:6E59': 12}
+wave_stages.rs EQUIVALENT: T70 stage_continental_knockout [6E59]: a register value (line 1495, column 32): the AX of 0x66 is replaced by 0 on the next line differing cases {'1771:6E59': 0}
+wave_stages.rs T70 stage_continental_knockout [6E59]: a call target (line 1512, column 29) differing cases {'1771:6E59': 12}
+wave_stages.rs T70 stage_playoffs [7090]: a locals size (line 1542, column 20)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a kept pointer (line 1544, column 25)       differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a record word (line 1546, column 26)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a far local (line 1547, column 30)          differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a record word written (line 1549, column 23) differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a local written (line 1552, column 38)      differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a frame word (line 1556, column 36)         differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a factor (line 1557, column 34)             differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a sum (line 1564, column 41)                differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a call target (line 1571, column 29)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a return site (line 1571, column 44)        differing cases {'1771:7090': 60}
+wave_stages.rs EQUIVALENT: T70 stage_playoffs [7090]: a register value (line 1587, column 32): CX is read by nothing before CL is set to 3 (ax_times_8), and CH is 0 either way differing cases {'1771:7090': 0}
+wave_stages.rs T70 stage_playoffs [7090]: a record word (line 1598, column 44)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a call target (line 1601, column 29)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 stage_playoffs [7090]: a return site (line 1601, column 44)        differing cases {'1771:7090': 60}
+wave_stages.rs T70 drawn_country [71B2]: a table (line 1638, column 20)               differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a call target (line 1651, column 21) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a factor (line 1660, column 26)     differing cases {'1771:71B2': 46}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a record word (line 1665, column 26) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a kept pointer (line 1679, column 29) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a return site (line 1680, column 57) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a local written (line 1693, column 34) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a record byte (line 1702, column 34) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a frame byte (line 1703, column 45) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a far local (line 1705, column 42)  differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a record byte written (line 1712, column 35) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a frame word (line 1725, column 40) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a shift (line 1747, column 45)      differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a sum (line 1750, column 45)        differing cases {'1771:71B2': 60}
+wave_stages.rs T70 stage_world_cup_groups [71B2]: a record word written (line 1805, column 31) differing cases {'1771:71B2': 60}
+wave_stages.rs T70 feed_pair [74BE]: a shift (line 1846, column 33)                   differing cases {'1771:74BE': 25}
+wave_stages.rs T70 feed_pair [74BE]: a call target (line 1864, column 17)             differing cases {'1771:74BE': 25}
+wave_stages.rs T70 last_match [74BE]: a far local (line 1869, column 30)              differing cases {'1771:74BE': 12}
+wave_stages.rs T70 last_match [74BE]: a sum (line 1880, column 33)                    differing cases {'1771:74BE': 12}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a locals size (line 1898, column 20) differing cases {'1771:74BE': 51}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a kept pointer (line 1900, column 25) differing cases {'1771:74BE': 60}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a record word (line 1902, column 26) differing cases {'1771:74BE': 60}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a record byte (line 1906, column 26) differing cases {'1771:74BE': 60}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a record word written (line 1915, column 27) differing cases {'1771:74BE': 14}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a register value (line 1928, column 32) differing cases {'1771:74BE': 14}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a frame word (line 1929, column 58) differing cases {'1771:74BE': 14}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a call target (line 1931, column 29) differing cases {'1771:74BE': 14}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a test for equality (line 1938, column 20) differing cases {'1771:74BE': 37}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a local written (line 1940, column 42) differing cases {'1771:74BE': 16}
+wave_stages.rs T70 stage_world_cup_knockout [74BE]: a return site (line 1941, column 43) differing cases {'1771:74BE': 16}
+wave_dead.rs T70 [69BD]: the variant kickoff-depth-dropped ignored                  differing cases {'0791:69BD (variant:kickoff-depth-dropped)': 30}
+wave_dead.rs T70 [6E11]: the variant side-swapped ignored                           differing cases {'0791:6E11 (variant:side-swapped)': 22}
+wave_dead.rs T70 [7069]: the variant throw-step-3 ignored                           differing cases {'0791:7069 (variant:throw-step-3)': 3}
+wave_stages.rs T70 [6617]: the variant rounds-of-next-param ignored                   differing cases {'1771:6617 (variant:rounds-of-next-param)': 21}
+wave_stages.rs T70 [6617]: the variant mark-ff ignored                                differing cases {'1771:6617 (variant:mark-ff)': 15}
+wave_stages.rs T70 [63A4]: the variant manager-score-reset-dropped ignored            differing cases {'1771:63A4 (variant:manager-score-reset-dropped)': 30}
+wave_stages.rs T70 [6730]: the variant qualifying-draw-order-reversed ignored         differing cases {'1771:6730 (variant:qualifying-draw-order-reversed)': 30}
+wave_stages.rs T70 [6730]: the variant qualifying-group-plus-one ignored              differing cases {'1771:6730 (variant:qualifying-group-plus-one)': 30}
+wave_stages.rs T70 [6B55]: the variant continental-host-bound-seven ignored           differing cases {'1771:6B55 (variant:continental-host-bound-seven)': 30}
+wave_stages.rs T70 [6E59]: the variant continental-third-place-opponent ignored       differing cases {'1771:6E59 (variant:continental-third-place-opponent)': 8}
+wave_stages.rs T70 [71B2]: the variant world-host-bound-seven ignored                 differing cases {'1771:71B2 (variant:world-host-bound-seven)': 30}
+wave_stages.rs T70 [74BE]: the variant world-third-place-opponent ignored             differing cases {'1771:74BE (variant:world-third-place-opponent)': 8}

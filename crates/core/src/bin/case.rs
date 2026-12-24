@@ -35,6 +35,9 @@ use goal2_core::wave_goal_listing;
 use goal2_core::wave_view;
 use goal2_core::wave_ball;
 use goal2_core::wave_ball_listing;
+use goal2_core::wave_dead;
+use goal2_core::wave_dead_listing;
+use goal2_core::wave_stages;
 use goal2_core::wave_menu;
 use goal2_core::wave_sel;
 use goal2_core::wave_view_listing;
@@ -89,6 +92,8 @@ struct Case {
     /// T60: the kit's answers to a key poll and to a key read, in turn
     polls: Vec<u32>,
     kitkeys: Vec<u32>,
+    /// T70: the host clock's answer
+    clock: Option<(u16, u16)>,
 }
 
 /// T46: guest calls answered per case, at most (the same constant in harness/oracle.py)
@@ -304,6 +309,11 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_view_listing::LISTING_5C94 | wave_view_listing::LISTING_5CCB => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_view::COMPETITION_VIEW_MEMORY => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_view::FIXTURE_SCORE_MEMORY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_dead::SEED_FROM_REGISTERS => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_stages::SORT_COUNTRIES_BY_POINTS => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
         wave_ball::CHECK_SUBSTITUTIONS | wave_ball::RECOMMEND_SQUAD | wave_ball_listing::LISTING_6ECF | wave_menu::LINEUP_MEMORY | wave_menu::DECIDE_PLAYOFF_AGGREGATES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_ball::WATCHED_FOUL_SEQUENCE | wave_ball::IN_MATCH_MENU | wave_menu::TEAM_PANEL_MEMORY | wave_menu::CYCLE_MARKING | wave_sel::SWAP_PRE_MATCH_SQUAD | wave_sel::SWAP_IN_MATCH | wave_sel::DRAW_POOL_VIEW | wave_sel::OPEN_SELECTION | wave_sel::FIRST_TEAM_VALID => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_menu::SORT_GROUP_TABLE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
@@ -602,6 +612,37 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_ball::FORMATION_LABEL => Box::pin(wave_ball::formation_label(cx)),
         wave_ball::PICK_MARK_TARGET => Box::pin(wave_ball::pick_mark_target(cx, variant)),
         wave_ball::SET_MARKING_WORDS => Box::pin(wave_ball::set_marking_words(cx)),
+        wave_dead::KEEPER_CLEARANCE => Box::pin(wave_dead::keeper_clearance_if_in_strip(cx)),
+        wave_dead::FOUL_OUTCOME_LINE => Box::pin(wave_dead::foul_outcome_line(cx)),
+        wave_dead::TACKLE_ROLL => Box::pin(wave_dead::tackle_roll(cx)),
+        wave_dead::CHALLENGE_FOUL_GATE => Box::pin(wave_dead::challenge_foul_gate(cx)),
+        wave_dead::CHALLENGE_DUEL => Box::pin(wave_dead::challenge_duel(cx)),
+        wave_dead::CHECK_WOODWORK => Box::pin(wave_dead::check_woodwork(cx)),
+        wave_dead::KICK_OFF_TO_CONCEDING_SIDE => Box::pin(wave_dead::kick_off_to_conceding_side(cx)),
+        wave_dead::KICK_OFF_STATE => Box::pin(wave_dead::kick_off_state(cx)),
+        wave_dead::MOVE_BALL => Box::pin(wave_dead::move_ball(cx)),
+        wave_dead::ASSIGN_MARKING_SLOTS => Box::pin(wave_dead::assign_marking_slots(cx)),
+        wave_dead::DEAD_BALL_THROW_IN => Box::pin(wave_dead::dead_ball_throw_in(cx, variant.unwrap_or(""))),
+        wave_dead::KICKOFF_PLACEMENT => Box::pin(wave_dead::kickoff_placement(cx, variant.unwrap_or(""))),
+        wave_dead::THROW_IN_STATE => Box::pin(wave_dead::throw_in_state(cx, variant.unwrap_or(""))),
+        wave_dead::FREE_KICK_TAKER => Box::pin(wave_dead::free_kick_taker(cx)),
+        wave_dead::FREE_KICK_STATE => Box::pin(wave_dead::free_kick_state(cx)),
+        wave_dead::NEWS_CELEBRATION => Box::pin(wave_dead::news_celebration(cx)),
+        wave_dead::SEED_FROM_REGISTERS => Box::pin(async move { wave_dead::reference_seed_from_registers(&mut *cx.h()) }),
+        wave_dead_listing::LISTING_72F2 => Box::pin(wave_dead_listing::listing_0791_72f2(cx)),
+        wave_dead_listing::LISTING_73BA => Box::pin(wave_dead_listing::listing_0791_73ba(cx)),
+        wave_stages::SORT_COUNTRIES_BY_POINTS => Box::pin(wave_stages::sort_countries_by_points(cx)),
+        wave_stages::WORLD_PLACEMENT_BONUSES => Box::pin(wave_stages::world_placement_bonuses(cx)),
+        wave_stages::CONTINENT_PLACEMENT_BONUSES => Box::pin(wave_stages::continent_placement_bonuses(cx)),
+        wave_stages::ADD_GROUP_POINTS => Box::pin(wave_stages::add_group_points(cx)),
+        wave_stages::RECOMPUTE_COUNTRY_RANKS => Box::pin(wave_stages::recompute_country_ranks(cx, variant.unwrap_or(""))),
+        wave_stages::MARK_GROUP_FIXTURES => Box::pin(wave_stages::mark_group_fixtures_managed(cx, variant.unwrap_or(""))),
+        wave_stages::STAGE_QUALIFYING => Box::pin(wave_stages::stage_qualifying(cx, variant.unwrap_or(""))),
+        wave_stages::STAGE_CONTINENTAL_FINALS => Box::pin(wave_stages::stage_continental_finals(cx, variant.unwrap_or(""))),
+        wave_stages::STAGE_CONTINENTAL_KNOCKOUT => Box::pin(wave_stages::stage_continental_knockout(cx, variant.unwrap_or(""))),
+        wave_stages::STAGE_PLAYOFFS => Box::pin(wave_stages::stage_playoffs(cx)),
+        wave_stages::STAGE_WORLD_CUP_GROUPS => Box::pin(wave_stages::stage_world_cup_groups(cx, variant.unwrap_or(""))),
+        wave_stages::STAGE_WORLD_CUP_KNOCKOUT => Box::pin(wave_stages::stage_world_cup_knockout(cx, variant.unwrap_or(""))),
         wave_menu::LINEUP_MEMORY => Box::pin(wave_menu::lineup_memory(cx, variant)),
         wave_menu::SQUAD_SCREEN_MEMORY => Box::pin(wave_menu::squad_screen_memory(cx, variant)),
         wave_menu::TEAM_PANEL_MEMORY => Box::pin(wave_menu::team_panel_memory(cx, variant)),
@@ -725,7 +766,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![] };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], clock: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -761,12 +802,14 @@ fn main() {
                 case.pokes.push(((hex(seg), hex(off)), num(t[2]) as u32, t[3..].iter().map(|x| num(x) as u8).collect()));
             }
             "badret" => case.badret = Some(num(t[1]) as usize),
+            "clock" => case.clock = Some((num(t[1]) as u16, num(t[2]) as u16)),
             _ => {}
         }
     }
     host.load = case.load;
     host.polls = case.polls.clone();
     host.kitkeys = case.kitkeys.clone();
+    host.clock = case.clock;
     for (at, len, seed, mode) in &fills {
         let mut next = xorshift(*seed);
         for i in 0..*len {

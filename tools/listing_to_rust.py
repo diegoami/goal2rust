@@ -70,6 +70,8 @@ class Block:
             return f'(if {test} != 0 {{ {self.value(node.body)} }} else {{ {self.value(node.orelse)} }})'
         if isinstance(node, ast.Call):
             name = ast.unparse(node.func)
+            if name in ('s16', 's8') and len(node.args) == 1:               # the signed value of a word or byte
+                return f'({self.value(node.args[0])} as i{name[1:]} as i64)'
             if name == '_read':
                 seg = self.value(node.args[2])
                 off = self.value(node.args[3])
