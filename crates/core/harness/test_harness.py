@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW:       # T46 to T67 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW or address in cases.LAST:       # T46 to T68 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -2534,6 +2534,30 @@ class WithOracleAndCore(unittest.TestCase):
         import listing_to_rust
         written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_view_listing.rs').read_text()
         self.assertEqual(listing_to_rust.module(['1771:' + a for a in T67View.LISTINGS]), written)
+
+    def test_the_last_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        for address, const in T68Last.consts().items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_two_entries_translated_as_nothing_are_stubs_of_the_match_oracle(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        stubs = [a for a in cases.LAST if entries[a].stub]
+        self.assertEqual(sorted(stubs), sorted(T68Last.STUBS))
+
+    def test_the_converted_ball_listing_is_what_the_converter_writes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+        import listing_to_rust
+        written = (Path(__file__).resolve().parents[1] / 'src' / 'wave_ball_listing.rs').read_text()
+        self.assertEqual(listing_to_rust.module(['0791:6ECF']), written)
 
     def test_a_receipt_row_digest_is_the_sha256_of_the_cases_it_generated(self):
         import run_all
@@ -4665,6 +4689,82 @@ class T67View(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T68Last(unittest.TestCase):
+    """T68: the last 34 routines of the static count: where they are registered, what the generator lays out on the paths that matter (the keys
+    that end each menu's loop, low memory for the far pointers the callees return, the sort ranges), the variants, the mutants, and the
+    receipts. They need neither the oracle nor the Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    STUBS = ('1771:0AF8', '1771:1527')
+
+    @classmethod
+    def consts(cls):
+        out = {}
+        for module in ('wave_ball', 'wave_ball_listing', 'wave_menu', 'wave_sel'):
+            source = (cls.ROOT / 'crates' / 'core' / 'src' / (module + '.rs')).read_text()
+            for name, address in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', source):
+                out[address] = module + '::' + name
+        return out
+
+    def lines(self, routine, seed):
+        return cases.last_lines(routine, seed, 0x2000)
+
+    def test_the_thirty_four_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        consts = self.consts()
+        self.assertEqual((len(cases.LAST), sorted(cases.LAST)), (34, sorted(consts)))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], cases.LAST[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), run_all.LAST_VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), run_all.LAST_VARIANTS.get(address, ()), address)
+        self.assertEqual(len(run_all.LAST_VARIANTS), 14)
+
+    def test_every_menu_loop_has_keys_that_end_it(self):
+        for address, at, end in (('0791:ED8A', '0791:EE9F', '27'), ('1771:1981', '1771:1A24', '27'), ('1771:4B61', '1771:4C0A', '27'),
+                                 ('0791:E44F', '0791:E61F', '27')):
+            seen = set()
+            for s in range(60):
+                pokes = [l.split() for l in self.lines(address, s) if l.startswith(f'poke {at} {cases.DS_LINEAR + 0xA976:#x} ')]
+                self.assertEqual((len(pokes), pokes[0][-1]), (1, end), (address, s))
+                seen.update(pokes[0][3:])
+            self.assertGreaterEqual(len(seen), 2, address)
+
+    def test_the_selection_screens_fill_the_memory_their_far_pointers_reach_and_the_sorts_have_ranges(self):
+        for address in ('0791:DEA6', '0791:E022', '0791:E2E6', '0791:E44F'):
+            self.assertTrue(any(l.startswith('fill 0x0 0x8000 ') for l in self.lines(address, 3)), address)
+        for address, high, low in (('1771:517A', 0x2004, 0x2006), ('1771:53E8', 0x2004, 0x2006)):
+            spans = set()
+            for s in range(100):
+                image = {}
+                for l in self.lines(address, s):
+                    if l.startswith('mem '):
+                        lin, data = int(l.split()[1], 16), bytes.fromhex(l.split()[2])
+                        for i, b in enumerate(data):
+                            image[lin + i] = b
+                word = lambda at: image[cases.SS * 16 + at] | image[cases.SS * 16 + at + 1] << 8
+                spans.add(word(high) - word(low))
+            self.assertTrue(min(spans) == 0 and max(spans) >= 10, (address, spans))
+
+    def test_the_mutants_cover_the_thirty_two_bodies_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T68 ') or m[4].startswith('EQUIVALENT: T68')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in cases.LAST:
+            if address not in self.STUBS:
+                self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(sum(real.values()), 450)
+        self.assertEqual(len([m for m in mine if any(not isinstance(r, str) for r in m[3])]), sum(map(len, run_all.LAST_VARIANTS.values())))
+        for name, old, _, _, what in mine:
+            self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
 
 if __name__ == '__main__':
