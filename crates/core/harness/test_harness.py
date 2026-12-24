@@ -4632,6 +4632,40 @@ class T67View(unittest.TestCase):
         for name, old, _, _, what in mine:
             self.assertEqual((self.ROOT / 'crates' / 'core' / 'src' / name).read_text().count(old), 1, what)
 
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T67'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(self.consts())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.VIEW[address][1], row['cases'], chain, run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        self.assertEqual([r['what'] for r in final], [m[4] for m in mutants.MUTANTS if m[4].startswith(('T67 ', 'EQUIVALENT: T67'))])
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (364, 2))
+        self.assertGreaterEqual(min(sum(r['routines'].values()) for r in final if not r['equivalent']), 1)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the nine misses
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (364, 9))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        classes = {classification['items'][k]['class'] for k, _, _ in uncovered if k.startswith('body')}
+        self.assertEqual(classes, {'unreachable-structure'})                # only the listings' own pc assertions are left
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 
 if __name__ == '__main__':
     unittest.main()

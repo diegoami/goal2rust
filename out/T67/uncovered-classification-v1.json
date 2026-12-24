@@ -1,0 +1,266 @@
+{
+ "cases": 500,
+ "coverage": "out/T67/coverage-v1.json",
+ "items": {
+  "body|_display_finals.py:listing_1771_5C94|A2649->2679": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_5C94|J2649:POP_JUMP_IF_FALSE@970:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_5C94|L2679": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_5CCB|A2729->2759": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_5CCB|J2729:POP_JUMP_IF_FALSE@970:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_5CCB|L2759": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_883F|A290->299": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_883F|J290:POP_JUMP_IF_FALSE@6692:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_883F|L299": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89C1|A309->368": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89C1|J309:POP_JUMP_IF_FALSE@68:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89C1|L368": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89FE|A378->484": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89FE|J378:POP_JUMP_IF_FALSE@68:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_89FE|L484": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8A5D|A533->542": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8A5D|J533:POP_JUMP_IF_FALSE@1096:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8A5D|L542": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8CCF|A761->770": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8CCF|J761:POP_JUMP_IF_FALSE@5382:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8CCF|L770": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8D84|A1105->1114": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8D84|J1105:POP_JUMP_IF_FALSE@8520:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_8D84|L1114": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9028|A1520->1550": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9028|J1520:POP_JUMP_IF_FALSE@11180:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9028|L1550": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_91CE|A2004->2013": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_91CE|J2004:POP_JUMP_IF_FALSE@11412:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_91CE|L2013": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_937C|A2468->2477": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_937C|J2468:POP_JUMP_IF_FALSE@11618:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_937C|L2477": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9509|A2562->2599": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9509|J2562:POP_JUMP_IF_FALSE@2232:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "body|_display_finals.py:listing_1771_9509|L2599": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached.",
+   "source": "T67"
+  },
+  "helper|restarts.py:_end|J113:POP_JUMP_IF_FALSE@68:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the form of `_end` that returns AX: the routines of this batch that use it return nothing.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function).",
+   "source": "T49"
+  },
+  "helper|runtime.py:Regs.store|A204->205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|L205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|L206": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|L207": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:Regs.store|L208": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does.",
+   "source": "T67"
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered.",
+   "source": "T49"
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "a target or return written `SSSS:OOOO`: every call here names a 0791 offset.",
+   "source": "T67"
+  },
+  "helper|setup.py:guest|J57:POP_JUMP_IF_FALSE@86:jump": {
+   "class": "unreachable-caller",
+   "reason": "a target or return written `SSSS:OOOO`: every call here names a 0791 offset.",
+   "source": "T67"
+  }
+ }
+}
