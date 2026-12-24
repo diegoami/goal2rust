@@ -4102,6 +4102,12 @@ def last_lines(routine, seed, sp):
             out.append(f'poke 0791:EFEB {countries + 0xBF * k + 0x2D:#x} {rng.randrange(256)} {rng.randrange(256)}')
     elif tail == '4B61':                                                # the marking item chosen while the editor runs
         out.append(f'poke 1771:4BF7 {ds(0xF38):#x} {pick([5, 5, 1, 2])} {pick([5, 0, 4])}')
+    elif tail == 'E44F':                                                # the keys of the marked place and the request; small words in the frame
+        script = [pick([13, 13, 13, 0xB6, 0xB6, 0xB6, 0xAE, 0xAF, 0xA0, 82, 67, 84, 0x41, 0]) for _ in range(200)]
+        byte(ds(0xC1F), pick([0, 1]))
+        for ret in ('0791:E4D2', '0791:E4D8'):
+            for at in (-6, -8):                                         # the high bytes of the words at bp - 7 and bp - 9
+                out.append(f'poke {ret} {own(at):#x} 0')
     elif tail == 'EA09':                                                # every check passing, so that the later ones are asked
         script = [pick([0, 0, 0, 0, 0, 0, 1, 1, 5]) for _ in range(200)]
     out.append('script ' + ' '.join(map(str, script)))
