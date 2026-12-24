@@ -4257,6 +4257,8 @@ def dead_lines(routine, seed, sp):
         script = [pick(answers) for _ in range(200)]
         if tail == '6E59' or tail == '74BE':
             script = [pick([0, 1, 2, 5, 17, 33, 100, 128]) for _ in range(200)]
+        if tail == '6730' and rng.random() < 0.3:    # some answers with bit 15: the sign extension of the two draws of each swap takes both arms
+            script = [v | 0x8000 if rng.random() < 0.1 else v for v in script]
     else:
         out.append(f'fill {players:#x} 0xA30 {seed * 2 + 39} full')
         out.append(f'fill {countries:#x} 0x600 {seed * 2 + 41} full')
