@@ -5,3 +5,7 @@
 2026-12-24T17:10:14Z 500-case run done
 2026-12-24T17:37:28Z gate done: 481 faults, all build, 474 caught; the 7 others read and found dead writes
 2026-12-24T17:40:00Z the 7 labelled and run again at 500 cases; coverage at 500 cases started
+2026-12-24T18:38:00Z coverage stopped by a one-hour background limit at 12 of 31 routines; resumed with two hours, the finished ones kept
+2026-12-24T20:17:00Z coverage done; two jumps of 1771:6730 unreached, its cases given answers with bit 15
+2026-12-24T20:39:00Z 6730 again: 1,000 of 1,000 rows' cases equal, its 17 faults caught, its coverage complete
+2026-12-24T20:45:00Z uncovered items classified, report written

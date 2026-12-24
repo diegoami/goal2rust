@@ -1896,8 +1896,8 @@ Limits, in full. The squads, records, tables, keys and callee answers in the cas
 | --- | --- |
 | Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **30,500 of 30,500**: 31 main rows, with their port variants, and 30 chain rows |
 | Equal at the first run | 27 of 31 main rows (4 cases each) |
-| Reach (`coverage-v1.json`, 500 cases) | @@REACH@@ |
-| The gate (`m3-mutants-v1.json`) | **474 of 474 real mutants caught**, 7 equivalent (dead writes and dead flags); all 474 at the first run, over 60 cases |
+| Reach (`coverage-v1.json`, 500 cases) | in the bodies 2,330 of 2,332 lines, 377 of 380 arcs, 459 of 462 jump outcomes. The 32 items not reached (8 in bodies, 24 in helpers) are each classified; in the bodies they are the listing ports' closing assertion (`72F2`, `73BA`) and one loop-entry test of `61F8` that cannot fail |
+| The gate (`m3-mutants-v1.json`) | **474 of 474 real mutants caught**, 7 equivalent (dead writes and dead flags); all 474 at the first run, over 60 cases; the 17 of `6730` run again after its cases changed |
 
 ### What the first runs taught
 
@@ -1905,10 +1905,11 @@ Limits, in full. The squads, records, tables, keys and callee answers in the cas
 - **The dictionary reads count.** Four routines read DS through `mem.reg("ds")`, which the harness records, where the first translation used the unrecorded `mem.DS`.
 - **A stored flag is a byte.** `20E3` stores `managed & 0xFF`; the first translation stored the boolean.
 - **The listing converter needed two more forms** (`s16`, `s8`); the older converted files are unchanged by it.
+- **A callee that is scripted can answer what the real one never does.** The two swap draws of `6730` sign-extend an answer of `214B:06B1(8)`, which is 0 to 7, so no case took the other arm. Some cases now answer with bit 15 set: both sides agree, and `6730`'s rows, coverage and 17 faults were run again.
 
 ### Hours, measured
 
-By the stamps of `timing.log` (UTC, 2026-12-24 14:21 to @@END@@): **about @@WALL@@ min wall**, the first 30 overlapping T69's CI wait; 41 min from the start to all 31 translated and equal at 40 cases, 40 min to steer the cases and write the faults, and the rest waiting for background runs (estimate). Per 100 Python lines (2,965): **0.046** working, @@PERWALL@@ wall clock.
+By the stamps of `timing.log` (UTC, 2026-12-24 14:21 to 20:45): **about 385 min wall**, the first 30 overlapping T69's CI wait; 41 min from the start to all 31 translated and equal at 40 cases, 40 min to steer the cases and write the faults, about 20 min for the last steering and the report, and the rest waiting for background runs, one of them stopped by a time limit set too short and resumed (estimate). Per 100 Python lines (2,965): **0.057** working, 0.22 wall clock.
 
 Limits, in full. The squads, records, tables, clocks and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. The mutant builds ran over the first 60 cases of each row, not 500. The hours are this session's wall clock and the split is my estimate.
 

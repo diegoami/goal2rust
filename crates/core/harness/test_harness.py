@@ -4940,6 +4940,11 @@ class T70Dead(unittest.TestCase):
             record = (seg_off[1] * 16 + seg_off[0]) & 0xFFFFF
             others += data[record + 6] != data[ds + 0x830B]
         self.assertGreater(others, 40)
+        high = 0                                                      # 6730: a draw with bit 15, the other arm of the CWD after each of the two swap draws
+        for seed in range(80):
+            script = next(l for l in cases.dead_lines('1771:6730', seed, 0x2000) if l.startswith('script ')).split()[1:]
+            high += any(int(v) & 0x8000 for v in script)
+        self.assertGreater(high, 10)
 
     def test_the_mutants_cover_the_thirty_one_and_their_variants(self):
         mine = [m for m in mutants.MUTANTS if m[4].startswith('T70 ') or m[4].startswith('EQUIVALENT: T70')]
