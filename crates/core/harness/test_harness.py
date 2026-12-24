@@ -4800,5 +4800,67 @@ class T68Last(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T69Shards(unittest.TestCase):
+    """T69: CI runs the rows of run_all.py in parallel shards. These hold that the shards of the matrix in build.yml are exactly the rows of a
+    whole run, and that the job they left keeps its other steps. No oracle and no Rust build: `one` is replaced by a recorder."""
+    WORKFLOW = Path(__file__).resolve().parents[3] / '.github' / 'workflows' / 'build.yml'
+
+    def jobs(self):
+        body = self.WORKFLOW.read_text().split('\njobs:\n', 1)[1]
+        parts = re.split(r'^  (\w+):\n', body, flags=re.M)
+        return dict(zip(parts[1::2], parts[2::2]))
+
+    def matrix(self):
+        job = self.jobs()['cases']
+        shards = [int(k) for k in re.search(r'shard: \[([\d, ]+)\]', job).group(1).split(',')]
+        count = int(re.search(r'SHARD: \$\{\{ matrix\.shard \}\}/(\d+)', job).group(1))
+        return shards, count
+
+    def rows_run(self, spec, only=''):
+        """What `run_all.main` runs under SHARD=spec: the receipt it writes, with each row's run replaced by a record of its arguments."""
+        def recorder(address, far, name, count, tmp, chain=False, variants=()):
+            return dict(name=name, far=far, chain=chain, variants=list(variants)), False
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(run_all, 'one', recorder), \
+                mock.patch.dict(os.environ, {'SHARD': spec, 'ROWS': only}):
+            out = Path(tmp) / 'r.json'
+            with self.assertRaises(SystemExit) as done:
+                run_all.main(60, str(out))
+            self.assertEqual(done.exception.code, 0)
+            return json.loads(out.read_text())
+
+    def test_the_shards_of_the_ci_matrix_are_exactly_the_rows_of_a_whole_run(self):
+        shards, count = self.matrix()
+        self.assertEqual(shards, list(range(count)))
+        whole = self.rows_run('')
+        self.assertEqual(whole['meta'], {'cases_per_row': 60, 'partial': False, 'rows': 'all'})
+        self.assertEqual((len(whole['routines']), len(whole['probes']), len(whole['chain'])),
+                         (len(run_all.ROUTINES), len(run_all.PROBES), len(run_all.CHAIN)))
+        seen = {'routines': {}, 'probes': {}, 'chain': {}}
+        sizes = []
+        for k in shards:
+            part = self.rows_run(f'{k}/{count}')
+            self.assertEqual(part['meta'], {'cases_per_row': 60, 'partial': True, 'rows': 'all', 'shard': f'{k}/{count}'})
+            sizes.append(sum(len(part[section]) for section in seen))
+            for section in seen:
+                self.assertFalse(set(part[section]) & set(seen[section]), (k, section))        # no row twice
+                seen[section].update(part[section])
+        self.assertEqual(seen, {section: whole[section] for section in seen})                   # none missing, each run the same way
+        self.assertLessEqual(max(sizes) - min(sizes), 1, sizes)
+
+    def test_a_shard_outside_its_count_is_refused(self):
+        for spec in ('6/6', '-1/6', '0/0', '3'):
+            with self.assertRaises(ValueError, msg=spec):
+                run_all.shard(spec, [1, 2, 3])
+
+    def test_the_rows_run_only_in_the_shards_and_core_keeps_its_other_steps(self):
+        jobs = self.jobs()
+        self.assertEqual([name for name, body in jobs.items() if 'harness/run_all.py' in body], ['cases'])
+        self.assertIn('fail-fast: false', jobs['cases'])
+        for step in ('cargo build --locked --release\n', '--target wasm32-unknown-unknown', 'grep -ci pyo3', 'tools/oracle.py verify',
+                     'RUSTFLAGS="-D warnings"', "unittest discover -s crates/core/harness -p 'test_*.py'", 'harness/mutants.py --check',
+                     'harness/t37_report.py'):
+            self.assertIn(step, jobs['core'], step)
+
+
 if __name__ == '__main__':
     unittest.main()
