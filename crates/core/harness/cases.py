@@ -4560,16 +4560,16 @@ def screens_lines(routine, seed, sp):
     plain = [0, 0, 1, 1, 2, 3, 5, 8, 13, 27, 32, 0x100, 0x101, 0xFF, 0xFFFF]
     mode = seed % 4                                              # mostly small answers; else the constants the routine compares with
     script = [pick(plain if mode < 2 else near if mode == 2 else plain + near) for _ in range(200)]
-    script = screens_aim(routine, seed, script, out, ds, put)
+    script = screens_aim(routine, seed, script, out, ds, put, parent)
     out.append('script ' + ' '.join(map(str, script)))
     return out
 
 
-def screens_aim(routine, seed, script, out, ds, word_arg):
+def screens_aim(routine, seed, script, out, ds, word_arg, parent):
     """T71: the paths that 500 cases of the streams above left rare or unreached, each a conjunction: for half the seeds of those routines,
     record bytes and data words that agree with each other (lines appended to `out`, later than what they overwrite), answers that hold the
     keys the menu looks for, or those keys written where it reads them. A stream of its own, so no other routine's cases change."""
-    if routine not in ('000E:724A', '000E:7439', '1771:1D5C', '1771:26B9', '1771:7BA2', '214B:1086'):
+    if routine not in ('000E:724A', '000E:7439', '1771:1D5C', '1771:26B9', '1771:7BA2', '214B:0E41', '214B:1086'):
         return script
     aim = random.Random(seed * 15013 + 72)
     if aim.random() < 0.5:
@@ -4595,6 +4595,11 @@ def screens_aim(routine, seed, script, out, ds, word_arg):
         put(ds(0xDB6), [pick([0, 1, 1, 2])])
     elif routine == '1771:7BA2':                # 7CF6, 7E21, 7E35: a record that starts with 0xFF and whose third byte is 0 or 1
         put(a92b, records([0xFF, 0xFF, 0xFE, 0], [1, 1, 0, 0, 2], [0, 1, 2]))
+    elif routine == '214B:0E41':                # 0E9A: the caller's string (a far pointer at its +0xE) 0, 1 or 2 characters long
+        text = 0x60000 + 2 * aim.randrange(8)
+        put(text, [pick([0, 1, 1, 2]), 65, 66])
+        word_arg(0, parent)
+        put(SS * 16 + ((parent + 0xE) & 0xFFFF), (text & 0xF).to_bytes(2, 'little') + (text >> 4).to_bytes(2, 'little'))
     else:                                       # 214B:1086
         text = 0x60000 + 2 * aim.randrange(8)
         if aim.random() < 0.5:                  # 122E: right to the end of a short string that ends in a blank, then left
