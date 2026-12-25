@@ -5022,6 +5022,57 @@ class T71Screens(unittest.TestCase):
         import listing_to_rust
         self.assertEqual(listing_to_rust.module(list(cases.SCREENS)), self.source('wave_screens_listing.rs'))
 
+    def test_the_mutants_cover_the_twenty_six_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T71 ') or m[4].startswith('EQUIVALENT: T71')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in cases.SCREENS:
+            self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(sum(real.values()), 350)
+        planted = {(r[0], r[1]) for m in mine for r in m[3] if not isinstance(r, str)}
+        self.assertEqual(planted, {(a, 'variant:' + v) for a, vs in run_all.SCREEN_VARIANTS.items() for v in vs})
+        for name, old, _, _, what in mine:
+            self.assertEqual(self.source(name).count(old), 1, what)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T71'
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        rows = sorted(cases.SCREENS)
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, cases.SCREENS[address][1], row['cases'], chain,
+                                               run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        mine = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T71 ', 'EQUIVALENT: T71'))]
+        self.assertEqual([r['what'] for r in final], mine)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the misses
+        self.assertEqual(len(first), len(final))
+        self.assertEqual(sum(1 for r in first if not sum(r['routines'].values())), sum(1 for r in final if r['equivalent']))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        classes = {classification['items'][k]['class'] for k, _, _ in uncovered if k.startswith('body')}
+        self.assertLessEqual(classes, {'unreachable-structure'})
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
 
 if __name__ == '__main__':
     unittest.main()
