@@ -473,21 +473,23 @@
    "same": 500
   },
   "214B:0E41": {
-   "case_digest": "ef7e4435f3714bf55b3d4aca848b60f3f4aa7e062f5ede71716b6a687da0155a",
+   "case_digest": "37d7f38815e12592fc1c09f8a171f88332dad6bb90553b1d1bfe3026eafd3dc7",
    "cases": 500,
    "chain_ends": {
-    "not-returned": 162,
-    "stopped": 161
+    "not-returned": 176,
+    "stopped": 189
    },
    "differences": [],
-   "distinct_call_sequences": 7,
+   "distinct_call_sequences": 13,
    "errors": {},
    "guest_calls_per_case": {
     "1": 123,
-    "2": 233,
-    "3": 58,
-    "4": 52,
-    "5": 34
+    "2": 176,
+    "3": 68,
+    "4": 62,
+    "5": 43,
+    "6": 21,
+    "7": 7
    },
    "name": "listing_214B_0E41",
    "same": 500
@@ -1488,16 +1490,18 @@
    "same": 500
   },
   "214B:0E41": {
-   "case_digest": "6f17c00e3ac31e28ebc1d3163bb498bc4d35132dbd4d02265e9f41268c623cb0",
+   "case_digest": "1aad97ae92dbbd39c9ce0d0e68e5b80783d7930565e4c1805b666566e5468e7f",
    "cases": 500,
    "differences": [],
-   "distinct_call_sequences": 5,
+   "distinct_call_sequences": 8,
    "errors": {},
    "guest_calls_per_case": {
-    "2": 213,
-    "3": 52,
-    "4": 87,
-    "5": 148
+    "2": 105,
+    "3": 39,
+    "4": 86,
+    "5": 175,
+    "6": 41,
+    "7": 54
    },
    "name": "listing_214B_0E41",
    "same": 500

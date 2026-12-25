@@ -5056,9 +5056,13 @@ class T71Screens(unittest.TestCase):
         final = json.loads((out / 'm3-mutants-v1.json').read_text())
         mine = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T71 ', 'EQUIVALENT: T71'))]
         self.assertEqual([r['what'] for r in final], mine)
-        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the misses
-        self.assertEqual(len(first), len(final))
-        self.assertEqual(sum(1 for r in first if not sum(r['routines'].values())), sum(1 for r in final if r['equivalent']))
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (392, 0))
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())          # kept: the four misses
+        missed = [r['what'] for r in first if not sum(r['routines'].values())]
+        self.assertEqual((len(first), len(missed)), (392, 4))
+        late = [r['what'] for r in final if r['cases'] == 500]          # three caught over 500 cases; the fourth over 60 after new cases
+        self.assertEqual(len(late), 3)
+        self.assertLessEqual(set(late), set(missed))
         classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
         import oracle_coverage
         uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
