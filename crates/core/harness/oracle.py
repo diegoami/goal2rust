@@ -10,6 +10,7 @@ the end state. What the scripted callee does (set AX, move SP) is not recorded: 
     python oracle.py CASE > expected.txt
 Run with PYTHONPATH holding `original_match` (goal2's vendored tree) and PYTHONHASHSEED=0.
 """
+import collections
 import importlib
 import sys
 
@@ -38,7 +39,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[], clock=None)
+                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[], clock=None, draws=[], answers={})
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -67,6 +68,10 @@ def parse(text):
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
         elif t[0] == 'clock':
             case['clock'] = (int(t[1], 0), int(t[2], 0))  # T70: CX and DX as the host's clock answers INT 21h AH=2Ch
+        elif t[0] == 'draws':
+            case['draws'] = [int(x, 0) for x in t[1:]]   # T73: the draw 214B:06B1(n) answers 1 + next % n, as the game's generator ranges
+        elif t[0] == 'answers':
+            case['answers'][t[1]] = [int(x, 0) for x in t[2:]]   # T73: what this target's calls answer in turn, in place of the script's
         elif t[0] == 'bump':
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
         elif t[0] in ('polls', 'kitkeys'):
@@ -284,7 +289,8 @@ def run(case):
         frame = PortFrame(m, mem, entry, case['variant'], done=lambda f: done.append(f))
         script = list(case['script'])
         frame.start()
-        step = 0
+        step = drawn = 0
+        asked = collections.Counter()
         poked = [0] * len(case['pokes'])
         while not done:
             assert m.frames and m.frames[-1] is frame, 'frame is not waiting'
@@ -296,6 +302,13 @@ def run(case):
                 break
             m.frames.pop()
             ax = script[step % len(script)] if script else 0
+            if case['draws'] and frame.waiting.target == '214B:06B1' and frame.waiting.args:
+                ax = 1 + case['draws'][drawn % len(case['draws'])] % max(frame.waiting.args[0] & 0xFFFF, 1)
+                drawn += 1
+            listed = case['answers'].get(frame.waiting.target)
+            if listed:
+                ax = listed[asked[frame.waiting.target] % len(listed)]
+                asked[frame.waiting.target] += 1
             step += 1
             m._registers['eax'] = (m._registers['eax'] & 0xFFFF0000) | (ax & 0xFFFF)
             # the callee clobbers DX, BX, CX, SI and DI as a function of its answer and the call's number

@@ -4923,6 +4923,9 @@ def press_lines(routine, seed, sp):
         base = countries + 0xBF * c
         out.append(f'mem {base:#x} ' + ''.join(le(pick([0, 1]) if rng.random() < 0.1 else rng.randrange(1, 40)) for _ in range(20)))
         byte(base + 0x2E, pick([0x80, 0x81, 0x82, 0x83]))
+        # T73: the record past the squad words in small values: the news tests its bytes against 0, 1, 2 and 3
+        dominant = pick([0, 1, 1, 2, 3])
+        out.append(f'mem {base + 0x28:#x} ' + bytes(dominant if rng.random() < 0.6 else pick([0, 0, 1, 2, 3, 5, 0x80]) for _ in range(0x97)).hex())
         byte(base + 2, pick([0, 1, 2, 0x7F, 0xFF]))
         byte(base + 0xBE, pick([0, 0, 1, 0xFF]))
     for p in range(40):
@@ -4931,7 +4934,7 @@ def press_lines(routine, seed, sp):
         out.append(f'mem {players + 0x14 * p:#x} ' + bytes(record).hex())
     out.append(f'mem {regions[0xA927]:#x} ' + ''.join(le(rng.randrange(40)) for _ in range(0x100)))
     for k in range(8):
-        word(ds(0x6D18) + 2 * k, pick([0, 1, 2, 5, 40, 100]))
+        word(ds(0x6D18) + 2 * k, pick([0, 1, 2, 5, 40, 100, 0xFFC0]))           # 0xFFC0: the pool's limit wraps below its start
     for k in range(0, 0x20):                                  # the tallies by side, ten bytes a side
         byte(ds(0x7B7E) + k, pick([0, 0, 1, 2, 3, 5, 9, 10, 11, 0x7F, 0x80, 0xFF]))
     byte(ds(0x22), pick([0, 1, 2, 3, 4, 5]))
@@ -4942,8 +4945,13 @@ def press_lines(routine, seed, sp):
 
     side = pick([0, 1, 0, 1, 2, 0xFF])
     kind = pick([0xCB, 0x67, 0xC9, 0x65, 0xC8, 8, 0, 1, 2, 5, 0xFE])
-    winner = pick([0, 1, 2, side & 0xFF, side & 0xFF, side & 0xFF])
+    winner = pick([0, 1, 2] + [side & 0xFF] * 8)
     goals = [pick([0, 0, 1, 2, 3, 6, 0xFE]), pick([0, 0, 1, 2, 3, 6])]
+    deep = rng.random() < 0.5         # half the cases pass the first gates of the chains: a plain kind, the caller's side the winner, no tallies
+    if deep:
+        kind, winner = pick([0, 0, 1, 1, 2, 5, 0xFE]), side & 0xFF
+        for k in range(0, 0x20):
+            byte(ds(0x7B7E) + k, 0)
     record = goals + [kind, winner] + list(bytes.fromhex(le(home) + le(away)))
     fixture, j = 0x60000 + 0x10 * rng.randrange(8), pick([0, 1, 7])
     out.append(f'mem {fixture:#x} ' + bytes(record).hex())
@@ -4998,9 +5006,20 @@ def press_lines(routine, seed, sp):
         out.append(f'fill {regions[0xA96A]:#x} 0x2000 {seed * 2 + 99} {pick(["sparse", "small", "full"])}')
 
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5, 7]))))
-    draws = [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-    signed = [0xFFFA, 0xFFF5, 0xFFF4, 0xFF01, 0xFF00, 0xFFFF, 0x100, 0x101, 0xFF, 0x7FFF, 0x8000]
-    out.append('script ' + ' '.join(str(pick(draws if rng.random() < 0.75 else signed)) for _ in range(200)))
+    draws = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    signed = [0xFFFA, 0xFFF5, 0xFFF4, 0xFF01, 0xFF00, 0xFFFF, 0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0x100, 0x101, 0xFF, 0x7FFF, 0x8000]
+    # most cases answer from one to three values only, so that a chain of tests on successive answers (a draw of 4 after a kind of 1) is met
+    few = [pick(draws if rng.random() < 0.8 else signed) for _ in range(pick([1, 2, 2, 3, 3]))] if rng.random() < 0.7 else None
+    if rng.random() < 0.4:
+        few = [0, pick([1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 0xFFFF])]          # a test for nothing, then one for this value
+    out.append('script ' + ' '.join(str(pick(few) if few and rng.random() < 0.9 else pick(draws if rng.random() < 0.75 else signed))
+                                    for _ in range(200)))
+    out.append('draws ' + ' '.join(str(rng.randrange(1 << 16)) for _ in range(64)))      # each draw within its own range
+    # the answers the news' chains are steered by: the margin (signed), the result's kind and the two yes-or-no helpers
+    for target, values, chance in (('0791:B71C', [0xFFFF] * 4 + [0, 0, 0, 1, 1, 2, 3, 5, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0xFFFA, 0xFF01, 0xFF00], 0.9),
+                                   ('1771:5C60', [0, 0, 1, 1, 1, 2, 3, 4], 0.5), ('000E:09DB', [0, 1, 1], 0.7), ('000E:2071', [0, 0, 1], 0.7)):
+        if rng.random() < chance:
+            out.append(f'answers {target} ' + ' '.join(str(pick(values)) for _ in range(pick([5, 16, 32]))))
     return out
 
 
@@ -5204,14 +5223,14 @@ def retire_lines(routine, seed, sp):
         g.word(SS * 16 + ((parent + off) & 0xFFFF), v)
 
     # the squad's twenty players are 1..20, the manager's eighty pool words 21..100; `low` of them rate below DS:0x76 + 4
-    base = pick([0, 1, 7, 40])
+    base = pick([0, 1, 7, 40, 0, 1, 7, 40, 0xFFC0])     # 0xFFC0: the pool's limit wraps below its start and the walk is skipped
     g.blob(countries + 0xBF * country, b''.join(k.to_bytes(2, 'little') for k in range(1, 21)))
     g.byte(countries + 0xBF * country + 0x2E, 0x80 + manager)
     g.byte(countries + 0xBF * country + 0x2C, pick([1, 2, 3, 5]))
     g.word(g.ds(0x6D18) + 2 * manager, base)
-    g.blob(pool + 2 * base, b''.join(k.to_bytes(2, 'little') for k in range(21, 101)))
+    g.blob(pool + 2 * (base if base < 0x100 else 0), b''.join(k.to_bytes(2, 'little') for k in range(21, 101)))
     g.byte(g.ds(0x76), 10)
-    g.byte(g.ds(0x77), 10)
+    g.byte(g.ds(0x77), pick([10, 10, 5, 20, 120]))
     g.byte(g.ds(0x78), pick([8, 12, 30]))
     g.byte(g.ds(0x79), pick([8, 12, 30]))
     low = set(rng.sample(range(1, 101), pick([0, 1, 18, 19, 20, 20, 21, 40])))
@@ -5253,7 +5272,7 @@ def retire_lines(routine, seed, sp):
             g.arg(2, word)
     elif routine == '000E:57E5':
         g.arg(0, country)
-        g.answers([0] * 30 + [1])
+        g.answers([0] * 30 + [1, 0xFF00])       # 0xFF00: nothing in AL, a word with the sign bit (58B0 cdq)
         return g.out
     elif routine == '1771:1B2E':
         word, c, flag = rng.randrange(1, 100), pick([1, 2, 3]), pick([0, 0, 1])

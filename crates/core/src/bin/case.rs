@@ -85,6 +85,8 @@ struct Case {
     far: bool,
     sp: u32,
     script: Vec<u32>,
+    draws: Vec<u32>,
+    answers: Vec<((u16, u16), Vec<u32>, usize)>,
     regs: Vec<(String, u32)>,
     /// T34: the port variant the frame hands the routine (`variant NAME`), None for the plain port
     variant: Option<String>,
@@ -919,7 +921,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], files: None, reads: vec![], clock: None };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], draws: vec![], answers: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], files: None, reads: vec![], clock: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -942,6 +944,12 @@ fn main() {
                 case.sp = num(t[2]) as u32;
             }
             "script" => case.script = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "answers" => {
+                let (seg, off) = t[1].split_once(':').expect("answers SSSS:OOOO");
+                let target = (u16::from_str_radix(seg, 16).unwrap(), u16::from_str_radix(off, 16).unwrap());
+                case.answers.push((target, t[2..].iter().map(|x| num(x) as u32).collect(), 0));
+            }
+            "draws" => case.draws = t[1..].iter().map(|x| num(x) as u32).collect(),
             "ss" => case.ss = num(t[1]) as u32,
             "variant" => case.variant = Some(t[1].to_string()),
             "stop" => case.stop = Some(num(t[1]) as usize),
@@ -1006,7 +1014,7 @@ fn main() {
         let result = (|| -> Result<Value, String> {
             let mut frame = PortFrame::new(&cx, &case.routine, entry, fut)?;
             let mut step = frame.start()?;
-            let mut n = 0usize;
+            let (mut n, mut drawn) = (0usize, 0usize);
             let mut poked = vec![0usize; case.pokes.len()];
             loop {
                 match step {
@@ -1021,7 +1029,16 @@ fn main() {
                             return Ok(None);
                         }
                         calls.push(c.text());
-                        let ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
+                        let mut ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
+                        // T73: the draw 214B:06B1(n) answers 1 + next % n
+                        if !case.draws.is_empty() && c.target == (0x214B, 0x06B1) && !c.args.is_empty() {
+                            ax = 1 + case.draws[drawn % case.draws.len()] % u32::from(c.args[0]).max(1);
+                            drawn += 1;
+                        }
+                        if let Some((_, values, asked)) = case.answers.iter_mut().find(|(t, v, _)| *t == c.target && !v.is_empty()) {
+                            ax = values[*asked % values.len()];
+                            *asked += 1;
+                        }
                         n += 1;
                         {
                             let mut h = cx.h();
