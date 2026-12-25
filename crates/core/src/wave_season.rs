@@ -18,7 +18,7 @@ pub const STAGE_END: &str = "1771:8208";
 
 // -- shared -------------------------------------------------------------------------------------------------------
 /// `_local` / `_local_far`: `r.di = ss16(bp + off); r.es = ss16(bp + off + 2)`.
-fn local_ptr<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
+pub(crate) fn local_ptr<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     let bp = get(h, r, Reg::Bp)?;
     let v = ss16(h, r, (bp as i32 + off) as u32)?;
     r.set(Reg::Di, v);
@@ -28,16 +28,16 @@ fn local_ptr<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     Ok(())
 }
 /// `ss16(mem, r, r.bp + off)`.
-fn frame_word<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
+pub(crate) fn frame_word<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
     let bp = get(h, r, Reg::Bp)?;
     ss16(h, r, (bp as i32 + off) as u32)
 }
-fn frame_byte<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
+pub(crate) fn frame_byte<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<u32, H> {
     let bp = get(h, r, Reg::Bp)?;
     ss8(h, r, (bp as i32 + off) as u32)
 }
 /// `save_ptr` / `_keep`: `mov [bp + off], di; mov [bp + off + 2], es`.
-fn save_ptr<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
+pub(crate) fn save_ptr<H: Host>(h: &mut H, r: &mut Regs, off: i32) -> Res<(), H> {
     let di = get(h, r, Reg::Di)?;
     r.local16(h, off, di)?;
     let es = get(h, r, Reg::Es)?;
@@ -73,7 +73,7 @@ fn times_dx<H: Host>(h: &mut H, r: &mut Regs, v: u32) -> Res<(), H> {
     let dx = get(h, r, Reg::Dx)?;
     mul(h, r, dx)
 }
-fn push_ax<H: Host>(h: &mut H, r: &mut Regs) -> Res<(), H> {
+pub(crate) fn push_ax<H: Host>(h: &mut H, r: &mut Regs) -> Res<(), H> {
     let a = ax(h, r)?;
     r.push(h, a)
 }

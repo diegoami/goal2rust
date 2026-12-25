@@ -239,9 +239,17 @@ PRESS_VARIANTS = {'000E:01FA': ('unmanage-manager-write-dropped',), '000E:045D':
                   '000E:11D9': ('result-draw-dropped', 'result-text-inverted'), '000E:26F2': ('secondary-draw-dropped', 'secondary-text-byte-flipped'),
                   '000E:319B': ('headline-draw-dropped', 'sack-threshold-minus-one'), '000E:3CC8': ('statistics-draw-dropped',),
                   '000E:4440': ('statistics-draw-dropped',), '000E:4A87': ('statistics-draw-dropped',)}
-LAST73_VARIANTS = {'1771:7E80': ('replacement-draw-dropped',),
+LAST73_VARIANTS = {'000E:50D4': ('retire-news-draw-dropped', 'retire-news-age-text-dropped', 'retire-news-flag-inverted'),
+                   '000E:54F0': ('replacement-first-draw-dropped', 'replacement-pool-count-dropped', 'replacement-count-limit-off-by-one'),
+                   '000E:56F3': ('retirement-flag-write-dropped', 'retirement-announce-dropped', 'retiree-record-not-cleared'),
+                   '000E:57E5': ('scan-squad-ends-early', 'scan-pool-start-not-decremented'),
+                   '1771:1B2E': ('rank-compare-inclusive-dropped', 'rank-shift-short'),
+                   '000E:5AC5': ('finals-flag-write-dropped', 'finals-heading-draw-dropped'),
+                   '000E:5CF4': ('finals-window-test-inverted', 'finals-manager-restore-dropped'),
+                   '000E:772A': ('action-finals-before-retirements', 'action-next-manager-dropped'),
+                   '1771:7E80': ('replacement-draw-dropped',),
                    '1771:80DA': ('year-branch-in-season', 'year-word-dropped', 'best-result-computer', 'best-result-inclusive', 'history-shift-reversed'),
-                   '000E:60CB': ('stage-news-cursor-not-restored', 'stage-news-draw-dropped'),
+                   '000E:60CB': ('stage-news-cursor-not-restored',),   # `stage-news-draw-dropped` drops a draw 60CB itself never makes
                    '1771:8208': ('ageing-gate-skipped', 'playoff-flag-from-4', 'stage-4-one-round')}
 SCREEN_VARIANTS = {'0791:B19D': ('trial-no-goal',), '0791:D733': ('energy-no-decay', 'stats-no-shot')}
 

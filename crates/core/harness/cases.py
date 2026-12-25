@@ -340,7 +340,10 @@ LAST73 = {'1771:0021': ('manager_count_menu', False), '1771:011B': ('open_data_f
           '1771:97CC': ('make_squad', True), '1771:9A40': ('load_countries', False), '1771:9B85': ('init_new_game', True),
           '214B:1A36': ('dos_close_handle', True), '214B:1B47': ('dos_read_file', True), '214B:1BF5': ('dos_open_file_rw', True),
           '1771:96D3': ('make_player', True), '1771:7E80': ('recreate_retired_player', False), '1771:7FDF': ('age_country_squad', False),
-          '1771:80DA': ('yearly_ageing', False), '000E:60CB': ('stage_news', True), '1771:8208': ('stage_end', True)}
+          '1771:80DA': ('yearly_ageing', False), '000E:60CB': ('stage_news', True), '1771:8208': ('stage_end', True),
+          '000E:50D4': ('retirement_news', False), '000E:54F0': ('create_managed_replacement', False), '000E:56F3': ('replace_retiree', False),
+          '000E:57E5': ('managed_retirement_scan', False), '1771:1B2E': ('rank_table_insert', True), '000E:5AC5': ('finals_squad_page', False),
+          '000E:5CF4': ('finals_squad_news', False), '000E:772A': ('play_action', False)}
 ENTRIES.update({a: far for a, (_, far) in LAST73.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
@@ -5059,6 +5062,8 @@ def last73_lines(routine, seed, sp):
         return newgame_lines(routine, seed, sp)
     if routine in ('1771:96D3', '1771:7E80', '1771:7FDF', '1771:80DA', '000E:60CB', '1771:8208'):
         return season_lines(routine, seed, sp)
+    if routine in ('000E:50D4', '000E:54F0', '000E:56F3', '000E:57E5', '1771:1B2E', '000E:5AC5', '000E:5CF4', '000E:772A'):
+        return retire_lines(routine, seed, sp)
     raise KeyError(routine)
 
 
@@ -5175,6 +5180,100 @@ def season_lines(routine, seed, sp):
     elif routine == '1771:8208':
         g.byte(game + 0x3D, pick([1, 1, 1, 0, 2, 3]))
         g.byte(game + 0x3C, pick([2, 3, 4, 5, 7, 8, 1]))
+    g.answers(plain)
+    return g.out
+
+
+def retire_lines(routine, seed, sp):
+    """T73: the retirement and finals-news routines: the game, country and player records, the pool words, the ranking tables, the
+    enclosing frame of the nested ones and the answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91B, 0xA927, 0x9B68, 0x9B6C, 0x9B70, 0xA91F, 0xA92B, 0xA937, 0xA93B))
+    pick, le, rng = g.pick, g.le, g.rng
+    game, players, pool = g.regions[0xA923], g.regions[0xA91B], g.regions[0xA927]
+    countries = 0x70000
+    g.out.append(f'fill {countries:#x} 0x6200 {seed * 2 + 101} {pick(["sparse", "small", "small"])}')
+    g.out.append(f'mem {g.ds(0xA917):#x} {le(countries & 0xF)}{le(countries >> 4)}')
+    country, manager = pick([1, 2, 3, 5, 40]), pick([1, 2, 3])
+    parent = min(0xFF00, max(0x100, (sp + 0x4000) & 0xFFFE))
+
+    def frame(off, v):
+        g.word(SS * 16 + ((parent + off) & 0xFFFF), v)
+
+    # the squad's twenty players are 1..20, the manager's eighty pool words 21..100; `low` of them rate below DS:0x76 + 4
+    base = pick([0, 1, 7, 40])
+    g.blob(countries + 0xBF * country, b''.join(k.to_bytes(2, 'little') for k in range(1, 21)))
+    g.byte(countries + 0xBF * country + 0x2E, 0x80 + manager)
+    g.byte(countries + 0xBF * country + 0x2C, pick([1, 2, 3, 5]))
+    g.word(g.ds(0x6D18) + 2 * manager, base)
+    g.blob(pool + 2 * base, b''.join(k.to_bytes(2, 'little') for k in range(21, 101)))
+    g.byte(g.ds(0x76), 10)
+    g.byte(g.ds(0x77), 10)
+    g.byte(g.ds(0x78), pick([8, 12, 30]))
+    g.byte(g.ds(0x79), pick([8, 12, 30]))
+    low = set(rng.sample(range(1, 101), pick([0, 1, 18, 19, 20, 20, 21, 40])))
+    records = bytearray(rng.choice([0, 0, 1, 2, 5]) for _ in range(20 * 101))
+    for k in range(101):
+        records[20 * k + 1] = 0 if k in low else 100
+        records[20 * k + 3] = pick([0x7F, 0x80, 0x90, 0xA0, 0x10])
+        records[20 * k + 8:20 * k + 10] = pick([0, 1, 2, 5, 7, 8, 9, 100, 0x8000]).to_bytes(2, 'little')
+        records[20 * k + 0xA:20 * k + 0xC] = pick([0, 1, 2, 9, 20]).to_bytes(2, 'little')
+    g.blob(players, records)
+    g.byte(game, pick([1, 2, 3]))
+    g.byte(game + 1, pick([1, 2, 3]))
+    g.word(game + 0x38, pick([0, 1, 1, 2, 0x100]))
+    g.byte(game + 0x40, pick([0, 0, 1, 0xFF]))
+    g.word(game + 0x36, pick([country, 1, 2]))
+    for k in range(1, 6):
+        g.word(game + 0x2C + 2 * k, pick([country, country, 1, 2]))
+    for m in range(5):
+        for k in (0x13, 0x41, 0x47, 0x4D):
+            g.byte(game + k + m, pick([0, 0, 0, 0, 0, 1]))
+    plain = [0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 0x20, 0x80, 0xFF, 0x100, 0xFFFF]
+
+    if routine == '000E:50D4':
+        word = rng.randrange(1, 100)
+        g.arg(0, parent)
+        g.arg(1, word)
+        frame(4, country)
+        g.answers([0, 1, 1, 2, 2, 3, 3, 4, 1, 2, 0x80, 0x90, 0xFFFF])
+        return g.out
+    if routine in ('000E:54F0', '000E:56F3'):
+        word = rng.randrange(1, 100)
+        for off, v in ((4, country), (-9, rng.randrange(1, 100)), (-7, manager), (-3, rng.randrange(1, 20)), (-0xD, pick([0, 1, 0x100]))):
+            frame(off, v)
+        g.arg(0, parent)
+        if routine == '000E:54F0':
+            g.arg(1, word)
+        else:
+            g.arg(1, pick([0, 1, 1, 0x100]))
+            g.arg(2, word)
+    elif routine == '000E:57E5':
+        g.arg(0, country)
+        g.answers([0] * 30 + [1])
+        return g.out
+    elif routine == '1771:1B2E':
+        word, c, flag = rng.randrange(1, 100), pick([1, 2, 3]), pick([0, 0, 1])
+        g.arg(0, flag)
+        g.arg(1, c)
+        g.arg(2, word)
+        for at in (0xA937, 0xA93B):
+            top = pick([0, 2, 9, 20, 40])
+            values = sorted((rng.choice([0, 1, 2, 5, 9, 20, top]) for _ in range(10)), reverse=True)
+            table = b''.join(bytes(rng.randrange(65, 91) for _ in range(12)) + v.to_bytes(2, 'little') for v in values)
+            g.blob(g.regions[at] + 0x8C * (c - 1), table)
+    elif routine == '000E:5AC5':
+        g.arg(0, parent)
+        frame(4, country)
+    elif routine == '000E:5CF4':
+        g.arg(0, country)
+        g.word(g.ds(0x9B43), pick([1, 2, 7]))
+    elif routine == '000E:772A':
+        bp = min(0xFF00, max(0x100, (sp + 0x2000) & 0xFFFE))
+        g.out.append(f'reg ebp {bp:#x}')
+        g.word(SS * 16 + bp - 6, game & 0xF)
+        g.word(SS * 16 + bp - 4, game >> 4)
+        g.answers([0, 0, 0, 0, 1, 0x100])
+        return g.out
     g.answers(plain)
     return g.out
 

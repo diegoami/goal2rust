@@ -16,6 +16,7 @@ use goal2_core::wave_condition;
 use goal2_core::wave_press_listing;
 use goal2_core::wave_newgame;
 use goal2_core::wave_season;
+use goal2_core::wave_retire;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -345,6 +346,11 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_season::YEARLY_AGEING => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_season::STAGE_NEWS => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_season::STAGE_END => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_retire::RETIREMENT_NEWS | wave_retire::CREATE_MANAGED_REPLACEMENT => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_retire::REPLACE_RETIREE => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_retire::MANAGED_RETIREMENT_SCAN | wave_retire::FINALS_SQUAD_PAGE | wave_retire::FINALS_SQUAD_NEWS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_retire::RANK_TABLE_INSERT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_retire::PLAY_ACTION => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
@@ -489,6 +495,14 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_season::YEARLY_AGEING => Box::pin(wave_season::yearly_ageing(cx, variant.unwrap_or(""))),
         wave_season::STAGE_NEWS => Box::pin(wave_season::stage_news(cx, variant.unwrap_or(""))),
         wave_season::STAGE_END => Box::pin(wave_season::stage_end(cx, variant.unwrap_or(""))),
+        wave_retire::RETIREMENT_NEWS => Box::pin(wave_retire::retirement_news(cx, variant.unwrap_or(""))),
+        wave_retire::CREATE_MANAGED_REPLACEMENT => Box::pin(wave_retire::create_managed_replacement(cx, variant.unwrap_or(""))),
+        wave_retire::REPLACE_RETIREE => Box::pin(wave_retire::replace_retiree(cx, variant.unwrap_or(""))),
+        wave_retire::MANAGED_RETIREMENT_SCAN => Box::pin(wave_retire::managed_retirement_scan(cx, variant.unwrap_or(""))),
+        wave_retire::RANK_TABLE_INSERT => Box::pin(wave_retire::rank_table_insert(cx, variant.unwrap_or(""))),
+        wave_retire::FINALS_SQUAD_PAGE => Box::pin(wave_retire::finals_squad_page(cx, variant.unwrap_or(""))),
+        wave_retire::FINALS_SQUAD_NEWS => Box::pin(wave_retire::finals_squad_news(cx, variant.unwrap_or(""))),
+        wave_retire::PLAY_ACTION => Box::pin(wave_retire::play_action(cx, variant.unwrap_or(""))),
         wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),

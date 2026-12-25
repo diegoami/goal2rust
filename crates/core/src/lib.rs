@@ -89,6 +89,7 @@ pub mod wave_press;
 pub mod wave_press_listing;
 pub mod wave_newgame;
 pub mod wave_season;
+pub mod wave_retire;
 pub mod wave_menu;
 pub mod wave_sel;
 pub mod wave_tak;
