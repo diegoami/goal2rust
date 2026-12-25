@@ -5155,5 +5155,91 @@ class T72Match(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
 
+class T73Rest(unittest.TestCase):
+    """T73: the last ports without a Rust body: where they are registered, that the converted news is the converter's output, and that the
+    inventory of the oracle's ports is closed. The entry forms and the inventory read the oracle; none needs a Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    MODULES = ('wave_press_listing', 'wave_newgame', 'wave_season', 'wave_retire', 'wave_route')
+
+    def source(self, name):
+        return (self.ROOT / 'crates' / 'core' / 'src' / name).read_text()
+
+    def table(self):
+        return {**cases.PRESS, **cases.LAST73}
+
+    def consts(self, modules):
+        return {a: f'{m}::{n}' for m in modules
+                for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source(m + '.rs'))}
+
+    def oracle_ports(self):
+        """Every port `oracle.build` can install: `load(['all'])`, T71's stubbed screen and T73's file service."""
+        from original_match.port import load
+        from original_match.port.newgame import HOST
+        from original_match.port.newgame_ui import STUBBED
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        for extra in (STUBBED, HOST):
+            for a, e in extra.entries.items():
+                entries.setdefault(a, e)
+        return entries
+
+    def test_the_thirty_nine_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs, consts, table = self.source('bin/case.rs'), self.consts(self.MODULES), self.table()
+        self.assertEqual((len(table), sorted(table)), (39, sorted(consts)))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], table[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            variants = {**run_all.PRESS_VARIANTS, **run_all.LAST73_VARIANTS}.get(address, ())
+            self.assertEqual(run_all.row_variants(address), variants, address)
+            self.assertEqual(oracle_coverage.variants_of(address), variants, address)
+
+    def test_the_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        entries, rust = self.oracle_ports(), self.source('bin/case.rs')
+        for address, const in self.consts(self.MODULES).items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), '
+                          r'return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_converted_news_is_what_the_converter_writes(self):
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import news_to_rust
+        self.assertEqual(news_to_rust.module(), self.source('wave_press_listing.rs'))
+
+    def test_every_oracle_port_has_a_rust_body_or_is_a_stub_without_one(self):
+        """Done-when 7. A port's Rust body is one of: an arm of the pure executor (`bin/case.rs`, `routine`); a kernel of T03 to T30, which only
+        the hybrid engine dispatches (by address, in `engine/src` or a core kernel); or none, and then the port must be a stub, which has no
+        body in the oracle either."""
+        ports = self.oracle_ports()
+        case_rs = self.source('bin/case.rs')
+        body = case_rs[case_rs.index("fn routine<'a"):case_rs.index('fn main()')]
+        arms = set(re.findall(r'(\w+)::(\w+)(?=\s*(?:\||=>))', body))
+        src = self.ROOT / 'crates' / 'core' / 'src'
+        executor = {a for p in src.glob('*.rs') for n, a in
+                    re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', p.read_text()) if (p.stem, n) in arms}
+        executor |= set(re.findall(r'"([0-9A-F]{3,4}:[0-9A-F]{4})"\s*=>', body))
+        kernels = set()
+        for p in [*(self.ROOT / 'engine' / 'src').glob('*.rs'), *(p for p in src.glob('*.rs') if not p.name.startswith('wave_'))]:
+            text = p.read_text()
+            for m in re.finditer(r'((?:"[0-9A-F]{3,4}:[0-9A-F]{4}"\s*\|?\s*)+)\)?\s*=>', text):
+                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
+            for m in re.finditer(r'const \w*(?:BODIES|LEAVES)\w*\s*:\s*\[&str;\s*\d+\]\s*=\s*\[([^\]]*)\]', text):
+                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
+            if p.name == 'routines.inc.rs':
+                kernels.update(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})",', text))
+        stubs = {a for a, e in ports.items() if e.stub}
+        without = set(ports) - executor - kernels
+        self.assertEqual(without - stubs, set())            # a port with a body in the oracle and none in Rust
+        self.assertEqual(sorted(without), ['0791:0425', '1771:3947', '1771:50F1', '214B:0661', '214B:0755', '214B:1EA1', '214B:1EBC',
+                                           '2382:0099', '2382:00E7', '2382:016D', '2382:0215', '2382:04FC', '2382:0608'])
+        # the pure executor alone does not cover these: 89 kernels that only the hybrid engine reaches
+        self.assertEqual((len(ports), len(set(ports) & executor), len((set(ports) & kernels) - executor), len(without)), (579, 477, 89, 13))
+
+
 if __name__ == '__main__':
     unittest.main()
