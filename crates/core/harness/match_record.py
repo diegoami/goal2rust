@@ -245,5 +245,5 @@ if __name__ == '__main__':
     if sys.argv[1] == '--list':
         print('\n'.join(MATCHES))
     else:
-        cache = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--cache' else str(ROOT / '.cache' / 'goal2-archaeology' / '.cache')
+        cache = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--cache' else str(ROOT / '.cache' / 'goal2-archaeology' / '.cache' / 'dl')
         record(sys.argv[1], sys.argv[2], cache)
