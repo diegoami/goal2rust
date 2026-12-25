@@ -62,7 +62,7 @@ def exercise(*args, **kwargs):
 
 def _exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=None,
              failure=None, variant=None, mutant=0, direct=False, snapshot=None,
-             controlled=False, mutations=False, profile=False, replaced=False, loop_skip=True):
+             controlled=False, mutations=False, profile=False, replaced=False, loop_skip=True, expected=False):
     rng = random.Random(case)
     m = cls(bytes(0x110000), 0x823, mutant=mutant) if cls is PortMachine else cls(bytes(0x110000), 0x823)
     mem = m.port_memory()
@@ -277,7 +277,7 @@ def _exercise(cls, case, *, root='0791:333F', tapped=True, listener=True, pause=
                 calls[root] = 1
                 PortFrame(m, mem, used[root], variant, finish).start()
             else:
-                BridgeRunner(used[root], variant, mem, calls)(m, finish)
+                BridgeRunner(used[root], variant, mem, calls, root if expected else None)(m, finish)
         reason = m.run(end, fresh=True)
         if reason == 'pause':
             suspended = [(f.entry.address, f.ss, f.sp, f.bp, f.ret_lin, f.expect_sp, f.after_sp,
