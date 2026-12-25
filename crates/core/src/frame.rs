@@ -238,6 +238,12 @@ impl<'a, H: Machine> PortFrame<'a, H> {
         Ok(Step::Call(c))
     }
 
+    /// `ret_lin`: the linear address the call it waits on returns to.
+    pub fn return_linear(&self) -> Option<u32> {
+        let h = self.cx.h();
+        self.waiting.as_ref().map(|c| h.seg(c.ret_to.0) as u32 * 16 + c.ret_to.1 as u32)
+    }
+
     /// `returned`: whether SS and SP are where the call left them (`ss == self.ss and sp == self.expect_sp`).
     pub fn returned(&self) -> Result<bool, H::Err> {
         let mut h = self.cx.h();
