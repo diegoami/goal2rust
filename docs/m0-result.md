@@ -1914,3 +1914,36 @@ By the stamps of `timing.log` (UTC, 2026-12-24 14:21 to 20:45): **about 385 min 
 Limits, in full. The squads, records, tables, clocks and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. The mutant builds ran over the first 60 cases of each row, not 500. The hours are this session's wall clock and the split is my estimate.
 
 **Input for the owner.** 339 routines since T46. 98 ports have no Rust body (17,146 Python lines in the routines): 26 in the listing style (T71, converted) and 72 by hand (T72 on).
+
+## Thirty-third sample (T71, the listing ports of the new game's screens)
+
+[confirmed: measured 2026-12-24 and 2026-12-25 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T71/` (README there); task: [T71](tasks/T71.md), the second batch of the owner's "translate the 129 untranslated routines".] The 26 ports without a Rust body that the oracle keeps as basic blocks of the original listing: 24 of the new game's screens (`newgame_ui.py`) and two of `quick.py`.
+
+### What was translated
+
+`wave_screens_listing.rs`, all converted by `tools/listing_to_rust.py`: 24,393 Rust lines for 13,108 Python lines (the 26 functions, their listing comments included): **1.86 Rust per Python line**. The converter learned the new-game module and its forms; `listing.rs` gained four flag helpers. The earlier converted files come out unchanged.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **26,000 of 26,000**: 26 main rows, with their port variants, and 26 chain rows |
+| Reach (`coverage-v1.json`, 500 cases) | in the bodies 8,440 of 8,549 lines, 1,203 of 1,238 arcs, 1,803 of 1,884 jump outcomes. The 246 items not reached (225 in bodies, 21 in helpers) are each classified; in the bodies all are branches that cannot be taken |
+| The gate (`m3-mutants-v1.json`) | **392 of 392 faults caught**, none equivalent: 389 over 60 cases, 3 over 500. 14 to 17 in each routine |
+
+What the unreached body items are: the blocks `26B9` enters only past a test of the constant 0 (109), the closing assertion of each port's block chain (78), the flag arm of a shift by a constant that is not zero (17), and 21 tests whose operands fix the answer (a constant, a compare with zero, a value bounded by an earlier branch).
+
+### What the first runs taught
+
+- **A flag register read after a call must be read once.** The converter first emitted the zero flag read and then all four flags, two reads where the port has one; the harness records reads, and the difference showed at 60 cases.
+- **Cases made from a routine's own constants were not enough.** Several paths need two or three values that agree (a record byte equal to a table byte; a string that ends in a blank with the cursor at its end). Half the seeds of seven routines are aimed at such paths, in a random stream of their own, so no other routine's cases changed.
+- **A fault can be real and never triggered.** `214B:0E41` compares a string's length with 0; the fault "with 1" was caught in no case at 60 or 500, because no case had a length of 1: the string's far pointer sat in the caller's frame and pointed at random memory. Its cases were changed, and its rows, coverage and 15 faults run again.
+- **The expected answer is the same for every fault of a routine.** Computing it once per process took a fault from about 2 minutes to under 1.
+
+### Hours, measured
+
+By the stamps of `timing.log` and the commits (UTC, 2026-12-24 21:12 to 2026-12-25 about 11:00): **about 14 h wall**. 15 min from the start to all 26 converted, registered and equal at 60 cases; about 3 h steering the cases (to 00:10); 00:55 to 07:38 the 500-case coverage, most of it waiting (runs of it were stopped by a time limit and resumed) and between messages; 07:38 to 10:32 the equality run, the gate and the receipts, most of it waiting. Working time was not measured apart from waiting. Per 100 Python lines (13,108): **0.11** wall clock.
+
+Limits, in full. The records, tables, strings, keys and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. The faults' builds ran over the first 60 cases of each row, three of them over 500. The line ratio counts the listing comments on both sides.
+
+**Input for the owner.** 365 routines since T46. 72 ports have no Rust body: they are written by hand in the oracle, so the converter does not apply (T72 on).
