@@ -5022,11 +5022,13 @@ def press_lines(routine, seed, sp):
         few = [0, pick([1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 0xFFFF])]          # a test for nothing, then one for this value
     out.append('script ' + ' '.join(str(pick(few) if few and rng.random() < 0.9 else pick(draws if rng.random() < 0.75 else signed))
                                     for _ in range(200)))
-    out.append('draws ' + ' '.join(str(rng.randrange(1 << 16)) for _ in range(64)))      # each draw within its own range
+    if rng.random() < 0.8:        # each draw within its own range; the other cases answer draws from the script, outside it too
+        out.append('draws ' + ' '.join(str(rng.randrange(1 << 16)) for _ in range(64)))
     # the answers the news' chains are steered by: the margin (signed), the result's kind and the two yes-or-no helpers
     for target, values, chance in (('0791:B71C', [0xFFFF] * 4 + [0, 0, 0, 1, 1, 2, 3, 5, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0xFFFA, 0xFF01, 0xFF00], 0.9),
                                    ('1771:5C60', [0, 0, 1, 1, 1, 2, 3, 4], 0.5), ('000E:09DB', [0, 1, 1], 0.7), ('000E:2071', [0, 0, 1], 0.7),
-                                   ('000E:1F4D', [0, 1, 1], 0.7), ('000E:0A53', [0, 1], 0.5)):
+                                   ('000E:1F4D', [0, 1, 1], 0.7), ('000E:0A53', [0, 1], 0.5), ('214B:06FA', [0, 1], 0.5),
+                                   ('000E:0B77', [0xFF00, 0xFF01, 0xFFF4, 0xFFF5, 0xFFF6, 0xFFF7, 0xFFF8, 0xFFF9, 0xFFFA, 0xFFFB, 0xFFFC, 0xFFFF, 0, 1], 0.7)):
         if rng.random() < chance:
             out.append(f'answers {target} ' + ' '.join(str(pick(values)) for _ in range(pick([5, 16, 32]))))
     return out
