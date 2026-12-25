@@ -10,6 +10,7 @@ the end state. What the scripted callee does (set AX, move SP) is not recorded: 
     python oracle.py CASE > expected.txt
 Run with PYTHONPATH holding `original_match` (goal2's vendored tree) and PYTHONHASHSEED=0.
 """
+import collections
 import importlib
 import sys
 
@@ -38,7 +39,7 @@ def fill_bytes(length, seed, mode):
 
 def parse(text):
     case = dict(fills=[], mems=[], regs={}, script=[], entry=None, load=0x823, routine=None, ss=0x2000, loads=[],
-                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[], clock=None)
+                variant=None, stop=None, badret=None, zf=[], bump=None, pokes=[], polls=[], kitkeys=[], clock=None, draws=[], answers={})
     for line in text.splitlines():
         t = line.split()
         if not t or t[0].startswith('#'):
@@ -67,10 +68,18 @@ def parse(text):
             case['zf'] = [int(x, 0) for x in t[1:]]   # T36: ZF the scripted callee leaves after each call, in turn
         elif t[0] == 'clock':
             case['clock'] = (int(t[1], 0), int(t[2], 0))  # T70: CX and DX as the host's clock answers INT 21h AH=2Ch
+        elif t[0] == 'draws':
+            case['draws'] = [int(x, 0) for x in t[1:]]   # T73: the draw 214B:06B1(n) answers 1 + next % n, as the game's generator ranges
+        elif t[0] == 'answers':
+            case['answers'][t[1]] = [int(x, 0) for x in t[2:]]   # T73: what this target's calls answer in turn, in place of the script's
         elif t[0] == 'bump':
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
         elif t[0] in ('polls', 'kitkeys'):
             case[t[0]] = [int(x, 0) for x in t[1:]]   # T60: the kit's answers to a key poll / a key read, in turn
+        elif t[0] == 'files':
+            case['files'] = [int(x, 0) for x in t[1:]]   # T73: the host file service's answers to an open (0: no such file), in turn
+        elif t[0] == 'reads':
+            case['reads'] = [b'' if x == '-' else bytes.fromhex(x) for x in t[1:]]   # T73: the data of each read, in turn
         elif t[0] == 'poke':
             # T59: each time a call with return address t[1] returns, the next value of the list is written to the byte at t[2]
             case['pokes'].append((t[1], int(t[2], 0), [int(x, 0) for x in t[3:]]))
@@ -160,6 +169,23 @@ class CaseKeys:
         self.polls, self.kitkeys, self.log, self.polled, self.keyed = case['polls'], case['kitkeys'], log, 0, 0
         if case.get('clock'):                     # T70: only then: the ports ask for it with getattr(mem.keys, 'dos_time', None)
             self.dos_time = lambda: case['clock']
+        if case.get('files') is not None:         # T73: only then: the ports ask with hasattr(mem.keys, 'open_file')
+            opens, reads, count = case['files'], case.get('reads') or [], [0, 0]
+
+            def open_file(name):
+                log.append(f'open {name}')
+                v = opens[count[0] % len(opens)] if opens else 0
+                count[0] += 1
+                return v or None
+
+            def read_file(handle, size):
+                log.append(f'read {handle} {size}')
+                data = reads[count[1] % len(reads)] if reads else b''
+                count[1] += 1
+                return data
+
+            self.open_file, self.read_file = open_file, read_file
+            self.close_file = lambda handle: log.append(f'close {handle}')
 
     def keypressed(self, site):
         self.log.append(f'poll {site}')
@@ -181,6 +207,9 @@ def build(case, module_path='original_match.port'):
     entries = {a: e for reg, _ in load_ports(['all']) for a, e in reg.entries.items()}
     from original_match.port.newgame_ui import STUBBED
     for a, e in STUBBED.entries.items():       # T71: 000E:7439, which only the new game's driver installs; the two others stay display's stubs
+        entries.setdefault(a, e)
+    from original_match.port.newgame import HOST
+    for a, e in HOST.entries.items():          # T73: the host's file service in place of 214B's DOS library
         entries.setdefault(a, e)
     entries.update(probes())
     m = PortMachine(bytes(0x110000), case['load'])
@@ -260,7 +289,8 @@ def run(case):
         frame = PortFrame(m, mem, entry, case['variant'], done=lambda f: done.append(f))
         script = list(case['script'])
         frame.start()
-        step = 0
+        step = drawn = 0
+        asked = collections.Counter()
         poked = [0] * len(case['pokes'])
         while not done:
             assert m.frames and m.frames[-1] is frame, 'frame is not waiting'
@@ -272,6 +302,13 @@ def run(case):
                 break
             m.frames.pop()
             ax = script[step % len(script)] if script else 0
+            if case['draws'] and frame.waiting.target == '214B:06B1' and frame.waiting.args:
+                ax = 1 + case['draws'][drawn % len(case['draws'])] % max(frame.waiting.args[0] & 0xFFFF, 1)
+                drawn += 1
+            listed = case['answers'].get(frame.waiting.target)
+            if listed:
+                ax = listed[asked[frame.waiting.target] % len(listed)]
+                asked[frame.waiting.target] += 1
             step += 1
             m._registers['eax'] = (m._registers['eax'] & 0xFFFF0000) | (ax & 0xFFFF)
             # the callee clobbers DX, BX, CX, SI and DI as a function of its answer and the call's number

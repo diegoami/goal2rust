@@ -1978,3 +1978,40 @@ By the stamps of `timing.log` (UTC, 2026-12-25 11:08 to about 15:10): **about 4 
 Limits, in full. The records, squads, fixtures, strings, keys and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. A case equal per routine says nothing about a whole match run through these together, and no speed was measured.
 
 **Input for the owner.** 398 routines since T46. 39 ports have no Rust body (2,179 Python lines in the routines): T73.
+
+## Thirty-fifth sample (T73, the last ports without a Rust body)
+
+[confirmed: measured 2026-12-25 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T73/` (README there); task: [T73](tasks/T73.md), the last batch of the owner's "translate the 129 untranslated routines".] The 39 ports: the season's news (11), a new game and the host's file service (9), retirements and the finals news (8), a fixture's route (5), a stage's news and end (2) and the yearly ageing (4).
+
+### What was translated
+
+- **The news, by a converter.** `tools/news_to_rust.py` turns 103 functions of `news.py` (5,554 lines) into `wave_press_listing.rs` (15,136 lines, **2.73 Rust per Python line**), with 109 lines of hand-written call helpers (`wave_press.rs`). All 11 routines were equal at the first comparison.
+- **The other 28, by hand**: `wave_newgame.rs`, `wave_season.rs`, `wave_retire.rs` and `wave_route.rs`, 4,057 lines for 1,885 lines of routine functions (**2.15**). `Host` gains `open_file`, `read_file` and `close_file`, refused by default as the port refuses without a file host.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **39,000 of 39,000**: 39 main rows, with their port variants, and 39 chain rows |
+| Reach (`coverage-v1.json`, 500 cases) | in the bodies **every line (1,994), arc (354) and jump outcome (406)**; 19 items not reached in helpers, each classified |
+| The gate (`m3-mutants-v1.json`) | 581 faults: **573 caught** (550 over 60 cases, 23 over 500), 8 equivalent with their reasons. At least 12 in each routine but `214B:1A36` (5) |
+
+### The inventory is closed
+
+Of the oracle's 579 ports, 477 have a body in the pure executor, 89 have one only as a kernel of T03 to T30 that the hybrid engine dispatches, and 13 are display stubs with no body in the oracle either. A test holds these counts. **What this does not say**: the pure executor cannot yet run a whole match by itself, because those 89 are not wired into it.
+
+### What the runs taught
+
+- **A branch chain is not reached by random answers.** The first coverage reached every body but left about 1,700 helper items, mostly in the news' chains of draws and byte tests. Draws answered within their own range, a few helpers answered from their own lists and records in small values brought that to about 300; a search of thousands of extra seeds (`tools/press_seed_search.py`) picked 61 cases that close all but the items classified.
+- **A found case is found for one row only.** A picked seed placed on a row that also runs a port variant, or on a chain row with an early stop, left the searched path. Picks are now on even main rows.
+- **60 cases miss rare arms.** 26 news faults were caught in none of the first 60 cases; 22 of them over 500.
+- **A count that was not checked was wrong.** "All 39 translated" was logged with five route routines still open; the inventory comparison found them.
+- **Unoptimised builds are enough for planted faults**: 8 s a build instead of about 50, with the same answers.
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-25 15:16 to 22:45): **about 7.5 h wall**. 46 min from the start to all 39 translated and equal; the rest was the runs and the steering of the news cases. Working time was not measured apart from waiting. Per 100 Python lines in the routines (2,179): **0.34** wall clock.
+
+Limits, in full. The records, fixtures, strings, files, keys and callee answers in the cases are synthetic, and the news cases' answers are steered and partly chosen by search: they show equality on the paths they take, not how often a game takes them. The callees draw nothing and write nothing unless a case pokes it. The chain rows end by design at a planted stop or bad return. A case equal per routine says nothing about a whole match run through these together, and no speed was measured.
+
+**Input for the owner.** 437 routines since T46; no port of the oracle with a body is left without one in Rust. Next by the roadmap is the engine milestone (whole matches compared), which needs the 89 hybrid-only kernels wired into the pure executor or the hybrid run used for it. It does not start without the owner.

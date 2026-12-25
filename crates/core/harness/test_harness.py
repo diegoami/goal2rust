@@ -659,7 +659,7 @@ class T44CorpusMode(unittest.TestCase):
         digest = hashlib.sha256()
         count = 0
         for address, far in sorted(cases.ENTRIES.items()):
-            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW or address in cases.LAST or address in cases.DEAD or address in cases.SCREENS or address in cases.MATCH:       # T46 to T72 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
+            if address in cases.NEWS1 or address in cases.SMALL or address in cases.MIX or address in cases.MORE or address in cases.NEXT or address in cases.TINY or address in cases.MID or address in cases.GEO or address in cases.ORD or address in cases.TAK or address in cases.CARD or address in cases.SHOOT or address in cases.UNPACK or address in cases.PROMPT or address in cases.STOP or address in cases.KICK or address in cases.PASS or address in cases.LEAF or address in cases.SWAP or address in cases.FOUL or address in cases.GOAL or address in cases.VIEW or address in cases.LAST or address in cases.DEAD or address in cases.SCREENS or address in cases.MATCH or address in cases.PRESS or address in cases.LAST73:       # T46 to T73 added these routines after the digest was taken; it is about the rows that existed (15,600 texts)
                 continue
             for seed in range(200):
                 for chain in ([], list(cases.chain_lines(seed))):
@@ -5153,6 +5153,155 @@ class T72Match(unittest.TestCase):
         self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+
+class T73Rest(unittest.TestCase):
+    """T73: the last ports without a Rust body: where they are registered, that the converted news is the converter's output, and that the
+    inventory of the oracle's ports is closed. The entry forms and the inventory read the oracle; none needs a Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    MODULES = ('wave_press_listing', 'wave_newgame', 'wave_season', 'wave_retire', 'wave_route')
+
+    def source(self, name):
+        return (self.ROOT / 'crates' / 'core' / 'src' / name).read_text()
+
+    def table(self):
+        return {**cases.PRESS, **cases.LAST73}
+
+    def consts(self, modules):
+        return {a: f'{m}::{n}' for m in modules
+                for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source(m + '.rs'))}
+
+    def oracle_ports(self):
+        """Every port `oracle.build` can install: `load(['all'])`, T71's stubbed screen and T73's file service."""
+        from original_match.port import load
+        from original_match.port.newgame import HOST
+        from original_match.port.newgame_ui import STUBBED
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        for extra in (STUBBED, HOST):
+            for a, e in extra.entries.items():
+                entries.setdefault(a, e)
+        return entries
+
+    def test_the_thirty_nine_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs, consts, table = self.source('bin/case.rs'), self.consts(self.MODULES), self.table()
+        self.assertEqual((len(table), sorted(table)), (39, sorted(consts)))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], table[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            variants = {**run_all.PRESS_VARIANTS, **run_all.LAST73_VARIANTS}.get(address, ())
+            self.assertEqual(run_all.row_variants(address), variants, address)
+            self.assertEqual(oracle_coverage.variants_of(address), variants, address)
+
+    def test_the_entry_forms_are_those_of_the_oracles_port_decorators(self):
+        entries, rust = self.oracle_ports(), self.source('bin/case.rs')
+        for address, const in self.consts(self.MODULES).items():
+            entry = entries[address]
+            m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), '
+                          r'return_stack_delta: (-?\d+), long: (\w+) \}', rust)
+            self.assertIsNotNone(m, const)
+            self.assertEqual((m.group(1) == 'true', int(m.group(2), 0), int(m.group(3)), m.group(4) == 'true'),
+                             (entry.far, entry.pop, entry.return_stack_delta, entry.long), address)
+            self.assertEqual(cases.ENTRIES[address], entry.far, address)
+
+    def test_the_converted_news_is_what_the_converter_writes(self):
+        sys.path.insert(0, str(self.ROOT / 'tools'))
+        import news_to_rust
+        self.assertEqual(news_to_rust.module(), self.source('wave_press_listing.rs'))
+
+    def test_the_mutants_cover_the_thirty_nine_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T73 ') or m[4].startswith('EQUIVALENT: T73')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.table():
+            if address != '214B:1A36':                     # six lines: a close behind one test, too small for twelve distinct faults
+                self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(real.get('214B:1A36', 0), 5)
+        self.assertGreaterEqual(sum(real.values()), 480)
+        planted = {(r[0], r[1]) for m in mine for r in m[3] if not isinstance(r, str)}
+        variants = {**run_all.PRESS_VARIANTS, **run_all.LAST73_VARIANTS}
+        self.assertEqual(planted, {(a, 'variant:' + v) for a, vs in variants.items() for v in vs})
+        for name, old, _, _, what in mine:
+            self.assertEqual(self.source(name).count(old), 1, what)
+
+    def test_the_picked_seeds_are_news_routines_and_leave_each_row_its_500_cases(self):
+        self.assertLessEqual(set(cases.PRESS_SEEDS), set(cases.PRESS))
+        for address, picked in cases.PRESS_SEEDS.items():
+            self.assertEqual(len(set(picked)), len(picked), address)
+            self.assertTrue(0 < len(picked) <= 250 and min(picked) >= 500, address)      # they are even rows, and none is a row already there
+            far = cases.ENTRIES[address]
+            plain = cases.case_text(address, far, picked[0], chain=['x']).replace('x\n', '')
+            self.assertEqual(cases.case_text(address, far, 0, chain=[]), plain, address)
+
+    def test_the_receipts(self):
+        out = self.ROOT / 'out' / 'T73'
+        rows = sorted(self.table())
+        receipt = json.loads((out / 'm2-results-v1.json').read_text())
+        self.assertEqual(receipt['meta'], {'cases_per_row': 500, 'partial': True, 'rows': rows})
+        self.assertEqual((sorted(receipt['routines']), sorted(receipt['chain'])), (rows, rows))
+        for kind, chain in (('routines', False), ('chain', True)):
+            for address, row in receipt[kind].items():
+                self.assertEqual((row['same'], row['cases'], row['differences']), (500, 500, []), (kind, address))
+                digest = hashlib.sha256()
+                for text in run_all.case_texts(address, self.table()[address][1], row['cases'], chain,
+                                               run_all.row_variants(address) if not chain else ()):
+                    digest.update(text.encode())
+                self.assertEqual(digest.hexdigest(), row['case_digest'], (kind, address))
+        self.assertEqual(mutants.check([out / 'm3-mutants-v1.json']), 0)
+        final = json.loads((out / 'm3-mutants-v1.json').read_text())
+        mine = [m[4] for m in mutants.MUTANTS if m[4].startswith(('T73 ', 'EQUIVALENT: T73'))]
+        self.assertEqual([r['what'] for r in final], mine)
+        self.assertEqual((len(final), sum(1 for r in final if r['equivalent'])), (581, 8))
+        self.assertEqual(sum(1 for r in final if r['cases'] == 500 and not r['equivalent']), 23)
+        first = json.loads((out / 'm3-mutants-gate-first-run-v1.json').read_text())      # kept: the first run of the faults outside the news
+        self.assertEqual((len(first), sum(1 for r in first if not sum(r['routines'].values()))), (415, 10))
+        classification = json.loads((out / 'uncovered-classification-v1.json').read_text())
+        import oracle_coverage
+        uncovered = oracle_coverage.uncovered(json.loads((out / 'coverage-v1.json').read_text()))
+        self.assertEqual(sorted(k for k, _, _ in uncovered), sorted(classification['items']))      # none stale, none missing
+        self.assertEqual([k for k, _, _ in uncovered if k.startswith('body')], [])      # every body is reached in full
+        sums = {}
+        for line in (out / 'sha256.txt').read_text().splitlines():
+            digest, name = line.split()
+            sums[name] = digest
+        self.assertEqual(sorted(sums), sorted(p.name for p in out.glob('*.json')))
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_every_oracle_port_has_a_rust_body_or_is_a_stub_without_one(self):
+        """Done-when 7. A port's Rust body is one of: an arm of the pure executor (`bin/case.rs`, `routine`); a kernel of T03 to T30, which only
+        the hybrid engine dispatches (by address, in `engine/src` or a core kernel); or none, and then the port must be a stub, which has no
+        body in the oracle either."""
+        ports = self.oracle_ports()
+        case_rs = self.source('bin/case.rs')
+        body = case_rs[case_rs.index("fn routine<'a"):case_rs.index('fn main()')]
+        arms = set(re.findall(r'(\w+)::(\w+)(?=\s*(?:\||=>))', body))
+        src = self.ROOT / 'crates' / 'core' / 'src'
+        executor = {a for p in src.glob('*.rs') for n, a in
+                    re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', p.read_text()) if (p.stem, n) in arms}
+        executor |= set(re.findall(r'"([0-9A-F]{3,4}:[0-9A-F]{4})"\s*=>', body))
+        kernels = set()
+        for p in [*(self.ROOT / 'engine' / 'src').glob('*.rs'), *(p for p in src.glob('*.rs') if not p.name.startswith('wave_'))]:
+            text = p.read_text()
+            for m in re.finditer(r'((?:"[0-9A-F]{3,4}:[0-9A-F]{4}"\s*\|?\s*)+)\)?\s*=>', text):
+                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
+            for m in re.finditer(r'const \w*(?:BODIES|LEAVES)\w*\s*:\s*\[&str;\s*\d+\]\s*=\s*\[([^\]]*)\]', text):
+                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
+            if p.name == 'routines.inc.rs':
+                kernels.update(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})",', text))
+        stubs = {a for a, e in ports.items() if e.stub}
+        without = set(ports) - executor - kernels
+        self.assertEqual(without - stubs, set())            # a port with a body in the oracle and none in Rust
+        self.assertEqual(sorted(without), ['0791:0425', '1771:3947', '1771:50F1', '214B:0661', '214B:0755', '214B:1EA1', '214B:1EBC',
+                                           '2382:0099', '2382:00E7', '2382:016D', '2382:0215', '2382:04FC', '2382:0608'])
+        # the pure executor alone does not cover these: 89 kernels that only the hybrid engine reaches
+        self.assertEqual((len(ports), len(set(ports) & executor), len((set(ports) & kernels) - executor), len(without)), (579, 477, 89, 13))
 
 
 if __name__ == '__main__':

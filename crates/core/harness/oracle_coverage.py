@@ -88,6 +88,9 @@ def entry_functions():
     from original_match.port.newgame_ui import STUBBED      # T71: as oracle.build
     for a, e in STUBBED.entries.items():
         ents.setdefault(a, e)
+    from original_match.port.newgame import HOST            # T73: as oracle.build
+    for a, e in HOST.entries.items():
+        ents.setdefault(a, e)
     ents.update(oracle.probes())
     return ents
 

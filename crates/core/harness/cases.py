@@ -326,6 +326,27 @@ MATCH = {'0791:970C': ('match_clock', False), '0791:97D0': ('match_tick_loop', F
 MATCH_SQUADS = ('0791:A3DE', '0791:A4A1', '0791:AD8F', '0791:AFA3', '0791:B11F', '000E:6970', '0791:B602', '0791:BB2F', '0791:D47E',
                 '0791:BC5D', '0791:D050', '0791:F1F6', '0791:B71C', '0791:B7FA', '0791:BA4E', '1771:3558', '1771:3651')
 ENTRIES.update({a: far for a, (_, far) in MATCH.items()})
+
+# T73: the season's news (converted into wave_press_listing.rs)
+PRESS = {'000E:01FA': ('unmanage_country', False), '000E:045D': ('crowd_animation', False), '000E:11D9': ('result_column', False),
+         '000E:2071': ('recommend_pool_player', False), '000E:26F2': ('secondary_result_column', False),
+         '000E:319B': ('result_headline_and_sack', False), '000E:3CC8': ('statistics_fan_quote', False),
+         '000E:4440': ('statistics_manager_quote', False), '000E:4A87': ('statistics_board_quote', False),
+         '000E:4DB7': ('headline_statistics_pages', False), '000E:4E0E': ('post_match_news_and_sack', False)}
+ENTRIES.update({a: far for a, (_, far) in PRESS.items()})
+
+# T73: a new game, retirements, a fixture's route, a stage's end and the yearly ageing
+LAST73 = {'1771:0021': ('manager_count_menu', False), '1771:011B': ('open_data_file', False), '1771:018A': ('load_goal_dat', True),
+          '1771:97CC': ('make_squad', True), '1771:9A40': ('load_countries', False), '1771:9B85': ('init_new_game', True),
+          '214B:1A36': ('dos_close_handle', True), '214B:1B47': ('dos_read_file', True), '214B:1BF5': ('dos_open_file_rw', True),
+          '1771:96D3': ('make_player', True), '1771:7E80': ('recreate_retired_player', False), '1771:7FDF': ('age_country_squad', False),
+          '1771:80DA': ('yearly_ageing', False), '000E:60CB': ('stage_news', True), '1771:8208': ('stage_end', True),
+          '000E:50D4': ('retirement_news', False), '000E:54F0': ('create_managed_replacement', False), '000E:56F3': ('replace_retiree', False),
+          '000E:57E5': ('managed_retirement_scan', False), '1771:1B2E': ('rank_table_insert', True), '000E:5AC5': ('finals_squad_page', False),
+          '000E:5CF4': ('finals_squad_news', False), '000E:772A': ('play_action', False),
+          '000E:6685': ('news_competition_result', False), '000E:6C21': ('maybe_ask_watch_match', False),
+          '000E:6CA7': ('route_fixture', False), '000E:70B9': ('play_round_body', False), '0791:E80D': ('ask_watch_match', True)}
+ENTRIES.update({a: far for a, (_, far) in LAST73.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -400,7 +421,16 @@ def corpus_entry(routine, seed):
     return entries[seed % len(entries)] if entries else None
 
 
+PRESS_SEEDS_FILE = Path(__file__).with_name('press_seeds.json')
+# T73: seeds a search found to reach branches of a news routine's chains (tools/press_seed_search.py): they are that routine's even main
+# rows from 0 (an odd row runs a port variant and a chain row stops early, either of which leaves the searched path)
+PRESS_SEEDS = json.loads(PRESS_SEEDS_FILE.read_text()) if PRESS_SEEDS_FILE.exists() else {}
+
+
 def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None, frames=None):
+    picked = PRESS_SEEDS.get(routine, ())
+    if not chain and seed % 2 == 0 and 0 <= seed // 2 < len(picked):
+        seed = picked[seed // 2]
     entry = corpus_entry(routine, seed) if script is None else None
     if entry:
         seed, script = entry['seed'], entry['script']          # T43: the entry's base seed (the generic part) and the answers the search chose
@@ -504,6 +534,10 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(screens_lines(routine, seed, sp))
     if routine in MATCH and hand:
         lines.extend(match_lines(routine, seed, sp))
+    if routine in PRESS and hand:
+        lines.extend(press_lines(routine, seed, sp))
+    if routine in LAST73 and hand:
+        lines.extend(last73_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -4868,6 +4902,506 @@ def match_squads(routine, rng, out, regions, arg, poke, byte, words):
         out.append(f'mem {players + 0x14 * p + 0xD:#x} {energy:02x}{pick([0, 0, 1, 16, 0x7F, 0x80, 0xFF]):02x}')
         out.append(f'mem {ds(0x0E82):#x} ' + bytes(pick([0, 1, 2, 5, 20, 33, 0x80]) for _ in range(4)).hex())
     return [0, 0, 0, 1, 1, 2, 3, 5, home, away, 20]
+
+
+def press_lines(routine, seed, sp):
+    """T73: extra case lines for the news routines, in a stream of their own: the far pointers and small records they follow, the caller's
+    frames (a parent, and for the nested ones a grandparent) with the fixture, the side and the country, and the scripted answers."""
+    rng = random.Random(seed * 15013 + 74)
+    out = []
+    pick = rng.choice
+    ds = lambda off: DS_LINEAR + off
+    le = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    byte = lambda lin, v: out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+    word = lambda lin, v: out.append(f'mem {lin:#x} {le(v)}')
+    for at, length in ((0, 0x1200), (0x6000, 0x4B00)):
+        out.append(f'fill {ds(at):#x} {length:#x} {seed * 2 + 51 + at} {["sparse", "small", "full"][seed % 3]}')
+    regions = {}
+    for n, at in enumerate((0x9B68, 0x9B6C, 0x9B70, 0x9B74, 0x9B78, 0xA917, 0xA91B, 0xA91F, 0xA923, 0xA927, 0xA92B, 0xA92F, 0xA96A, 0xA96E)):
+        region, j = 0x40000 + 0x2000 * n, pick([0, 0, 1, 7, 0x100])
+        regions[at] = region
+        out.append(f'fill {region:#x} 0x800 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
+        out.append(f'mem {ds(at):#x} {le((region & 0xF) + 16 * j)}{le((region >> 4) - j)}')
+    below = max(0, sp - 0x800)
+    if sp > below:
+        out.append(f'fill {SS * 16 + below:#x} {sp - below:#x} {seed * 2 + 49} {pick(["sparse", "small", "full"])}')
+    countries, players = regions[0xA917], regions[0xA91B]
+    used = [0, 1, 2, 3]
+    home, away = pick(used), pick(used)
+    for c in used:
+        base = countries + 0xBF * c
+        out.append(f'mem {base:#x} ' + ''.join(le(pick([0, 1]) if rng.random() < 0.1 else rng.randrange(1, 40)) for _ in range(20)))
+        byte(base + 0x2E, pick([0x80, 0x81, 0x82, 0x83]))
+        # T73: the record past the squad words in small values: the news tests its bytes against 0, 1, 2 and 3
+        dominant = pick([0, 1, 1, 2, 3, 4, 5, 6, 7])
+        out.append(f'mem {base + 0x28:#x} ' + bytes(dominant if rng.random() < 0.6 else pick([0, 0, 1, 2, 3, 4, 5, 6, 7, 0x80]) for _ in range(0x97)).hex())
+        byte(base + 2, pick([0, 1, 2, 0x7F, 0xFF]))
+        byte(base + 0xBE, pick([0, 0, 1, 0xFF]))
+    for p in range(40):
+        record = [rng.randrange(256) for _ in range(0x14)]
+        record[6], record[7] = pick([0, 1, 2, 3, 4, 5]), pick([0, 1, 1, 2, 3])
+        out.append(f'mem {players + 0x14 * p:#x} ' + bytes(record).hex())
+    out.append(f'mem {regions[0xA927]:#x} ' + ''.join(le(rng.randrange(40)) for _ in range(0x100)))
+    for k in range(8):
+        word(ds(0x6D18) + 2 * k, pick([0, 1, 2, 5, 40, 100, 0xFFC0]))           # 0xFFC0: the pool's limit wraps below its start
+    for k in range(0, 0x20):                                  # the tallies by side, ten bytes a side
+        byte(ds(0x7B7E) + k, pick([0, 0, 1, 2, 3, 5, 9, 10, 11, 0x7F, 0x80, 0xFF]))
+    byte(ds(0x22), pick([0, 1, 2, 3, 4, 5]))
+    game = regions[0xA923]
+    for k in range(0x10, 0x20):
+        byte(game + k, pick([0, 0, 1]))
+    word(game + 0x38, pick([0, 1, 2, 3, 0x100, 0xFFFF]))
+
+    side = pick([0, 1, 0, 1, 2, 0xFF])
+    kind = pick([0xCB, 0x67, 0xC9, 0x65, 0xC8, 8, 0, 1, 2, 5, 0xFE])
+    winner = pick([0, 1, 2] + [side & 0xFF] * 8)
+    goals = [pick([0, 0, 1, 2, 3, 6, 0xFE]), pick([0, 0, 1, 2, 3, 6])]
+    deep = rng.random() < 0.5         # half the cases pass the first gates of the chains: a plain kind, the caller's side the winner, no tallies
+    if deep:
+        kind, winner = pick([0, 0, 1, 1, 2, 5, 0xFE]), side & 0xFF
+        for k in range(0, 0x20):
+            byte(ds(0x7B7E) + k, 0)
+    record = goals + [kind, winner] + list(bytes.fromhex(le(home) + le(away)))
+    fixture, j = 0x60000 + 0x10 * rng.randrange(8), pick([0, 1, 7])
+    out.append(f'mem {fixture:#x} ' + bytes(record).hex())
+    far = le((fixture & 0xF) + 16 * j) + le((fixture >> 4) - j)
+    first = (sp + 2) & 0xFFFF
+    arg = lambda k, v: word(SS * 16 + ((first + 2 * k) & 0xFFFF), v)
+    parent = rng.randrange(0x9000, 0x9100) & ~1
+    grand = (parent + 0x200) & 0xFFFF
+    at = lambda bp, off: SS * 16 + ((bp + off) & 0xFFFF)
+
+    def frame(bp, up):
+        byte(at(bp, -1), side)
+        kinds = [0, 1, 2, 3] if routine == '000E:319B' else [0, 1, 2, 5]      # 319B tests its grandparent's byte for 1, 2 and 3
+        out.append(f'mem {at(bp, -0x1B):#x} ' + bytes(1 if deep else pick(kinds) for _ in range(0x18)).hex())
+        word(at(bp, -6), rng.randrange(1, 21))           # after the block: the index of the byte the headline chain tests
+        word(at(bp, -8), pick([0, 1, 2, 5]))
+        if up is None:
+            out.append(f'mem {at(bp, 4):#x} {far}')
+            word(at(bp, 8), pick([home, away]))
+        else:
+            word(at(bp, 4), up)
+
+    if routine in ('000E:11D9', '000E:26F2', '000E:4DB7'):
+        arg(0, parent)
+        frame(parent, None)
+    elif routine in ('000E:2071', '000E:319B', '000E:3CC8', '000E:4440', '000E:4A87'):
+        arg(0, parent)
+        arg(1, pick([0, 1, 6, 12]))
+        frame(parent, grand)
+        frame(grand, None)
+    elif routine == '000E:4E0E':
+        out.append(f'mem {SS * 16 + (first & 0xFFFF):#x} {far}')
+        arg(2, pick([home, away, away, 7]))
+        for k in range(20):
+            byte(ds(0x7BD1) + 3 * (k + 1), rng.randrange(1, 12))
+            word(ds(0x7BD1) + 3 * (k + 1) - 2, rng.randrange(1, 40))
+        byte(game + 0x3E, pick([0, 1, 2]))
+        if rng.random() < 0.2:       # [bp - 2], cleared at 4E1D and tested at 4F76: only a callee could change it, here the key wait 05F6
+            out.append(f'poke 000E:4F72 {SS * 16 + ((sp - 4) & 0xFFFF):#x} 1')
+    elif routine == '000E:01FA':
+        c = rng.randrange(4)
+        arg(0, c)
+        table = regions[0xA91F]
+        i = rng.randrange(4)
+        byte(table + 3 * (c + 0x80), i)
+        record = regions[0xA92F] + 0x48 * i
+        zeros = pick([0x15, 0x16, 0x20, 0x23, 0x24, 0x25, 0x30]) - 1
+        out.append(f'mem {record:#x} ' + ''.join(le(0 if k < zeros else rng.randrange(1, 0x40)) for k in range(0x40)))
+        for k in range(1, 0x40):
+            byte(regions[0xA92B] + 8 * k - 8, pick([0xFE, 0xFE, 0, 1]))
+        word(ds(0x6D18) + 2 * c, pick([0, 1, 7, 0xFFB0, 0xFFB1, 0xFFFF]))
+    elif routine == '000E:045D':
+        arg(0, pick([0, 1, 5]))
+        arg(1, pick([0, 1, 5, 100]))
+        out.append(f'fill {regions[0xA96A]:#x} 0x2000 {seed * 2 + 99} {pick(["sparse", "small", "full"])}')
+
+    out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5, 7]))))
+    draws = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    signed = [0xFFFA, 0xFFF5, 0xFFF4, 0xFF01, 0xFF00, 0xFFFF, 0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0x100, 0x101, 0xFF, 0x7FFF, 0x8000]
+    # most cases answer from one to three values only, so that a chain of tests on successive answers (a draw of 4 after a kind of 1) is met
+    few = [pick(draws if rng.random() < 0.8 else signed) for _ in range(pick([1, 2, 2, 3, 3]))] if rng.random() < 0.7 else None
+    if rng.random() < 0.4:
+        few = [0, pick([1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 0xFFFF])]          # a test for nothing, then one for this value
+    out.append('script ' + ' '.join(str(pick(few) if few and rng.random() < 0.9 else pick(draws if rng.random() < 0.75 else signed))
+                                    for _ in range(200)))
+    if rng.random() < 0.8:        # each draw within its own range; the other cases answer draws from the script, outside it too
+        out.append('draws ' + ' '.join(str(rng.randrange(1 << 16)) for _ in range(64)))
+    # the answers the news' chains are steered by: the margin (signed), the result's kind and the two yes-or-no helpers
+    for target, values, chance in (('0791:B71C', [0xFFFF] * 4 + [0, 0, 0, 1, 1, 2, 3, 5, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0xFFFA, 0xFF01, 0xFF00], 0.9),
+                                   ('1771:5C60', [0, 0, 1, 1, 1, 2, 3, 4], 0.5), ('000E:09DB', [0, 1, 1], 0.7), ('000E:2071', [0, 0, 1], 0.7),
+                                   ('000E:1F4D', [0, 1, 1], 0.7), ('000E:0A53', [0, 1], 0.5), ('214B:06FA', [0, 1], 0.5),
+                                   ('000E:0B77', [0xFF00, 0xFF01, 0xFFF4, 0xFFF5, 0xFFF6, 0xFFF7, 0xFFF8, 0xFFF9, 0xFFFA, 0xFFFB, 0xFFFC, 0xFFFF, 0, 1], 0.7)):
+        if rng.random() < chance:
+            out.append(f'answers {target} ' + ' '.join(str(pick(values)) for _ in range(pick([5, 16, 32]))))
+    return out
+
+
+class Last73:
+    """T73: the common part of the new game's, retirement, route, stage and ageing cases, in a stream of their own: the data segment, the
+    far pointers and what they hold, and helpers to lay out records, arguments and answers."""
+
+    def __init__(self, routine, seed, sp, regions):
+        self.rng = random.Random(seed * 15013 + 75)
+        self.out, self.seed = [], seed
+        self.first = (sp + (4 if LAST73[routine][1] else 2)) & 0xFFFF
+        rng, out = self.rng, self.out
+        for at, length in ((0, 0x1200), (0x6000, 0x4B00)):
+            out.append(f'fill {DS_LINEAR + at:#x} {length:#x} {seed * 2 + 51 + at} {["sparse", "small", "full"][seed % 3]}')
+        self.regions = {}
+        for n, at in enumerate(regions):
+            region, j = 0x40000 + 0x2000 * n, rng.choice([0, 0, 1, 7, 0x100])
+            self.regions[at] = region
+            out.append(f'fill {region:#x} 0x800 {seed * 2 + 61 + 2 * n} {rng.choice(["sparse", "small", "full"])}')
+            out.append(f'mem {DS_LINEAR + at:#x} {self.le((region & 0xF) + 16 * j)}{self.le((region >> 4) - j)}')
+        below = max(0, sp - 0x800)
+        if sp > below:
+            out.append(f'fill {SS * 16 + below:#x} {sp - below:#x} {seed * 2 + 49} {rng.choice(["sparse", "small", "full"])}')
+
+    @staticmethod
+    def le(v):
+        return (v & 0xFFFF).to_bytes(2, 'little').hex()
+
+    def pick(self, values):
+        return self.rng.choice(values)
+
+    def byte(self, lin, v):
+        self.out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+
+    def word(self, lin, v):
+        self.out.append(f'mem {lin:#x} {self.le(v)}')
+
+    def blob(self, lin, data):
+        self.out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def ds(self, off):
+        return DS_LINEAR + off
+
+    def arg(self, k, v):
+        self.word(SS * 16 + ((self.first + 2 * k) & 0xFFFF), v)
+
+    def poke(self, ret, off, values):
+        self.out.append(f'poke {ret} {DS_LINEAR + off:#x} ' + ' '.join(map(str, values)))
+
+    def string(self, lin, n, spaces=False):
+        chars = [self.pick([65, 66, 97, 46, 32] if spaces else [65, 66, 97, 46]) for _ in range(n)]
+        self.blob(lin, [n] + chars)
+
+    def answers(self, values, count=200):
+        self.out.append('zf ' + ' '.join(str(self.rng.randrange(2)) for _ in range(self.pick([2, 3, 5, 7]))))
+        self.out.append('script ' + ' '.join(str(self.pick(values)) for _ in range(count)))
+
+
+def last73_lines(routine, seed, sp):
+    if routine in ('1771:0021', '1771:011B', '1771:018A', '1771:97CC', '1771:9A40', '1771:9B85', '214B:1A36', '214B:1B47', '214B:1BF5'):
+        return newgame_lines(routine, seed, sp)
+    if routine in ('1771:96D3', '1771:7E80', '1771:7FDF', '1771:80DA', '000E:60CB', '1771:8208'):
+        return season_lines(routine, seed, sp)
+    if routine in ('000E:50D4', '000E:54F0', '000E:56F3', '000E:57E5', '1771:1B2E', '000E:5AC5', '000E:5CF4', '000E:772A'):
+        return retire_lines(routine, seed, sp)
+    if routine in ('000E:6685', '000E:6C21', '000E:6CA7', '000E:70B9', '0791:E80D'):
+        return route_lines(routine, seed, sp)
+    raise KeyError(routine)
+
+
+def newgame_lines(routine, seed, sp):
+    """T73: the new game's routines and the host's file service: the game record, the manager-count menu's keys, the country records, the
+    squad table DS:9F02, the file name and the service's answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA917, 0xA91F, 0xA978, 0xA92B, 0xA96A, 0xA96E))
+    pick, le = g.pick, g.le
+    plain = [0, 0, 1, 1, 2, 3, 5, 0xFF, 0x100, 0xFFFF]
+    if routine == '1771:0021':
+        g.byte(g.regions[0xA923], pick([0, 0, 0, 0, 1]))
+        g.word(g.ds(0x0C4E), pick([0, 1, 2, 5, 6]))
+        g.blob(g.ds(0x0C4F), [pick([0, 1, 2, 5]) for _ in range(8)])
+        keys = [pick([0xAE, 0xAF, 0x0D, 0x41, 0x30, 0x37, 0x1B if g.rng.random() < 0.3 else 0x20]) for _ in range(pick([0, 1, 2, 4]))]
+        g.poke('1771:00A9', 0xA976, keys + [pick([0x31, 0x32, 0x36, 0x0D, 0x31])] + [0x31] * 6)
+    elif routine == '1771:011B':
+        name = 0x60000 + 2 * g.rng.randrange(8)
+        g.string(name, pick([0, 1, 8, 20, 30]))
+        g.arg(0, name & 0xF)
+        g.arg(1, name >> 4)
+    elif routine in ('1771:97CC', '1771:9A40', '1771:9B85'):
+        countries = g.regions[0xA917]
+        if routine == '1771:97CC':
+            c = pick([0, 1, 2, 5])
+            g.arg(0, c)
+            base = countries + 0xBF * c
+            g.blob(base, b''.join(g.rng.randrange(40).to_bytes(2, 'little') for _ in range(20)))
+            g.blob(base + 0x2A, [g.rng.randrange(256), g.rng.randrange(256)])
+            g.byte(base + 0x2E, pick([0, 1, 5, 40, 0x80, 0xFF]))
+        if routine == '1771:9B85':
+            g.word(g.ds(0xA9FD), pick([1990, 1991, 1992, 1993, 1994, 0xFFFF, 0, 3, g.rng.randrange(1 << 16)]))
+            g.blob(g.ds(0x118E), [pick([0, 1, 2, 3, 8]) for _ in range(4)])
+    elif routine == '214B:1BF5':
+        name = 0x60000 + 2 * g.rng.randrange(8)
+        g.string(name, pick([0, 1, 8, 20, 0x50, 0x60]), spaces=g.rng.random() < 0.3)
+        g.arg(0, name & 0xF)
+        g.arg(1, name >> 4)
+    elif routine == '214B:1B47':
+        count = pick([0, 1, 2, 5, 16, 40])
+        buffer = 0x60000 + 2 * g.rng.randrange(8)
+        g.arg(0, count)
+        g.arg(1, buffer & 0xF)
+        g.arg(2, buffer >> 4)
+        g.word(g.ds(0xAAA4), pick([0, 5, 5, 5, 6]))
+    elif routine == '214B:1A36':
+        g.word(g.ds(0xAAA4), pick([0, 5, 6]))
+    if routine in ('214B:1BF5', '214B:1B47', '214B:1A36') and g.rng.random() < 0.9:     # one case in ten has no file host: refused
+        g.out.append('files ' + ' '.join(str(pick([0, 5, 5, 7])) for _ in range(3)))
+        reads = [bytes(g.rng.randrange(256) for _ in range(pick([0, 1, 2, 5, 16, 40, 60]))) for _ in range(3)]
+        g.out.append('reads ' + ' '.join(r.hex() or '-' for r in reads))
+    g.answers(plain)
+    return g.out
+
+
+def season_lines(routine, seed, sp):
+    """T73: the yearly ageing and the stage's news and end: the player, country and game records, the draw tables and the answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91B, 0xA927, 0x9B68, 0x9B70))
+    pick, le = g.pick, g.le
+    game, players = g.regions[0xA923], g.regions[0xA91B]
+    countries, tables = 0x70000, 0x78000
+    for at, lin, length in ((0xA917, countries, 0x6200), (0xA933, tables, 0x4000)):     # too large for the 0x2000 spacing of the other regions
+        g.out.append(f'fill {lin:#x} {length:#x} {seed * 2 + 101 + at} {pick(["sparse", "small", "small"])}')
+        g.out.append(f'mem {g.ds(at):#x} {le(lin & 0xF)}{le(lin >> 4)}')
+    g.word(g.ds(0x6D18), pick([0, 1, 7, 40]))
+    for k in range(1, 8):
+        g.word(g.ds(0x6D18) + 2 * k, pick([0, 1, 7, 40, 100]))
+    g.blob(g.regions[0xA927], b''.join(g.rng.randrange(40).to_bytes(2, 'little') for _ in range(0x100)))
+    plain = [0, 0, 1, 1, 2, 3, 5, 0x80, 0xFF, 0x100, 0xFFFF]
+    country = pick([1, 2, 3, 5, 40])
+
+    def squad(c):
+        g.blob(countries + 0xBF * c, b''.join(g.rng.randrange(1, 40).to_bytes(2, 'little') for _ in range(20)))
+        g.byte(countries + 0xBF * c + 0x2E, pick([0x80, 0x81, 0x82, 0x83, 0x81]))
+        g.byte(countries + 0xBF * c + 0x2C, pick([1, 2, 3, 5]))
+
+    if routine == '1771:96D3':
+        g.arg(0, pick([0, 1, 0x100, 0xFF]))
+        g.arg(1, pick([0, 1, 2, 3]))
+        g.arg(2, country)
+        g.arg(3, g.rng.randrange(40))
+        g.blob(g.ds(0x118A), [pick([0, 1, 5, 20, 30]) for _ in range(4)])
+    elif routine == '1771:7E80':
+        g.arg(0, g.rng.randrange(40))
+        g.blob(g.ds(0x110C), [pick([0, 1, 5, 17, 30]) for _ in range(4)])
+    elif routine == '1771:7FDF':
+        squad(country)
+        g.arg(0, country)
+        g.word(g.ds(0x6D18) + 2 * pick([0, 1, 2, 3]), pick([0, 1, 5, 0xFFB0, 0xFFB1, 0xFFFF]))
+    elif routine == '1771:80DA':
+        for c in range(1, 129):
+            g.byte(countries + 0xBF * c + 0x2E, pick([0x80, 0x81, 0x82, 0x83]))
+            if c < 8:
+                g.blob(countries + 0xBF * c + 0x3B, [pick([0, 1, 2, 3, 9]) for _ in range(6)])
+        g.blob(game + 0x3C, [pick([1, 2, 3, 5, 7, 4]), 1, 0, 0, pick([0, 1, 1, 2, 0xFF])])
+        g.blob(game + 0x19 - 6, [pick([0, 1, 2, 3, 9]) for _ in range(30)])
+        g.word(game + 0x38, pick([0, 1, 0x100, 0xFFFF]))
+    elif routine == '000E:60CB':
+        manager = pick([1, 2, 3])
+        squad(country)
+        g.arg(0, country)
+        g.byte(game + 1, manager)
+        g.byte(game + 0x40, pick([0, 0, 1, 0xFF]))
+        g.word(game + 0x36, pick([country, 1, 2]))
+        for k in range(1, 8):
+            g.word(game + 0x2C + 2 * k, pick([country, country, 1, 2]))
+        for k in range(8):
+            g.byte(game + 7 + k, pick([0, 1, 2]))
+        for m in range(4):
+            g.byte(game + m + 1, pick([0, 0, 1, 2]))
+        # the draw tables: words that are often the country itself
+        g.out.append(f'mem {tables:#x} ' + ''.join(le(pick([country, 1, 2, 3, 7])) for _ in range(0x1000)))
+        g.answers([0, 0, 1, 1, 2, 3, country, 0x40, 0x80, 0xFF, 0x100, 0x7FFF, 0x8000, 0xFFFF, 20, 60, 130])
+        return g.out
+    elif routine == '1771:8208':
+        g.byte(game + 0x3D, pick([1, 1, 1, 0, 2, 3]))
+        g.byte(game + 0x3C, pick([2, 3, 4, 5, 7, 8, 1]))
+    g.answers(plain)
+    return g.out
+
+
+def retire_lines(routine, seed, sp):
+    """T73: the retirement and finals-news routines: the game, country and player records, the pool words, the ranking tables, the
+    enclosing frame of the nested ones and the answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91B, 0xA927, 0x9B68, 0x9B6C, 0x9B70, 0xA91F, 0xA92B, 0xA937, 0xA93B))
+    pick, le, rng = g.pick, g.le, g.rng
+    game, players, pool = g.regions[0xA923], g.regions[0xA91B], g.regions[0xA927]
+    countries = 0x70000
+    g.out.append(f'fill {countries:#x} 0x6200 {seed * 2 + 101} {pick(["sparse", "small", "small"])}')
+    g.out.append(f'mem {g.ds(0xA917):#x} {le(countries & 0xF)}{le(countries >> 4)}')
+    country, manager = pick([1, 2, 3, 5, 40]), pick([1, 2, 3])
+    parent = min(0xFF00, max(0x100, (sp + 0x4000) & 0xFFFE))
+
+    def frame(off, v):
+        g.word(SS * 16 + ((parent + off) & 0xFFFF), v)
+
+    # the squad's twenty players are 1..20, the manager's eighty pool words 21..100; `low` of them rate below DS:0x76 + 4
+    base = pick([0, 1, 7, 40, 0, 1, 7, 40, 0xFFC0])     # 0xFFC0: the pool's limit wraps below its start and the walk is skipped
+    g.blob(countries + 0xBF * country, b''.join(k.to_bytes(2, 'little') for k in range(1, 21)))
+    g.byte(countries + 0xBF * country + 0x2E, 0x80 + manager)
+    g.byte(countries + 0xBF * country + 0x2C, pick([1, 2, 3, 5]))
+    g.word(g.ds(0x6D18) + 2 * manager, base)
+    g.blob(pool + 2 * (base if base < 0x100 else 0), b''.join(k.to_bytes(2, 'little') for k in range(21, 101)))
+    g.byte(g.ds(0x76), 10)
+    g.byte(g.ds(0x77), pick([10, 10, 5, 20, 120]))
+    g.byte(g.ds(0x78), pick([8, 12, 30]))
+    g.byte(g.ds(0x79), pick([8, 12, 30]))
+    low = set(rng.sample(range(1, 101), pick([0, 1, 18, 19, 20, 20, 21, 40])))
+    records = bytearray(rng.choice([0, 0, 1, 2, 5]) for _ in range(20 * 101))
+    for k in range(101):
+        records[20 * k + 1] = 0 if k in low else 100
+        records[20 * k + 3] = pick([0x7F, 0x80, 0x90, 0xA0, 0x10])
+        records[20 * k + 8:20 * k + 10] = pick([0, 1, 2, 5, 7, 8, 9, 100, 0x8000]).to_bytes(2, 'little')
+        records[20 * k + 0xA:20 * k + 0xC] = pick([0, 1, 2, 9, 20]).to_bytes(2, 'little')
+    g.blob(players, records)
+    g.byte(game, pick([1, 2, 3]))
+    g.byte(game + 1, pick([1, 2, 3]))
+    g.word(game + 0x38, pick([0, 1, 1, 2, 0x100]))
+    g.byte(game + 0x40, pick([0, 0, 1, 0xFF]))
+    g.word(game + 0x36, pick([country, 1, 2]))
+    for k in range(1, 6):
+        g.word(game + 0x2C + 2 * k, pick([country, country, 1, 2]))
+    for m in range(5):
+        for k in (0x13, 0x41, 0x47, 0x4D):
+            g.byte(game + k + m, pick([0, 0, 0, 0, 0, 1]))
+    plain = [0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 0x20, 0x80, 0xFF, 0x100, 0xFFFF]
+
+    if routine == '000E:50D4':
+        word = rng.randrange(1, 100)
+        g.arg(0, parent)
+        g.arg(1, word)
+        frame(4, country)
+        g.answers([0, 1, 1, 2, 2, 3, 3, 4, 1, 2, 0x80, 0x90, 0xFFFF])
+        return g.out
+    if routine in ('000E:54F0', '000E:56F3'):
+        word = rng.randrange(1, 100)
+        for off, v in ((4, country), (-9, rng.randrange(1, 100)), (-7, manager), (-3, rng.randrange(1, 20)), (-0xD, pick([0, 1, 0x100]))):
+            frame(off, v)
+        g.arg(0, parent)
+        if routine == '000E:54F0':
+            g.arg(1, word)
+        else:
+            g.arg(1, pick([0, 1, 1, 0x100]))
+            g.arg(2, word)
+    elif routine == '000E:57E5':
+        g.arg(0, country)
+        g.answers([0] * 30 + [1, 0xFF00])       # 0xFF00: nothing in AL, a word with the sign bit (58B0 cdq)
+        return g.out
+    elif routine == '1771:1B2E':
+        word, c, flag = rng.randrange(1, 100), pick([1, 2, 3]), pick([0, 0, 1])
+        g.arg(0, flag)
+        g.arg(1, c)
+        g.arg(2, word)
+        for at in (0xA937, 0xA93B):
+            top = pick([0, 2, 9, 20, 40])
+            values = sorted((rng.choice([0, 1, 2, 5, 9, 20, top]) for _ in range(10)), reverse=True)
+            table = b''.join(bytes(rng.randrange(65, 91) for _ in range(12)) + v.to_bytes(2, 'little') for v in values)
+            g.blob(g.regions[at] + 0x8C * (c - 1), table)
+    elif routine == '000E:5AC5':
+        g.arg(0, parent)
+        frame(4, country)
+    elif routine == '000E:5CF4':
+        g.arg(0, country)
+        g.word(g.ds(0x9B43), pick([1, 2, 7]))
+    elif routine == '000E:772A':
+        bp = min(0xFF00, max(0x100, (sp + 0x2000) & 0xFFFE))
+        g.out.append(f'reg ebp {bp:#x}')
+        g.word(SS * 16 + bp - 6, game & 0xF)
+        g.word(SS * 16 + bp - 4, game >> 4)
+        g.answers([0, 0, 0, 0, 1, 0x100])
+        return g.out
+    g.answers(plain)
+    return g.out
+
+
+def route_lines(routine, seed, sp):
+    """T73: a fixture's route: the game record's cursor, managers and stage, the fixtures, the countries, the watch prompt's words and the
+    answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91F, 0xA92B, 0xA93F, 0x9B68))
+    pick, le, rng = g.pick, g.le, g.rng
+    game, fixtures = g.regions[0xA923], g.regions[0xA92B]
+    countries = 0x70000
+    g.out.append(f'fill {countries:#x} 0x6200 {seed * 2 + 101} {pick(["sparse", "small", "small"])}')
+    g.out.append(f'mem {g.ds(0xA917):#x} {le(countries & 0xF)}{le(countries >> 4)}')
+    plain = [0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 0x20, 0x80, 0xFF, 0x100, 0xFFFF]
+    for c in range(1, 9):
+        g.byte(countries + 0xBF * c + 0x2C, pick([1, 2, 3, 4, 5]))
+        g.byte(countries + 0xBF * c + 0x2E, pick([1, 2, 0x7F, 0x80, 0x81, 0x82, 0x83]))
+    start = pick([1, 2, 3, 5])
+    count = pick([0, 1, 2, 3])
+    g.byte(game, count)
+    for k in range(1, 5):
+        g.byte(g.regions[0xA91F] + 3 * (k + 0x80), pick([1, 2, 3, 4]))
+
+    def fixture(k, lin):
+        """A fixture record: the gate byte, the kind, the two countries (the second word is also the one the continent is read from)."""
+        kind = pick([0, 0, 1, 2, 3, 7, 0x67, 0x67, 0xCB, 0xCB, rng.randrange(256)])
+        g.blob(lin, [pick([0, 1, 0xFE, 0xFE]), rng.randrange(256), kind, rng.randrange(256)])
+        g.word(lin + 4, rng.randrange(1, 9))
+        g.word(lin + 6, rng.randrange(1, 9))
+
+    for k in range(1, 16):
+        fixture(k, fixtures + 8 * k - 8)
+
+    if routine == '000E:6685':
+        fx = 0x60000 + 2 * rng.randrange(8)
+        fixture(0, fx)
+        g.arg(0, fx & 0xF)
+        g.arg(1, fx >> 4)
+        g.byte(game + 0x40, pick([0, 0, 1]))
+        for c in range(1, 6):
+            record = g.regions[0xA93F] + 0x60 * (c - 1)
+            g.blob(record, [3, 65, 66, 67] + [rng.randrange(65, 91) for _ in range(8)])
+            g.word(record + 0xC, pick([0, 1, 2, 3, 100]))
+            g.word(record + 0xE, pick([0, 1, 1, 0x100]))
+        g.answers([1, 2, 3, 1, 2, 3, 0, 4, 5, 0x80, 0xFFFF])
+        return g.out
+    if routine == '000E:6C21':
+        parent = min(0xFF00, max(0x100, (sp + 0x4000) & 0xFFFE))
+        g.arg(0, parent)
+        g.arg(1, pick([0, 1, 1, 0x100]))
+        g.byte(SS * 16 + parent - 2, pick([0, 0, 1, 0x80]))
+        g.word(game + 0x26, start)
+    elif routine == '000E:6CA7':
+        g.word(game + 0x26, start)
+        g.word(game + 0x28, start + pick([0, 1, 1, 2, 3, 4]))
+        # a fixture not played is left to 000E:6970, which the case stands for by moving the cursor on
+        g.out.append(f'poke 000E:7017 {game + 0x26:#x} ' + ' '.join(str(start + k) for k in range(1, 12)))
+        g.answers([0, 0, 1, 1, 1, 2, 3, 0x80, 0x100])
+        if seed % 8 in (1, 3, 5):
+            # 6F12's add of the cursor's offset and 0xFFF8, at the edges of 16 bits: the sign set, the overflow, no carry (cursor 2)
+            x = {1: 0x9000, 3: 0x7FF0, 5: 0xFFF0}[seed % 8]
+            g.out.append(f'mem {g.ds(0xA92B):#x} {le(x)}{le((fixtures - x) >> 4)}')
+        return g.out
+    elif routine == '000E:70B9':
+        g.word(game + 0x26, start)
+        g.word(game + 0x28, start + pick([0, 0, 0, 1, 0xFFFF]))
+        if seed % 8 == 1:
+            g.word(game + 0x28, 0x8000)      # 70E2's compare overflowing
+        g.byte(game + 0x3C, pick([1, 2, 3, 4, 5, 8]))
+        for k in range(1, 5):
+            g.byte(game + 0x47 + k, pick([0, 0, 1]))
+        g.answers([0, 0, 0, 0, 1, 0x100])
+        return g.out
+    elif routine == '0791:E80D':
+        fx = 0x60000 + 2 * rng.randrange(8)
+        g.arg(0, fx & 0xF)
+        g.arg(1, fx >> 4)
+        g.word(g.ds(0x0ABE), pick([0, 1, 1, 2, 3]))
+        g.byte(g.ds(0x0AC0), pick([3, 10]))
+        g.byte(g.ds(0x0AC1), pick([3, 10]))
+        g.byte(g.ds(0xA976), pick([0x4E, 0x1B, 0x59, 0xAE, 0xAF, 0x0D, 0x41]))
+        g.word(g.ds(0x9B34), rng.randrange(1, 9))
+        g.word(g.ds(0x9B36), rng.randrange(1, 9))
+        zf = [rng.randrange(2) for _ in range(pick([1, 2, 4]))] + [0]
+        rng.shuffle(zf)
+        g.out.append('zf ' + ' '.join(map(str, zf)))
+        g.out.append('script ' + ' '.join(str(pick([0x4E, 0x1B, 0x59, 0x59, 0xAE, 0xAF, 0x0D, 0x41, 0x20])) for _ in range(200)))
+        return g.out
+    g.answers(plain)
+    return g.out
 
 
 def chain_lines(seed):

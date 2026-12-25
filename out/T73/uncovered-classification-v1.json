@@ -1,0 +1,82 @@
+{
+ "cases": 500,
+ "coverage": "out/T73/coverage-v1.json",
+ "items": {
+  "helper|newgame.py:_files|J53:POP_JUMP_IF_NONE@28:jump": {
+   "class": "unreachable-caller",
+   "reason": "`files is None`: every machine of the kit has a `keys` object; a case with no file host has one without `open_file`, the other half of the test, which is reached."
+  },
+  "helper|news.py:_headline_call|J3415:POP_JUMP_IF_FALSE@38:jump": {
+   "class": "unreachable-caller",
+   "reason": "the range half of the `headline-draw-dropped` test: under that variant, every draw the headline pages make returns inside the range."
+  },
+  "helper|news.py:_headline_call|J3415:POP_JUMP_IF_FALSE@46:jump": {
+   "class": "unreachable-caller",
+   "reason": "the range half of the `headline-draw-dropped` test: under that variant, every draw the headline pages make returns inside the range."
+  },
+  "helper|news.py:_headline_store|A3427->3430": {
+   "class": "unreachable-caller",
+   "reason": "the word store of `_headline_store`: all seven calls of it in news.py store a byte."
+  },
+  "helper|news.py:_headline_store|J3427:POP_JUMP_IF_FALSE@64:jump": {
+   "class": "unreachable-caller",
+   "reason": "the word store of `_headline_store`: all seven calls of it in news.py store a byte."
+  },
+  "helper|news.py:_headline_store|L3430": {
+   "class": "unreachable-caller",
+   "reason": "the word store of `_headline_store`: all seven calls of it in news.py store a byte."
+  },
+  "helper|news.py:_result_at_131f|A822->823": {
+   "class": "empty-arm",
+   "reason": "a `pass`: the draw 214B:06B1(2) answered with neither 1 nor 2. It holds no statement."
+  },
+  "helper|news.py:_result_at_131f|J822:POP_JUMP_IF_FALSE@1360:fallthrough": {
+   "class": "empty-arm",
+   "reason": "a `pass`: the draw 214B:06B1(2) answered with neither 1 nor 2. It holds no statement."
+  },
+  "helper|news.py:_result_at_131f|L823": {
+   "class": "empty-arm",
+   "reason": "a `pass`: the draw 214B:06B1(2) answered with neither 1 nor 2. It holds no statement."
+  },
+  "helper|news.py:_secondary_call|J2174:POP_JUMP_IF_FALSE@38:jump": {
+   "class": "unreachable-caller",
+   "reason": "the range half of the `secondary-draw-dropped` test: under that variant, every draw the column makes returns inside the range."
+  },
+  "helper|news.py:_secondary_call|J2174:POP_JUMP_IF_FALSE@46:jump": {
+   "class": "unreachable-caller",
+   "reason": "the range half of the `secondary-draw-dropped` test: under that variant, every draw the column makes returns inside the range."
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|setup.py:w16|J91:POP_JUMP_IF_FALSE@126:jump": {
+   "class": "unreachable-caller",
+   "reason": "the 0791 form of a write site: every write of these routines names its segment."
+  },
+  "helper|stages.py:_news_call|J1924:POP_JUMP_IF_FALSE@26:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "only under the variant `stage-news-draw-dropped`, which drops a draw 000E:60CB never makes; no row runs it."
+  }
+ }
+}

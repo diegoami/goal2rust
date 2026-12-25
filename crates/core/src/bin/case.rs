@@ -13,6 +13,11 @@ use goal2_core::wave_attr;
 use goal2_core::wave_match;
 use goal2_core::wave_settle;
 use goal2_core::wave_condition;
+use goal2_core::wave_press_listing;
+use goal2_core::wave_newgame;
+use goal2_core::wave_season;
+use goal2_core::wave_retire;
+use goal2_core::wave_route;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -80,6 +85,8 @@ struct Case {
     far: bool,
     sp: u32,
     script: Vec<u32>,
+    draws: Vec<u32>,
+    answers: Vec<((u16, u16), Vec<u32>, usize)>,
     regs: Vec<(String, u32)>,
     /// T34: the port variant the frame hands the routine (`variant NAME`), None for the plain port
     variant: Option<String>,
@@ -96,6 +103,8 @@ struct Case {
     /// T60: the kit's answers to a key poll and to a key read, in turn
     polls: Vec<u32>,
     kitkeys: Vec<u32>,
+    files: Option<Vec<u16>>,
+    reads: Vec<Vec<u8>>,
     /// T70: the host clock's answer
     clock: Option<(u16, u16)>,
 }
@@ -326,6 +335,28 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_condition::UPDATE_POOL_PLAYER_STATE => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_condition::ROLL_FITNESS_ENERGY => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
         wave_condition::SYS_STR_INSERT | wave_condition::SYS_STR_OF_LONG => EntryInfo { far: true, pop: 12, return_stack_delta: 0, long: false },
+        wave_press_listing::UNMANAGE_COUNTRY | wave_press_listing::RESULT_COLUMN | wave_press_listing::RECOMMEND_POOL_PLAYER | wave_press_listing::SECONDARY_RESULT_COLUMN | wave_press_listing::RESULT_HEADLINE_AND_SACK | wave_press_listing::STATISTICS_FAN_QUOTE | wave_press_listing::STATISTICS_BOARD_QUOTE | wave_press_listing::HEADLINE_STATISTICS_PAGES => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_press_listing::CROWD_ANIMATION | wave_press_listing::STATISTICS_MANAGER_QUOTE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_press_listing::POST_MATCH_NEWS_AND_SACK => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_newgame::MANAGER_COUNT_MENU | wave_newgame::LOAD_COUNTRIES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_newgame::OPEN_DATA_FILE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_newgame::LOAD_GOAL_DAT | wave_newgame::INIT_NEW_GAME | wave_newgame::DOS_CLOSE_HANDLE => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_newgame::MAKE_SQUAD => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_newgame::DOS_READ_FILE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_newgame::DOS_OPEN_FILE_RW => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
+        wave_season::MAKE_PLAYER => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_season::RECREATE_RETIRED_PLAYER | wave_season::AGE_COUNTRY_SQUAD => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_season::YEARLY_AGEING => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_season::STAGE_NEWS => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_season::STAGE_END => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_retire::RETIREMENT_NEWS | wave_retire::CREATE_MANAGED_REPLACEMENT => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_retire::REPLACE_RETIREE => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_retire::MANAGED_RETIREMENT_SCAN | wave_retire::FINALS_SQUAD_PAGE | wave_retire::FINALS_SQUAD_NEWS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_retire::RANK_TABLE_INSERT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_retire::PLAY_ACTION => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_route::NEWS_COMPETITION_RESULT | wave_route::MAYBE_ASK_WATCH_MATCH => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_route::ROUTE_FIXTURE | wave_route::PLAY_ROUND_BODY => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_route::ASK_WATCH_MATCH => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
@@ -444,6 +475,45 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_condition::DOS_INTR => Box::pin(wave_condition::dos_intr(cx)),
         wave_condition::SYS_STR_INSERT => Box::pin(async move { wave_condition::sys_str_insert(&mut *cx.h()) }),
         wave_condition::SYS_STR_OF_LONG => Box::pin(async move { wave_condition::sys_str_of_long(&mut *cx.h()) }),
+        wave_press_listing::UNMANAGE_COUNTRY => Box::pin(wave_press_listing::unmanage_country(cx, variant.unwrap_or(""))),
+        wave_press_listing::CROWD_ANIMATION => Box::pin(wave_press_listing::crowd_animation(cx, variant.unwrap_or(""))),
+        wave_press_listing::RESULT_COLUMN => Box::pin(wave_press_listing::result_column(cx, variant.unwrap_or(""))),
+        wave_press_listing::RECOMMEND_POOL_PLAYER => Box::pin(wave_press_listing::recommend_pool_player(cx, variant.unwrap_or(""))),
+        wave_press_listing::SECONDARY_RESULT_COLUMN => Box::pin(wave_press_listing::secondary_result_column(cx, variant.unwrap_or(""))),
+        wave_press_listing::RESULT_HEADLINE_AND_SACK => Box::pin(wave_press_listing::result_headline_and_sack(cx, variant.unwrap_or(""))),
+        wave_press_listing::STATISTICS_FAN_QUOTE => Box::pin(wave_press_listing::statistics_fan_quote(cx, variant.unwrap_or(""))),
+        wave_press_listing::STATISTICS_MANAGER_QUOTE => Box::pin(wave_press_listing::statistics_manager_quote(cx, variant.unwrap_or(""))),
+        wave_press_listing::STATISTICS_BOARD_QUOTE => Box::pin(wave_press_listing::statistics_board_quote(cx, variant.unwrap_or(""))),
+        wave_press_listing::HEADLINE_STATISTICS_PAGES => Box::pin(wave_press_listing::headline_statistics_pages(cx, variant.unwrap_or(""))),
+        wave_press_listing::POST_MATCH_NEWS_AND_SACK => Box::pin(wave_press_listing::post_match_news_and_sack(cx, variant.unwrap_or(""))),
+        wave_newgame::MANAGER_COUNT_MENU => Box::pin(wave_newgame::manager_count_menu(cx)),
+        wave_newgame::OPEN_DATA_FILE => Box::pin(wave_newgame::open_data_file(cx)),
+        wave_newgame::LOAD_GOAL_DAT => Box::pin(wave_newgame::load_goal_dat(cx)),
+        wave_newgame::MAKE_SQUAD => Box::pin(wave_newgame::make_squad(cx)),
+        wave_newgame::LOAD_COUNTRIES => Box::pin(wave_newgame::load_countries(cx)),
+        wave_newgame::INIT_NEW_GAME => Box::pin(wave_newgame::init_new_game(cx)),
+        wave_newgame::DOS_CLOSE_HANDLE => Box::pin(async move { wave_newgame::dos_close_handle(&mut *cx.h()) }),
+        wave_newgame::DOS_READ_FILE => Box::pin(async move { wave_newgame::dos_read_file(&mut *cx.h()) }),
+        wave_newgame::DOS_OPEN_FILE_RW => Box::pin(async move { wave_newgame::dos_open_file_rw(&mut *cx.h()) }),
+        wave_season::MAKE_PLAYER => Box::pin(wave_season::make_player(cx)),
+        wave_season::RECREATE_RETIRED_PLAYER => Box::pin(wave_season::recreate_retired_player(cx, variant.unwrap_or(""))),
+        wave_season::AGE_COUNTRY_SQUAD => Box::pin(wave_season::age_country_squad(cx)),
+        wave_season::YEARLY_AGEING => Box::pin(wave_season::yearly_ageing(cx, variant.unwrap_or(""))),
+        wave_season::STAGE_NEWS => Box::pin(wave_season::stage_news(cx, variant.unwrap_or(""))),
+        wave_season::STAGE_END => Box::pin(wave_season::stage_end(cx, variant.unwrap_or(""))),
+        wave_retire::RETIREMENT_NEWS => Box::pin(wave_retire::retirement_news(cx, variant.unwrap_or(""))),
+        wave_retire::CREATE_MANAGED_REPLACEMENT => Box::pin(wave_retire::create_managed_replacement(cx, variant.unwrap_or(""))),
+        wave_retire::REPLACE_RETIREE => Box::pin(wave_retire::replace_retiree(cx, variant.unwrap_or(""))),
+        wave_retire::MANAGED_RETIREMENT_SCAN => Box::pin(wave_retire::managed_retirement_scan(cx, variant.unwrap_or(""))),
+        wave_retire::RANK_TABLE_INSERT => Box::pin(wave_retire::rank_table_insert(cx, variant.unwrap_or(""))),
+        wave_retire::FINALS_SQUAD_PAGE => Box::pin(wave_retire::finals_squad_page(cx, variant.unwrap_or(""))),
+        wave_retire::FINALS_SQUAD_NEWS => Box::pin(wave_retire::finals_squad_news(cx, variant.unwrap_or(""))),
+        wave_retire::PLAY_ACTION => Box::pin(wave_retire::play_action(cx, variant.unwrap_or(""))),
+        wave_route::NEWS_COMPETITION_RESULT => Box::pin(wave_route::news_competition_result(cx, variant.unwrap_or(""))),
+        wave_route::MAYBE_ASK_WATCH_MATCH => Box::pin(wave_route::maybe_ask_watch_match(cx)),
+        wave_route::ROUTE_FIXTURE => Box::pin(wave_route::route_fixture(cx, variant.unwrap_or(""))),
+        wave_route::PLAY_ROUND_BODY => Box::pin(wave_route::play_round_body(cx)),
+        wave_route::ASK_WATCH_MATCH => Box::pin(wave_route::ask_watch_match(cx)),
         wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),
@@ -851,7 +921,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], clock: None };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], draws: vec![], answers: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], files: None, reads: vec![], clock: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -874,6 +944,12 @@ fn main() {
                 case.sp = num(t[2]) as u32;
             }
             "script" => case.script = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "answers" => {
+                let (seg, off) = t[1].split_once(':').expect("answers SSSS:OOOO");
+                let target = (u16::from_str_radix(seg, 16).unwrap(), u16::from_str_radix(off, 16).unwrap());
+                case.answers.push((target, t[2..].iter().map(|x| num(x) as u32).collect(), 0));
+            }
+            "draws" => case.draws = t[1..].iter().map(|x| num(x) as u32).collect(),
             "ss" => case.ss = num(t[1]) as u32,
             "variant" => case.variant = Some(t[1].to_string()),
             "stop" => case.stop = Some(num(t[1]) as usize),
@@ -881,6 +957,10 @@ fn main() {
             "bump" => case.bump = Some(num(t[1]) as u32),
             "polls" => case.polls = t[1..].iter().map(|x| num(x) as u32).collect(),
             "kitkeys" => case.kitkeys = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "files" => case.files = Some(t[1..].iter().map(|x| num(x) as u16).collect()),
+            "reads" => case.reads = t[1..].iter()
+                .map(|x| if *x == "-" { vec![] } else { (0..x.len() / 2).map(|k| u8::from_str_radix(&x[2 * k..2 * k + 2], 16).unwrap()).collect() })
+                .collect(),
             "poke" => {
                 let (seg, off) = t[1].split_once(':').expect("a return address");
                 let hex = |s: &str| u16::from_str_radix(s, 16).expect("hex");
@@ -894,6 +974,8 @@ fn main() {
     host.load = case.load;
     host.polls = case.polls.clone();
     host.kitkeys = case.kitkeys.clone();
+    host.files = case.files.clone();
+    host.reads = case.reads.clone();
     host.clock = case.clock;
     for (at, len, seed, mode) in &fills {
         let mut next = xorshift(*seed);
@@ -932,7 +1014,7 @@ fn main() {
         let result = (|| -> Result<Value, String> {
             let mut frame = PortFrame::new(&cx, &case.routine, entry, fut)?;
             let mut step = frame.start()?;
-            let mut n = 0usize;
+            let (mut n, mut drawn) = (0usize, 0usize);
             let mut poked = vec![0usize; case.pokes.len()];
             loop {
                 match step {
@@ -947,7 +1029,16 @@ fn main() {
                             return Ok(None);
                         }
                         calls.push(c.text());
-                        let ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
+                        let mut ax = if case.script.is_empty() { 0 } else { case.script[n % case.script.len()] };
+                        // T73: the draw 214B:06B1(n) answers 1 + next % n
+                        if !case.draws.is_empty() && c.target == (0x214B, 0x06B1) && !c.args.is_empty() {
+                            ax = 1 + case.draws[drawn % case.draws.len()] % u32::from(c.args[0]).max(1);
+                            drawn += 1;
+                        }
+                        if let Some((_, values, asked)) = case.answers.iter_mut().find(|(t, v, _)| *t == c.target && !v.is_empty()) {
+                            ax = values[*asked % values.len()];
+                            *asked += 1;
+                        }
                         n += 1;
                         {
                             let mut h = cx.h();

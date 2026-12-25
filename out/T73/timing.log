@@ -1,0 +1,16 @@
+2026-12-25T15:16:24Z T73 started after T72 merged (PR 124)
+2026-12-25T15:25:38Z the 11 news routines converted (tools/news_to_rust.py, 108 functions) and equal at 40 cases at the first comparison
+2026-12-25T15:33:40Z the 9 new-game routines (with the host file service) translated and equal at 40 cases
+2026-12-25T15:40:02Z the 6 ageing and stage routines translated and equal at 40 cases; 26 of 39
+2026-12-25T15:54:33Z the 8 retirement and finals-news routines translated and equal at 40 cases; all 39 translated
+2026-12-25T15:55:52Z correction: 34 of 39 translated (the five fixture-route routines were still open)
+2026-12-25T16:02:02Z the 5 fixture-route routines translated and equal at 40 cases; all 39 translated
+2026-12-25T16:05:00Z 580 faults generated; 500-case coverage and equality runs started
+2026-12-25T17:42:20Z first gate: non-news faults 405/415 caught (7 equivalent); news cases steered (ranged draws, per-target answers, deep profile) after coverage left the news helpers' chains unreached
+2026-12-25T18:17:23Z coverage after two rounds of steering: every body line, arc and jump; 600 helper lines of news.py unreached; seed search over 4000 seeds per news routine started
+2026-12-25T20:56:14Z case generators final: news picks from a seed search (58 seeds); every body line, arc, jump reached; final equality and news faults started
+2026-12-25T21:42:35Z coverage final: all bodies, 19 helper items classified; final equality and the stale faults (news, 6CA7, 70B9, file service, equivalents) started
+2026-12-25T21:49:40Z final equality: 39 main and 39 chain rows, 39,000 of 39,000
+2026-12-25T22:12:00Z 26 news faults uncaught over 60 cases run over 500: 22 caught
+2026-12-25T22:44:00Z faults done: 581, 573 caught, 8 equivalent; receipts
+2026-12-25T22:48:53Z checks: -D warnings, wasm32, no pyo3, cargo test (27), T73 tests and breaks; full harness suite running; PR

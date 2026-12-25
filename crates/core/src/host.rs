@@ -3,6 +3,9 @@
 //! register read and set, every write (with its listeners) and every tap happens as the Python routine makes it.
 //! [confirmed: goal2-archaeology d3cf46a3, port/engine.py _PortMemory, PortMachine.write_as]
 
+/// `newgame._files`'s refusal.
+pub const NO_FILE_SERVICE: &str = "214B's file library reached with no host file service (the kit's keys have no open_file)";
+
 /// The registers a routine names. `name()` is the lower-case name the port passes to `mem.reg` / `mem.set_reg`
 /// (and an io_tap is told).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -65,6 +68,17 @@ pub trait Host {
     /// `mem.keys.dos_time()` (T70): CX and DX as INT 21h AH=2Ch answers them, on a host that has a clock (the new game's); none by default.
     fn dos_time(&mut self) -> Option<(u16, u16)> {
         None
+    }
+    /// T73: the host's file service in place of 214B's DOS file library (`mem.keys.open_file` / `read_file` / `close_file`, newgame.py); none
+    /// by default, refused as the port refuses it.
+    fn open_file(&mut self, _name: &str) -> Result<Option<u16>, Self::Err> {
+        Err(self.port_error(NO_FILE_SERVICE.to_string()))
+    }
+    fn read_file(&mut self, _handle: u16, _count: u16) -> Result<Vec<u8>, Self::Err> {
+        Err(self.port_error(NO_FILE_SERVICE.to_string()))
+    }
+    fn close_file(&mut self, _handle: u16) -> Result<(), Self::Err> {
+        Err(self.port_error(NO_FILE_SERVICE.to_string()))
     }
     /// `mem.site(address)` (port/mem.py): the listing reaches `address` (`SSSS:OOOO`) inside the routine and the kit's handlers there run. A host
     /// without kit hooks refuses, so that a routine that needs them is never run with the hook skipped.

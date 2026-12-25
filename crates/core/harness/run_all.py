@@ -83,6 +83,10 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.SCREENS.items()],
     # T72: running and settling a match (cases.MATCH)
     *[(a, far, name) for a, (name, far) in cases.MATCH.items()],
+    # T73: the season's news (cases.PRESS)
+    *[(a, far, name) for a, (name, far) in cases.PRESS.items()],
+    # T73: the rest (cases.LAST73)
+    *[(a, far, name) for a, (name, far) in cases.LAST73.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -125,6 +129,8 @@ CHAIN += list(cases.LAST_GUEST)
 CHAIN += list(cases.DEAD_GUEST)
 CHAIN += list(cases.SCREENS)
 CHAIN += list(cases.MATCH)
+CHAIN += list(cases.PRESS)
+CHAIN += list(cases.LAST73)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls
@@ -229,12 +235,29 @@ MATCH_VARIANTS = {'0791:970C': ('clock-reload',), '0791:9B0C': ('extra-time-shor
                   '0791:15B9': ('omit-0791-15b9',), '0791:A4A1': ('budget-kind-inverted',), '0791:B602': ('scorer-draw-29', 'credit-twice'),
                   '0791:D47E': ('goal-plus-one',), '0791:D050': ('winner-count-two',),
                   '1771:3558': ('rolled-energy-plus-one',), '1771:3651': ('recovered-energy-plus-one',)}
+PRESS_VARIANTS = {'000E:01FA': ('unmanage-manager-write-dropped',), '000E:045D': ('crowd-draw-dropped',),
+                  '000E:11D9': ('result-draw-dropped', 'result-text-inverted'), '000E:26F2': ('secondary-draw-dropped', 'secondary-text-byte-flipped'),
+                  '000E:319B': ('headline-draw-dropped', 'sack-threshold-minus-one'), '000E:3CC8': ('statistics-draw-dropped',),
+                  '000E:4440': ('statistics-draw-dropped',), '000E:4A87': ('statistics-draw-dropped',)}
+LAST73_VARIANTS = {'000E:6685': ('news-second-draw-dropped',), '000E:6CA7': ('finals-mark-dropped', 'confidence-managed-only'),
+                   '000E:50D4': ('retire-news-draw-dropped', 'retire-news-age-text-dropped', 'retire-news-flag-inverted'),
+                   '000E:54F0': ('replacement-first-draw-dropped', 'replacement-pool-count-dropped', 'replacement-count-limit-off-by-one'),
+                   '000E:56F3': ('retirement-flag-write-dropped', 'retirement-announce-dropped', 'retiree-record-not-cleared'),
+                   '000E:57E5': ('scan-squad-ends-early', 'scan-pool-start-not-decremented'),
+                   '1771:1B2E': ('rank-compare-inclusive-dropped', 'rank-shift-short'),
+                   '000E:5AC5': ('finals-flag-write-dropped', 'finals-heading-draw-dropped'),
+                   '000E:5CF4': ('finals-window-test-inverted', 'finals-manager-restore-dropped'),
+                   '000E:772A': ('action-finals-before-retirements', 'action-next-manager-dropped'),
+                   '1771:7E80': ('replacement-draw-dropped',),
+                   '1771:80DA': ('year-branch-in-season', 'year-word-dropped', 'best-result-computer', 'best-result-inclusive', 'history-shift-reversed'),
+                   '000E:60CB': ('stage-news-cursor-not-restored',),   # `stage-news-draw-dropped` drops a draw 60CB itself never makes
+                   '1771:8208': ('ageing-gate-skipped', 'playoff-flag-from-4', 'stage-4-one-round')}
 SCREEN_VARIANTS = {'0791:B19D': ('trial-no-goal',), '0791:D733': ('energy-no-decay', 'stats-no-shot')}
 
 
 def row_variants(address):
     """The port variant a row's odd seeds ask for (none for most rows)."""
-    return DEAD_VARIANTS[address] if address in DEAD_VARIANTS else ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS, **LAST_VARIANTS, **SCREEN_VARIANTS, **MATCH_VARIANTS}.get(address, ())
+    return DEAD_VARIANTS[address] if address in DEAD_VARIANTS else ('wrap-high-inclusive',) if address in ('214B:1C86', '214B:1D6F') else ('probe-alt',) if address == '0791:FFF2' else ('centering-width-minus-one',) if address == '000E:03C4' else ('clamp-high-uses-lo',) if address == '214B:2000' else ('omit-214b-00db',) if address == '214B:00DB' else ('omit-214b-1e09',) if address == '214B:1E09' else ('omit-214b-13c5',) if address == '214B:13C5' else ('omit-0791-0481',) if address == '0791:0481' else ('omit-0791-a699',) if address == '0791:A699' else ('omit-1771-3ae2',) if address == '1771:3AE2' else ('retirement-threshold-plus-one',) if address == '1771:7F40' else ('penalty-strip-4',) if address == '0791:2E82' else ('three-builds-four', 'four-builds-three') if address == '1771:76B1' else ('omit-1771-11e1',) if address == '1771:11E1' else ('confidence-plus-one',) if address == '0791:B364' else ('omit-0791-04c9',) if address == '0791:04C9' else {**NEXT_VARIANTS, **TINY_VARIANTS, **MID_VARIANTS, **GEO_VARIANTS, **ORD_VARIANTS, **TAK_VARIANTS, **CARD_VARIANTS, **SHOOT_VARIANTS, **PROMPT_VARIANTS, **STOP_VARIANTS, **KICK_VARIANTS, **PASS_VARIANTS, **LEAF_VARIANTS, **SWAP_VARIANTS, **FOUL_VARIANTS, **GOAL_VARIANTS, **VIEW_VARIANTS, **LAST_VARIANTS, **SCREEN_VARIANTS, **MATCH_VARIANTS, **PRESS_VARIANTS, **LAST73_VARIANTS}.get(address, ())
 
 
 def case_texts(address, far, count, chain=False, variants=()):
