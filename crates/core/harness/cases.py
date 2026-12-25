@@ -422,14 +422,15 @@ def corpus_entry(routine, seed):
 
 
 PRESS_SEEDS_FILE = Path(__file__).with_name('press_seeds.json')
-# T73: seeds a search found to reach branches of a news routine's chains (tools/press_seed_search.py): they are that routine's first cases
+# T73: seeds a search found to reach branches of a news routine's chains (tools/press_seed_search.py): they are that routine's even main
+# rows from 0 (an odd row runs a port variant and a chain row stops early, either of which leaves the searched path)
 PRESS_SEEDS = json.loads(PRESS_SEEDS_FILE.read_text()) if PRESS_SEEDS_FILE.exists() else {}
 
 
 def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None, frames=None):
     picked = PRESS_SEEDS.get(routine, ())
-    if 0 <= seed < len(picked):
-        seed = picked[seed]
+    if not chain and seed % 2 == 0 and 0 <= seed // 2 < len(picked):
+        seed = picked[seed // 2]
     entry = corpus_entry(routine, seed) if script is None else None
     if entry:
         seed, script = entry['seed'], entry['script']          # T43: the entry's base seed (the generic part) and the answers the search chose
@@ -5147,7 +5148,7 @@ def newgame_lines(routine, seed, sp):
         g.word(g.ds(0xAAA4), pick([0, 5, 5, 5, 6]))
     elif routine == '214B:1A36':
         g.word(g.ds(0xAAA4), pick([0, 5, 6]))
-    if routine in ('214B:1BF5', '214B:1B47', '214B:1A36'):
+    if routine in ('214B:1BF5', '214B:1B47', '214B:1A36') and g.rng.random() < 0.9:     # one case in ten has no file host: refused
         g.out.append('files ' + ' '.join(str(pick([0, 5, 5, 7])) for _ in range(3)))
         reads = [bytes(g.rng.randrange(256) for _ in range(pick([0, 1, 2, 5, 16, 40, 60]))) for _ in range(3)]
         g.out.append('reads ' + ' '.join(r.hex() or '-' for r in reads))
