@@ -306,6 +306,14 @@ SCREENS = {'000E:68A4': ('listing_000E_68A4', True),
            '214B:0FB5': ('listing_214B_0FB5', False),
            '214B:1086': ('listing_214B_1086', True)}
 ENTRIES.update({a: far for a, (_, far) in SCREENS.items()})
+
+# T72: the hand-written ports of running and settling a match
+MATCH = {'0791:970C': ('match_clock', False), '0791:97D0': ('match_tick_loop', False), '0791:983F': ('run_one_half', False),
+         '0791:98C4': ('kickoff_sweeps', False), '0791:998C': ('start_of_half', False), '0791:9A32': ('pre_half_sequence', False),
+         '0791:F098': ('play_match', False), '0791:9B0C': ('extra_time_first', False), '0791:9B5B': ('extra_time_second', False),
+         '0791:0C65': ('replay_no_boundary', False), '0791:15B9': ('snapshot_state', False),
+         '1771:5BF6': ('silent_results_header', True), '1771:7812': ('silent_fixture_row', True)}
+ENTRIES.update({a: far for a, (_, far) in MATCH.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -482,6 +490,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(dead_lines(routine, seed, sp))
     if routine in SCREENS and hand:
         lines.extend(screens_lines(routine, seed, sp))
+    if routine in MATCH and hand:
+        lines.extend(match_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -4616,6 +4626,108 @@ def screens_aim(routine, seed, script, out, ds, word_arg, parent):
         word_arg(5, text >> 4)
         out.append(f'poke 214B:112B {ds(0xA976):#x} ' + ' '.join(map(str, keys)))
     return script
+
+
+def match_lines(routine, seed, sp):
+    """T72: extra case lines for the ports that run and settle a match, in a stream of their own: the data segment, what its far pointers
+    hold, the flags each routine branches on (and, for the loops and the calls in between, the bytes a callee changes), the arguments."""
+    rng = random.Random(seed * 15013 + 73)
+    first = (sp + (4 if MATCH[routine][1] else 2)) & 0xFFFF
+    out = []
+    pick = rng.choice
+    ds = lambda off: DS_LINEAR + off
+    le = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    byte = lambda off, values: out.append(f'mem {ds(off):#x} {pick(values) & 0xFF:02x}')
+    words = lambda off, values: out.append(f'mem {ds(off):#x} {le(pick(values))}')
+    arg = lambda k, v: out.append(f'mem {SS * 16 + ((first + 2 * k) & 0xFFFF):#x} {le(v)}')
+    poke = lambda ret, off, values: out.append(f'poke {ret} {ds(off):#x} ' + ' '.join(map(str, values)))
+
+    out.append(f'fill {ds(0):#x} 0xA900 {seed * 2 + 51} {["sparse", "small", "full"][seed % 3]}')      # first: what follows lies inside it
+    regions = {}
+    for n, at in enumerate((0x9B56, 0x9B68, 0x9B6C, 0x9B70, 0x9B74, 0x9B78, 0x7C2A, 0xA917, 0xA91B, 0xA91F, 0xA923, 0xA927, 0xA92B,
+                            0xA96A, 0xA96E, 0xA972, 0xA978)):
+        region, j = 0x40000 + 0x2000 * n, pick([0, 0, 1, 7, 0x100])
+        regions[at] = region
+        out.append(f'fill {region:#x} 0x2000 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
+        out.append(f'mem {ds(at):#x} {le((region & 0xF) + 16 * j)}{le((region >> 4) - j)}')
+    below = max(0, sp - 0x800)
+    if sp > below:
+        out.append(f'fill {SS * 16 + below:#x} {sp - below:#x} {seed * 2 + 49} {pick(["sparse", "small", "full"])}')
+    for k in range(6):
+        arg(k, pick([0, 0, 1, 2, rng.randrange(1 << 16)]))
+    flag = [0, 0, 1]
+    for off in (0x9A3E, 0x80FD, 0x9B55, 0x7C37, 0x7C36, 0x0C1E):
+        byte(off, flag)
+    byte(0x831A, [0, 0, 1, 0xFF])
+    for off in (0x9B3C, 0x9B3D):
+        byte(off, [0, 1, 1, 2, 0x80, 0xFF])
+
+    if routine == '0791:970C':                   # the sub-tick, the tenths, the minute, the flag at 0x8326, the wanted minute
+        byte(0x8325, [0, 1, 1, 1, 1])
+        words(0x831D, [0, 0, 0, 1, 5])
+        left = pick([0, 1, 2, 0x2D, 0x2E, 0x7F, 0x80, 0xFFFF])
+        out.append(f'mem {ds(0x831B):#x} {le(left)}')
+        words(0x8321, [0, 0, 1, -left, -left, 0xFFFF])
+        byte(0x8319, [left - 1, left - 1, left, 0x2D, 0, 0x80, 0xFF])
+        words(0x831F, [0, 1, 0x7F, 0x80, 0x81, 0xFFFF])
+    elif routine == '0791:97D0':                 # [bp+4] and DS:0C20 keep the loop going past a half that is over
+        byte(0x0C20, [0, 0, 1])
+        arg(0, pick([0, 0, 1, 0x100, 0x101]))
+        if rng.random() < 0.5:
+            poke(pick(['0791:980E', '0791:9828']), 0x9A3E, [pick(flag) for _ in range(4)])
+        if rng.random() < 0.5:
+            poke('0791:9828', 0x0C20, [1, 1, 0])
+    elif routine == '0791:983F':
+        if rng.random() < 0.3:
+            poke('0791:987F', 0x9A3E, [pick(flag)])
+    elif routine == '0791:98C4':
+        for off in (0x0668, 0x0669):
+            byte(off, [0, 1, 11, 0xFF])
+    elif routine == '0791:998C':
+        for off in (0x0668, 0x0669, 0x0667):
+            byte(off, [0, 1, 11, 0xFF])
+        for off in (0x9B34, 0x9B36, 0x9B32):
+            words(off, [0, 1, 2, 0x10, 0xFFFF])
+    elif routine == '0791:9A32':                 # energies around the set {1..30}; the keys the board takes
+        byte(0xA977, [0, 13, 27, 32])
+        out.append(f'mem {regions[0xA91B]:#x} ' + bytes(pick([0, 1, 29, 30, 31, 0xFE, 0xFF]) for _ in range(0x1000)).hex())
+        for j in range(1, 23):
+            words(0x80E8 + j * 0x16 + 0xD, [j, j + 1, 0, 40, 0xFFFF])
+    elif routine == '0791:F098':                 # the parent frame's fixture record; the goals the callees leave
+        parent = rng.randrange(0x9000, 0x9100) & ~1
+        arg(0, parent)
+        record, j = 0x60000 + 2 * rng.randrange(8), pick([0, 1, 7])
+        out.append(f'mem {SS * 16 + ((parent + 6) & 0xFFFF):#x} {le((record & 0xF) + 16 * j)}{le((record >> 4) - j)}')
+        for ret, off in (('0791:F0A7', 0x9B3C), ('0791:F117', 0x9B3C), ('0791:F117', 0x9B3D), ('0791:F17C', 0x9B3D)):
+            if rng.random() < 0.6:
+                poke(ret, off, [pick([0, 1, 2, 3])])
+        if rng.random() < 0.5:
+            v = pick([0, 1, 2])
+            out.append(f'mem {ds(0x9B3C):#x} {v:02x}{v:02x}')
+        if rng.random() < 0.4:
+            poke('0791:F0A7', 0x7C36, [1])
+    elif routine in ('0791:9B0C', '0791:9B5B'):
+        for off in (0x0668, 0x0669, 0x0667):
+            byte(off, [0, 1, 11, 0xFF])
+    elif routine == '0791:0C65':                 # the replay question: asked (and refused) only when the record's byte +0x41 is set
+        out.append(f'mem {regions[0xA923] + 0x41:#x} {pick(flag):02x}')
+        byte(0x0C1E, [0, 1, 1, 1])
+    elif routine == '1771:5BF6':
+        out.append(f'mem {regions[0xA923] + 0x3C:#x} {pick([0, 4, 5, 6, 0xFF]):02x}')
+    elif routine == '1771:7812':                 # [bp+0xA] the fixture, [bp+8] the row, [bp+6] the column
+        fixture, j = 0x60000 + 2 * rng.randrange(8), pick([0, 1, 7])
+        out.append(f'mem {fixture:#x} {pick([0xFE, 0xFE, 0, 0xFF]):02x}{rng.randrange(256):02x}{pick([0, 0, 1, 2, 0xFF]):02x}')
+        arg(2, (fixture & 0xF) + 16 * j)
+        arg(3, (fixture >> 4) - j)
+        arg(0, pick([0, 1, 40, 0xFFF0]))
+        arg(1, pick([0, 1, 20, 0xFF]))
+
+    out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5, 7]))))
+    out.append('polls ' + ' '.join(str(pick([0, 0, 1])) for _ in range(pick([3, 5]))) + ' 1')
+    out.append('kitkeys ' + ' '.join(str(pick([0, 13, 27, 32])) for _ in range(6)))
+    out.append('script ' + ' '.join(str(pick([0, 0, 1, 1, 2, 3, 5, 13, 27, 0x80, 0xFF, 0x100, 0x101, 0xFFFF, rng.randrange(1 << 16)]))
+                                    for _ in range(200)))
+    return out
 
 
 def chain_lines(seed):

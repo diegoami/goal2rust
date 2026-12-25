@@ -10,6 +10,7 @@ use goal2_core::pilot_quick;
 use goal2_core::pilot_rare;
 use goal2_core::probe;
 use goal2_core::wave_attr;
+use goal2_core::wave_match;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -310,6 +311,10 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_view_listing::LISTING_5C94 | wave_view_listing::LISTING_5CCB => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_view::COMPETITION_VIEW_MEMORY => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_view::FIXTURE_SCORE_MEMORY => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
+        wave_match::MATCH_CLOCK | wave_match::MATCH_TICK_LOOP | wave_match::PLAY_MATCH => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
+        wave_match::RUN_ONE_HALF | wave_match::KICKOFF_SWEEPS | wave_match::START_OF_HALF | wave_match::PRE_HALF_SEQUENCE | wave_match::EXTRA_TIME_FIRST | wave_match::EXTRA_TIME_SECOND | wave_match::REPLAY_NO_BOUNDARY | wave_match::SNAPSHOT_STATE => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_match::SILENT_RESULTS_HEADER => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_match::SILENT_FIXTURE_ROW => EntryInfo { far: true, pop: 8, return_stack_delta: 0, long: false },
         wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
@@ -395,6 +400,19 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_rt::SYS_SET_COMPACT => Box::pin(async move { wave_rt::sys_set_compact(&mut *cx.h()) }),
         wave_rt::RANDOM_IS_ONE => Box::pin(async move { wave_rt::random_is_one(&mut *cx.h()) }),
         wave_rt::SKILL_DRAW_PASSES => Box::pin(wave_rt::skill_draw_passes(cx)),
+        wave_match::MATCH_CLOCK => Box::pin(wave_match::match_clock(cx, variant.unwrap_or(""))),
+        wave_match::MATCH_TICK_LOOP => Box::pin(wave_match::match_tick_loop(cx)),
+        wave_match::RUN_ONE_HALF => Box::pin(wave_match::run_one_half(cx)),
+        wave_match::KICKOFF_SWEEPS => Box::pin(wave_match::kickoff_sweeps(cx)),
+        wave_match::START_OF_HALF => Box::pin(wave_match::start_of_half(cx)),
+        wave_match::PRE_HALF_SEQUENCE => Box::pin(wave_match::pre_half_sequence(cx)),
+        wave_match::PLAY_MATCH => Box::pin(wave_match::play_match(cx)),
+        wave_match::EXTRA_TIME_FIRST => Box::pin(wave_match::extra_time_first(cx, variant.unwrap_or(""))),
+        wave_match::EXTRA_TIME_SECOND => Box::pin(wave_match::extra_time_second(cx)),
+        wave_match::REPLAY_NO_BOUNDARY => Box::pin(wave_match::replay_no_boundary(cx, variant.unwrap_or(""))),
+        wave_match::SNAPSHOT_STATE => Box::pin(wave_match::snapshot_state(cx, variant.unwrap_or(""))),
+        wave_match::SILENT_RESULTS_HEADER => Box::pin(wave_match::silent_results_header(cx)),
+        wave_match::SILENT_FIXTURE_ROW => Box::pin(wave_match::silent_fixture_row(cx)),
         wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),
