@@ -226,7 +226,9 @@ DEAD_VARIANTS = {'0791:69BD': ('kickoff-depth-dropped',), '0791:6E11': ('side-sw
 
 
 MATCH_VARIANTS = {'0791:970C': ('clock-reload',), '0791:9B0C': ('extra-time-short',), '0791:0C65': ('omit-0791-0c65',),
-                  '0791:15B9': ('omit-0791-15b9',)}
+                  '0791:15B9': ('omit-0791-15b9',), '0791:A4A1': ('budget-kind-inverted',), '0791:B602': ('scorer-draw-29', 'credit-twice'),
+                  '0791:D47E': ('goal-plus-one',), '0791:D050': ('winner-count-two',),
+                  '1771:3558': ('rolled-energy-plus-one',), '1771:3651': ('recovered-energy-plus-one',)}
 SCREEN_VARIANTS = {'0791:B19D': ('trial-no-goal',), '0791:D733': ('energy-no-decay', 'stats-no-shot')}
 
 

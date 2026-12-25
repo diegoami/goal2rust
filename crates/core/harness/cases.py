@@ -312,7 +312,19 @@ MATCH = {'0791:970C': ('match_clock', False), '0791:97D0': ('match_tick_loop', F
          '0791:98C4': ('kickoff_sweeps', False), '0791:998C': ('start_of_half', False), '0791:9A32': ('pre_half_sequence', False),
          '0791:F098': ('play_match', False), '0791:9B0C': ('extra_time_first', False), '0791:9B5B': ('extra_time_second', False),
          '0791:0C65': ('replay_no_boundary', False), '0791:15B9': ('snapshot_state', False),
-         '1771:5BF6': ('silent_results_header', True), '1771:7812': ('silent_fixture_row', True)}
+         '1771:5BF6': ('silent_results_header', True), '1771:7812': ('silent_fixture_row', True),
+         '0791:A3DE': ('prepare_computer_sides', False), '0791:A4A1': ('match_setup', False), '0791:AD8F': ('swap_bench_into_slot', False),
+         '0791:AFA3': ('fill_starters_from_bench', False), '0791:B11F': ('choose_computer_lineup', True),
+         '000E:6970': ('simulate_fixture', False), '0791:B602': ('credit_silent_match_scorers', True),
+         '0791:BB2F': ('prepare_unplayed_match', True), '0791:D47E': ('quick_result_silent', True), '0791:BC5D': ('reset_team_tactics', True),
+         '0791:D050': ('update_country_match_records', True), '0791:F1F6': ('run_match', True),
+         '0791:B71C': ('fixture_confidence_delta', True), '0791:B7FA': ('update_fixture_player_state', True),
+         '0791:BA4E': ('update_pool_player_state', False), '1771:3558': ('roll_fitness_energy', True),
+         '1771:3651': ('recover_fitness_energy', True), '23E4:0787': ('sys_str_insert', True), '23E4:12F6': ('sys_str_of_long', True),
+         '235C:000B': ('dos_intr', True)}
+# the routines whose cases hold a fixture record and country squads that agree with the player records
+MATCH_SQUADS = ('0791:A3DE', '0791:A4A1', '0791:AD8F', '0791:AFA3', '0791:B11F', '000E:6970', '0791:B602', '0791:BB2F', '0791:D47E',
+                '0791:BC5D', '0791:D050', '0791:F1F6', '0791:B71C', '0791:B7FA', '0791:BA4E', '1771:3558', '1771:3651')
 ENTRIES.update({a: far for a, (_, far) in MATCH.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
@@ -4722,12 +4734,139 @@ def match_lines(routine, seed, sp):
         arg(0, pick([0, 1, 40, 0xFFF0]))
         arg(1, pick([0, 1, 20, 0xFF]))
 
+    small = None
+    if routine in ('23E4:0787', '23E4:12F6', '235C:000B'):
+        match_library(routine, rng, out, arg)
+    if routine in MATCH_SQUADS:
+        small = match_squads(routine, rng, out, regions, arg, poke, byte, words)
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5, 7]))))
     out.append('polls ' + ' '.join(str(pick([0, 0, 1])) for _ in range(pick([3, 5]))) + ' 1')
     out.append('kitkeys ' + ' '.join(str(pick([0, 13, 27, 32])) for _ in range(6)))
-    out.append('script ' + ' '.join(str(pick([0, 0, 1, 1, 2, 3, 5, 13, 27, 0x80, 0xFF, 0x100, 0x101, 0xFFFF, rng.randrange(1 << 16)]))
-                                    for _ in range(200)))
+    plain = [0, 0, 1, 1, 2, 3, 5, 13, 27, 0x80, 0xFF, 0x100, 0x101, 0xFFFF, rng.randrange(1 << 16)]
+    out.append('script ' + ' '.join(str(pick(small if small and rng.random() < 0.9 else plain)) for _ in range(200)))
     return out
+
+
+def match_library(routine, rng, out, arg):
+    """T72: the two string routines and the interrupt."""
+    pick = rng.choice
+    at = lambda: 0x60000 + 0x400 * rng.randrange(8) + rng.randrange(16)
+    where = lambda lin: (lin & 0xF, lin >> 4)
+    text = lambda lin, n: out.append(f'mem {lin:#x} ' + bytes([n] + [rng.randrange(32, 127) for _ in range(n)]).hex())
+    if routine == '23E4:0787':                              # args: index, max, s (offset, segment), src (offset, segment)
+        s, src = at(), at() + 0x2000
+        n, m = pick([0, 1, 2, 5, 20, 100, 200, 255]), pick([0, 1, 2, 5, 20, 100, 200])
+        text(s, n)
+        text(src, m)
+        words = [pick([0, 1, 2, n, n + 1, n + 2, max(n - 1, 0), 0x8000, 0xFFFF, 300]), pick([0, 1, 10, 100, 255, 256, 0x1FF]),
+                 *where(s), *where(src)]
+    elif routine == '23E4:12F6':                            # args: max, s (offset, segment), width, the long (low, high)
+        dest = at()
+        value = pick([0, 1, 9, 10, 99, 100, 65535, 65536, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0xFFFF0000, rng.randrange(1 << 32),
+                      rng.randrange(1000)])
+        words = [pick([0, 1, 2, 3, 10, 20, 255]), *where(dest), pick([0, 1, 2, 5, 12, 40, 255, 300, 0x8000, 0xFFFF]),
+                 value & 0xFFFF, value >> 16]
+    else:                                                   # args: the register record (offset, segment), the interrupt number
+        record = at()
+        out.append(f'mem {record:#x} ' + bytes(rng.randrange(256) for _ in range(18)).hex())
+        out.append(f'fill 0 0x400 {rng.randrange(1 << 20)} full')
+        words = [*where(record), pick([0x10, 0x21, 0x33, 0, 0xFF, rng.randrange(256)])]
+    for k, w in enumerate(words):
+        arg(k, w)
+
+
+def match_squads(routine, rng, out, regions, arg, poke, byte, words):
+    """T72: a fixture record, the country records' squad words and the player records they name; per routine, its arguments. Returns the
+    values the scripted answers are mostly drawn from."""
+    pick = rng.choice
+    ds = lambda off: DS_LINEAR + off
+    le = lambda v: (v & 0xFFFF).to_bytes(2, 'little').hex()
+    countries, players = regions[0xA917], regions[0xA91B]
+    used = [0, 1, 2, 3, 5]
+    home, away = pick(used), pick(used)
+    for c in used:
+        squad = [pick([0, 1, 2, 3]) if rng.random() < 0.15 else rng.randrange(1, 40) for _ in range(20)]
+        out.append(f'mem {countries + 0xBF * c:#x} ' + ''.join(le(w) for w in squad))
+        out.append(f'mem {countries + 0xBF * c + 0x2C:#x} {pick([0, 1, 7, 0xFF]):02x}')
+        out.append(f'mem {countries + 0xBF * c + 0x3B:#x} ' + bytes(pick([0, 0, 1, 2, 3, 0x7F, 0xFF]) for _ in range(0x84)).hex())
+    role = lambda: pick([0, 1, 1, 2, 2, 3, 4, 5, 9])
+    for p in range(40):
+        record = [rng.randrange(256) for _ in range(0x14)]
+        record[6], record[7], record[0xC] = role(), role(), pick([0, 1, 20, 0xFF])
+        out.append(f'mem {players + 0x14 * p:#x} ' + bytes(record).hex())
+    fixture, j = 0x60000 + 0x10 * rng.randrange(8), pick([0, 1, 7])
+    goals = [pick([0, 0, 1, 1, 2, 3]), pick([0, 0, 1, 1, 2, 3])]
+    kind, winner = pick([0, 1, 2, 2, 5]), pick([0, 1, 2, 2])
+    if routine == '000E:6970' and rng.random() < 0.5:
+        goals[0] = 0xFE
+    record = bytes(goals + [kind, winner]).hex() + le(home) + le(away)
+    out.append(f'mem {fixture:#x} {record}')
+    far = le((fixture & 0xF) + 16 * j) + le((fixture >> 4) - j)
+    out.append(f'mem {ds(0x9B34):#x} {le(home)}{le(away)}')
+    pair = lambda: (arg(0, (fixture & 0xF) + 16 * j), arg(1, (fixture >> 4) - j))
+    parent = rng.randrange(0x9000, 0x9100) & ~1
+    local = lambda off, v: out.append(f'mem {SS * 16 + ((parent + off) & 0xFFFF):#x} {le(v)}')
+
+    if routine in ('0791:A3DE', '0791:A4A1', '0791:B602', '0791:BB2F', '0791:D47E', '0791:D050', '0791:F1F6'):
+        pair()
+    if routine in ('0791:B602', '0791:BB2F', '0791:D47E'):          # the draw table DS:0A09: squad slots 1..20
+        out.append(f'mem {ds(0x0A09):#x} ' + bytes(rng.randrange(1, 21) for _ in range(0x40)).hex())
+    if routine == '0791:D47E':
+        for ret in ('0791:D4C1', '0791:D512'):
+            if rng.random() < 0.7:
+                poke(ret, 0x9B3C, [pick([0, 1, 2, 3])])
+    elif routine == '0791:AD8F':                                    # [bp+4] B11F's BP, [bp+6] the starter slot
+        arg(0, parent)
+        arg(1, rng.randrange(1, 12))
+        local(-2, rng.randrange(1, 21))
+        local(6, home)
+    elif routine == '0791:AFA3':
+        arg(0, parent)
+        local(6, home)
+        local(-2, pick([0, 1, 12, 20]))
+        return [0, 0, 1, 1, 2, 3, 11, 12, 13, 20]
+    elif routine == '0791:B11F':
+        arg(0, home)
+    elif routine == '0791:BC5D':
+        arg(0, home)
+        out.append(f'mem {ds(0x9B7C):#x} ' + bytes(pick([0, 1, 2, 5]) for _ in range(8)).hex())
+    elif routine == '000E:6970':                                    # the game record's cursor and speed, the fixtures, route_fixture's locals
+        arg(0, parent)
+        cursor = rng.randrange(1, 40)
+        game = regions[0xA923]
+        out.append(f'mem {game + 0x26:#x} {le(cursor)}')
+        out.append(f'mem {game + 0x3E:#x} {pick([0, 1, 2, 4, 5, 6]):02x}')
+        out.append(f'mem {regions[0xA92B] + 8 * cursor - 8:#x} {record}')
+        local(-2, pick([0, 1, 0xFF]))
+        local(-6, pick([0, 1, max(cursor - 3, 0), cursor, cursor + 1, cursor + 20]))
+        poke('000E:6B92', 0xA976, [pick([0xAE, 0xAF, 0x20, 0x41]) for _ in range(3)])
+    elif routine == '0791:F1F6':
+        byte(0xA977, [0, 13, 27])
+    elif routine == '0791:B71C':                                    # [bp+6] the side, [bp+8] the fixture
+        arg(0, pick([0, 0, 1, 1, 2, 0x100, 0x101]))
+        arg(1, (fixture & 0xF) + 16 * j)
+        arg(2, (fixture >> 4) - j)
+    elif routine == '0791:B7FA':
+        pair()
+        out.append(f'mem {ds(0x9B34):#x} {le(home)}{le(away)}')
+    elif routine == '0791:BA4E':                                    # the country's pool: DS:6D18's first word, the words at DS:A927
+        arg(0, home)
+        which = rng.randrange(8)
+        out.append(f'mem {countries + 0xBF * home + 0x2E:#x} {0x80 + which:02x}')
+        out.append(f'mem {ds(0x6D18) + 2 * which:#x} {le(pick([0, 1, 2, 7, 100, 0xFFB0, 0xFFB1, 0xFFFF]))}')
+        out.append(f'mem {regions[0xA927]:#x} ' + ''.join(le(rng.randrange(40)) for _ in range(0x100)))
+        out.append(f'mem {regions[0x7C2A] + 2:#x} {pick([0, 0, 1, 2]):02x}')
+    elif routine in ('1771:3558', '1771:3651'):                     # the player's age, peak, form and energy
+        p = rng.randrange(40)
+        arg(0, p if routine == '1771:3558' else pick([0, 0, 1, 1, 0x100, 0xFF]))
+        arg(1, p)
+        peak = pick([0, 20, 28, 0x7F, 0xFC, 0xFF])
+        age = (peak + pick([2, 3, 4, 5, 0, 10, 0x80])) & 0xFF
+        energy = pick([0, 1, 2, 15, 16, 17, 31, 32, 33, 40, 0x7F, 0x80, 0xFF])
+        out.append(f'mem {players + 0x14 * p + 1:#x} {age:02x}{peak:02x}')
+        out.append(f'mem {players + 0x14 * p + 0xD:#x} {energy:02x}{pick([0, 0, 1, 16, 0x7F, 0x80, 0xFF]):02x}')
+        out.append(f'mem {ds(0x0E82):#x} ' + bytes(pick([0, 1, 2, 5, 20, 33, 0x80]) for _ in range(4)).hex())
+    return [0, 0, 0, 1, 1, 2, 3, 5, home, away, 20]
 
 
 def chain_lines(seed):

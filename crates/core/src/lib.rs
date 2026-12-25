@@ -83,6 +83,8 @@ pub mod wave_dead_listing;
 pub mod wave_stages;
 pub mod wave_screens_listing;
 pub mod wave_match;
+pub mod wave_settle;
+pub mod wave_condition;
 pub mod wave_menu;
 pub mod wave_sel;
 pub mod wave_tak;
