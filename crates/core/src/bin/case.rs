@@ -17,6 +17,7 @@ use goal2_core::wave_press_listing;
 use goal2_core::wave_newgame;
 use goal2_core::wave_season;
 use goal2_core::wave_retire;
+use goal2_core::wave_route;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -351,6 +352,9 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_retire::MANAGED_RETIREMENT_SCAN | wave_retire::FINALS_SQUAD_PAGE | wave_retire::FINALS_SQUAD_NEWS => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_retire::RANK_TABLE_INSERT => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
         wave_retire::PLAY_ACTION => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_route::NEWS_COMPETITION_RESULT | wave_route::MAYBE_ASK_WATCH_MATCH => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_route::ROUTE_FIXTURE | wave_route::PLAY_ROUND_BODY => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_route::ASK_WATCH_MATCH => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
@@ -503,6 +507,11 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_retire::FINALS_SQUAD_PAGE => Box::pin(wave_retire::finals_squad_page(cx, variant.unwrap_or(""))),
         wave_retire::FINALS_SQUAD_NEWS => Box::pin(wave_retire::finals_squad_news(cx, variant.unwrap_or(""))),
         wave_retire::PLAY_ACTION => Box::pin(wave_retire::play_action(cx, variant.unwrap_or(""))),
+        wave_route::NEWS_COMPETITION_RESULT => Box::pin(wave_route::news_competition_result(cx, variant.unwrap_or(""))),
+        wave_route::MAYBE_ASK_WATCH_MATCH => Box::pin(wave_route::maybe_ask_watch_match(cx)),
+        wave_route::ROUTE_FIXTURE => Box::pin(wave_route::route_fixture(cx, variant.unwrap_or(""))),
+        wave_route::PLAY_ROUND_BODY => Box::pin(wave_route::play_round_body(cx)),
+        wave_route::ASK_WATCH_MATCH => Box::pin(wave_route::ask_watch_match(cx)),
         wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),

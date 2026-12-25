@@ -343,7 +343,9 @@ LAST73 = {'1771:0021': ('manager_count_menu', False), '1771:011B': ('open_data_f
           '1771:80DA': ('yearly_ageing', False), '000E:60CB': ('stage_news', True), '1771:8208': ('stage_end', True),
           '000E:50D4': ('retirement_news', False), '000E:54F0': ('create_managed_replacement', False), '000E:56F3': ('replace_retiree', False),
           '000E:57E5': ('managed_retirement_scan', False), '1771:1B2E': ('rank_table_insert', True), '000E:5AC5': ('finals_squad_page', False),
-          '000E:5CF4': ('finals_squad_news', False), '000E:772A': ('play_action', False)}
+          '000E:5CF4': ('finals_squad_news', False), '000E:772A': ('play_action', False),
+          '000E:6685': ('news_competition_result', False), '000E:6C21': ('maybe_ask_watch_match', False),
+          '000E:6CA7': ('route_fixture', False), '000E:70B9': ('play_round_body', False), '0791:E80D': ('ask_watch_match', True)}
 ENTRIES.update({a: far for a, (_, far) in LAST73.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
@@ -5064,6 +5066,8 @@ def last73_lines(routine, seed, sp):
         return season_lines(routine, seed, sp)
     if routine in ('000E:50D4', '000E:54F0', '000E:56F3', '000E:57E5', '1771:1B2E', '000E:5AC5', '000E:5CF4', '000E:772A'):
         return retire_lines(routine, seed, sp)
+    if routine in ('000E:6685', '000E:6C21', '000E:6CA7', '000E:70B9', '0791:E80D'):
+        return route_lines(routine, seed, sp)
     raise KeyError(routine)
 
 
@@ -5273,6 +5277,88 @@ def retire_lines(routine, seed, sp):
         g.word(SS * 16 + bp - 6, game & 0xF)
         g.word(SS * 16 + bp - 4, game >> 4)
         g.answers([0, 0, 0, 0, 1, 0x100])
+        return g.out
+    g.answers(plain)
+    return g.out
+
+
+def route_lines(routine, seed, sp):
+    """T73: a fixture's route: the game record's cursor, managers and stage, the fixtures, the countries, the watch prompt's words and the
+    answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91F, 0xA92B, 0xA93F, 0x9B68))
+    pick, le, rng = g.pick, g.le, g.rng
+    game, fixtures = g.regions[0xA923], g.regions[0xA92B]
+    countries = 0x70000
+    g.out.append(f'fill {countries:#x} 0x6200 {seed * 2 + 101} {pick(["sparse", "small", "small"])}')
+    g.out.append(f'mem {g.ds(0xA917):#x} {le(countries & 0xF)}{le(countries >> 4)}')
+    plain = [0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 0x20, 0x80, 0xFF, 0x100, 0xFFFF]
+    for c in range(1, 9):
+        g.byte(countries + 0xBF * c + 0x2C, pick([1, 2, 3, 4, 5]))
+        g.byte(countries + 0xBF * c + 0x2E, pick([1, 2, 0x7F, 0x80, 0x81, 0x82, 0x83]))
+    start = pick([1, 2, 3, 5])
+    count = pick([0, 1, 2, 3])
+    g.byte(game, count)
+    for k in range(1, 5):
+        g.byte(g.regions[0xA91F] + 3 * (k + 0x80), pick([1, 2, 3, 4]))
+
+    def fixture(k, lin):
+        """A fixture record: the gate byte, the kind, the two countries (the second word is also the one the continent is read from)."""
+        kind = pick([0, 0, 1, 2, 3, 7, 0x67, 0x67, 0xCB, 0xCB, rng.randrange(256)])
+        g.blob(lin, [pick([0, 1, 0xFE, 0xFE]), rng.randrange(256), kind, rng.randrange(256)])
+        g.word(lin + 4, rng.randrange(1, 9))
+        g.word(lin + 6, rng.randrange(1, 9))
+
+    for k in range(1, 16):
+        fixture(k, fixtures + 8 * k - 8)
+
+    if routine == '000E:6685':
+        fx = 0x60000 + 2 * rng.randrange(8)
+        fixture(0, fx)
+        g.arg(0, fx & 0xF)
+        g.arg(1, fx >> 4)
+        g.byte(game + 0x40, pick([0, 0, 1]))
+        for c in range(1, 6):
+            record = g.regions[0xA93F] + 0x60 * (c - 1)
+            g.blob(record, [3, 65, 66, 67] + [rng.randrange(65, 91) for _ in range(8)])
+            g.word(record + 0xC, pick([0, 1, 2, 3, 100]))
+            g.word(record + 0xE, pick([0, 1, 1, 0x100]))
+        g.answers([1, 2, 3, 1, 2, 3, 0, 4, 5, 0x80, 0xFFFF])
+        return g.out
+    if routine == '000E:6C21':
+        parent = min(0xFF00, max(0x100, (sp + 0x4000) & 0xFFFE))
+        g.arg(0, parent)
+        g.arg(1, pick([0, 1, 1, 0x100]))
+        g.byte(SS * 16 + parent - 2, pick([0, 0, 1, 0x80]))
+        g.word(game + 0x26, start)
+    elif routine == '000E:6CA7':
+        g.word(game + 0x26, start)
+        g.word(game + 0x28, start + pick([0, 1, 1, 2, 3, 4]))
+        # a fixture not played is left to 000E:6970, which the case stands for by moving the cursor on
+        g.out.append(f'poke 000E:7017 {game + 0x26:#x} ' + ' '.join(str(start + k) for k in range(1, 12)))
+        g.answers([0, 0, 1, 1, 1, 2, 3, 0x80, 0x100])
+        return g.out
+    elif routine == '000E:70B9':
+        g.word(game + 0x26, start)
+        g.word(game + 0x28, start + pick([0, 0, 0, 1, 0xFFFF]))
+        g.byte(game + 0x3C, pick([1, 2, 3, 4, 5, 8]))
+        for k in range(1, 5):
+            g.byte(game + 0x47 + k, pick([0, 0, 1]))
+        g.answers([0, 0, 0, 0, 1, 0x100])
+        return g.out
+    elif routine == '0791:E80D':
+        fx = 0x60000 + 2 * rng.randrange(8)
+        g.arg(0, fx & 0xF)
+        g.arg(1, fx >> 4)
+        g.word(g.ds(0x0ABE), pick([0, 1, 1, 2, 3]))
+        g.byte(g.ds(0x0AC0), pick([3, 10]))
+        g.byte(g.ds(0x0AC1), pick([3, 10]))
+        g.byte(g.ds(0xA976), pick([0x4E, 0x1B, 0x59, 0xAE, 0xAF, 0x0D, 0x41]))
+        g.word(g.ds(0x9B34), rng.randrange(1, 9))
+        g.word(g.ds(0x9B36), rng.randrange(1, 9))
+        zf = [rng.randrange(2) for _ in range(pick([1, 2, 4]))] + [0]
+        rng.shuffle(zf)
+        g.out.append('zf ' + ' '.join(map(str, zf)))
+        g.out.append('script ' + ' '.join(str(pick([0x4E, 0x1B, 0x59, 0x59, 0xAE, 0xAF, 0x0D, 0x41, 0x20])) for _ in range(200)))
         return g.out
     g.answers(plain)
     return g.out

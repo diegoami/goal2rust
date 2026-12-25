@@ -239,7 +239,8 @@ PRESS_VARIANTS = {'000E:01FA': ('unmanage-manager-write-dropped',), '000E:045D':
                   '000E:11D9': ('result-draw-dropped', 'result-text-inverted'), '000E:26F2': ('secondary-draw-dropped', 'secondary-text-byte-flipped'),
                   '000E:319B': ('headline-draw-dropped', 'sack-threshold-minus-one'), '000E:3CC8': ('statistics-draw-dropped',),
                   '000E:4440': ('statistics-draw-dropped',), '000E:4A87': ('statistics-draw-dropped',)}
-LAST73_VARIANTS = {'000E:50D4': ('retire-news-draw-dropped', 'retire-news-age-text-dropped', 'retire-news-flag-inverted'),
+LAST73_VARIANTS = {'000E:6685': ('news-second-draw-dropped',), '000E:6CA7': ('finals-mark-dropped', 'confidence-managed-only'),
+                   '000E:50D4': ('retire-news-draw-dropped', 'retire-news-age-text-dropped', 'retire-news-flag-inverted'),
                    '000E:54F0': ('replacement-first-draw-dropped', 'replacement-pool-count-dropped', 'replacement-count-limit-off-by-one'),
                    '000E:56F3': ('retirement-flag-write-dropped', 'retirement-announce-dropped', 'retiree-record-not-cleared'),
                    '000E:57E5': ('scan-squad-ends-early', 'scan-pool-start-not-decremented'),
