@@ -1,7 +1,7 @@
 """T73: find the news cases that reach what the first 500 seeds of a routine leave unreached.
 
-usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 python tools/press_seed_search.py COVERAGE.json OUT.json ADDRESS COUNT
-         runs seeds 1000..1000+COUNT of ADDRESS and records which of the coverage's missing arcs of news.py each reaches
+usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 python tools/press_seed_search.py COVERAGE.json OUT.json ADDRESS COUNT [START]
+         runs seeds START..START+COUNT (START 1000) of ADDRESS and records which of the coverage's missing arcs of news.py each reaches
        python tools/press_seed_search.py --pick OUT.json crates/core/harness/press_seeds.json
          keeps, per routine, a small set of those seeds that together reach all that any of them reached
 
@@ -14,7 +14,7 @@ HARNESS = Path(__file__).resolve().parents[1] / 'crates' / 'core' / 'harness'
 sys.path.insert(0, str(HARNESS))
 
 
-def search(coverage, out, address, count):
+def search(coverage, out, address, count, start=1000):
     import cases
     import oracle
     import oracle_coverage
@@ -43,7 +43,7 @@ def search(coverage, out, address, count):
         return local
 
     found = {}
-    for seed in range(1000, 1000 + count):
+    for seed in range(start, start + count):
         case = oracle.parse(cases.case_text(address, cases.ENTRIES[address], seed))
         last.clear()
         seen.clear()
@@ -59,17 +59,19 @@ def search(coverage, out, address, count):
 
 
 def pick(results, out):
-    table = {}
-    for path in results:
+    table, reached = {}, {}
+    for path in results:                            # several files may be seed ranges of one routine
         data = json.loads(Path(path).read_text())
-        left = {a for v in data['found'].values() for a in v}
+        reached.setdefault(data['address'], {}).update(data['found'])
+    for address, found in reached.items():
+        left = {a for v in found.values() for a in v}
         chosen = []
         while left:                                 # greedily: the seed reaching most of what is left, the lowest on a tie
-            seed, arcs = max(data['found'].items(), key=lambda kv: (len(left & set(kv[1])), -int(kv[0])))
+            seed, arcs = max(found.items(), key=lambda kv: (len(left & set(kv[1])), -int(kv[0])))
             chosen.append(int(seed))
             left -= set(arcs)
         if chosen:
-            table[data['address']] = sorted(chosen)
+            table[address] = sorted(chosen)
     Path(out).write_text(json.dumps(dict(sorted(table.items())), indent=1) + '\n')
     print({a: len(v) for a, v in table.items()})
 
@@ -78,4 +80,4 @@ if __name__ == '__main__':
     if sys.argv[1] == '--pick':
         pick(sys.argv[2:-1], sys.argv[-1])
     else:
-        search(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]))
+        search(sys.argv[1], sys.argv[2], sys.argv[3], *map(int, sys.argv[4:6]))
