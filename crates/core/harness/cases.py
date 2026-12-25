@@ -4964,9 +4964,9 @@ def press_lines(routine, seed, sp):
 
     def frame(bp, up):
         byte(at(bp, -1), side)
-        word(at(bp, -6), rng.randrange(1, 21))
+        out.append(f'mem {at(bp, -0x1B):#x} ' + bytes(1 if deep else pick([0, 1, 2, 5]) for _ in range(0x18)).hex())
+        word(at(bp, -6), rng.randrange(1, 21))           # after the block: the index of the byte the headline chain tests
         word(at(bp, -8), pick([0, 1, 2, 5]))
-        out.append(f'mem {at(bp, -0x1B):#x} ' + bytes(pick([0, 1, 2, 5]) for _ in range(0x18)).hex())
         if up is None:
             out.append(f'mem {at(bp, 4):#x} {far}')
             word(at(bp, 8), pick([home, away]))
@@ -5017,7 +5017,8 @@ def press_lines(routine, seed, sp):
     out.append('draws ' + ' '.join(str(rng.randrange(1 << 16)) for _ in range(64)))      # each draw within its own range
     # the answers the news' chains are steered by: the margin (signed), the result's kind and the two yes-or-no helpers
     for target, values, chance in (('0791:B71C', [0xFFFF] * 4 + [0, 0, 0, 1, 1, 2, 3, 5, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB, 0xFFFA, 0xFF01, 0xFF00], 0.9),
-                                   ('1771:5C60', [0, 0, 1, 1, 1, 2, 3, 4], 0.5), ('000E:09DB', [0, 1, 1], 0.7), ('000E:2071', [0, 0, 1], 0.7)):
+                                   ('1771:5C60', [0, 0, 1, 1, 1, 2, 3, 4], 0.5), ('000E:09DB', [0, 1, 1], 0.7), ('000E:2071', [0, 0, 1], 0.7),
+                                   ('000E:1F4D', [0, 1, 1], 0.7), ('000E:0A53', [0, 1], 0.5)):
         if rng.random() < chance:
             out.append(f'answers {target} ' + ' '.join(str(pick(values)) for _ in range(pick([5, 16, 32]))))
     return out
