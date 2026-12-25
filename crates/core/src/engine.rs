@@ -311,3 +311,66 @@ where
     }
     Ok(digest)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::kernels;
+
+    /// One stub port at 214B:0661 (retf), called from 0791:1234: one step returns it.
+    fn script(total: u64, digest: u64) -> (MatchHost, u32) {
+        let load = 0x823u16;
+        let mut memory = vec![0u8; MEM_SIZE as usize];
+        let (ss, sp) = (0x3000u16, 0x100u32);
+        let at = ss as usize * 16 + sp as usize;
+        memory[at..at + 2].copy_from_slice(&0x1234u16.to_le_bytes());
+        memory[at + 2..at + 4].copy_from_slice(&(load + 0x791).to_le_bytes());
+        let mut regs = [0u32; 14];
+        regs[CS] = u32::from(load + 0x214B);
+        regs[EIP] = 0x0661;
+        regs[SS] = u32::from(ss);
+        regs[ESP] = sp;
+        let text = format!("load {load}\nport 214B:0661\nend {total} {digest}\n");
+        let mut script = Script::parse(&text);
+        script.regs = regs;
+        (MatchHost::new(memory, script), (load + 0x214B) as u32 * 16 + 0x0661)
+    }
+
+    fn table<'a>(cx: &'a Cx<MatchHost>) -> impl Fn(&str) -> (EntryInfo, Routine<'a, MatchHost>) {
+        move |a| (kernels::entry(a).unwrap(), kernels::routine(a, cx).unwrap())
+    }
+
+    #[test]
+    fn a_stub_returns_and_the_digest_is_checked() {
+        let (host, pc) = script(1, 0);
+        let want = mix(DIGEST_START, pc, 0x3000, 0x100);
+        let (mut host2, _) = script(1, want);
+        host2.memory = host.memory.clone();
+        let cx = Cx::new(host2);
+        assert_eq!(run(&cx, table(&cx)), Ok(want));
+        let h = cx.h();
+        assert_eq!((h.regs[ESP], h.regs[EIP], h.regs[CS]), (0x104, 0x1234, 0x823 + 0x791));
+        drop(h);
+        let cx = Cx::new(host);
+        assert_eq!(run(&cx, table(&cx)), Err("the digest of 1 steps differs".to_string()));
+    }
+
+    #[test]
+    fn an_address_with_no_port_and_no_return_is_refused() {
+        let (host, pc) = script(2, 0);
+        let cx = Cx::new(host);
+        let e = run(&cx, table(&cx)).unwrap_err();
+        assert!(e.starts_with("step 1: no port or return at"), "{e}");
+        assert_ne!(pc, 0);
+    }
+
+    #[test]
+    fn a_key_call_off_the_script_is_refused() {
+        let (mut host, _) = script(0, DIGEST_START);
+        host.script.keys.insert(0, ("0791:93C2".to_string(), 1));
+        assert_eq!(host.keypressed("0791:93C2"), Ok(true));
+        assert!(host.keypressed("0791:93C2").unwrap_err().contains("key call 1"));
+        host.script.keys.insert(2, ("0791:CC54".to_string(), 0));
+        assert!(host.read_key("0791:041A").unwrap_err().contains("the script has it at 0791:CC54"));
+    }
+}
