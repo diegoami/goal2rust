@@ -5211,6 +5211,25 @@ class T73Rest(unittest.TestCase):
         import news_to_rust
         self.assertEqual(news_to_rust.module(), self.source('wave_press_listing.rs'))
 
+    def test_the_mutants_cover_the_thirty_nine_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T73 ') or m[4].startswith('EQUIVALENT: T73')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in self.table():
+            if address != '214B:1A36':                     # six lines: a close behind one test, too small for twelve distinct faults
+                self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(real.get('214B:1A36', 0), 5)
+        self.assertGreaterEqual(sum(real.values()), 480)
+        planted = {(r[0], r[1]) for m in mine for r in m[3] if not isinstance(r, str)}
+        variants = {**run_all.PRESS_VARIANTS, **run_all.LAST73_VARIANTS}
+        self.assertEqual(planted, {(a, 'variant:' + v) for a, vs in variants.items() for v in vs})
+        for name, old, _, _, what in mine:
+            self.assertEqual(self.source(name).count(old), 1, what)
+
     def test_every_oracle_port_has_a_rust_body_or_is_a_stub_without_one(self):
         """Done-when 7. A port's Rust body is one of: an arm of the pure executor (`bin/case.rs`, `routine`); a kernel of T03 to T30, which only
         the hybrid engine dispatches (by address, in `engine/src` or a core kernel); or none, and then the port must be a stub, which has no
