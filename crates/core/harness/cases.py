@@ -4932,8 +4932,8 @@ def press_lines(routine, seed, sp):
         out.append(f'mem {base:#x} ' + ''.join(le(pick([0, 1]) if rng.random() < 0.1 else rng.randrange(1, 40)) for _ in range(20)))
         byte(base + 0x2E, pick([0x80, 0x81, 0x82, 0x83]))
         # T73: the record past the squad words in small values: the news tests its bytes against 0, 1, 2 and 3
-        dominant = pick([0, 1, 1, 2, 3])
-        out.append(f'mem {base + 0x28:#x} ' + bytes(dominant if rng.random() < 0.6 else pick([0, 0, 1, 2, 3, 5, 0x80]) for _ in range(0x97)).hex())
+        dominant = pick([0, 1, 1, 2, 3, 4, 5, 6, 7])
+        out.append(f'mem {base + 0x28:#x} ' + bytes(dominant if rng.random() < 0.6 else pick([0, 0, 1, 2, 3, 4, 5, 6, 7, 0x80]) for _ in range(0x97)).hex())
         byte(base + 2, pick([0, 1, 2, 0x7F, 0xFF]))
         byte(base + 0xBE, pick([0, 0, 1, 0xFF]))
     for p in range(40):
@@ -4996,6 +4996,8 @@ def press_lines(routine, seed, sp):
             byte(ds(0x7BD1) + 3 * (k + 1), rng.randrange(1, 12))
             word(ds(0x7BD1) + 3 * (k + 1) - 2, rng.randrange(1, 40))
         byte(game + 0x3E, pick([0, 1, 2]))
+        if rng.random() < 0.2:       # [bp - 2], cleared at 4E1D and tested at 4F76: only a callee could change it, here the key wait 05F6
+            out.append(f'poke 000E:4F72 {SS * 16 + ((sp - 4) & 0xFFFF):#x} 1')
     elif routine == '000E:01FA':
         c = rng.randrange(4)
         arg(0, c)
