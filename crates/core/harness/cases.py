@@ -338,7 +338,9 @@ ENTRIES.update({a: far for a, (_, far) in PRESS.items()})
 # T73: a new game, retirements, a fixture's route, a stage's end and the yearly ageing
 LAST73 = {'1771:0021': ('manager_count_menu', False), '1771:011B': ('open_data_file', False), '1771:018A': ('load_goal_dat', True),
           '1771:97CC': ('make_squad', True), '1771:9A40': ('load_countries', False), '1771:9B85': ('init_new_game', True),
-          '214B:1A36': ('dos_close_handle', True), '214B:1B47': ('dos_read_file', True), '214B:1BF5': ('dos_open_file_rw', True)}
+          '214B:1A36': ('dos_close_handle', True), '214B:1B47': ('dos_read_file', True), '214B:1BF5': ('dos_open_file_rw', True),
+          '1771:96D3': ('make_player', True), '1771:7E80': ('recreate_retired_player', False), '1771:7FDF': ('age_country_squad', False),
+          '1771:80DA': ('yearly_ageing', False), '000E:60CB': ('stage_news', True), '1771:8208': ('stage_end', True)}
 ENTRIES.update({a: far for a, (_, far) in LAST73.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
@@ -5055,6 +5057,8 @@ class Last73:
 def last73_lines(routine, seed, sp):
     if routine in ('1771:0021', '1771:011B', '1771:018A', '1771:97CC', '1771:9A40', '1771:9B85', '214B:1A36', '214B:1B47', '214B:1BF5'):
         return newgame_lines(routine, seed, sp)
+    if routine in ('1771:96D3', '1771:7E80', '1771:7FDF', '1771:80DA', '000E:60CB', '1771:8208'):
+        return season_lines(routine, seed, sp)
     raise KeyError(routine)
 
 
@@ -5105,6 +5109,72 @@ def newgame_lines(routine, seed, sp):
         g.out.append('files ' + ' '.join(str(pick([0, 5, 5, 7])) for _ in range(3)))
         reads = [bytes(g.rng.randrange(256) for _ in range(pick([0, 1, 2, 5, 16, 40, 60]))) for _ in range(3)]
         g.out.append('reads ' + ' '.join(r.hex() or '-' for r in reads))
+    g.answers(plain)
+    return g.out
+
+
+def season_lines(routine, seed, sp):
+    """T73: the yearly ageing and the stage's news and end: the player, country and game records, the draw tables and the answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA91B, 0xA927, 0x9B68, 0x9B70))
+    pick, le = g.pick, g.le
+    game, players = g.regions[0xA923], g.regions[0xA91B]
+    countries, tables = 0x70000, 0x78000
+    for at, lin, length in ((0xA917, countries, 0x6200), (0xA933, tables, 0x4000)):     # too large for the 0x2000 spacing of the other regions
+        g.out.append(f'fill {lin:#x} {length:#x} {seed * 2 + 101 + at} {pick(["sparse", "small", "small"])}')
+        g.out.append(f'mem {g.ds(at):#x} {le(lin & 0xF)}{le(lin >> 4)}')
+    g.word(g.ds(0x6D18), pick([0, 1, 7, 40]))
+    for k in range(1, 8):
+        g.word(g.ds(0x6D18) + 2 * k, pick([0, 1, 7, 40, 100]))
+    g.blob(g.regions[0xA927], b''.join(g.rng.randrange(40).to_bytes(2, 'little') for _ in range(0x100)))
+    plain = [0, 0, 1, 1, 2, 3, 5, 0x80, 0xFF, 0x100, 0xFFFF]
+    country = pick([1, 2, 3, 5, 40])
+
+    def squad(c):
+        g.blob(countries + 0xBF * c, b''.join(g.rng.randrange(1, 40).to_bytes(2, 'little') for _ in range(20)))
+        g.byte(countries + 0xBF * c + 0x2E, pick([0x80, 0x81, 0x82, 0x83, 0x81]))
+        g.byte(countries + 0xBF * c + 0x2C, pick([1, 2, 3, 5]))
+
+    if routine == '1771:96D3':
+        g.arg(0, pick([0, 1, 0x100, 0xFF]))
+        g.arg(1, pick([0, 1, 2, 3]))
+        g.arg(2, country)
+        g.arg(3, g.rng.randrange(40))
+        g.blob(g.ds(0x118A), [pick([0, 1, 5, 20, 30]) for _ in range(4)])
+    elif routine == '1771:7E80':
+        g.arg(0, g.rng.randrange(40))
+        g.blob(g.ds(0x110C), [pick([0, 1, 5, 17, 30]) for _ in range(4)])
+    elif routine == '1771:7FDF':
+        squad(country)
+        g.arg(0, country)
+        g.word(g.ds(0x6D18) + 2 * pick([0, 1, 2, 3]), pick([0, 1, 5, 0xFFB0, 0xFFB1, 0xFFFF]))
+    elif routine == '1771:80DA':
+        for c in range(1, 129):
+            g.byte(countries + 0xBF * c + 0x2E, pick([0x80, 0x81, 0x82, 0x83]))
+            if c < 8:
+                g.blob(countries + 0xBF * c + 0x3B, [pick([0, 1, 2, 3, 9]) for _ in range(6)])
+        g.blob(game + 0x3C, [pick([1, 2, 3, 5, 7, 4]), 1, 0, 0, pick([0, 1, 1, 2, 0xFF])])
+        g.blob(game + 0x19 - 6, [pick([0, 1, 2, 3, 9]) for _ in range(30)])
+        g.word(game + 0x38, pick([0, 1, 0x100, 0xFFFF]))
+    elif routine == '000E:60CB':
+        manager = pick([1, 2, 3])
+        squad(country)
+        g.arg(0, country)
+        g.byte(game + 1, manager)
+        g.byte(game + 0x40, pick([0, 0, 1, 0xFF]))
+        g.word(game + 0x36, pick([country, 1, 2]))
+        for k in range(1, 8):
+            g.word(game + 0x2C + 2 * k, pick([country, country, 1, 2]))
+        for k in range(8):
+            g.byte(game + 7 + k, pick([0, 1, 2]))
+        for m in range(4):
+            g.byte(game + m + 1, pick([0, 0, 1, 2]))
+        # the draw tables: words that are often the country itself
+        g.out.append(f'mem {tables:#x} ' + ''.join(le(pick([country, 1, 2, 3, 7])) for _ in range(0x1000)))
+        g.answers([0, 0, 1, 1, 2, 3, country, 0x40, 0x80, 0xFF, 0x100, 0x7FFF, 0x8000, 0xFFFF, 20, 60, 130])
+        return g.out
+    elif routine == '1771:8208':
+        g.byte(game + 0x3D, pick([1, 1, 1, 0, 2, 3]))
+        g.byte(game + 0x3C, pick([2, 3, 4, 5, 7, 8, 1]))
     g.answers(plain)
     return g.out
 
