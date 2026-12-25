@@ -5370,10 +5370,16 @@ def route_lines(routine, seed, sp):
         # a fixture not played is left to 000E:6970, which the case stands for by moving the cursor on
         g.out.append(f'poke 000E:7017 {game + 0x26:#x} ' + ' '.join(str(start + k) for k in range(1, 12)))
         g.answers([0, 0, 1, 1, 1, 2, 3, 0x80, 0x100])
+        if seed % 8 in (1, 3, 5):
+            # 6F12's add of the cursor's offset and 0xFFF8, at the edges of 16 bits: the sign set, the overflow, no carry (cursor 2)
+            x = {1: 0x9000, 3: 0x7FF0, 5: 0xFFF0}[seed % 8]
+            g.out.append(f'mem {g.ds(0xA92B):#x} {le(x)}{le((fixtures - x) >> 4)}')
         return g.out
     elif routine == '000E:70B9':
         g.word(game + 0x26, start)
         g.word(game + 0x28, start + pick([0, 0, 0, 1, 0xFFFF]))
+        if seed % 8 == 1:
+            g.word(game + 0x28, 0x8000)      # 70E2's compare overflowing
         g.byte(game + 0x3C, pick([1, 2, 3, 4, 5, 8]))
         for k in range(1, 5):
             g.byte(game + 0x47 + k, pick([0, 0, 1]))

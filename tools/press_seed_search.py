@@ -19,13 +19,15 @@ def search(coverage, out, address, count, start=1000):
     import oracle
     import oracle_coverage
     report = json.loads(Path(coverage).read_text())
-    wanted = {}                                     # function -> {(from, to)}
+    wanted = {}                                     # function -> {(from, to)}, a line not run as (None, line)
     for key, _, _ in oracle_coverage.uncovered({'routines': {address: report['routines'][address]}}):
         _, function, item = key.split('|')
         file, name = function.split(':')
         if file == 'news.py' and item.startswith('A'):
             a, b = item[1:].split('->')
             wanted.setdefault(name, set()).add((int(a), int(b)))
+        elif file == 'news.py' and item.startswith('L'):
+            wanted.setdefault(name, set()).add((None, int(item[1:])))
     last, seen = {}, set()
 
     def tracer(frame, event, arg):
@@ -35,9 +37,9 @@ def search(coverage, out, address, count, start=1000):
 
         def local(f, e, a):
             if e == 'line':
-                arc = (last.get(id(f)), f.f_lineno)
-                if arc in wanted[f.f_code.co_name]:
-                    seen.add(f'{f.f_code.co_name} {arc[0]}->{arc[1]}')
+                for arc in ((last.get(id(f)), f.f_lineno), (None, f.f_lineno)):
+                    if arc in wanted[f.f_code.co_name]:
+                        seen.add(f'{f.f_code.co_name} {arc[0]}->{arc[1]}')
                 last[id(f)] = f.f_lineno
             return local
         return local
