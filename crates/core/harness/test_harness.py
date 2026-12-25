@@ -5077,6 +5077,45 @@ class T71Screens(unittest.TestCase):
         for name, digest in sums.items():
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
+class T72Match(unittest.TestCase):
+    """T72: the hand-written ports of running and settling a match: where they are registered, and the faults planted in them. They need
+    neither the oracle's run nor a Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+    MODULES = ('wave_match', 'wave_settle', 'wave_condition')
+
+    def source(self, name):
+        return (self.ROOT / 'crates' / 'core' / 'src' / name).read_text()
+
+    def test_the_thirty_three_are_registered_get_chain_rows_and_run_their_variants(self):
+        import oracle_coverage
+        case_rs = self.source('bin/case.rs')
+        consts = {a: f'{m}::{n}' for m in self.MODULES
+                  for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source(m + '.rs'))}
+        self.assertEqual((len(cases.MATCH), sorted(cases.MATCH)), (33, sorted(consts)))
+        for address, const in consts.items():
+            self.assertEqual(cases.ENTRIES[address], cases.MATCH[address][1], address)
+            self.assertIn(address, [a for a, _, _ in run_all.ROUTINES])
+            self.assertIn(address, run_all.CHAIN)
+            self.assertGreaterEqual(case_rs.count(const), 2, const)
+            self.assertEqual(run_all.row_variants(address), run_all.MATCH_VARIANTS.get(address, ()), address)
+            self.assertEqual(oracle_coverage.variants_of(address), run_all.MATCH_VARIANTS.get(address, ()), address)
+
+    def test_the_mutants_cover_the_thirty_three_and_their_variants(self):
+        mine = [m for m in mutants.MUTANTS if m[4].startswith('T72 ') or m[4].startswith('EQUIVALENT: T72')]
+        real = {}
+        for _, _, _, rows, what in mine:
+            if not what.startswith('EQUIVALENT:'):
+                for r in rows:
+                    address = r if isinstance(r, str) else r[0]
+                    real[address] = real.get(address, 0) + 1
+        for address in cases.MATCH:
+            self.assertGreaterEqual(real.get(address, 0), 12, address)
+        self.assertGreaterEqual(sum(real.values()), 420)
+        planted = {(r[0], r[1]) for m in mine for r in m[3] if not isinstance(r, str)}
+        self.assertEqual(planted, {(a, 'variant:' + v) for a, vs in run_all.MATCH_VARIANTS.items() for v in vs})
+        for name, old, _, _, what in mine:
+            self.assertEqual(self.source(name).count(old), 1, what)
+
 
 if __name__ == '__main__':
     unittest.main()

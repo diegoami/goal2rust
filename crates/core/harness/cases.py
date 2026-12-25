@@ -4654,13 +4654,14 @@ def match_lines(routine, seed, sp):
     arg = lambda k, v: out.append(f'mem {SS * 16 + ((first + 2 * k) & 0xFFFF):#x} {le(v)}')
     poke = lambda ret, off, values: out.append(f'poke {ret} {ds(off):#x} ' + ' '.join(map(str, values)))
 
-    out.append(f'fill {ds(0):#x} 0xA900 {seed * 2 + 51} {["sparse", "small", "full"][seed % 3]}')      # first: what follows lies inside it
+    for at, length in ((0, 0x1200), (0x6000, 0x4B00)):              # the two stretches of the data segment these routines read; small, since
+        out.append(f'fill {ds(at):#x} {length:#x} {seed * 2 + 51 + at} {["sparse", "small", "full"][seed % 3]}')     # filling memory is the slow part
     regions = {}
     for n, at in enumerate((0x9B56, 0x9B68, 0x9B6C, 0x9B70, 0x9B74, 0x9B78, 0x7C2A, 0xA917, 0xA91B, 0xA91F, 0xA923, 0xA927, 0xA92B,
                             0xA96A, 0xA96E, 0xA972, 0xA978)):
         region, j = 0x40000 + 0x2000 * n, pick([0, 0, 1, 7, 0x100])
         regions[at] = region
-        out.append(f'fill {region:#x} 0x2000 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
+        out.append(f'fill {region:#x} 0x800 {seed * 2 + 61 + 2 * n} {pick(["sparse", "small", "full"])}')
         out.append(f'mem {ds(at):#x} {le((region & 0xF) + 16 * j)}{le((region >> 4) - j)}')
     below = max(0, sp - 0x800)
     if sp > below:
