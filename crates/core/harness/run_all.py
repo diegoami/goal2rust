@@ -85,6 +85,8 @@ ROUTINES = [
     *[(a, far, name) for a, (name, far) in cases.MATCH.items()],
     # T73: the season's news (cases.PRESS)
     *[(a, far, name) for a, (name, far) in cases.PRESS.items()],
+    # T73: the rest (cases.LAST73)
+    *[(a, far, name) for a, (name, far) in cases.LAST73.items()],
     # T41: the long-routine pilot (cases.PILOT)
     *[(a, far, name) for a, (name, far) in cases.PILOT.items()],
     # T42: the second-shape pilot (cases.SHAPE2)
@@ -128,6 +130,7 @@ CHAIN += list(cases.DEAD_GUEST)
 CHAIN += list(cases.SCREENS)
 CHAIN += list(cases.MATCH)
 CHAIN += list(cases.PRESS)
+CHAIN += list(cases.LAST73)
 # T41: the pilot routines, 13 and 14 guest calls
 CHAIN += list(cases.PILOT)
 # T42: the second-shape pilot, 20 and 35 guest calls

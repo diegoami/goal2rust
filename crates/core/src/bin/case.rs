@@ -14,6 +14,7 @@ use goal2_core::wave_match;
 use goal2_core::wave_settle;
 use goal2_core::wave_condition;
 use goal2_core::wave_press_listing;
+use goal2_core::wave_newgame;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -97,6 +98,8 @@ struct Case {
     /// T60: the kit's answers to a key poll and to a key read, in turn
     polls: Vec<u32>,
     kitkeys: Vec<u32>,
+    files: Option<Vec<u16>>,
+    reads: Vec<Vec<u8>>,
     /// T70: the host clock's answer
     clock: Option<(u16, u16)>,
 }
@@ -330,6 +333,12 @@ fn entry_of(address: &str) -> EntryInfo {
         wave_press_listing::UNMANAGE_COUNTRY | wave_press_listing::RESULT_COLUMN | wave_press_listing::RECOMMEND_POOL_PLAYER | wave_press_listing::SECONDARY_RESULT_COLUMN | wave_press_listing::RESULT_HEADLINE_AND_SACK | wave_press_listing::STATISTICS_FAN_QUOTE | wave_press_listing::STATISTICS_BOARD_QUOTE | wave_press_listing::HEADLINE_STATISTICS_PAGES => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_press_listing::CROWD_ANIMATION | wave_press_listing::STATISTICS_MANAGER_QUOTE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
         wave_press_listing::POST_MATCH_NEWS_AND_SACK => EntryInfo { far: false, pop: 6, return_stack_delta: 0, long: false },
+        wave_newgame::MANAGER_COUNT_MENU | wave_newgame::LOAD_COUNTRIES => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
+        wave_newgame::OPEN_DATA_FILE => EntryInfo { far: false, pop: 4, return_stack_delta: 0, long: false },
+        wave_newgame::LOAD_GOAL_DAT | wave_newgame::INIT_NEW_GAME | wave_newgame::DOS_CLOSE_HANDLE => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: false },
+        wave_newgame::MAKE_SQUAD => EntryInfo { far: true, pop: 2, return_stack_delta: 0, long: false },
+        wave_newgame::DOS_READ_FILE => EntryInfo { far: true, pop: 6, return_stack_delta: 0, long: false },
+        wave_newgame::DOS_OPEN_FILE_RW => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
         wave_dead::KEEPER_CLEARANCE | wave_dead::CHECK_WOODWORK | wave_dead::KICK_OFF_TO_CONCEDING_SIDE | wave_dead::ASSIGN_MARKING_SLOTS | wave_dead::DEAD_BALL_THROW_IN | wave_stages::RECOMPUTE_COUNTRY_RANKS | wave_stages::STAGE_QUALIFYING | wave_stages::STAGE_CONTINENTAL_FINALS | wave_stages::STAGE_CONTINENTAL_KNOCKOUT | wave_stages::STAGE_PLAYOFFS | wave_stages::STAGE_WORLD_CUP_GROUPS | wave_stages::STAGE_WORLD_CUP_KNOCKOUT => EntryInfo { far: false, pop: 0, return_stack_delta: 0, long: false },
         wave_dead::FOUL_OUTCOME_LINE | wave_dead::TACKLE_ROLL | wave_dead::CHALLENGE_FOUL_GATE | wave_dead::CHALLENGE_DUEL | wave_dead::FREE_KICK_TAKER | wave_dead::NEWS_CELEBRATION | wave_stages::WORLD_PLACEMENT_BONUSES | wave_stages::CONTINENT_PLACEMENT_BONUSES | wave_stages::ADD_GROUP_POINTS | wave_stages::MARK_GROUP_FIXTURES | wave_dead_listing::LISTING_72F2 => EntryInfo { far: false, pop: 2, return_stack_delta: 0, long: false },
         wave_dead::KICK_OFF_STATE | wave_dead::MOVE_BALL | wave_dead::KICKOFF_PLACEMENT | wave_dead::THROW_IN_STATE | wave_dead::FREE_KICK_STATE | wave_dead_listing::LISTING_73BA => EntryInfo { far: true, pop: 4, return_stack_delta: 0, long: false },
@@ -459,6 +468,15 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         wave_press_listing::STATISTICS_BOARD_QUOTE => Box::pin(wave_press_listing::statistics_board_quote(cx, variant.unwrap_or(""))),
         wave_press_listing::HEADLINE_STATISTICS_PAGES => Box::pin(wave_press_listing::headline_statistics_pages(cx, variant.unwrap_or(""))),
         wave_press_listing::POST_MATCH_NEWS_AND_SACK => Box::pin(wave_press_listing::post_match_news_and_sack(cx, variant.unwrap_or(""))),
+        wave_newgame::MANAGER_COUNT_MENU => Box::pin(wave_newgame::manager_count_menu(cx)),
+        wave_newgame::OPEN_DATA_FILE => Box::pin(wave_newgame::open_data_file(cx)),
+        wave_newgame::LOAD_GOAL_DAT => Box::pin(wave_newgame::load_goal_dat(cx)),
+        wave_newgame::MAKE_SQUAD => Box::pin(wave_newgame::make_squad(cx)),
+        wave_newgame::LOAD_COUNTRIES => Box::pin(wave_newgame::load_countries(cx)),
+        wave_newgame::INIT_NEW_GAME => Box::pin(wave_newgame::init_new_game(cx)),
+        wave_newgame::DOS_CLOSE_HANDLE => Box::pin(async move { wave_newgame::dos_close_handle(&mut *cx.h()) }),
+        wave_newgame::DOS_READ_FILE => Box::pin(async move { wave_newgame::dos_read_file(&mut *cx.h()) }),
+        wave_newgame::DOS_OPEN_FILE_RW => Box::pin(async move { wave_newgame::dos_open_file_rw(&mut *cx.h()) }),
         wave_ui::WAIT_KEY_IN_SET => Box::pin(wave_ui::wait_key_in_set(cx)),
         wave_ui::MENU_READ_MOVE => Box::pin(wave_ui::menu_read_move(cx)),
         wave_ui::SUBSTITUTION_INSTRUCTIONS => Box::pin(wave_ui::substitution_instructions(cx)),
@@ -866,7 +884,7 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
     let text = fs::read_to_string(&path).expect("read case");
-    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], clock: None };
+    let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], files: None, reads: vec![], clock: None };
     let mut host = PlainHost::new(0x823);
     let mut fills: Vec<(u32, u32, u64, String)> = vec![];
     let mut mems: Vec<(u32, Vec<u8>)> = vec![];
@@ -896,6 +914,10 @@ fn main() {
             "bump" => case.bump = Some(num(t[1]) as u32),
             "polls" => case.polls = t[1..].iter().map(|x| num(x) as u32).collect(),
             "kitkeys" => case.kitkeys = t[1..].iter().map(|x| num(x) as u32).collect(),
+            "files" => case.files = Some(t[1..].iter().map(|x| num(x) as u16).collect()),
+            "reads" => case.reads = t[1..].iter()
+                .map(|x| if *x == "-" { vec![] } else { (0..x.len() / 2).map(|k| u8::from_str_radix(&x[2 * k..2 * k + 2], 16).unwrap()).collect() })
+                .collect(),
             "poke" => {
                 let (seg, off) = t[1].split_once(':').expect("a return address");
                 let hex = |s: &str| u16::from_str_radix(s, 16).expect("hex");
@@ -909,6 +931,8 @@ fn main() {
     host.load = case.load;
     host.polls = case.polls.clone();
     host.kitkeys = case.kitkeys.clone();
+    host.files = case.files.clone();
+    host.reads = case.reads.clone();
     host.clock = case.clock;
     for (at, len, seed, mode) in &fills {
         let mut next = xorshift(*seed);

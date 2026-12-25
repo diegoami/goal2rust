@@ -334,6 +334,12 @@ PRESS = {'000E:01FA': ('unmanage_country', False), '000E:045D': ('crowd_animatio
          '000E:4440': ('statistics_manager_quote', False), '000E:4A87': ('statistics_board_quote', False),
          '000E:4DB7': ('headline_statistics_pages', False), '000E:4E0E': ('post_match_news_and_sack', False)}
 ENTRIES.update({a: far for a, (_, far) in PRESS.items()})
+
+# T73: a new game, retirements, a fixture's route, a stage's end and the yearly ageing
+LAST73 = {'1771:0021': ('manager_count_menu', False), '1771:011B': ('open_data_file', False), '1771:018A': ('load_goal_dat', True),
+          '1771:97CC': ('make_squad', True), '1771:9A40': ('load_countries', False), '1771:9B85': ('init_new_game', True),
+          '214B:1A36': ('dos_close_handle', True), '214B:1B47': ('dos_read_file', True), '214B:1BF5': ('dos_open_file_rw', True)}
+ENTRIES.update({a: far for a, (_, far) in LAST73.items()})
 # T41: the long-routine pilot, listing-faithful ports of quick and rare (address: (name, far))
 PILOT = {'0791:D5C1': ('quick_d5c1', False), '0791:7B77': ('rare_7b77', True)}
 ENTRIES.update({a: far for a, (_, far) in PILOT.items()})
@@ -514,6 +520,8 @@ def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None,
         lines.extend(match_lines(routine, seed, sp))
     if routine in PRESS and hand:
         lines.extend(press_lines(routine, seed, sp))
+    if routine in LAST73 and hand:
+        lines.extend(last73_lines(routine, seed, sp))
     if os.environ.get('GOAL2_HARNESS_STEER', '1') == '1' and hand:     # T37: GOAL2_HARNESS_STEER=0 reproduces the cases without it
         import steering
         lines.extend(steering.steer_lines(routine, seed, sp, far))
@@ -4987,6 +4995,118 @@ def press_lines(routine, seed, sp):
     signed = [0xFFFA, 0xFFF5, 0xFFF4, 0xFF01, 0xFF00, 0xFFFF, 0x100, 0x101, 0xFF, 0x7FFF, 0x8000]
     out.append('script ' + ' '.join(str(pick(draws if rng.random() < 0.75 else signed)) for _ in range(200)))
     return out
+
+
+class Last73:
+    """T73: the common part of the new game's, retirement, route, stage and ageing cases, in a stream of their own: the data segment, the
+    far pointers and what they hold, and helpers to lay out records, arguments and answers."""
+
+    def __init__(self, routine, seed, sp, regions):
+        self.rng = random.Random(seed * 15013 + 75)
+        self.out, self.seed = [], seed
+        self.first = (sp + (4 if LAST73[routine][1] else 2)) & 0xFFFF
+        rng, out = self.rng, self.out
+        for at, length in ((0, 0x1200), (0x6000, 0x4B00)):
+            out.append(f'fill {DS_LINEAR + at:#x} {length:#x} {seed * 2 + 51 + at} {["sparse", "small", "full"][seed % 3]}')
+        self.regions = {}
+        for n, at in enumerate(regions):
+            region, j = 0x40000 + 0x2000 * n, rng.choice([0, 0, 1, 7, 0x100])
+            self.regions[at] = region
+            out.append(f'fill {region:#x} 0x800 {seed * 2 + 61 + 2 * n} {rng.choice(["sparse", "small", "full"])}')
+            out.append(f'mem {DS_LINEAR + at:#x} {self.le((region & 0xF) + 16 * j)}{self.le((region >> 4) - j)}')
+        below = max(0, sp - 0x800)
+        if sp > below:
+            out.append(f'fill {SS * 16 + below:#x} {sp - below:#x} {seed * 2 + 49} {rng.choice(["sparse", "small", "full"])}')
+
+    @staticmethod
+    def le(v):
+        return (v & 0xFFFF).to_bytes(2, 'little').hex()
+
+    def pick(self, values):
+        return self.rng.choice(values)
+
+    def byte(self, lin, v):
+        self.out.append(f'mem {lin:#x} {v & 0xFF:02x}')
+
+    def word(self, lin, v):
+        self.out.append(f'mem {lin:#x} {self.le(v)}')
+
+    def blob(self, lin, data):
+        self.out.append(f'mem {lin:#x} {bytes(data).hex()}')
+
+    def ds(self, off):
+        return DS_LINEAR + off
+
+    def arg(self, k, v):
+        self.word(SS * 16 + ((self.first + 2 * k) & 0xFFFF), v)
+
+    def poke(self, ret, off, values):
+        self.out.append(f'poke {ret} {DS_LINEAR + off:#x} ' + ' '.join(map(str, values)))
+
+    def string(self, lin, n, spaces=False):
+        chars = [self.pick([65, 66, 97, 46, 32] if spaces else [65, 66, 97, 46]) for _ in range(n)]
+        self.blob(lin, [n] + chars)
+
+    def answers(self, values, count=200):
+        self.out.append('zf ' + ' '.join(str(self.rng.randrange(2)) for _ in range(self.pick([2, 3, 5, 7]))))
+        self.out.append('script ' + ' '.join(str(self.pick(values)) for _ in range(count)))
+
+
+def last73_lines(routine, seed, sp):
+    if routine in ('1771:0021', '1771:011B', '1771:018A', '1771:97CC', '1771:9A40', '1771:9B85', '214B:1A36', '214B:1B47', '214B:1BF5'):
+        return newgame_lines(routine, seed, sp)
+    raise KeyError(routine)
+
+
+def newgame_lines(routine, seed, sp):
+    """T73: the new game's routines and the host's file service: the game record, the manager-count menu's keys, the country records, the
+    squad table DS:9F02, the file name and the service's answers."""
+    g = Last73(routine, seed, sp, (0xA923, 0xA917, 0xA91F, 0xA978, 0xA92B, 0xA96A, 0xA96E))
+    pick, le = g.pick, g.le
+    plain = [0, 0, 1, 1, 2, 3, 5, 0xFF, 0x100, 0xFFFF]
+    if routine == '1771:0021':
+        g.byte(g.regions[0xA923], pick([0, 0, 0, 0, 1]))
+        g.word(g.ds(0x0C4E), pick([0, 1, 2, 5, 6]))
+        g.blob(g.ds(0x0C4F), [pick([0, 1, 2, 5]) for _ in range(8)])
+        keys = [pick([0xAE, 0xAF, 0x0D, 0x41, 0x30, 0x37, 0x1B if g.rng.random() < 0.3 else 0x20]) for _ in range(pick([0, 1, 2, 4]))]
+        g.poke('1771:00A9', 0xA976, keys + [pick([0x31, 0x32, 0x36, 0x0D, 0x31])] + [0x31] * 6)
+    elif routine == '1771:011B':
+        name = 0x60000 + 2 * g.rng.randrange(8)
+        g.string(name, pick([0, 1, 8, 20, 30]))
+        g.arg(0, name & 0xF)
+        g.arg(1, name >> 4)
+    elif routine in ('1771:97CC', '1771:9A40', '1771:9B85'):
+        countries = g.regions[0xA917]
+        if routine == '1771:97CC':
+            c = pick([0, 1, 2, 5])
+            g.arg(0, c)
+            base = countries + 0xBF * c
+            g.blob(base, b''.join(g.rng.randrange(40).to_bytes(2, 'little') for _ in range(20)))
+            g.blob(base + 0x2A, [g.rng.randrange(256), g.rng.randrange(256)])
+            g.byte(base + 0x2E, pick([0, 1, 5, 40, 0x80, 0xFF]))
+        if routine == '1771:9B85':
+            g.word(g.ds(0xA9FD), pick([1990, 1991, 1992, 1993, 1994, 0xFFFF, 0, 3, g.rng.randrange(1 << 16)]))
+            g.blob(g.ds(0x118E), [pick([0, 1, 2, 3, 8]) for _ in range(4)])
+    elif routine == '214B:1BF5':
+        name = 0x60000 + 2 * g.rng.randrange(8)
+        g.string(name, pick([0, 1, 8, 20, 0x50, 0x60]), spaces=g.rng.random() < 0.3)
+        g.arg(0, name & 0xF)
+        g.arg(1, name >> 4)
+    elif routine == '214B:1B47':
+        count = pick([0, 1, 2, 5, 16, 40])
+        buffer = 0x60000 + 2 * g.rng.randrange(8)
+        g.arg(0, count)
+        g.arg(1, buffer & 0xF)
+        g.arg(2, buffer >> 4)
+        g.word(g.ds(0xAAA4), pick([0, 5, 5, 5, 6]))
+    elif routine == '214B:1A36':
+        g.word(g.ds(0xAAA4), pick([0, 5, 6]))
+    if routine in ('214B:1BF5', '214B:1B47', '214B:1A36'):
+        g.out.append('files ' + ' '.join(str(pick([0, 5, 5, 7])) for _ in range(3)))
+        reads = [bytes(g.rng.randrange(256) for _ in range(pick([0, 1, 2, 5, 16, 40, 60]))) for _ in range(3)]
+        g.out.append('reads ' + ' '.join(r.hex() or '-' for r in reads))
+    g.answers(plain)
+    return g.out
 
 
 def chain_lines(seed):

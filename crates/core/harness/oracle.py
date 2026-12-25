@@ -71,6 +71,10 @@ def parse(text):
             case['bump'] = int(t[1], 0)   # T46: the scripted callee adds 1 to this byte after each call (a string producer that grows the text)
         elif t[0] in ('polls', 'kitkeys'):
             case[t[0]] = [int(x, 0) for x in t[1:]]   # T60: the kit's answers to a key poll / a key read, in turn
+        elif t[0] == 'files':
+            case['files'] = [int(x, 0) for x in t[1:]]   # T73: the host file service's answers to an open (0: no such file), in turn
+        elif t[0] == 'reads':
+            case['reads'] = [b'' if x == '-' else bytes.fromhex(x) for x in t[1:]]   # T73: the data of each read, in turn
         elif t[0] == 'poke':
             # T59: each time a call with return address t[1] returns, the next value of the list is written to the byte at t[2]
             case['pokes'].append((t[1], int(t[2], 0), [int(x, 0) for x in t[3:]]))
@@ -160,6 +164,23 @@ class CaseKeys:
         self.polls, self.kitkeys, self.log, self.polled, self.keyed = case['polls'], case['kitkeys'], log, 0, 0
         if case.get('clock'):                     # T70: only then: the ports ask for it with getattr(mem.keys, 'dos_time', None)
             self.dos_time = lambda: case['clock']
+        if case.get('files') is not None:         # T73: only then: the ports ask with hasattr(mem.keys, 'open_file')
+            opens, reads, count = case['files'], case.get('reads') or [], [0, 0]
+
+            def open_file(name):
+                log.append(f'open {name}')
+                v = opens[count[0] % len(opens)] if opens else 0
+                count[0] += 1
+                return v or None
+
+            def read_file(handle, size):
+                log.append(f'read {handle} {size}')
+                data = reads[count[1] % len(reads)] if reads else b''
+                count[1] += 1
+                return data
+
+            self.open_file, self.read_file = open_file, read_file
+            self.close_file = lambda handle: log.append(f'close {handle}')
 
     def keypressed(self, site):
         self.log.append(f'poll {site}')
@@ -181,6 +202,9 @@ def build(case, module_path='original_match.port'):
     entries = {a: e for reg, _ in load_ports(['all']) for a, e in reg.entries.items()}
     from original_match.port.newgame_ui import STUBBED
     for a, e in STUBBED.entries.items():       # T71: 000E:7439, which only the new game's driver installs; the two others stay display's stubs
+        entries.setdefault(a, e)
+    from original_match.port.newgame import HOST
+    for a, e in HOST.entries.items():          # T73: the host's file service in place of 214B's DOS library
         entries.setdefault(a, e)
     entries.update(probes())
     m = PortMachine(bytes(0x110000), case['load'])

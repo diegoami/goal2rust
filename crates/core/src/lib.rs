@@ -87,6 +87,7 @@ pub mod wave_settle;
 pub mod wave_condition;
 pub mod wave_press;
 pub mod wave_press_listing;
+pub mod wave_newgame;
 pub mod wave_menu;
 pub mod wave_sel;
 pub mod wave_tak;
