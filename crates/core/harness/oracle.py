@@ -179,6 +179,9 @@ def build(case, module_path='original_match.port'):
     from original_match.port.engine import PortMachine
     from original_match.port.guest import PortFrame
     entries = {a: e for reg, _ in load_ports(['all']) for a, e in reg.entries.items()}
+    from original_match.port.newgame_ui import STUBBED
+    for a, e in STUBBED.entries.items():       # T71: 000E:7439, which only the new game's driver installs; the two others stay display's stubs
+        entries.setdefault(a, e)
     entries.update(probes())
     m = PortMachine(bytes(0x110000), case['load'])
     mem = m.port_memory()

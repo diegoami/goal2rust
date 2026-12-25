@@ -97,6 +97,21 @@ pub async fn lcall<H: Machine>(cx: &Cx<H>, mut r: Regs, target: &str, n: usize, 
     Ok((r, z))
 }
 
+/// `lcall` followed by `newgame_ui._eflags`: the callee's [CF, ZF, SF, OF], from one read of EFLAGS.
+pub async fn lcall_f<H: Machine>(cx: &Cx<H>, mut r: Regs, target: &str, n: usize, ret: &str, far: bool) -> Res<(Regs, [i64; 4]), H> {
+    let words = cx.with(|h| -> Res<Vec<u32>, H> {
+        let mut words = Vec::with_capacity(n);
+        for _ in 0..n {
+            words.push(pop_w(h, &mut r)?);
+        }
+        Ok(words)
+    })?;
+    let args: Vec<u32> = words.into_iter().rev().collect();
+    let r = gcall(cx, r, target, &args, ret, far).await?;
+    let e = cx.with(|h| h.reg(Reg::Eflags))?;
+    Ok((r, [(e & 1) as i64, (e & 0x40 != 0) as i64, (e & 0x80 != 0) as i64, (e & 0x800 != 0) as i64]))
+}
+
 /// The tail of a listing port that ends `r.store(stack=True); return None`.
 pub fn finish<H: Host>(h: &mut H, r: &mut Regs) -> Res<Option<i64>, H> {
     r.store(h, true)?;
@@ -284,4 +299,22 @@ pub fn store_local<H: crate::host::Host>(h: &mut H, r: &mut Regs, k: i64, width:
     let ss = r.ss(h)? as u32;
     let bp = get(h, r, Reg::Bp)?;
     wr(h, r, ss, bp as i64 + k, width, value, at)
+}
+
+/// `newgame_ui._sub(a, b, w, c)`: (a - b - c, [CF, ZF, SF, OF]).
+pub fn sub_f(a: i64, b: i64, w: u32, c: i64) -> (i64, [i64; 4]) {
+    let (mask, top) = ((1i64 << w) - 1, 1i64 << (w - 1));
+    let v = (a - b - c) & mask;
+    (v, [(a < b + c) as i64, (v == 0) as i64, (v & top != 0) as i64, ((a ^ b) & (a ^ v) & top != 0) as i64])
+}
+/// `newgame_ui._add`.
+pub fn add_f(a: i64, b: i64, w: u32, c: i64) -> (i64, [i64; 4]) {
+    let (mask, top) = ((1i64 << w) - 1, 1i64 << (w - 1));
+    let s = a + b + c;
+    let v = s & mask;
+    (v, [(s > mask) as i64, (v == 0) as i64, (v & top != 0) as i64, (!(a ^ b) & (a ^ v) & top != 0) as i64])
+}
+/// `newgame_ui._logic`.
+pub fn logic_f(v: i64, w: u32) -> (i64, [i64; 4]) {
+    (v, [0, (v == 0) as i64, (v & (1i64 << (w - 1)) != 0) as i64, 0])
 }

@@ -1,0 +1,9 @@
+2026-12-24T21:12:36Z T71 started after T70 merged (PR 122); the converter prototype from T70's waiting time converted all 26 in scratch
+2026-12-24T21:16:36Z registered in the harness with a first generator
+2026-12-24T21:27:19Z one defect fixed (flags read twice after a call); 1,560 of 1,560 equal at 60 cases
+2026-12-25T00:55:23Z coverage at 500 cases started (cases steered: constants, tested globals, records, strings, locals)
+2026-12-25T07:38:13Z coverage at 500 done, 246 unreached items classified; full 500-case equality started
+2026-12-25T08:04:03Z 392 faults written by rule; gate over 60 cases running in three parts, oracle answers computed once per process
+2026-12-25T09:02:14Z full 500-case equality done: 26 main and 26 chain rows, 26,000 of 26,000 cases equal
+2026-12-25T10:32:24Z gate done: 392 faults, 4 caught in none at 60; 214B:0E41's cases changed and its rows, coverage and 15 faults run again; receipts written
+2026-12-25T10:44:47Z full harness suite: 310 tests pass; PR
