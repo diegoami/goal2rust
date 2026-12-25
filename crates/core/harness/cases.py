@@ -4490,6 +4490,10 @@ SCREEN_STEER = {'000E:68A4': ([278], [],
 SCREEN_STRINGS = {'000E:721E': 1, '1771:1C85': 1, '214B:1086': 4}    # the first of the two argument words
 
 
+# the locals (BP - N) each tests: a nested procedure writes some of them, which the scripted callee does not
+SCREEN_LOCALS = {'000E:715E': [2], '000E:721E': [1], '000E:7439': [2], '0791:B19D': [1, 3], '0791:D733': [2, 4, 38, 42, 44, 45, 46], '1771:09A0': [14, 15, 16], '1771:101A': [16, 18], '1771:1934': [2], '1771:1C85': [10], '1771:1D5C': [2, 4, 6, 8, 10, 12, 13, 14], '1771:25EA': [2, 4], '1771:26B9': [1, 2, 3, 5, 7], '1771:2D15': [2], '1771:78BA': [2], '1771:793F': [2], '1771:7BA2': [4, 6, 8, 10, 11, 12], '1771:98C4': [2, 4, 6, 8], '214B:0D90': [2], '214B:1086': [2, 4, 517]}
+
+
 def screens_lines(routine, seed, sp):
     """T71: extra case lines for the listing ports of the new game's screens and two of quick, in a stream of their own: the data segment,
     what its far pointers hold, the arguments, a caller's frame and the scripted answers, keys and flags."""
@@ -4545,6 +4549,11 @@ def screens_lines(routine, seed, sp):
         out.append(f'mem {text:#x} ' + bytes(pick([0x20, 0x20, 65, 66, 97, 0, 46]) for _ in range(0x60)).hex())
         put(k, text & 0xF)
         put(k + 1, text >> 4)
+    if routine in SCREEN_LOCALS and rets:                       # a caller's local written at a return, as a nested procedure does
+        for ret in rets:
+            if rng.random() < 0.25:
+                lin = SS * 16 + ((sp - 2 - pick(SCREEN_LOCALS[routine])) & 0xFFFF)
+                out.append(f'poke {ret} {lin:#x} ' + ' '.join(str(pick(low)) for _ in range(pick([1, 2, 3, 5]))))
     out.append('zf ' + ' '.join(str(rng.randrange(2)) for _ in range(pick([2, 3, 5]))))
     out.append('polls ' + ' '.join(str(pick([0, 0, 1])) for _ in range(pick([3, 5, 8]))) + ' 1')
     out.append('kitkeys ' + ' '.join(str(pick(low + [13, 27, 32, 8, 65, 72, 80])) for _ in range(12)))
