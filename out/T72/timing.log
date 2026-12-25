@@ -1,0 +1,8 @@
+2026-12-25T11:08:07Z T72 started after T71 merged (PR 123)
+2026-12-25T11:20:16Z 13 of 33 (frame, extra time, replay, snapshot, silent rows) translated and equal at 60 cases, all at the first comparison
+2026-12-25T11:33:47Z all 33 translated and equal at 60 cases, each at its first comparison
+2026-12-25T12:19:32Z fills made small (coverage was far too slow), 33 recompared equal at 60; 501 faults written; coverage at 500 started
+2026-12-25T13:05:47Z coverage at 500: every line, arc and jump of the 33 bodies reached; 14 helper items classified; full equality started
+2026-12-25T13:26:11Z full 500-case equality done: 33 main and 33 chain rows, 33,000 of 33,000 equal
+2026-12-25T14:58:15Z gate done: 501 faults, 7 caught in none at 60; 2 caught at 500, 5 equivalent; receipts written
+2026-12-25T15:05:48Z full harness suite: 313 tests pass; PR

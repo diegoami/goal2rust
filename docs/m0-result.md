@@ -1947,3 +1947,34 @@ By the stamps of `timing.log` and the commits (UTC, 2026-12-24 21:12 to 2026-12-
 Limits, in full. The records, tables, strings, keys and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. The faults' builds ran over the first 60 cases of each row, three of them over 500. The line ratio counts the listing comments on both sides.
 
 **Input for the owner.** 365 routines since T46. 72 ports have no Rust body: they are written by hand in the oracle, so the converter does not apply (T72 on).
+
+## Thirty-fourth sample (T72, the hand-written ports of running and settling a match)
+
+[confirmed: measured 2026-12-25 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T72/` (README there); task: [T72](tasks/T72.md), the third batch of the owner's "translate the 129 untranslated routines".] The 33 ports that run a match and settle it: the match frame and extra time, the set-up, a match not played, what follows a match, what it leaves on the players, two library strings and the DOS interrupt.
+
+### What was translated
+
+By hand: `wave_match.rs`, `wave_settle.rs` and `wave_condition.rs`, 3,537 Rust lines for 1,859 Python lines in the routines: **1.90 Rust per Python line**. `235C:000B` is the interrupt `dos_msdos` already ran, and `store_max_bytes` and `str_of_long_core` are shared with earlier modules.
+
+### Results
+
+| | |
+| --- | --- |
+| Equal to the oracle, `run_all.py 500` (`m2-results-v1.json`) | **33,000 of 33,000**: 33 main rows, with their port variants, and 33 chain rows |
+| Equal at the first comparison | all 33 main rows (60 cases each) |
+| Reach (`coverage-v1.json`, 500 cases) | in the bodies **every line (1,716), arc (330) and jump outcome (386)**; 14 items not reached in shared helpers, each classified |
+| The gate (`m3-mutants-v1.json`) | 501 faults: **496 caught** (494 over 60 cases, 2 over 500), 5 equivalent with their reasons. At least 12 in each routine |
+
+### What the runs taught
+
+- **Building a case's memory was most of its cost.** A case filled about 180 KB of random bytes one at a time, and under the coverage tracer that and the next item made a routine take 40 minutes. The new rows fill about 60 KB, the stretches they read.
+- **The oracle compared the final memory a byte at a time.** A Python loop over the 1.1 MB image in every case. It now compares 4 KB blocks first; the output is identical on 54 cases of nine routines (old and new run side by side), 7.1 s before and 2.2 s after.
+- **Three planted faults were equivalences of the port** (a `>` behind an inequality twice, a first value always replaced), **and two only under values no run can tell apart** (a byte just written, a cap equal to what it replaces).
+
+### Hours, measured
+
+By the stamps of `timing.log` (UTC, 2026-12-25 11:08 to about 15:10): **about 4 h wall**. 26 min from the start to all 33 translated and equal; about 100 min to a coverage run that finishes (two stopped as too slow); 20 min the 500-case equality; the gate 13:06 to 14:50, beside it. Working time was not measured apart from waiting. Per 100 Python lines (1,859): **0.22** wall clock.
+
+Limits, in full. The records, squads, fixtures, strings, keys and callee answers in the cases are synthetic. The callees draw nothing and write nothing unless a case pokes it: what is compared is what each routine passes them and writes itself. The chain rows end by design at a planted stop or bad return. A case equal per routine says nothing about a whole match run through these together, and no speed was measured.
+
+**Input for the owner.** 398 routines since T46. 39 ports have no Rust body (2,179 Python lines in the routines): T73.

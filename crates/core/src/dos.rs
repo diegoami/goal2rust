@@ -41,7 +41,7 @@ pub async fn dos_msdos<H: Machine>(cx: &Cx<H>) -> Res<Value, H> {
 }
 
 /// `_dos_interrupt(mem, r)`: register record -> actual IVT handler -> register record.
-async fn dos_interrupt<H: Machine>(cx: &Cx<H>, mut r: Regs) -> Res<Value, H> {
+pub(crate) async fn dos_interrupt<H: Machine>(cx: &Cx<H>, mut r: Regs) -> Res<Value, H> {
     let (saved_flags, input_ds, vector_seg, vector_off, initial_bp) = cx.with(|h| -> Res<(u32, u32, u32, u32, u32), H> {
         let bp = get(h, &mut r, Reg::Bp)?;
         r.push(h, bp)?;

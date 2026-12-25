@@ -311,16 +311,12 @@ def run(case):
     for name in sorted(m._registers):
         out.append(f'final {name} {m._registers[name]}')
     final = m._memory
-    changed = []
-    i = 0
-    n = len(final)
-    while i < n:
-        if final[i] != initial[i]:
-            changed.append(f'm {i} {final[i]}')
-        i += 1 if False else 1
-        if i % 4096 == 0:
-            pass
-    out.extend(changed)
+    # compared a block at a time: a byte-by-byte loop over the whole image was most of a traced coverage run's time
+    before, after = memoryview(initial), memoryview(final)
+    for k in range(0, len(final), 4096):
+        if before[k:k + 4096] != after[k:k + 4096]:
+            out.extend(f'm {i} {final[i]}' for i in range(k, min(k + 4096, len(final))) if final[i] != initial[i])
+    del before, after
     out.append('end')
     return '\n'.join(out) + '\n'
 

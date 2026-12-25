@@ -203,7 +203,7 @@ fn digits_to_es_di<H: Machine>(h: &mut H, r: &mut Regs, es: u32, di: u32, value:
     Ok(())
 }
 /// runtime.str_of_long_core (23E4:12F6): `Str(value:width, s)` into string[mx] at dseg:doff.
-fn str_of_long_core<H: Machine>(h: &mut H, r: &mut Regs, mx: u32, doff: u32, dseg: u32, width: u32, low: u32, high: u32) -> Res<(), H> {
+pub(crate) fn str_of_long_core<H: Machine>(h: &mut H, r: &mut Regs, mx: u32, doff: u32, dseg: u32, width: u32, low: u32, high: u32) -> Res<(), H> {
     r.enter(h, 0x20)?;
     r.flush(h)?;
     let bp = get(h, r, Reg::Bp)?;
