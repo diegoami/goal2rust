@@ -4972,7 +4972,8 @@ def press_lines(routine, seed, sp):
 
     def frame(bp, up):
         byte(at(bp, -1), side)
-        out.append(f'mem {at(bp, -0x1B):#x} ' + bytes(1 if deep else pick([0, 1, 2, 5]) for _ in range(0x18)).hex())
+        kinds = [0, 1, 2, 3] if routine == '000E:319B' else [0, 1, 2, 5]      # 319B tests its grandparent's byte for 1, 2 and 3
+        out.append(f'mem {at(bp, -0x1B):#x} ' + bytes(1 if deep else pick(kinds) for _ in range(0x18)).hex())
         word(at(bp, -6), rng.randrange(1, 21))           # after the block: the index of the byte the headline chain tests
         word(at(bp, -8), pick([0, 1, 2, 5]))
         if up is None:
