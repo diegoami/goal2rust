@@ -421,7 +421,15 @@ def corpus_entry(routine, seed):
     return entries[seed % len(entries)] if entries else None
 
 
+PRESS_SEEDS_FILE = Path(__file__).with_name('press_seeds.json')
+# T73: seeds a search found to reach branches of a news routine's chains (tools/press_seed_search.py): they are that routine's first cases
+PRESS_SEEDS = json.loads(PRESS_SEEDS_FILE.read_text()) if PRESS_SEEDS_FILE.exists() else {}
+
+
 def case_text(routine, far, seed, args=0, script=None, fills='full', chain=None, frames=None):
+    picked = PRESS_SEEDS.get(routine, ())
+    if 0 <= seed < len(picked):
+        seed = picked[seed]
     entry = corpus_entry(routine, seed) if script is None else None
     if entry:
         seed, script = entry['seed'], entry['script']          # T43: the entry's base seed (the generic part) and the answers the search chose
