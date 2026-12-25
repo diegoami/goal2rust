@@ -4560,8 +4560,47 @@ def screens_lines(routine, seed, sp):
     plain = [0, 0, 1, 1, 2, 3, 5, 8, 13, 27, 32, 0x100, 0x101, 0xFF, 0xFFFF]
     mode = seed % 4                                              # mostly small answers; else the constants the routine compares with
     script = [pick(plain if mode < 2 else near if mode == 2 else plain + near) for _ in range(200)]
+    script = screens_aim(routine, seed, script, out, ds, put)
     out.append('script ' + ' '.join(map(str, script)))
     return out
+
+
+def screens_aim(routine, seed, script, out, ds, word_arg):
+    """T71: the paths that 500 cases of the streams above left rare or unreached, each a conjunction: for half the seeds of those routines,
+    record bytes and data words that agree with each other (lines appended to `out`, later than what they overwrite), answers that hold the
+    keys the menu looks for, or those keys written where it reads them. A stream of its own, so no other routine's cases change."""
+    if routine not in ('000E:724A', '000E:7439', '1771:1D5C', '1771:7BA2', '214B:1086'):
+        return script
+    aim = random.Random(seed * 15013 + 72)
+    if aim.random() < 0.5:
+        return script
+    pick = aim.choice
+    put = lambda lin, data: out.append(f'mem {lin:#x} {bytes(data).hex()}')
+    a91f, a923, a92b = (0x40000 + 0x2000 * n for n in (6, 7, 9))    # the regions screens_lines links these far pointers to
+    records = lambda first, third, sixth: b''.join(bytes([pick(first), aim.randrange(256), pick(third), aim.randrange(256),
+                                                          aim.randrange(256), aim.randrange(256), pick(sixth), 0]) for _ in range(64))
+    if routine == '000E:724A':                  # 73F4: the word of a record equals the byte the record index picks in the second table
+        index, value = aim.randrange(8), aim.randrange(1, 0x80)
+        put(a923 + 1, [index])
+        put(a91f + 3 * (index + 0x80), [value])
+        put(ds(0x9B43), [pick([1, 2, 3, 5]), 0])
+        put(a92b, records([0, 1, 0xFF], [1, 1, 1, 0, 2], [value, value, value ^ 1]))
+    elif routine == '000E:7439':                # Enter in each of the menu's five rows, and answers that are 0 twice in a row
+        put(ds(0xB0), [pick([1, 2, 3, 4, 5, 5, 5]), 0])
+        script = [pick([13, 13, 13, 0, 0, 0, 0x100, 1, 5]) for _ in script]
+    elif routine == '1771:1D5C':                # 232C, 24CD: a table word above the one the loop compares it with
+        put(ds(0x6D18), b''.join(pick([0, 1, 0x7FFF, 0xFFFE, 0xFFFF]).to_bytes(2, 'little') for _ in range(0x100)))
+    elif routine == '1771:7BA2':                # 7CF6, 7E21, 7E35: a record that starts with 0xFF and whose third byte is 0 or 1
+        put(a92b, records([0xFF, 0xFF, 0xFE, 0], [1, 1, 0, 0, 2], [0, 1, 2]))
+    else:                                       # 214B:1086, 122E: right to the end of a short string that ends in a blank, then left
+        text, length = 0x60000 + 2 * aim.randrange(8), aim.randrange(1, 5)
+        put(text, [length] + [pick([65, 66, 97]) for _ in range(length - 1)] + [0x20])
+        word_arg(3, 40)                         # [bp+0xc]: the field is wider than the string
+        word_arg(4, text & 0xF)
+        word_arg(5, text >> 4)
+        keys = [0xAF] * (length - 1) + [0xD7] + [0xAF] * length + [0xAE, pick([0xAE, 0xAF, 27, 13]), 27, 13]    # 0xD7: 127B, a word left
+        out.append(f'poke 214B:112B {ds(0xA976):#x} ' + ' '.join(map(str, keys)))
+    return script
 
 
 def chain_lines(seed):
