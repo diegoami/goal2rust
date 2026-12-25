@@ -6106,55 +6106,20 @@
       },
       "news.py:_headline_37b4": {
        "branches": 34,
-       "branches_hit": 33,
+       "branches_hit": 34,
        "first": 4312,
        "jumps": {
         "jumps": 17,
-        "missing": [
-         "4328:POP_JUMP_IF_FALSE@518:jump"
-        ],
+        "missing": [],
         "outcomes": 34,
-        "outcomes_hit": 33
+        "outcomes_hit": 34
        },
        "last": 4599,
        "lines": 270,
-       "lines_hit": 256,
-       "missing_branches": [
-        "4328->4331"
-       ],
-       "missing_lines": [
-        4331,
-        4332,
-        4333,
-        4334,
-        4335,
-        4336,
-        4337,
-        4338,
-        4339,
-        4340,
-        4341,
-        4342,
-        4343,
-        4344
-       ],
-       "source": {
-        "4328": "if _left != _right:  # 3840",
-        "4331": "r.di = 0x30f7  # 3842",
-        "4332": "r.push(mem.seg(0xE))  # 3845",
-        "4333": "r.push(r.di)  # 3846",
-        "4334": "r.di = r.bp - 0x108  # 3847",
-        "4335": "r.push(r.ss)  # 384B",
-        "4336": "r.push(r.di)  # 384C",
-        "4337": "r.di = ss16(mem, r, r.bp + 4)  # 384D",
-        "4338": "r.push(ss16(mem, r, r.di + 4))  # 3850",
-        "4339": "r = yield from _headline_call(mem, r, variant, '000E:0B4D', 1, 0x3857, far=False)  # 3854",
-        "4340": "r.di = 0x2ea6  # 3857",
-        "4341": "r.push(mem.seg(0xE))  # 385A",
-        "4342": "r.push(r.di)  # 385B",
-        "4343": "r.push(r.bp)  # 385C",
-        "4344": "r = yield from _headline_call(mem, r, variant, '000E:2E1F', 7, 0x3860, far=False)  # 385D"
-       }
+       "lines_hit": 270,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
       },
       "news.py:_headline_3860": {
        "branches": 0,
@@ -6799,22 +6764,10 @@
        },
        "last": 4599,
        "lines": 270,
-       "lines_hit": 265,
+       "lines_hit": 270,
        "missing_branches": [],
-       "missing_lines": [
-        4340,
-        4341,
-        4342,
-        4343,
-        4344
-       ],
-       "source": {
-        "4340": "r.di = 0x2ea6  # 3857",
-        "4341": "r.push(mem.seg(0xE))  # 385A",
-        "4342": "r.push(r.di)  # 385B",
-        "4343": "r.push(r.bp)  # 385C",
-        "4344": "r = yield from _headline_call(mem, r, variant, '000E:2E1F', 7, 0x3860, far=False)  # 385D"
-       }
+       "missing_lines": [],
+       "source": {}
       },
       "news.py:_headline_3860": {
        "branches": 0,
@@ -21100,37 +21053,20 @@
       },
       "runtime.py:add_flags": {
        "branches": 12,
-       "branches_hit": 9,
+       "branches_hit": 12,
        "first": 272,
        "jumps": {
         "jumps": 6,
-        "missing": [
-         "280:POP_JUMP_IF_FALSE@88:jump",
-         "288:POP_JUMP_IF_FALSE@272:fallthrough",
-         "290:POP_JUMP_IF_FALSE@320:fallthrough"
-        ],
+        "missing": [],
         "outcomes": 12,
-        "outcomes_hit": 9
+        "outcomes_hit": 12
        },
        "last": 292,
        "lines": 19,
-       "lines_hit": 17,
-       "missing_branches": [
-        "280->282",
-        "288->289",
-        "290->291"
-       ],
-       "missing_lines": [
-        289,
-        291
-       ],
-       "source": {
-        "280": "if a + b > mask:",
-        "288": "if r & sign:",
-        "289": "f |= SF",
-        "290": "if ~(a ^ b) & (a ^ r) & sign:",
-        "291": "f |= OF"
-       }
+       "lines_hit": 19,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
       },
       "setup.py:guest": {
        "branches": 0,
@@ -21787,37 +21723,20 @@
       },
       "runtime.py:add_flags": {
        "branches": 12,
-       "branches_hit": 9,
+       "branches_hit": 12,
        "first": 272,
        "jumps": {
         "jumps": 6,
-        "missing": [
-         "280:POP_JUMP_IF_FALSE@88:jump",
-         "288:POP_JUMP_IF_FALSE@272:fallthrough",
-         "290:POP_JUMP_IF_FALSE@320:fallthrough"
-        ],
+        "missing": [],
         "outcomes": 12,
-        "outcomes_hit": 9
+        "outcomes_hit": 12
        },
        "last": 292,
        "lines": 19,
-       "lines_hit": 17,
-       "missing_branches": [
-        "280->282",
-        "288->289",
-        "290->291"
-       ],
-       "missing_lines": [
-        289,
-        291
-       ],
-       "source": {
-        "280": "if a + b > mask:",
-        "288": "if r & sign:",
-        "289": "f |= SF",
-        "290": "if ~(a ^ b) & (a ^ r) & sign:",
-        "291": "f |= OF"
-       }
+       "lines_hit": 19,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
       },
       "setup.py:guest": {
        "branches": 0,
@@ -22357,29 +22276,20 @@
       },
       "runtime.py:sub_flags": {
        "branches": 12,
-       "branches_hit": 11,
+       "branches_hit": 12,
        "first": 249,
        "jumps": {
         "jumps": 6,
-        "missing": [
-         "267:POP_JUMP_IF_FALSE@312:fallthrough"
-        ],
+        "missing": [],
         "outcomes": 12,
-        "outcomes_hit": 11
+        "outcomes_hit": 12
        },
        "last": 269,
        "lines": 19,
-       "lines_hit": 18,
-       "missing_branches": [
-        "267->268"
-       ],
-       "missing_lines": [
-        268
-       ],
-       "source": {
-        "267": "if (a ^ b) & (a ^ r) & sign:",
-        "268": "f |= OF"
-       }
+       "lines_hit": 19,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
       },
       "setup.py:farg": {
        "branches": 0,
@@ -22878,29 +22788,20 @@
       },
       "runtime.py:sub_flags": {
        "branches": 12,
-       "branches_hit": 11,
+       "branches_hit": 12,
        "first": 249,
        "jumps": {
         "jumps": 6,
-        "missing": [
-         "267:POP_JUMP_IF_FALSE@312:fallthrough"
-        ],
+        "missing": [],
         "outcomes": 12,
-        "outcomes_hit": 11
+        "outcomes_hit": 12
        },
        "last": 269,
        "lines": 19,
-       "lines_hit": 18,
-       "missing_branches": [
-        "267->268"
-       ],
-       "missing_lines": [
-        268
-       ],
-       "source": {
-        "267": "if (a ^ b) & (a ^ r) & sign:",
-        "268": "f |= OF"
-       }
+       "lines_hit": 19,
+       "missing_branches": [],
+       "missing_lines": [],
+       "source": {}
       },
       "setup.py:farg": {
        "branches": 0,

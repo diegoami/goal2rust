@@ -64,7 +64,8 @@ def pick(results, out):
     table, reached = {}, {}
     for path in results:                            # several files may be seed ranges of one routine
         data = json.loads(Path(path).read_text())
-        reached.setdefault(data['address'], {}).update(data['found'])
+        for seed, arcs in data['found'].items():     # ranges may overlap, and the searches may have wanted different things
+            reached.setdefault(data['address'], {}).setdefault(seed, set()).update(arcs)
     for address, found in reached.items():
         left = {a for v in found.values() for a in v}
         chosen = []
