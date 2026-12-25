@@ -4595,13 +4595,20 @@ def screens_aim(routine, seed, script, out, ds, word_arg):
         put(ds(0xDB6), [pick([0, 1, 1, 2])])
     elif routine == '1771:7BA2':                # 7CF6, 7E21, 7E35: a record that starts with 0xFF and whose third byte is 0 or 1
         put(a92b, records([0xFF, 0xFF, 0xFE, 0], [1, 1, 0, 0, 2], [0, 1, 2]))
-    else:                                       # 214B:1086, 122E: right to the end of a short string that ends in a blank, then left
-        text, length = 0x60000 + 2 * aim.randrange(8), aim.randrange(1, 5)
-        put(text, [length] + [pick([65, 66, 97]) for _ in range(length - 1)] + [0x20])
-        word_arg(3, 40)                         # [bp+0xc]: the field is wider than the string
+    else:                                       # 214B:1086
+        text = 0x60000 + 2 * aim.randrange(8)
+        if aim.random() < 0.5:                  # 122E: right to the end of a short string that ends in a blank, then left
+            length = aim.randrange(1, 5)
+            chars, width = [pick([65, 66, 97]) for _ in range(length - 1)] + [0x20], 40     # the field is wider than the string
+            keys = [0xAF] * (length - 1) + [0xD7] + [0xAF] * length + [0xAE, pick([0xAE, 0xAF, 27, 13]), 27, 13]  # 0xD7: 127B, a word left
+        else:                                   # 12A9, 12CC: 0xD8, a word right, onto the last character and the last column;
+            length = aim.randrange(4)           # 1210, 12C2: a field 0 wide, where 0xB0 puts the cursor at 0
+            chars, width = [65] * length, pick([0, length, 40])
+            keys = [0xD8, 0xD8, 0xB0, 0xAE, 0xD8, 27, 13]
+        put(text, [length] + chars)
+        word_arg(3, width)                      # [bp+0xc]
         word_arg(4, text & 0xF)
         word_arg(5, text >> 4)
-        keys = [0xAF] * (length - 1) + [0xD7] + [0xAF] * length + [0xAE, pick([0xAE, 0xAF, 27, 13]), 27, 13]    # 0xD7: 127B, a word left
         out.append(f'poke 214B:112B {ds(0xA976):#x} ' + ' '.join(map(str, keys)))
     return script
 
