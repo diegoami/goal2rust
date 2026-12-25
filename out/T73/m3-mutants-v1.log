@@ -1,0 +1,581 @@
+wave_press_listing.rs T73 unmanage_country [01FA]: a call target (line 95, column 40)        differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a write site (line 327, column 111)       differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a return offset (line 95, column 55)      differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: an argument count (line 95, column 52)    differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a data address (line 258, column 38)      differing cases {'000E:01FA': 42}
+wave_press_listing.rs T73 unmanage_country [01FA]: a stored value (line 266, column 86)      differing cases {'000E:01FA': 42}
+wave_press_listing.rs T73 unmanage_country [01FA]: a store offset (line 70, column 66)       differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a frame read (line 293, column 46)        differing cases {'000E:01FA': 46}
+wave_press_listing.rs T73 unmanage_country [01FA]: a local written (line 36, column 24)      differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a register value (line 314, column 26)    differing cases {'000E:01FA': 46}
+wave_press_listing.rs T73 unmanage_country [01FA]: a test for equality (line 415, column 26) differing cases {'000E:01FA': 45}
+wave_press_listing.rs T73 unmanage_country [01FA]: an inclusive bound (line 396, column 18)  differing cases {'000E:01FA': 11}
+wave_press_listing.rs T73 unmanage_country [01FA]: a locals size (line 28, column 20)        differing cases {'000E:01FA': 60}
+wave_press_listing.rs T73 unmanage_country [01FA]: a write site (line 266, column 98)        differing cases {'000E:01FA': 42}
+wave_press_listing.rs T73 crowd_animation [045D]: a call target (line 461, column 29)        differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a write site (line 533, column 88)         differing cases {'000E:045D': 51}
+wave_press_listing.rs T73 crowd_animation [045D]: a return offset (line 473, column 48)      differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a far pointer in DS (line 528, column 39)  differing cases {'000E:045D': 51}
+wave_press_listing.rs T73 crowd_animation [045D]: a local written (line 465, column 32)      differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a register value (line 507, column 42)     differing cases {'000E:045D': 51}
+wave_press_listing.rs T73 crowd_animation [045D]: a test for equality (line 498, column 33)  differing cases {'000E:045D': 51}
+wave_press_listing.rs T73 crowd_animation [045D]: a lower bound (line 494, column 25)        differing cases {'000E:045D': 5}
+wave_press_listing.rs T73 crowd_animation [045D]: a locals size (line 441, column 20)        differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a call target (line 548, column 25)        differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a return offset (line 461, column 48)      differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a far pointer in DS (line 485, column 35)  differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a local written (line 453, column 32)      differing cases {'000E:045D': 60}
+wave_press_listing.rs T73 crowd_animation [045D]: a register value (line 502, column 42)     differing cases {'000E:045D (variant:crowd-draw-dropped)': 27}
+wave_press_listing.rs T73 result_column [11D9]: a locals size (line 558, column 20)          differing cases {'000E:11D9': 60}
+wave_press_listing.rs T73 result_at_1c5e [11D9]: a call target (line 13926, column 46)       differing cases {'000E:11D9': 3}
+wave_press_listing.rs T73 result_at_1c5e [11D9]: a return offset (line 14115, column 73)     differing cases {'000E:11D9': 1}
+wave_press_listing.rs T73 result_at_1450 [11D9]: an argument count (line 12096, column 58)   differing cases {'000E:11D9': 4}
+wave_press_listing.rs T73 result_at_11e0 [11D9]: a data address (line 1149, column 29)       differing cases {'000E:11D9': 60}
+wave_press_listing.rs T73 result_at_11e0 [11D9]: a frame read (line 1160, column 44)         differing cases {'000E:11D9': 36}
+wave_press_listing.rs T73 result_at_11e0 [11D9]: a local written (line 1158, column 24)      differing cases {'000E:11D9': 60}
+wave_press_listing.rs T73 result_at_1a22 [11D9]: a register value (line 8170, column 26)     differing cases {'000E:11D9': 1}
+wave_press_listing.rs T73 result_at_1450 [11D9]: a test for equality (line 12138, column 26) differing cases {'000E:11D9': 3}
+wave_press_listing.rs T73 result_at_11e0 [11D9]: an inclusive bound (line 1974, column 54)   differing cases {'000E:11D9': 4}
+wave_press_listing.rs T73 result_at_131f [11D9]: a bound (line 8260, column 42)              differing cases {'000E:11D9': 2}
+wave_press_listing.rs T73 result_at_1c5e [11D9]: a lower bound (line 13408, column 18)       differing cases {'000E:11D9': 1}
+wave_press_listing.rs T73 result_at_1450 [11D9]: a call target (line 13058, column 70)       differing cases {'000E:11D9': 2}
+wave_press_listing.rs T73 result_at_131f [11D9]: a return offset (line 8400, column 61)      differing cases {'000E:11D9': 5}
+wave_press_listing.rs T73 recommend_pool_player [2071]: a call target (line 601, column 41)  differing cases {'000E:2071': 60}
+wave_press_listing.rs T73 recommend_pool_player [2071]: a write site (line 606, column 56)   differing cases {'000E:2071': 60}
+wave_press_listing.rs T73 secondary_recommend_228c [2071]: a return offset (line 8871, column 64) differing cases {'000E:2071': 1}
+wave_press_listing.rs T73 secondary_recommend_228c [2071]: an argument count (line 8916, column 57) differing cases {'000E:2071': 1}
+wave_press_listing.rs T73 secondary_recommend_223f [2071]: a data address (line 2336, column 36) differing cases {'000E:2071': 1}
+wave_press_listing.rs T73 secondary_squad_20d0 [2071]: a frame read (line 2217, column 56)   differing cases {'000E:2071': 10}
+wave_press_listing.rs T73 secondary_pool_219f [2071]: a local written (line 2471, column 32) differing cases {'000E:2071': 6}
+wave_press_listing.rs T73 secondary_recommend_228c [2071]: a register value (line 8755, column 46) differing cases {'000E:2071': 2}
+wave_press_listing.rs T73 recommend_pool_player [2071]: a test for equality (line 656, column 26) differing cases {'000E:2071': 60}
+wave_press_listing.rs T73 recommend_pool_player [2071]: a lower bound (line 801, column 26)  differing cases {'000E:2071': 3}
+wave_press_listing.rs EQUIVALENT: T73 recommend_pool_player [2071]: an inclusive bound (line 733, column 26): the pool's limit is the same manager's first index plus 0x4F, which in 16 bits is never the first index itself differing cases {'000E:2071': 0}
+wave_press_listing.rs T73 recommend_pool_player [2071]: a locals size (line 572, column 20)  differing cases {'000E:2071': 60}
+wave_press_listing.rs T73 secondary_recommend_223f [2071]: a bound (line 2294, column 22)    differing cases {'000E:2071': 2}
+wave_press_listing.rs T73 secondary_recommend_228c [2071]: a call target (line 8901, column 45) differing cases {'000E:2071': 1}
+wave_press_listing.rs T73 secondary_result_column [26F2]: a locals size (line 829, column 20) differing cases {'000E:26F2': 60}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a call target (line 3501, column 49) differing cases {'000E:26F2': 1}
+wave_press_listing.rs T73 secondary_column_2aa6 [26F2]: a return offset (line 10444, column 56) differing cases {'000E:26F2': 8}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: an argument count (line 3764, column 81) differing cases {'000E:26F2': 1}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a data address (line 2526, column 29) differing cases {'000E:26F2': 60}
+wave_press_listing.rs T73 secondary_column_2cd2 [26F2]: a frame read (line 9008, column 42)  differing cases {'000E:26F2': 9}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a local written (line 2535, column 24) differing cases {'000E:26F2': 60}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a register value (line 2522, column 26) differing cases {'000E:26F2': 42}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a test for equality (line 3552, column 26) differing cases {'000E:26F2': 16}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a bound (line 3580, column 30)       differing cases {'000E:26F2': 4}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a lower bound (line 2985, column 110) differing cases {'000E:26F2': 1}
+wave_press_listing.rs T73 secondary_column_2cd2 [26F2]: an inclusive bound (line 9028, column 18) differing cases {'000E:26F2': 1}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a call target (line 2910, column 93) differing cases {'000E:26F2': 6}
+wave_press_listing.rs T73 secondary_column_26f9 [26F2]: a return offset (line 4004, column 84) differing cases {'000E:26F2': 1}
+wave_press_listing.rs T73 result_headline_and_sack [319B]: a locals size (line 841, column 20) differing cases {'000E:319B': 60}
+wave_press_listing.rs T73 headline_37b4 [319B]: a call target (line 11156, column 56)        differing cases {'000E:319B': 1}
+wave_press_listing.rs T73 headline_37b4 [319B]: a return offset (line 11055, column 71)      differing cases {'000E:319B': 1}
+wave_press_listing.rs T73 headline_31a2 [319B]: an argument count (line 5278, column 68)     differing cases {'000E:319B': 2}
+wave_press_listing.rs T73 headline_31a2 [319B]: a data address (line 4116, column 29)        differing cases {'000E:319B': 60}
+wave_press_listing.rs T73 headline_31a2 [319B]: a frame read (line 5313, column 58)          differing cases {'000E:319B': 3}
+wave_press_listing.rs T73 headline_31a2 [319B]: a local written (line 4125, column 24)       differing cases {'000E:319B': 60}
+wave_press_listing.rs T73 headline_37b4 [319B]: a register value (line 10979, column 50)     differing cases {'000E:319B': 1}
+wave_press_listing.rs T73 headline_31a2 [319B]: a test for equality (line 5664, column 30)   differing cases {'000E:319B': 14}
+wave_press_listing.rs T73 headline_377d [319B]: a bound (line 9609, column 38)               differing cases {'000E:319B': 2}
+wave_press_listing.rs T73 headline_377d [319B]: a lower bound (line 9596, column 34)         differing cases {'000E:319B': 1}
+wave_press_listing.rs T73 headline_377d [319B]: a write site (line 9655, column 102)         differing cases {'000E:319B': 5}
+wave_press_listing.rs T73 headline_377d [319B]: a stored value (line 9655, column 90)        differing cases {'000E:319B': 5}
+wave_press_listing.rs T73 headline_37b4 [319B]: a call target (line 10481, column 44)        differing cases {'000E:319B': 1}
+wave_press_listing.rs T73 statistics_fan_quote [3CC8]: a locals size (line 853, column 20)   differing cases {'000E:3CC8': 60}
+wave_press_listing.rs T73 statistics_3f46 [3CC8]: a call target (line 14632, column 54)      differing cases {'000E:3CC8': 1}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a return offset (line 6298, column 73)     differing cases {'000E:3CC8': 2}
+wave_press_listing.rs T73 statistics_3f46 [3CC8]: an argument count (line 14619, column 70)  differing cases {'000E:3CC8': 1}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a data address (line 5807, column 29)      differing cases {'000E:3CC8': 60}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a frame read (line 5932, column 68)        differing cases {'000E:3CC8': 31}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a local written (line 5793, column 24)     differing cases {'000E:3CC8': 60}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a register value (line 6276, column 46)    differing cases {'000E:3CC8': 1}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a test for nonzero (line 5953, column 59)  differing cases {'000E:3CC8': 31}
+wave_press_listing.rs T73 statistics_3f46 [3CC8]: a test for equality (line 14331, column 22) differing cases {'000E:3CC8': 3}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: an inclusive bound (line 5927, column 38)  differing cases {'000E:3CC8': 4}
+wave_press_listing.rs T73 statistics_3f30 [3CC8]: a bound (line 11240, column 38)            differing cases {'000E:3CC8': 2}
+wave_press_listing.rs T73 statistics_3f30 [3CC8]: a lower bound (line 11227, column 34)      differing cases {'000E:3CC8': 1}
+wave_press_listing.rs T73 statistics_3ccf [3CC8]: a call target (line 6211, column 82)       differing cases {'000E:3CC8': 22}
+wave_press_listing.rs T73 statistics_manager_quote [4440]: a locals size (line 865, column 20) differing cases {'000E:4440': 60}
+wave_press_listing.rs T73 statistics_4447 [4440]: a call target (line 6925, column 74)       differing cases {'000E:4440': 15}
+wave_press_listing.rs T73 statistics_4447 [4440]: a return offset (line 7510, column 85)     differing cases {'000E:4440': 1}
+wave_press_listing.rs T73 statistics_4447 [4440]: an argument count (line 7348, column 118)  differing cases {'000E:4440': 1}
+wave_press_listing.rs T73 statistics_4447 [4440]: a frame read (line 6497, column 42)        differing cases {'000E:4440': 35}
+wave_press_listing.rs T73 statistics_4447 [4440]: a local written (line 6478, column 24)     differing cases {'000E:4440': 60}
+wave_press_listing.rs T73 statistics_4447 [4440]: a register value (line 7339, column 90)    differing cases {'000E:4440': 1}
+wave_press_listing.rs T73 statistics_4447 [4440]: a test for equality (line 6503, column 18) differing cases {'000E:4440': 60}
+wave_press_listing.rs T73 statistics_4447 [4440]: a call target (line 7319, column 110)      differing cases {'000E:4440': 1}
+wave_press_listing.rs T73 statistics_4447 [4440]: a return offset (line 6763, column 125)    differing cases {'000E:4440': 1}
+wave_press_listing.rs T73 statistics_4447 [4440]: an argument count (line 7582, column 66)   differing cases {'000E:4440': 6}
+wave_press_listing.rs T73 statistics_4447 [4440]: a frame read (line 6482, column 43)        differing cases {'000E:4440': 32}
+wave_press_listing.rs T73 statistics_4447 [4440]: a local written (line 6476, column 24)     differing cases {'000E:4440': 60}
+wave_press_listing.rs T73 statistics_4447 [4440]: a register value (line 6821, column 78)    differing cases {'000E:4440': 4}
+wave_press_listing.rs T73 statistics_board_quote [4A87]: a locals size (line 877, column 20) differing cases {'000E:4A87': 60}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a call target (line 11495, column 50)      differing cases {'000E:4A87': 9}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a return offset (line 11658, column 69)    differing cases {'000E:4A87': 4}
+wave_press_listing.rs T73 statistics_4d65 [4A87]: an argument count (line 14699, column 54)  differing cases {'000E:4A87': 2}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a data address (line 11747, column 42)     differing cases {'000E:4A87': 2}
+wave_press_listing.rs T73 statistics_4a8e [4A87]: a local written (line 7627, column 24)     differing cases {'000E:4A87': 60}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a register value (line 11787, column 42)   differing cases {'000E:4A87': 1}
+wave_press_listing.rs T73 statistics_4a8e [4A87]: a bound (line 7704, column 46)             differing cases {'000E:4A87': 2}
+wave_press_listing.rs T73 statistics_4b64 [4A87]: a lower bound (line 9908, column 34)       differing cases {'000E:4A87': 6}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a frame read (line 11679, column 54)       differing cases {'000E:4A87': 3}
+wave_press_listing.rs T73 statistics_4d65 [4A87]: a test for equality (line 14709, column 18) differing cases {'000E:4A87': 2}
+wave_press_listing.rs T73 statistics_4d65 [4A87]: a test for nonzero (line 14702, column 35) differing cases {'000E:4A87': 2}
+wave_press_listing.rs T73 statistics_4b9f [4A87]: a call target (line 11810, column 58)      differing cases {'000E:4A87': 1}
+wave_press_listing.rs T73 statistics_4a8e [4A87]: a return offset (line 7660, column 57)     differing cases {'000E:4A87': 60}
+wave_press_listing.rs T73 headline_statistics_pages [4DB7]: a locals size (line 889, column 20) differing cases {'000E:4DB7': 60}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a call target (line 7918, column 48)   differing cases {'000E:4DB7': 10}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a return offset (line 7918, column 63) differing cases {'000E:4DB7': 10}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: an argument count (line 7849, column 52) differing cases {'000E:4DB7': 60}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a register value (line 7868, column 30) differing cases {'000E:4DB7': 20}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a test for equality (line 7864, column 18) differing cases {'000E:4DB7': 60}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a call target (line 7897, column 44)   differing cases {'000E:4DB7': 40}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a return offset (line 7897, column 59) differing cases {'000E:4DB7': 40}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: an argument count (line 7918, column 60) differing cases {'000E:4DB7': 10}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a register value (line 7911, column 34) differing cases {'000E:4DB7': 10}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a call target (line 7881, column 44)   differing cases {'000E:4DB7': 20}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a return offset (line 7881, column 59) differing cases {'000E:4DB7': 20}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: an argument count (line 7897, column 56) differing cases {'000E:4DB7': 40}
+wave_press_listing.rs T73 headline_pages_4dba [4DB7]: a call target (line 7875, column 44)   differing cases {'000E:4DB7': 20}
+wave_press_listing.rs T73 post_match_news_and_sack [4E0E]: a call target (line 955, column 48) differing cases {'000E:4E0E': 37}
+wave_press_listing.rs T73 news_outer_tail_4edc [4E0E]: a return offset (line 8090, column 59) differing cases {'000E:4E0E': 35}
+wave_press_listing.rs T73 news_outer_tail_4edc [4E0E]: an argument count (line 7973, column 52) differing cases {'000E:4E0E': 57}
+wave_press_listing.rs T73 news_outer_prelude_4e4b [4E0E]: a frame read (line 11855, column 40) differing cases {'000E:4E0E': 38}
+wave_press_listing.rs T73 post_match_news_and_sack [4E0E]: a local written (line 922, column 28) differing cases {'000E:4E0E': 37}
+wave_press_listing.rs T73 news_outer_tail_4edc [4E0E]: a register value (line 8083, column 30) differing cases {'000E:4E0E': 35}
+wave_press_listing.rs T73 news_outer_prelude_4e14 [4E0E]: a test for equality (line 7957, column 18) differing cases {'000E:4E0E': 60}
+wave_press_listing.rs T73 news_outer_prelude_4e33 [4E0E]: a bound (line 10008, column 18)    differing cases {'000E:4E0E': 23}
+wave_press_listing.rs T73 post_match_news_and_sack [4E0E]: an inclusive bound (line 917, column 18) differing cases {'000E:4E0E': 4}
+wave_press_listing.rs T73 post_match_news_and_sack [4E0E]: a locals size (line 903, column 20) differing cases {'000E:4E0E': 60}
+wave_press_listing.rs T73 news_outer_tail_4f6e [4E0E]: a data address (line 11911, column 33) differing cases {'000E:4E0E': 10}
+wave_press_listing.rs T73 news_outer_tail_4f47 [4E0E]: a test for nonzero (line 10073, column 39) differing cases {'000E:4E0E': 24}
+wave_press_listing.rs T73 news_outer_tail_4edc [4E0E]: a call target (line 7991, column 40)  differing cases {'000E:4E0E': 57}
+wave_press_listing.rs T73 news_outer_prelude_4e4b [4E0E]: a return offset (line 11852, column 55) differing cases {'000E:4E0E': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a call target (line 82, column 23)      differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a return site (line 82, column 59)      differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a write site (line 116, column 40)      differing cases {'1771:0021': 14}
+wave_newgame.rs T73 manager_count_menu [0021]: a data word (line 136, column 32)       differing cases {'1771:0021': 16}
+wave_newgame.rs T73 manager_count_menu [0021]: a far pointer in DS (line 104, column 31) differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a record byte (line 145, column 30)     differing cases {'1771:0021': 35}
+wave_newgame.rs T73 manager_count_menu [0021]: a record write offset (line 140, column 31) differing cases {'1771:0021': 20}
+wave_newgame.rs T73 manager_count_menu [0021]: a frame offset (line 77, column 29)     differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a register value (line 97, column 28)   differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a test for nonzero (line 145, column 34) differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a test for equality (line 135, column 38) differing cases {'1771:0021': 47}
+wave_newgame.rs T73 manager_count_menu [0021]: a locals size (line 75, column 20)      differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a call target (line 123, column 27)     differing cases {'1771:0021': 60}
+wave_newgame.rs T73 manager_count_menu [0021]: a return site (line 123, column 56)     differing cases {'1771:0021': 60}
+wave_newgame.rs T73 open_data_file [011B]: a call target (line 167, column 23)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a return site (line 179, column 43)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: an argument offset (line 159, column 40)    differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a register value (line 169, column 24)      differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a test for zero (line 181, column 27)       differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a locals size (line 158, column 20)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a call target (line 179, column 23)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a return site (line 172, column 59)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a register value (line 162, column 24)      differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a call target (line 172, column 23)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 open_data_file [011B]: a return site (line 167, column 43)         differing cases {'1771:011B': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a call target (line 206, column 23)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a return site (line 225, column 41)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a register value (line 202, column 24)       differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a locals size (line 201, column 20)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a call target (line 225, column 23)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a return site (line 206, column 47)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a call target (line 223, column 27)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 load_goal_dat [018A]: a call target (line 214, column 27)          differing cases {'1771:018A': 60}
+wave_newgame.rs T73 make_squad [97CC]: a call target (line 249, column 23)             differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a return site (line 287, column 47)             differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a write site (line 246, column 47)              differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a far pointer in DS (line 259, column 27)       differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a record byte (line 270, column 38)             differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a record write offset (line 262, column 23)     differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a frame offset (line 268, column 34)            differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a local written (line 266, column 26)           differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: an argument offset (line 235, column 40)        differing cases {'1771:97CC': 52}
+wave_newgame.rs T73 make_squad [97CC]: an AL value (line 284, column 31)               differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a factor (line 275, column 33)                  differing cases {'1771:97CC': 38}
+wave_newgame.rs T73 make_squad [97CC]: a range end (line 264, column 17)               differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a locals size (line 234, column 20)             differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 make_squad [97CC]: a call target (line 287, column 27)             differing cases {'1771:97CC': 60}
+wave_newgame.rs T73 load_countries [9A40]: a call target (line 386, column 27)         differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a return site (line 386, column 46)         differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a write site (line 358, column 34)          differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a far pointer in DS (line 355, column 31)   differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a record write offset (line 350, column 27) differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a frame offset (line 340, column 34)        differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a local written (line 345, column 26)       differing cases {'1771:9A40': 60}
+wave_newgame.rs EQUIVALENT: T73 load_countries [9A40]: a register value (line 332, column 28): CX's low byte is replaced by the third loop before any call or return reads it differing cases {'1771:9A40': 0}
+wave_newgame.rs T73 load_countries [9A40]: a factor (line 354, column 33)              differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a range end (line 375, column 25)           differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a locals size (line 305, column 20)         differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a write site (line 350, column 37)          differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a record write offset (line 342, column 27) differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 load_countries [9A40]: a frame offset (line 335, column 34)        differing cases {'1771:9A40': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a call target (line 404, column 23)          differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a return site (line 404, column 41)          differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a write site (line 433, column 33)           differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a data word (line 406, column 25)            differing cases {'1771:9B85': 57}
+wave_newgame.rs T73 init_new_game [9B85]: a far pointer in DS (line 464, column 27)    differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a record byte (line 424, column 34)          differing cases {'1771:9B85': 55}
+wave_newgame.rs T73 init_new_game [9B85]: a record write offset (line 445, column 23)  differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a frame offset (line 431, column 30)         differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a register value (line 457, column 28)       differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a number added (line 465, column 28)         differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a test for nonzero (line 414, column 31)     differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a test for equality (line 430, column 39)    differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a locals size (line 400, column 20)          differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 init_new_game [9B85]: a call target (line 461, column 27)          differing cases {'1771:9B85': 60}
+wave_newgame.rs T73 dos_close_handle [1A36]: a test for nonzero (line 540, column 15)  differing cases {'214B:1A36': 60}
+wave_newgame.rs EQUIVALENT: T73 dos_close_handle [1A36]: a locals size (line 538, column 16): no local is used and nothing is pushed below them; leave restores SP from BP differing cases {'214B:1A36': 0}
+wave_newgame.rs T73 dos_read_file [1B47]: a write site (line 528, column 29)           differing cases {'214B:1B47': 33}
+wave_newgame.rs T73 dos_read_file [1B47]: a test for zero (line 516, column 29)        differing cases {'214B:1B47': 46}
+wave_newgame.rs T73 dos_read_file [1B47]: a lower bound (line 529, column 39)          differing cases {'214B:1B47': 15}
+wave_newgame.rs EQUIVALENT: T73 dos_read_file [1B47]: a locals size (line 512, column 16): no local is used and nothing is pushed below them; leave restores SP from BP differing cases {'214B:1B47': 0}
+wave_newgame.rs T73 dos_read_file [1B47]: an argument read (line 514, column 38)       differing cases {'214B:1B47': 42}
+wave_newgame.rs T73 dos_read_file [1B47]: a write site (line 530, column 45)           differing cases {'214B:1B47': 14}
+wave_newgame.rs T73 dos_read_file [1B47]: a test for zero (line 516, column 14)        differing cases {'214B:1B47': 46}
+wave_newgame.rs T73 dos_read_file [1B47]: an argument read (line 521, column 36)       differing cases {'214B:1B47': 29}
+wave_newgame.rs T73 dos_read_file [1B47]: an argument read (line 520, column 36)       differing cases {'214B:1B47': 29}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a write site (line 491, column 29)        differing cases {'214B:1BF5': 14}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a test for zero (line 504, column 30)     differing cases {'214B:1BF5': 57}
+wave_newgame.rs EQUIVALENT: T73 dos_open_file_rw [1BF5]: a locals size (line 480, column 16): no local is used and nothing is pushed below them; leave restores SP from BP differing cases {'214B:1BF5': 0}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: an argument read (line 483, column 36)    differing cases {'214B:1BF5': 52}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a write site (line 500, column 50)        differing cases {'214B:1BF5': 33}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: an argument read (line 482, column 36)    differing cases {'214B:1BF5': 52}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a write site (line 499, column 37)        differing cases {'214B:1BF5': 33}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a write site (line 496, column 37)        differing cases {'214B:1BF5': 10}
+wave_newgame.rs T73 dos_open_file_rw [1BF5]: a write site (line 495, column 38)        differing cases {'214B:1BF5': 10}
+wave_season.rs T73 make_player [96D3]: a call target (line 149, column 23)            differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a return site (line 149, column 45)            differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a write site (line 117, column 39)             differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a record byte (line 132, column 35)            differing cases {'1771:96D3': 19}
+wave_season.rs T73 make_player [96D3]: a record write offset (line 186, column 23)    differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a value written (line 186, column 29)          differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a frame offset (line 111, column 29)           differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a number added (line 165, column 31)           differing cases {'1771:96D3': 34}
+wave_season.rs T73 make_player [96D3]: a test for zero (line 132, column 39)          differing cases {'1771:96D3': 46}
+wave_season.rs T73 make_player [96D3]: a test for nonzero (line 150, column 47)       differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a locals size (line 108, column 20)            differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a call target (line 183, column 23)            differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a return site (line 183, column 45)            differing cases {'1771:96D3': 60}
+wave_season.rs T73 make_player [96D3]: a write site (line 114, column 39)             differing cases {'1771:96D3': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a call target (line 213, column 23) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a return site (line 246, column 45) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a write site (line 269, column 37) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a far pointer in DS (line 266, column 27) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a record byte (line 200, column 30) differing cases {'1771:7E80': 35}
+wave_season.rs T73 recreate_retired_player [7E80]: a record write offset (line 255, column 23) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a value written (line 257, column 29) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a frame offset (line 199, column 30) differing cases {'1771:7E80': 34}
+wave_season.rs T73 recreate_retired_player [7E80]: a local written (line 202, column 22) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a register value (line 253, column 24) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: an AL value (line 210, column 27)  differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a test for zero (line 227, column 39) differing cases {'1771:7E80': 49}
+wave_season.rs T73 recreate_retired_player [7E80]: a test for equality (line 215, column 16) differing cases {'1771:7E80': 60}
+wave_season.rs T73 recreate_retired_player [7E80]: a locals size (line 195, column 20) differing cases {'1771:7E80': 60}
+wave_season.rs T73 age_country_squad [7FDF]: a call target (line 319, column 27)      differing cases {'1771:7FDF': 60}
+wave_season.rs T73 age_country_squad [7FDF]: a return site (line 329, column 42)      differing cases {'1771:7FDF': 60}
+wave_season.rs T73 age_country_squad [7FDF]: a far pointer in DS (line 351, column 39) differing cases {'1771:7FDF': 39}
+wave_season.rs T73 age_country_squad [7FDF]: a record byte (line 378, column 31)      differing cases {'1771:7FDF': 15}
+wave_season.rs T73 age_country_squad [7FDF]: a frame offset (line 392, column 47)     differing cases {'1771:7FDF': 15}
+wave_season.rs T73 age_country_squad [7FDF]: a local written (line 374, column 34)    differing cases {'1771:7FDF': 15}
+wave_season.rs T73 age_country_squad [7FDF]: a shift (line 350, column 39)            differing cases {'1771:7FDF': 39}
+wave_season.rs T73 age_country_squad [7FDF]: a number added (line 333, column 31)     differing cases {'1771:7FDF': 45}
+wave_season.rs T73 age_country_squad [7FDF]: a test for nonzero (line 381, column 44) differing cases {'1771:7FDF': 15}
+wave_season.rs T73 age_country_squad [7FDF]: a test for equality (line 361, column 26) differing cases {'1771:7FDF': 39}
+wave_season.rs EQUIVALENT: T73 age_country_squad [7FDF]: a bound (line 338, column 18): the limit is the pool's first index plus 0x4F, which in 16 bits is never the first index itself differing cases {'1771:7FDF': 0}
+wave_season.rs T73 age_country_squad [7FDF]: a locals size (line 307, column 20)      differing cases {'1771:7FDF': 60}
+wave_season.rs T73 age_country_squad [7FDF]: a call target (line 386, column 35)      differing cases {'1771:7FDF': 15}
+wave_season.rs T73 age_country_squad [7FDF]: a return site (line 319, column 55)      differing cases {'1771:7FDF': 60}
+wave_season.rs T73 yearly_ageing [80DA]: a call target (line 439, column 27)          differing cases {'1771:80DA': 60}
+wave_season.rs T73 yearly_ageing [80DA]: a return site (line 457, column 50)          differing cases {'1771:80DA': 60}
+wave_season.rs T73 yearly_ageing [80DA]: a write site (line 505, column 52)           differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a far pointer in DS (line 481, column 31)    differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a record byte (line 498, column 44)          differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a record write offset (line 472, column 27)  differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a frame offset (line 461, column 34)         differing cases {'1771:80DA (variant:year-branch-in-season)': 30}
+wave_season.rs T73 yearly_ageing [80DA]: a local written (line 541, column 26)        differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a register value (line 536, column 28)       differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a factor (line 480, column 33)               differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a test for zero (line 458, column 60)        differing cases {'1771:80DA': 60}
+wave_season.rs T73 yearly_ageing [80DA]: a test for nonzero (line 489, column 55)     differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a test for equality (line 518, column 24)    differing cases {'1771:80DA': 25}
+wave_season.rs T73 yearly_ageing [80DA]: a lower bound (line 500, column 25)          differing cases {'1771:80DA': 22}
+wave_season.rs T73 stage_news [60CB]: a write site (line 747, column 34)              differing cases {'000E:60CB': 60}
+wave_season.rs T73 stage_qualified [60CB]: a return offset (line 922, column 37)      differing cases {'000E:60CB': 20}
+wave_season.rs T73 stage_news [60CB]: a far pointer in DS (line 638, column 27)       differing cases {'000E:60CB': 60}
+wave_season.rs T73 stage_qualified [60CB]: a record byte (line 1130, column 34)       differing cases {'000E:60CB': 2}
+wave_season.rs T73 stage_news [60CB]: a record write offset (line 747, column 27)     differing cases {'000E:60CB': 60}
+wave_season.rs T73 stage_qualified [60CB]: a frame offset (line 1027, column 43)      differing cases {'000E:60CB': 9}
+wave_season.rs T73 stage_qualified [60CB]: a local written (line 821, column 30)      differing cases {'000E:60CB': 4}
+wave_season.rs T73 stage_news [60CB]: a register value (line 697, column 24)          differing cases {'000E:60CB': 60}
+wave_season.rs T73 stage_news [60CB]: an AL value (line 737, column 27)               differing cases {'000E:60CB': 60}
+wave_season.rs T73 stage_qualified [60CB]: a factor (line 790, column 29)             differing cases {'000E:60CB': 14}
+wave_season.rs T73 stage_news [60CB]: a shift (line 687, column 27)                   differing cases {'000E:60CB': 13}
+wave_season.rs T73 long_limit [60CB]: a test for zero (line 630, column 28)           differing cases {'000E:60CB': 4}
+wave_season.rs T73 stage_qualified [60CB]: a test for nonzero (line 763, column 46)   differing cases {'000E:60CB': 8}
+wave_season.rs T73 stage_qualified [60CB]: a test for equality (line 998, column 46)  differing cases {'000E:60CB': 10}
+wave_season.rs T73 stage_end [8208]: a call target (line 1173, column 23)             differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a return site (line 1185, column 45)             differing cases {'1771:8208': 20}
+wave_season.rs T73 stage_end [8208]: a write site (line 1153, column 38)              differing cases {'1771:8208': 60}
+wave_season.rs T73 stage_end [8208]: a far pointer in DS (line 1149, column 27)       differing cases {'1771:8208': 60}
+wave_season.rs T73 stage_end [8208]: a record byte (line 1204, column 34)             differing cases {'1771:8208': 5}
+wave_season.rs T73 stage_end [8208]: a record write offset (line 1212, column 23)     differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a frame offset (line 1210, column 30)            differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a register value (line 1198, column 24)          differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: an AL value (line 1168, column 27)               differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a number added (line 1207, column 27)            differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a test for zero (line 1184, column 48)           differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a test for nonzero (line 1157, column 15)        differing cases {'1771:8208': 60}
+wave_season.rs T73 stage_end [8208]: a test for equality (line 1204, column 41)       differing cases {'1771:8208': 35}
+wave_season.rs T73 stage_end [8208]: a locals size (line 1148, column 20)             differing cases {'1771:8208': 35}
+wave_retire.rs T73 retirement_news [50D4]: a call target (line 162, column 22)        differing cases {'000E:50D4': 60}
+wave_retire.rs T73 retirement_news [50D4]: a return offset (line 247, column 41)      differing cases {'000E:50D4': 7}
+wave_retire.rs T73 retirement_news [50D4]: an argument count (line 307, column 34)    differing cases {'000E:50D4': 60}
+wave_retire.rs T73 retirement_news [50D4]: a record byte (line 355, column 23)        differing cases {'000E:50D4': 12}
+wave_retire.rs T73 retirement_news [50D4]: a frame offset (line 324, column 44)       differing cases {'000E:50D4': 60}
+wave_retire.rs T73 retirement_news [50D4]: a register value (line 270, column 28)     differing cases {'000E:50D4': 55}
+wave_retire.rs T73 retirement_news [50D4]: a string of the code segment (line 361, column 31) differing cases {'000E:50D4': 3}
+wave_retire.rs T73 retirement_news [50D4]: a heading string (line 246, column 43)     differing cases {'000E:50D4': 7}
+wave_retire.rs T73 retirement_news [50D4]: a test for zero (line 357, column 13)      differing cases {'000E:50D4': 21}
+wave_retire.rs T73 retirement_news [50D4]: a test for nonzero (line 350, column 13)   differing cases {'000E:50D4': 60}
+wave_retire.rs T73 retirement_news [50D4]: a test for equality (line 341, column 20)  differing cases {'000E:50D4': 60}
+wave_retire.rs T73 retirement_news [50D4]: a lower bound (line 340, column 52)        differing cases {'000E:50D4': 3}
+wave_retire.rs T73 retirement_news [50D4]: an inclusive bound (line 253, column 41)   differing cases {'000E:50D4': 11}
+wave_retire.rs T73 retirement_news [50D4]: a locals size (line 140, column 20)        differing cases {'000E:50D4': 60}
+wave_retire.rs T73 create_managed_replacement [54F0]: a call target (line 413, column 23) differing cases {'000E:54F0': 60}
+wave_retire.rs T73 create_managed_replacement [54F0]: a return site (line 577, column 49) differing cases {'000E:54F0': 27}
+wave_retire.rs T73 create_managed_replacement [54F0]: a write site (line 574, column 34) differing cases {'000E:54F0': 27}
+wave_retire.rs T73 create_managed_replacement [54F0]: a far pointer in DS (line 528, column 35) differing cases {'000E:54F0': 53}
+wave_retire.rs T73 create_managed_replacement [54F0]: a table of records (line 531, column 44) differing cases {'000E:54F0': 53}
+wave_retire.rs T73 create_managed_replacement [54F0]: a record size (line 531, column 38) differing cases {'000E:54F0': 53}
+wave_retire.rs T73 create_managed_replacement [54F0]: a record byte (line 494, column 35) differing cases {'000E:54F0': 60}
+wave_retire.rs T73 create_managed_replacement [54F0]: a record write offset (line 574, column 27) differing cases {'000E:54F0': 27}
+wave_retire.rs T73 create_managed_replacement [54F0]: a value written (line 462, column 29) differing cases {'000E:54F0': 60}
+wave_retire.rs T73 create_managed_replacement [54F0]: a frame offset (line 491, column 44) differing cases {'000E:54F0': 60}
+wave_retire.rs T73 create_managed_replacement [54F0]: a local written (line 479, column 22) differing cases {'000E:54F0': 60}
+wave_retire.rs EQUIVALENT: T73 create_managed_replacement [54F0]: a register value (line 475, column 24): the squad loop sets AX again before anything reads it differing cases {'000E:54F0': 0}
+wave_retire.rs T73 below [54F0]: a test for zero (line 115, column 30)                differing cases {'000E:54F0': 36}
+wave_retire.rs T73 create_managed_replacement [54F0]: a test for equality (line 543, column 22) differing cases {'000E:54F0': 53}
+wave_retire.rs T73 replace_retiree [56F3]: a call target (line 610, column 26)        differing cases {'000E:56F3': 36}
+wave_retire.rs T73 replace_retiree [56F3]: a write site (line 660, column 40)         differing cases {'000E:56F3': 43}
+wave_retire.rs T73 replace_retiree [56F3]: a return offset (line 678, column 41)      differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: an argument count (line 667, column 34)    differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a far pointer in DS (line 655, column 31)  differing cases {'000E:56F3': 43}
+wave_retire.rs T73 replace_retiree [56F3]: a table of records (line 670, column 36)   differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a record size (line 670, column 30)        differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a record write offset (line 660, column 27) differing cases {'000E:56F3': 43}
+wave_retire.rs T73 replace_retiree [56F3]: a value written (line 599, column 33)      differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a frame offset (line 664, column 39)       differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a register value (line 674, column 24)     differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a test for nonzero (line 630, column 54)   differing cases {'000E:56F3': 60}
+wave_retire.rs T73 replace_retiree [56F3]: a range end (line 681, column 25)          differing cases {'000E:56F3 (variant:retiree-record-not-cleared)': 30}
+wave_retire.rs T73 replace_retiree [56F3]: a locals size (line 587, column 20)        differing cases {'000E:56F3': 60}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a call target (line 784, column 26) differing cases {'000E:57E5': 36}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a return offset (line 784, column 41) differing cases {'000E:57E5': 36}
+wave_retire.rs T73 managed_retirement_scan [57E5]: an argument count (line 792, column 42) differing cases {'000E:57E5': 35}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a far pointer in DS (line 753, column 27) differing cases {'000E:57E5': 60}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a table of records (line 750, column 36) differing cases {'000E:57E5': 60}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a record size (line 854, column 41) differing cases {'000E:57E5': 22}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a record byte (line 855, column 44) differing cases {'000E:57E5': 5}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a frame offset (line 751, column 29) differing cases {'000E:57E5': 60}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a local written (line 866, column 26) differing cases {'000E:57E5': 24}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a register value (line 830, column 24) differing cases {'000E:57E5': 24}
+wave_retire.rs T73 managed_retirement_scan [57E5]: an AL value (line 796, column 39)  differing cases {'000E:57E5': 19}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a test for zero (line 757, column 48) differing cases {'000E:57E5': 60}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a test for nonzero (line 760, column 57) differing cases {'000E:57E5': 49}
+wave_retire.rs T73 managed_retirement_scan [57E5]: a test for equality (line 804, column 18) differing cases {'000E:57E5': 32}
+wave_retire.rs T73 rank_table_insert [1B2E]: a call target (line 957, column 35)      differing cases {'1771:1B2E': 53}
+wave_retire.rs T73 rank_table_insert [1B2E]: a return site (line 972, column 51)      differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a write site (line 990, column 40)       differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a far pointer in DS (line 975, column 35) differing cases {'1771:1B2E': 35}
+wave_retire.rs T73 rank_table_insert [1B2E]: a table of records (line 965, column 46) differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a record size (line 965, column 41)      differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a record byte (line 977, column 39)      differing cases {'1771:1B2E': 31}
+wave_retire.rs T73 rank_table_insert [1B2E]: a record write offset (line 990, column 31) differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a frame offset (line 912, column 29)     differing cases {'1771:1B2E': 60}
+wave_retire.rs T73 rank_table_insert [1B2E]: a local written (line 929, column 22)    differing cases {'1771:1B2E': 60}
+wave_retire.rs T73 rank_table_insert [1B2E]: a register value (line 968, column 32)   differing cases {'1771:1B2E': 56}
+wave_retire.rs T73 rank_table_insert [1B2E]: a test for nonzero (line 921, column 35) differing cases {'1771:1B2E': 60}
+wave_retire.rs T73 rank_table_insert [1B2E]: a test for equality (line 995, column 18) differing cases {'1771:1B2E': 60}
+wave_retire.rs T73 rank_table_insert [1B2E]: a bound (line 939, column 96)            differing cases {'1771:1B2E': 36}
+wave_retire.rs T73 finals_squad_page [5AC5]: a call target (line 1045, column 22)     differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a write site (line 1024, column 37)      differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a return offset (line 1109, column 41)   differing cases {'000E:5AC5': 22}
+wave_retire.rs T73 finals_squad_page [5AC5]: an argument count (line 1111, column 38) differing cases {'000E:5AC5': 22}
+wave_retire.rs T73 finals_squad_page [5AC5]: a far pointer in DS (line 1010, column 27) differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a table of records (line 1016, column 36) differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a record size (line 1016, column 30)     differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a record byte (line 1037, column 35)     differing cases {'000E:5AC5': 29}
+wave_retire.rs T73 finals_squad_page [5AC5]: a record write offset (line 1024, column 27) differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a value written (line 1024, column 33)   differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a frame offset (line 1077, column 39)    differing cases {'000E:5AC5': 37}
+wave_retire.rs T73 finals_squad_page [5AC5]: a local written (line 1113, column 34)   differing cases {'000E:5AC5': 22}
+wave_retire.rs T73 finals_squad_page [5AC5]: a register value (line 1140, column 24)  differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_page [5AC5]: a string of the code segment (line 1175, column 27) differing cases {'000E:5AC5': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a call target (line 1222, column 26)     differing cases {'000E:5CF4': 38}
+wave_retire.rs T73 finals_squad_news [5CF4]: a write site (line 1262, column 34)      differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a return offset (line 1240, column 45)   differing cases {'000E:5CF4': 28}
+wave_retire.rs T73 finals_squad_news [5CF4]: an argument count (line 1250, column 46) differing cases {'000E:5CF4': 19}
+wave_retire.rs T73 finals_squad_news [5CF4]: a data word (line 1225, column 33)       differing cases {'000E:5CF4': 26}
+wave_retire.rs T73 finals_squad_news [5CF4]: a far pointer in DS (line 1229, column 35) differing cases {'000E:5CF4': 28}
+wave_retire.rs T73 finals_squad_news [5CF4]: a table of records (line 1198, column 36) differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a record size (line 1198, column 30)     differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a record byte (line 1231, column 39)     differing cases {'000E:5CF4': 21}
+wave_retire.rs T73 finals_squad_news [5CF4]: a record write offset (line 1215, column 23) differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a frame offset (line 1257, column 39)    differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a local written (line 1216, column 21)   differing cases {'000E:5CF4': 60}
+wave_retire.rs T73 finals_squad_news [5CF4]: a register value (line 1234, column 32)  differing cases {'000E:5CF4': 28}
+wave_retire.rs T73 finals_squad_news [5CF4]: a test for zero (line 1241, column 69)   differing cases {'000E:5CF4': 28}
+wave_retire.rs T73 play_action [772A]: a call target (line 1308, column 22)           differing cases {'000E:772A': 60}
+wave_retire.rs T73 play_action [772A]: a write site (line 1363, column 51)            differing cases {'000E:772A': 20}
+wave_retire.rs T73 play_action [772A]: a return offset (line 1308, column 37)         differing cases {'000E:772A': 60}
+wave_retire.rs T73 play_action [772A]: an argument count (line 1355, column 38)       differing cases {'000E:772A': 11}
+wave_retire.rs T73 play_action [772A]: a record byte (line 1328, column 26)           differing cases {'000E:772A': 10}
+wave_retire.rs T73 play_action [772A]: a record write offset (line 1363, column 31)   differing cases {'000E:772A': 20}
+wave_retire.rs T73 play_action [772A]: a value written (line 1318, column 34)         differing cases {'000E:772A': 4}
+wave_retire.rs T73 play_action [772A]: a test for zero (line 1328, column 33)         differing cases {'000E:772A': 47}
+wave_retire.rs T73 play_action [772A]: a test for nonzero (line 1338, column 44)      differing cases {'000E:772A': 39}
+wave_retire.rs T73 play_action [772A]: a test for equality (line 1348, column 27)     differing cases {'000E:772A': 31}
+wave_retire.rs T73 play_action [772A]: a lower bound (line 1314, column 27)           differing cases {'000E:772A': 2}
+wave_retire.rs T73 manager_country [772A]: a register value (line 1283, column 20)    differing cases {'000E:772A': 39}
+wave_retire.rs T73 play_action [772A]: a call target (line 1355, column 26)           differing cases {'000E:772A': 11}
+wave_retire.rs T73 play_action [772A]: a write site (line 1359, column 21)            differing cases {'000E:772A': 20}
+wave_route.rs T73 news_competition_result [6685]: a call target (line 195, column 25) differing cases {'000E:6685': 30}
+wave_route.rs T73 news_competition_result [6685]: a return offset (line 195, column 45) differing cases {'000E:6685': 30}
+wave_route.rs T73 news_competition_result [6685]: a near target (line 329, column 25) differing cases {'000E:6685': 13}
+wave_route.rs T73 news_competition_result [6685]: a far pointer in DS (line 249, column 31) differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a record byte (line 168, column 35) differing cases {'000E:6685': 34}
+wave_route.rs T73 news_competition_result [6685]: a frame offset (line 158, column 29) differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a local written (line 171, column 22) differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: an argument offset (line 282, column 25) differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a register value (line 197, column 28) differing cases {'000E:6685': 30}
+wave_route.rs T73 news_competition_result [6685]: an AL value (line 340, column 27)  differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a factor (line 173, column 29)     differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a shift (line 248, column 31)      differing cases {'000E:6685': 60}
+wave_route.rs T73 news_competition_result [6685]: a number added (line 203, column 31) differing cases {'000E:6685': 30}
+wave_route.rs T73 news_competition_result [6685]: a test for nonzero (line 180, column 40) differing cases {'000E:6685': 35}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a call target (line 366, column 25)  differing cases {'000E:6C21': 35}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a return offset (line 371, column 52) differing cases {'000E:6C21': 27}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a far pointer in DS (line 353, column 27) differing cases {'000E:6C21': 60}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a frame offset (line 369, column 42) differing cases {'000E:6C21': 30}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a local written (line 384, column 21) differing cases {'000E:6C21': 55}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a register value (line 362, column 28) differing cases {'000E:6C21': 35}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: an AL value (line 374, column 35)    differing cases {'000E:6C21': 5}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a test for zero (line 372, column 40) differing cases {'000E:6C21': 27}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a test for nonzero (line 369, column 47) differing cases {'000E:6C21': 60}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a locals size (line 352, column 20)  differing cases {'000E:6C21': 46}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a call target (line 371, column 25)  differing cases {'000E:6C21': 27}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a return offset (line 367, column 42) differing cases {'000E:6C21': 35}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a frame offset (line 356, column 44) differing cases {'000E:6C21': 37}
+wave_route.rs T73 maybe_ask_watch_match [6C21]: a local written (line 376, column 29) differing cases {'000E:6C21': 5}
+wave_route.rs T73 route_fixture [6CA7]: a call target (line 439, column 21)          differing cases {'000E:6CA7': 60}
+wave_route.rs T73 route_fixture [6CA7]: a return offset (line 559, column 57)        differing cases {'000E:6CA7': 37}
+wave_route.rs T73 route_fixture [6CA7]: a near target (line 676, column 29)          differing cases {'000E:6CA7': 5}
+wave_route.rs T73 route_fixture [6CA7]: a far pointer in DS (line 669, column 35)    differing cases {'000E:6CA7': 5}
+wave_route.rs T73 route_fixture [6CA7]: a record byte (line 465, column 32)          differing cases {'000E:6CA7': 44}
+wave_route.rs T73 route_fixture [6CA7]: a record write offset (line 640, column 31)  differing cases {'000E:6CA7': 37}
+wave_route.rs T73 route_fixture [6CA7]: a frame offset (line 487, column 33)         differing cases {'000E:6CA7': 49}
+wave_route.rs T73 route_fixture [6CA7]: a local written (line 562, column 45)        differing cases {'000E:6CA7': 34}
+wave_route.rs EQUIVALENT: T73 route_fixture [6CA7]: a register value (line 454, column 24): the fixture loop sets AX from the cursor before anything reads it, with managers or without differing cases {'000E:6CA7': 0}
+wave_route.rs T73 route_fixture [6CA7]: a factor (line 458, column 33)               differing cases {'000E:6CA7': 45}
+wave_route.rs T73 route_fixture [6CA7]: a shift (line 668, column 35)                differing cases {'000E:6CA7': 5}
+wave_route.rs T73 route_fixture [6CA7]: a number added (line 584, column 43)         differing cases {'000E:6CA7': 1}
+wave_route.rs T73 add_flags [6CA7]: a test for zero (line 132, column 10)            differing cases {'000E:6CA7': 30}
+wave_route.rs T73 route_fixture [6CA7]: a test for nonzero (line 536, column 52)     differing cases {'000E:6CA7': 22}
+wave_route.rs T73 play_round_body [70B9]: a call target (line 718, column 21)        differing cases {'000E:70B9': 29}
+wave_route.rs T73 play_round_body [70B9]: a return offset (line 719, column 34)      differing cases {'000E:70B9': 29}
+wave_route.rs T73 play_round_body [70B9]: a near target (line 719, column 21)        differing cases {'000E:70B9': 29}
+wave_route.rs T73 play_round_body [70B9]: a far pointer in DS (line 774, column 35)  differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a record byte (line 776, column 36)        differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a record write offset (line 698, column 23) differing cases {'000E:70B9': 60}
+wave_route.rs T73 play_round_body [70B9]: a value written (line 698, column 26)      differing cases {'000E:70B9': 60}
+wave_route.rs T73 play_round_body [70B9]: a frame offset (line 770, column 47)       differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a local written (line 791, column 26)      differing cases {'000E:70B9': 3}
+wave_route.rs T73 play_round_body [70B9]: a register value (line 746, column 24)     differing cases {'000E:70B9': 9}
+wave_route.rs T73 play_round_body [70B9]: a factor (line 773, column 37)             differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a number added (line 772, column 35)       differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a test for zero (line 766, column 37)      differing cases {'000E:70B9': 7}
+wave_route.rs T73 play_round_body [70B9]: a test for nonzero (line 723, column 27)   differing cases {'000E:70B9': 29}
+wave_route.rs T73 ask_watch_match [E80D]: a call target (line 814, column 23)        differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: a return site (line 816, column 45)        differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: a write site (line 923, column 37)         differing cases {'0791:E80D': 30}
+wave_route.rs T73 ask_watch_match [E80D]: a data word (line 902, column 37)          differing cases {'0791:E80D': 30}
+wave_route.rs T73 ask_watch_match [E80D]: a record write offset (line 923, column 27) differing cases {'0791:E80D': 30}
+wave_route.rs T73 ask_watch_match [E80D]: a value written (line 923, column 30)      differing cases {'0791:E80D': 30}
+wave_route.rs T73 ask_watch_match [E80D]: a local written (line 910, column 25)      differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: an argument offset (line 922, column 29)   differing cases {'0791:E80D': 30}
+wave_route.rs T73 ask_watch_match [E80D]: a register value (line 865, column 32)     differing cases {'0791:E80D': 20}
+wave_route.rs T73 ask_watch_match [E80D]: a number added (line 839, column 31)       differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: a test for equality (line 858, column 19)  differing cases {'0791:E80D': 58}
+wave_route.rs T73 ask_watch_match [E80D]: a range end (line 908, column 20)          differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: a locals size (line 811, column 20)        differing cases {'0791:E80D': 60}
+wave_route.rs T73 ask_watch_match [E80D]: a call target (line 869, column 31)        differing cases {'0791:E80D': 20}
+wave_newgame.rs T73 214B:1A36: the handle read from the count word                     differing cases {'214B:1A36': 51}
+wave_newgame.rs T73 214B:1A36: the close dropped                                       differing cases {'214B:1A36': 41}
+wave_newgame.rs T73 214B:1A36: the next handle closed                                  differing cases {'214B:1A36': 38}
+wave_newgame.rs T73 214B:1B47: one byte more asked for                                 differing cases {'214B:1B47': 33}
+wave_newgame.rs T73 214B:1B47: the data clipped one short                              differing cases {'214B:1B47': 15}
+wave_newgame.rs T73 214B:1B47: the count stored one higher                             differing cases {'214B:1B47': 33}
+wave_newgame.rs T73 214B:1B47: a whole read taken for a short one                      differing cases {'214B:1B47': 15}
+wave_newgame.rs T73 214B:1B47: the data one byte on                                    differing cases {'214B:1B47': 29}
+wave_newgame.rs T73 214B:1B47: a short count one low                                   differing cases {'214B:1B47': 14}
+wave_newgame.rs T73 214B:1BF5: the name clipped one short                              differing cases {'214B:1BF5': 16}
+wave_newgame.rs T73 214B:1BF5: the name read one byte on                               differing cases {'214B:1BF5': 39}
+wave_newgame.rs T73 214B:1BF5: another character refused                               differing cases {'214B:1BF5': 38}
+wave_newgame.rs T73 214B:1BF5: the error of a bad name                                 differing cases {'214B:1BF5': 14}
+wave_newgame.rs T73 214B:1BF5: the error of a missing file                             differing cases {'214B:1BF5': 10}
+wave_newgame.rs T73 214B:1BF5: the handle stored one higher                            differing cases {'214B:1BF5': 33}
+wave_newgame.rs T73 214B:1BF5: the result not the error word                           differing cases {'214B:1BF5': 45}
+wave_newgame.rs T73 1771:011B: the name copied one short                               differing cases {'1771:011B': 60}
+wave_newgame.rs T73 1771:018A: one byte fewer of the first block                       differing cases {'1771:018A': 60}
+wave_newgame.rs T73 1771:018A: the last block through another pointer                  differing cases {'1771:018A': 49}
+wave_newgame.rs T73 1771:018A: a table read elsewhere                                  differing cases {'1771:018A': 60}
+wave_newgame.rs T73 1771:018A: the last table one longer                               differing cases {'1771:018A': 60}
+wave_newgame.rs T73 1771:018A: the file name one byte on                               differing cases {'1771:018A': 60}
+wave_press.rs T73 [01FA]: the variant unmanage-manager-write-dropped ignored         differing cases {'000E:01FA (variant:unmanage-manager-write-dropped)': 30}
+wave_press_listing.rs T73 [045D]: the variant crowd-draw-dropped ignored                     differing cases {'000E:045D (variant:crowd-draw-dropped)': 27}
+wave_press.rs T73 [11D9]: the variant result-draw-dropped ignored                    differing cases {'000E:11D9 (variant:result-draw-dropped)': 11}
+wave_press_listing.rs T73 [11D9]: the variant result-text-inverted ignored                   differing cases {'000E:11D9 (variant:result-text-inverted)': 30}
+wave_press.rs T73 [26F2]: the variant secondary-draw-dropped ignored                 differing cases {'000E:26F2 (variant:secondary-draw-dropped)': 4}
+wave_press.rs T73 [26F2]: the variant secondary-text-byte-flipped ignored            differing cases {'000E:26F2 (variant:secondary-text-byte-flipped)': 6}
+wave_press.rs T73 [319B]: the variant headline-draw-dropped ignored                  differing cases {'000E:319B (variant:headline-draw-dropped)': 10}
+wave_press_listing.rs T73 [319B]: the variant sack-threshold-minus-one ignored               differing cases {'000E:319B (variant:sack-threshold-minus-one)': 1}
+wave_press.rs T73 [3CC8]: the variant statistics-draw-dropped ignored                differing cases {'000E:3CC8 (variant:statistics-draw-dropped)': 24}
+wave_press.rs T73 [4440]: the variant statistics-draw-dropped ignored                differing cases {'000E:4440 (variant:statistics-draw-dropped)': 30}
+wave_press.rs T73 [4A87]: the variant statistics-draw-dropped ignored                differing cases {'000E:4A87 (variant:statistics-draw-dropped)': 12}
+wave_route.rs T73 [6685]: the variant news-second-draw-dropped ignored               differing cases {'000E:6685 (variant:news-second-draw-dropped)': 30}
+wave_route.rs T73 [6CA7]: the variant finals-mark-dropped ignored                    differing cases {'000E:6CA7 (variant:finals-mark-dropped)': 8}
+wave_route.rs T73 [6CA7]: the variant confidence-managed-only ignored                differing cases {'000E:6CA7 (variant:confidence-managed-only)': 4}
+wave_retire.rs T73 [50D4]: the variant retire-news-draw-dropped ignored               differing cases {'000E:50D4 (variant:retire-news-draw-dropped)': 30}
+wave_retire.rs T73 [50D4]: the variant retire-news-age-text-dropped ignored           differing cases {'000E:50D4 (variant:retire-news-age-text-dropped)': 6}
+wave_retire.rs T73 [50D4]: the variant retire-news-flag-inverted ignored              differing cases {'000E:50D4 (variant:retire-news-flag-inverted)': 30}
+wave_retire.rs T73 [54F0]: the variant replacement-first-draw-dropped ignored         differing cases {'000E:54F0 (variant:replacement-first-draw-dropped)': 30}
+wave_retire.rs T73 [54F0]: the variant replacement-pool-count-dropped ignored         differing cases {'000E:54F0 (variant:replacement-pool-count-dropped)': 24}
+wave_retire.rs T73 [54F0]: the variant replacement-count-limit-off-by-one ignored     differing cases {'000E:54F0 (variant:replacement-count-limit-off-by-one)': 3}
+wave_retire.rs T73 [56F3]: the variant retirement-flag-write-dropped ignored          differing cases {'000E:56F3 (variant:retirement-flag-write-dropped)': 30}
+wave_retire.rs T73 [56F3]: the variant retirement-announce-dropped ignored            differing cases {'000E:56F3 (variant:retirement-announce-dropped)': 17}
+wave_retire.rs T73 [56F3]: the variant retiree-record-not-cleared ignored             differing cases {'000E:56F3 (variant:retiree-record-not-cleared)': 30}
+wave_retire.rs T73 [57E5]: the variant scan-squad-ends-early ignored                  differing cases {'000E:57E5 (variant:scan-squad-ends-early)': 10}
+wave_retire.rs T73 [57E5]: the variant scan-pool-start-not-decremented ignored        differing cases {'000E:57E5 (variant:scan-pool-start-not-decremented)': 14}
+wave_retire.rs T73 [1B2E]: the variant rank-compare-inclusive-dropped ignored         differing cases {'1771:1B2E (variant:rank-compare-inclusive-dropped)': 17}
+wave_retire.rs T73 [1B2E]: the variant rank-shift-short ignored                       differing cases {'1771:1B2E (variant:rank-shift-short)': 23}
+wave_retire.rs T73 [5AC5]: the variant finals-flag-write-dropped ignored              differing cases {'000E:5AC5 (variant:finals-flag-write-dropped)': 30}
+wave_retire.rs T73 [5AC5]: the variant finals-heading-draw-dropped ignored            differing cases {'000E:5AC5 (variant:finals-heading-draw-dropped)': 30}
+wave_retire.rs T73 [5CF4]: the variant finals-window-test-inverted ignored            differing cases {'000E:5CF4 (variant:finals-window-test-inverted)': 11}
+wave_retire.rs T73 [5CF4]: the variant finals-manager-restore-dropped ignored         differing cases {'000E:5CF4 (variant:finals-manager-restore-dropped)': 30}
+wave_retire.rs T73 [772A]: the variant action-finals-before-retirements ignored       differing cases {'000E:772A (variant:action-finals-before-retirements)': 20}
+wave_retire.rs T73 [772A]: the variant action-next-manager-dropped ignored            differing cases {'000E:772A (variant:action-next-manager-dropped)': 14}
+wave_season.rs T73 [7E80]: the variant replacement-draw-dropped ignored               differing cases {'1771:7E80 (variant:replacement-draw-dropped)': 30}
+wave_season.rs T73 [80DA]: the variant year-branch-in-season ignored                  differing cases {'1771:80DA (variant:year-branch-in-season)': 30}
+wave_season.rs T73 [80DA]: the variant year-word-dropped ignored                      differing cases {'1771:80DA (variant:year-word-dropped)': 14}
+wave_season.rs T73 [80DA]: the variant best-result-computer ignored                   differing cases {'1771:80DA (variant:best-result-computer)': 14}
+wave_season.rs T73 [80DA]: the variant best-result-inclusive ignored                  differing cases {'1771:80DA (variant:best-result-inclusive)': 11}
+wave_season.rs T73 [80DA]: the variant history-shift-reversed ignored                 differing cases {'1771:80DA (variant:history-shift-reversed)': 14}
+wave_season.rs T73 [60CB]: the variant stage-news-cursor-not-restored ignored         differing cases {'000E:60CB (variant:stage-news-cursor-not-restored)': 30}
+wave_season.rs T73 [8208]: the variant ageing-gate-skipped ignored                    differing cases {'1771:8208 (variant:ageing-gate-skipped)': 11}
+wave_season.rs T73 [8208]: the variant playoff-flag-from-4 ignored                    differing cases {'1771:8208 (variant:playoff-flag-from-4)': 1}
+wave_season.rs T73 [8208]: the variant stage-4-one-round ignored                      differing cases {'1771:8208 (variant:stage-4-one-round)': 1}
+wave_newgame.rs T73 214B:1A36: the handle read one byte on                             differing cases {'214B:1A36': 50}
