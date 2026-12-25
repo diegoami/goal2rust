@@ -4729,7 +4729,7 @@ def match_lines(routine, seed, sp):
         out.append(f'mem {regions[0xA923] + 0x3C:#x} {pick([0, 4, 5, 6, 0xFF]):02x}')
     elif routine == '1771:7812':                 # [bp+0xA] the fixture, [bp+8] the row, [bp+6] the column
         fixture, j = 0x60000 + 2 * rng.randrange(8), pick([0, 1, 7])
-        out.append(f'mem {fixture:#x} {pick([0xFE, 0xFE, 0, 0xFF]):02x}{rng.randrange(256):02x}{pick([0, 0, 1, 2, 0xFF]):02x}')
+        out.append(f'mem {fixture:#x} {pick([0xFE, 0xFE, 0, 0x7E, 0x7F, 0xFF]):02x}{rng.randrange(256):02x}{pick([0, 0, 1, 2, 0xFF]):02x}')
         arg(2, (fixture & 0xF) + 16 * j)
         arg(3, (fixture >> 4) - j)
         arg(0, pick([0, 1, 40, 0xFFF0]))

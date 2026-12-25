@@ -1,0 +1,62 @@
+{
+ "cases": 500,
+ "coverage": "out/T72/coverage-v1.json",
+ "items": {
+  "helper|frame.py:go|A128->129": {
+   "class": "unreachable-caller",
+   "reason": "the argument-count check of `go`: every call of the frame routines passes the words its SITES row names."
+  },
+  "helper|frame.py:go|J128:POP_JUMP_IF_FALSE@56:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the argument-count check of `go`: every call of the frame routines passes the words its SITES row names."
+  },
+  "helper|frame.py:go|L129": {
+   "class": "unreachable-caller",
+   "reason": "the argument-count check of `go`: every call of the frame routines passes the words its SITES row names."
+  },
+  "helper|quick.py:_read|J19:POP_JUMP_IF_FALSE@42:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the byte form of `_read`: 1771:5BF6 and 7812 reach it only through `_pop`, which reads words."
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:_insert_delete_frame|A1404->1406": {
+   "class": "unreachable-caller",
+   "reason": "`temp2` is None only for a caller with one temporary; 23E4:0787, the only one here, always has both."
+  },
+  "helper|runtime.py:_insert_delete_frame|J1404:POP_JUMP_IF_NONE@84:jump": {
+   "class": "unreachable-caller",
+   "reason": "`temp2` is None only for a caller with one temporary; 23E4:0787, the only one here, always has both."
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:args|J59:POP_JUMP_IF_FALSE@124:jump": {
+   "class": "unreachable-caller",
+   "reason": "the near-entry arm: 23E4:0787 and 12F6 are both entered by far calls."
+  },
+  "helper|takers.py:guest|J29:FOR_ITER@98:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the loop over the earlier argument words of a call: 9B0C and 9B5B have none at any of their return sites."
+  }
+ }
+}
