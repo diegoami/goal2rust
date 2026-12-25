@@ -1,0 +1,990 @@
+{
+ "cases": 500,
+ "coverage": "out/T71/coverage-v1.json",
+ "items": {
+  "body|newgame_ui.py:listing_000E_68A4|A10465->10678": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_68A4|J10465:POP_JUMP_IF_FALSE@52:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_68A4|J10488:POP_JUMP_IF_FALSE@560:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_000E_68A4|L10678": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_715E|A7991->8000": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_715E|J7865:POP_JUMP_IF_FALSE@2722:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_000E_715E|J7991:POP_JUMP_IF_FALSE@6560:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_715E|L8000": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_721E|A8047->8058": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_721E|J8047:POP_JUMP_IF_FALSE@1088:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_721E|L8058": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_724A|A8609->8618": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_724A|J8332:POP_JUMP_IF_FALSE@7716:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_000E_724A|J8430:POP_JUMP_IF_FALSE@10648:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_000E_724A|J8609:POP_JUMP_IF_FALSE@15254:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_724A|L8618": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_7439|A12099->12104": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_7439|J12099:POP_JUMP_IF_FALSE@32008:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_000E_7439|L12104": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_09A0|A628->637": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_09A0|J628:POP_JUMP_IF_FALSE@7346:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_09A0|L637": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_101A|A3177->3186": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_101A|J2966:POP_JUMP_IF_FALSE@422:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_101A|J3063:POP_JUMP_IF_FALSE@2990:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_101A|J3098:POP_JUMP_IF_FALSE@3958:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_101A|J3152:POP_JUMP_IF_FALSE@5430:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_101A|J3177:POP_JUMP_IF_FALSE@6132:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_101A|L3186": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1934|A3274->3283": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1934|J3274:POP_JUMP_IF_FALSE@2232:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1934|L3283": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1A7D|A3464->3473": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1A7D|J3464:POP_JUMP_IF_FALSE@5110:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1A7D|L3473": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1C85|A8772->8839": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1C85|J8772:POP_JUMP_IF_FALSE@4082:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1C85|L8839": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|A3779->3781": {
+   "class": "unreachable-structure",
+   "reason": "reached only past `cmp word [bp-2], 0; ja` (1E66), so ax = [bp-2] is at least 1 and `cmp ax, 1; jae` (1E72) always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|A5749->5823": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J3765:POP_JUMP_IF_TRUE@8902:jump": {
+   "class": "unreachable-structure",
+   "reason": "the compare is with zero, which never borrows, so the carry test is never true."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J3777:POP_JUMP_IF_TRUE@9124:jump": {
+   "class": "unreachable-structure",
+   "reason": "reached only past `cmp word [bp-2], 0; ja` (1E66), so ax = [bp-2] is at least 1 and `cmp ax, 1; jae` (1E72) always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J3779:POP_JUMP_IF_FALSE@9146:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "reached only past `cmp word [bp-2], 0; ja` (1E66), so ax = [bp-2] is at least 1 and `cmp ax, 1; jae` (1E72) always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J4313:POP_JUMP_IF_FALSE@25196:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J4369:POP_JUMP_IF_FALSE@26924:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J5080:POP_JUMP_IF_TRUE@49790:jump": {
+   "class": "unreachable-structure",
+   "reason": "ax is compared with [bp-0xA0], which was set to the same table word plus 0x4F (2318, 24B9): in 16 bits the two are never equal."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J5189:POP_JUMP_IF_TRUE@53148:jump": {
+   "class": "unreachable-structure",
+   "reason": "the compare is with zero, which never borrows, so the carry test is never true."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J5520:POP_JUMP_IF_TRUE@62574:jump": {
+   "class": "unreachable-structure",
+   "reason": "ax is compared with [bp-0xA0], which was set to the same table word plus 0x4F (2318, 24B9): in 16 bits the two are never equal."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J5629:POP_JUMP_IF_TRUE@65974:jump": {
+   "class": "unreachable-structure",
+   "reason": "the compare is with zero, which never borrows, so the carry test is never true."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|J5749:POP_JUMP_IF_FALSE@69070:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|L3781": {
+   "class": "unreachable-structure",
+   "reason": "reached only past `cmp word [bp-2], 0; ja` (1E66), so ax = [bp-2] is at least 1 and `cmp ax, 1; jae` (1E72) always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|L3782": {
+   "class": "unreachable-structure",
+   "reason": "reached only past `cmp word [bp-2], 0; ja` (1E66), so ax = [bp-2] is at least 1 and `cmp ax, 1; jae` (1E72) always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_1D5C|L5823": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_25EA|A6003->6012": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_25EA|J5968:POP_JUMP_IF_FALSE@3532:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_25EA|J6003:POP_JUMP_IF_FALSE@4544:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_25EA|L6012": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1602->1604": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1608->1610": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1616->1618": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1636->1638": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1642->1644": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1681->1683": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1687->1689": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A1693->1695": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|A2480->2489": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1304:POP_JUMP_IF_TRUE@17136:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1319:POP_JUMP_IF_TRUE@17504:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1600:POP_JUMP_IF_FALSE@24128:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1602:POP_JUMP_IF_FALSE@24150:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1606:POP_JUMP_IF_TRUE@24288:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1606:POP_JUMP_IF_TRUE@24288:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1608:POP_JUMP_IF_FALSE@24310:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1614:POP_JUMP_IF_TRUE@24506:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1614:POP_JUMP_IF_TRUE@24506:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1616:POP_JUMP_IF_FALSE@24530:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1636:POP_JUMP_IF_FALSE@25200:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1640:POP_JUMP_IF_TRUE@25292:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1640:POP_JUMP_IF_TRUE@25292:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1642:POP_JUMP_IF_FALSE@25316:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1681:POP_JUMP_IF_FALSE@26564:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1685:POP_JUMP_IF_FALSE@26656:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1685:POP_JUMP_IF_FALSE@26656:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1687:POP_JUMP_IF_FALSE@26678:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1691:POP_JUMP_IF_TRUE@26770:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1691:POP_JUMP_IF_TRUE@26770:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1691:POP_JUMP_IF_TRUE@26780:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1691:POP_JUMP_IF_TRUE@26780:jump": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J1693:POP_JUMP_IF_FALSE@26804:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J2395:POP_JUMP_IF_FALSE@47444:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J2480:POP_JUMP_IF_FALSE@50030:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J671:POP_JUMP_IF_FALSE@882:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|J869:POP_JUMP_IF_FALSE@6026:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the listing loads a constant into al and tests it at once (`mov al, N; or al, al; jcc`), so the jump only ever goes one way."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1604": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1606": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1607": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1610": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1612": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1614": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1615": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1618": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1620": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1621": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1623": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1624": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1626": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1627": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1628": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1630": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1632": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1634": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1635": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1638": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1640": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1641": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1644": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1646": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1647": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1649": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1651": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1652": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1654": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1655": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1657": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1658": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1659": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1661": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1662": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1663": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1664": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1666": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1667": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1669": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1671": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1672": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1674": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1676": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1677": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1679": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1680": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1683": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1685": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1686": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1689": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1691": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1692": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1695": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1697": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1698": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1700": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1701": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1703": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1704": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1705": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1707": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1708": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1709": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1710": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1712": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1713": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1715": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1717": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1718": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1720": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1722": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1724": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1725": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1727": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1728": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1730": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1732": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1733": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1734": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L1735": {
+   "class": "unreachable-structure",
+   "reason": "the blocks 2A17 to 2A85 are entered only past `mov al, 0; or al, al; je` at 2A11..2A15, which always jumps."
+  },
+  "body|newgame_ui.py:listing_1771_26B9|L2489": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_2D15|A328->344": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_2D15|J328:POP_JUMP_IF_FALSE@8930:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_2D15|L344": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_78BA|A10057->10066": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_78BA|J10057:POP_JUMP_IF_FALSE@4472:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_78BA|L10066": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_793F|A10447->10456": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_793F|J10447:POP_JUMP_IF_FALSE@10260:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_793F|L10456": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|A9126->9135": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|J8909:POP_JUMP_IF_FALSE@1622:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|J8952:POP_JUMP_IF_FALSE@2690:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|J9002:POP_JUMP_IF_FALSE@4048:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|J9126:POP_JUMP_IF_FALSE@8012:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7A9A|L9135": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|A6775->6784": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|J6204:POP_JUMP_IF_FALSE@5362:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|J6503:POP_JUMP_IF_FALSE@13304:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|J6637:POP_JUMP_IF_FALSE@16786:jump": {
+   "class": "unreachable-structure",
+   "reason": "the shift count is a constant that is not zero, so the `else` arm of `if _n` (flags kept when nothing is shifted) never runs."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|J6775:POP_JUMP_IF_FALSE@20440:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_7BA2|L6784": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_9873|A6793->6872": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_9873|J6793:POP_JUMP_IF_FALSE@52:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_9873|L6872": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_98C4|A2929->2941": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_98C4|J2929:POP_JUMP_IF_FALSE@14374:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_1771_98C4|L2941": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0D90|A9307->9349": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0D90|J9307:POP_JUMP_IF_FALSE@4802:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0D90|L9349": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0E41|A9713->9722": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0E41|J9443:POP_JUMP_IF_TRUE@2928:jump": {
+   "class": "unreachable-structure",
+   "reason": "the compare is with zero, which never borrows, so the carry test is never true."
+  },
+  "body|newgame_ui.py:listing_214B_0E41|J9692:POP_JUMP_IF_FALSE@12420:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the value is a byte plus 1, at most 256, so bit 15 is clear and `cdq` never writes 0xFFFF."
+  },
+  "body|newgame_ui.py:listing_214B_0E41|J9713:POP_JUMP_IF_FALSE@12880:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0E41|L9722": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0FB5|A9887->9896": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0FB5|J9887:POP_JUMP_IF_FALSE@5674:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_0FB5|L9896": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_1086|A7767->7776": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_1086|J7629:POP_JUMP_IF_FALSE@21076:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the value is a byte plus 1, at most 256, so bit 15 is clear and `cdq` never writes 0xFFFF."
+  },
+  "body|newgame_ui.py:listing_214B_1086|J7709:POP_JUMP_IF_FALSE@23522:fallthrough": {
+   "class": "unreachable-structure",
+   "reason": "the string length is 0 only where the byte at the length index is that 0 itself, not a blank: 132C is never reached with a length of 0."
+  },
+  "body|newgame_ui.py:listing_214B_1086|J7709:POP_JUMP_IF_TRUE@23512:jump": {
+   "class": "unreachable-structure",
+   "reason": "the compare is with zero, which never borrows, so the carry test is never true."
+  },
+  "body|newgame_ui.py:listing_214B_1086|J7767:POP_JUMP_IF_FALSE@25004:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|newgame_ui.py:listing_214B_1086|L7776": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_B19D|A1869->1878": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_B19D|J1869:POP_JUMP_IF_FALSE@6154:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_B19D|L1878": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_D733|A1135->1147": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_D733|J1135:POP_JUMP_IF_FALSE@29434:jump": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "body|quick.py:listing_0791_D733|L1147": {
+   "class": "unreachable-structure",
+   "reason": "the listing port chooses a block by `pc`, which is always one of them: the last test never fails and the assertion after the chain is never reached."
+  },
+  "helper|runtime.py:Regs.flush|J166:POP_JUMP_IF_FALSE@528:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@552:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.flush|J169:POP_JUMP_IF_FALSE@562:jump": {
+   "class": "unreachable-structure",
+   "reason": "the first evaluation of a `while` test, which the compiler places before the loop: `while i < n` is entered with n = hi - lo >= 1 (a pending write has at least one byte) and `while j < n and seen[j]` with j = i, which `if seen[i]` has just found true. The loop-back tests, which end both loops, are the other jump instructions and are covered (the loop-exit arm `i += 1` for an unwritten gap is the covered line 172 of the same function)."
+  },
+  "helper|runtime.py:Regs.store|A201->200": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|A204->205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@66:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@76:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@76:jump": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@88:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|J201:POP_JUMP_IF_TRUE@88:jump": {
+   "class": "unreachable-caller",
+   "reason": "every `store` of these routines is `store(stack=True)` (before a guest call), so the test of the register name after `stack` never runs."
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_FALSE@276:fallthrough": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|J204:POP_JUMP_IF_TRUE@252:jump": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|L205": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|L206": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|L207": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:Regs.store|L208": {
+   "class": "unreachable-caller",
+   "reason": "the flags branch of `Regs.store`: it runs when a routine has set flags (`arith`, `cld`, `std`) and no routine of this batch does."
+  },
+  "helper|runtime.py:_register_property|L215": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L225": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|runtime.py:_register_property|L228": {
+   "class": "import-time",
+   "reason": "`_register_property` builds the register properties of Regs when runtime.py is imported; these lines are its nested `def get`, `def put` and its `return`. The getter and setter bodies (the lines after them) are covered."
+  },
+  "helper|setup.py:guest|J56:POP_JUMP_IF_FALSE@58:jump": {
+   "class": "unreachable-caller",
+   "reason": "the form without a segment: every guest call through `setup.guest` of this batch names its segment (`SSSS:OOOO`), so the colon is always there."
+  },
+  "helper|setup.py:guest|J57:POP_JUMP_IF_FALSE@86:jump": {
+   "class": "unreachable-caller",
+   "reason": "the form without a segment: every guest call through `setup.guest` of this batch names its segment (`SSSS:OOOO`), so the colon is always there."
+  }
+ }
+}
