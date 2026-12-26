@@ -2,7 +2,7 @@
 
     python3 match_receipt.py matches MATCHES OUT.json     replay every recorded match with the release `case` and compare
     python3 match_receipt.py timing MATCHES OUT.json      CPU seconds, one match at a time: the oracle under PyPy (unrecorded), the executor
-    python3 match_receipt.py check OUT.json...            every match equal, every kernel adapter entered by some match
+    python3 match_receipt.py check OUT.json...            every compared match equal, every kernel adapter entered by some match
 
 `matches` needs the private match folders; `timing` also needs the oracle on PYTHONPATH and `.venv-pypy`."""
 import hashlib
@@ -45,9 +45,12 @@ def matches(source, out):
     rows, entered = [], set()
     for folder in folders(source):
         row = json.loads((folder / 'record.json').read_text())
-        del row['seconds']                  # of a recorded run, several at once: the times are `timing`'s
-        row['rust'] = replay(folder)
-        row['rust'].pop('run_seconds', None)
+        if 'error' in row:                  # the oracle did not finish it: listed, with nothing to compare (T75)
+            rows.append(row)
+            print(row['match'], row['error'], flush=True)
+            continue
+        del row['seconds']                  # of a recorded run, several at once: `timing` and `run_seconds` have the times
+        row['rust'] = replay(folder)        # run_seconds: of the dispatch loop, matches replayed one at a time
         row['script_sha256'] = hashlib.sha256((folder / 'script.txt').read_bytes()).hexdigest()
         row['ports_entered'] = len(row['entered'])
         entered |= set(row['entered'])
@@ -55,7 +58,7 @@ def matches(source, out):
         print(row['match'], row['rust'], flush=True)
     kernels, stubs = adapters()
     Path(out).write_text(json.dumps({
-        'matches': rows, 'distinct_digests': len({r['digest'] for r in rows}), 'ports_entered': len(entered),
+        'matches': rows, 'distinct_digests': len({r['digest'] for r in rows if 'error' not in r}), 'ports_entered': len(entered),
         'kernels': len(kernels), 'kernels_not_entered': [a for a in kernels if a not in entered],
         'stubs': len(stubs), 'stubs_not_entered': [a for a in stubs if a not in entered]}, indent=1) + '\n')
 
@@ -94,15 +97,17 @@ def check(paths):
     problems = []
     for path in paths:
         data = json.loads(Path(path).read_text())
-        for r in data['matches']:
+        compared = [r for r in data['matches'] if 'error' not in r]
+        for r in compared:
             rust = r['rust']
             if not (rust.get('same_memory') and rust.get('same_registers') and rust.get('steps') == r['steps'] and rust.get('digest') == r['digest']):
                 problems.append(f"{path}: {r['match']} is not equal")
-        entered = {a for r in data['matches'] for a in r['entered']}
+        entered = {a for r in compared for a in r['entered']}
         missing = [a for a in adapters()[0] if a not in entered]
         if missing:
             problems.append(f'{path}: kernel adapters no match enters: {missing}')
-        print(f"{path}: {len(data['matches'])} matches, {len(entered)} ports entered")
+        errors = len(data['matches']) - len(compared)
+        print(f"{path}: {len(data['matches'])} matches, {len(compared)} compared, {errors} not finished by the oracle, {len(entered)} ports entered")
     for p in problems:
         print(p)
     return 1 if problems else 0

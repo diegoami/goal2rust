@@ -5368,5 +5368,51 @@ class T74Engine(unittest.TestCase):
         self.assertEqual(match_mutants.check([str(self.ROOT / 'out' / 'T74' / 'm3-match-mutants-v1.json')]), 0)
 
 
+class T75Family(unittest.TestCase):
+    """T75: the ALL75 receipt, and the recorder's reference comparison on a stand-in record (CI has no archaeology checkout)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_the_receipt_holds_all75_with_every_compared_match_equal(self):
+        import match_receipt
+        path = self.ROOT / 'out' / 'T75' / 'm1-all75-v1.json'
+        rows = json.loads(path.read_text())['matches']
+        families = collections.Counter(r['match'].split('/')[0] for r in rows)
+        self.assertEqual(dict(families), {'F40': 40, 'FS': 1, 'O8': 8, 'R': 10, 'S': 16})
+        self.assertEqual(len({r['match'] for r in rows}), 75)
+        self.assertEqual(match_receipt.check([str(path)]), 0)
+
+    def test_a_record_the_oracle_did_not_finish_is_listed_and_not_counted_equal(self):
+        import match_receipt
+        with tempfile.TemporaryDirectory() as tmp:
+            one = Path(tmp) / 'F40_x'
+            one.mkdir()
+            (one / 'record.json').write_text(json.dumps({'match': 'F40/x', 'error': 'MatchError: stopped', 'steps': 3}))
+            out = Path(tmp) / 'receipt.json'
+            match_receipt.matches(tmp, out)
+            data = json.loads(out.read_text())
+        self.assertEqual([(r['match'], r['error']) for r in data['matches']], [('F40/x', 'MatchError: stopped')])
+        self.assertNotIn('rust', data['matches'][0])
+
+    def test_the_reference_comparison_tells_each_field_apart(self):
+        import types
+        import match_record
+        row = {'id': 'F40/x', 'error': None, 'spec_sha256': 'aa', 'score': [1, 0], 'ticks': 5, 'decisions': [[45, 'half_time']],
+               'draws': {'count': 2, 'digest': 'd'}}
+        spec = types.SimpleNamespace(id='F40/x', sha256='aa')
+        match = types.SimpleNamespace(st={'draws': [1, 2]})
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'ref.jsonl'
+            log.write_text(json.dumps(row) + '\n')
+            family = types.SimpleNamespace(reference=str(log))
+            ask = lambda **change: match_record.against_reference(
+                spec, family, match, {'score': change.get('score', (1, 0)), 'ticks': change.get('ticks', 5)},
+                change.get('decisions', [[45, 'half_time']]), lambda draws: change.get('digest', 'd'))
+            self.assertEqual(set(ask().values()), {True})
+            for change, field in (({'score': (0, 0)}, 'score'), ({'ticks': 6}, 'ticks'), ({'decisions': []}, 'decisions'), ({'digest': 'e'}, 'draws')):
+                self.assertEqual([k for k, v in ask(**change).items() if not v], [field])
+            log.write_text(json.dumps(row | {'error': 'x'}) + '\n')
+            self.assertIsNone(ask())
+
+
 if __name__ == '__main__':
     unittest.main()
