@@ -2041,7 +2041,15 @@ The four equivalents: the key value the driver returns (one reader discards it, 
 
 ### Time
 
-TIMING
+CPU seconds of the whole process, one match at a time on an otherwise idle 4-core host (`m2-timing-v1.json`):
+
+| Match | PyPy (oracle) | Executor | Executor / PyPy |
+| --- | ---: | ---: | ---: |
+| cached state, three runs | 111.7, 101.4, 97.0 | 13.3, 10.1, 9.9 | 0.119, 0.100, 0.102 |
+| knockout to a shoot-out, three runs | 158.7, 147.0, 140.1 | 16.5, 15.2, 15.6 | 0.104, 0.103, 0.111 |
+| the 14 fixture kinds, one run each | 99.5 to 111.0 | 9.3 to 13.9 | 0.090 to 0.130 |
+
+On the first round of all 16 the median ratio is **0.098**: about a tenth of PyPy's CPU. The two sides do not do the same work. PyPy runs the kit (events, decisions, key answers) as well as the game's code; the executor replays the kit's effects, and computes the comparison's digest, which PyPy's unrecorded run does not. The saved-baseline arm of this project's performance reports does not apply: there is no earlier executor of whole matches. Every unrecorded run ended in the recorded run's memory, so the recorder changes nothing.
 
 ### What the runs taught
 

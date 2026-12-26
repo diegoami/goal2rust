@@ -401,6 +401,17 @@ mod tests {
     }
 
     #[test]
+    fn a_site_applies_the_writes_of_its_step_and_order() {
+        let (mut host, _) = script(0, DIGEST_START);
+        host.script.sites.insert((3, 1), vec![(16, vec![7])]);
+        host.before(3).unwrap();
+        host.site("0791:D010").unwrap();                                           // the step's first site: nothing written
+        assert_eq!(host.memory[16], 0);
+        host.site("0791:F2E3").unwrap();
+        assert_eq!((host.memory[16], host.trace), (7, 0));                         // the kit's write: not a port's, not traced
+    }
+
+    #[test]
     fn a_key_call_off_the_script_is_refused() {
         let (mut host, _) = script(0, DIGEST_START);
         host.script.keys.insert(0, ("0791:93C2".to_string(), 1));
