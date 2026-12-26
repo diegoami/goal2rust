@@ -34,6 +34,7 @@ MUTANTS = [
     (E, '                    Effect::Reg(k, v) => self.set(k, v),', '                    Effect::Reg(k, v) => self.set(k, v + 1),', 'driver: a kit register one off'),
     # -- the adapters, one or more in every family
     (K, 'let ax = if p == strength::Phase::Start || p == strength::Phase::Quick { 0 } else { sent };', 'let ax = if p == strength::Phase::Start { 0 } else { sent };', 'strength: the quick path given a reply'),
+    (K, 'let ax = if p == strength::Phase::Start || p == strength::Phase::Quick { 0 } else { sent };', 'let ax = if p == strength::Phase::Start || p == strength::Phase::Quick { 0 } else { sent ^ 1 };', 'strength: the reply one off'),
     (K, 'commentary::step(h, p, s));\n            Ok(word(v))', 'commentary::step(h, p, s));\n            let _ = v;\n            Ok(None)', 'commentary: the value dropped'),
     (K, '.position(|a| *a == address).unwrap() as u8;', '.position(|a| *a == address).unwrap() as u8 ^ 1;', 'text strings: another routine\'s kind'),
     (K, 'text::cells(h, address == "214B:0123")', 'text::cells(h, address != "214B:0123")', 'text cells: the direction reversed'),
@@ -67,8 +68,9 @@ MUTANTS = [
     (K, 'geometry::ball_holder_is_side0(h, false)', 'geometry::ball_holder_is_side0(h, true)', 'holder side: its planted difference'),
     (K, 'marking::in_own_half(h, false)', 'marking::in_own_half(h, true)', 'own half: its planted difference'),
     (K, 'marking::random_n(h, false)', 'marking::random_n(h, true)', 'random n: its planted difference'),
-    (K, 'run_step::run(h, 0)', 'run_step::run(h, 1)', 'run step: its planted difference'),
+    (K, 'run_step::run(h, 0)', 'run_step::run(h, 25)', 'run step: its planted difference'),
     (K, '                            words[0] = cx.with(|h| h.reg(Reg::Ds))? as u16;\n', '', 'player sprite: DS not passed'),
+    (K, 'let reply = if matches!(phase, P::Holder | P::Keeper | P::Intercept | P::Direction) { sent } else { 0 };', 'let reply = if matches!(phase, P::Holder | P::Keeper | P::Intercept | P::Direction) { sent ^ 1 } else { 0 };', 'player sprite: the reply one off'),
     (K, 'player_update::step(h, phase, saved, reply, false)', 'player_update::step(h, phase, saved, reply, true)', 'player update: its planted difference'),
     (K, 'play::step(h, phase, false)', 'play::step(h, phase, true)', 'play state: its planted difference'),
     (K, 'sweep::step(h, phase, saved, false)', 'sweep::step(h, phase, saved, true)', 'watched engine: its planted difference'),
@@ -100,6 +102,11 @@ EQUIVALENT = {
     'driver: the key read one off': 'the driver\'s key value has two readers and neither keeps it: 214B:08DD\'s adapter discards it (the kit has '
         'written DS:A976/A977 itself), and 7881 (walk_player_off, the site at 7902) overwrites AX on every path before anything reads it; '
         'the kit also gives a walk-off no key (match.py `_key_waiting`), so no match reaches that site',
+    'driver: the outermost entry': 'the driver pushes a frame\'s entry for the time of one poll and pops it after (frame.rs, `step`), so the stack '
+        'never holds more than one entry: the first is the last',
+    'player sprite: DS not passed': 'the request already carries the data segment (player_sprite.rs builds it from the load segment), and the DS '
+        'register holds that segment at the call in every recorded match',
+    'strength: the quick path given a reply': 'strength::step hands that body to `quick`, which takes no reply, before it reads the reply',
 }
 
 
