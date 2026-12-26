@@ -52,6 +52,10 @@ KIT_MATCHES = {
     'kit-options': (1, 40, (), {'managed': None, 'captain': 'fourth', 'substitutions': [0, 9], 'seed': 1234, 'delay_byte': 2}),
     'kit-tail': (1, 40, (), {'tail': False}),
     'kit-draws': (102, 40, (10,), {'record_draws': True, 'set_piece': True}),
+    'kit-takers': (200, 39, (), {'set_piece': True}),   # a knockout prompts set-piece role 2, which the friendlies do not
+    'kit-requests': (1, 40, (5, 40), {}),               # a second requested substitution after the first was made
+    'kit-injury': (1, 40, (90,), {'declared': 'S/injury-70'}),      # the injured player replaced, then another decision
+    'kit-stale': (1, 40, (1,), {'declared': 'S/injury-70', 'seed': 3}),   # a request made early, then a later injury's notice
 }
 
 
@@ -73,6 +77,12 @@ def answer_kit(name, match, d, seen):
             match.answer(own_tactics={eleven[8]: {2: True}}, marking={eleven[9]: opponents[9]})
         else:
             match.answer(quick=True, speed=3)
+    elif name == 'kit-injury' and context == 'substitution' and seen[context] == 1 and d['injured']:
+        match.answer(substitutions=[(d['injured'][0], next(w for w in bench if positions[w] != 0 and match._available(w)))])
+    elif name == 'kit-stale' and context == 'pause':
+        match.answer(substitutions=[(eleven[9], next(w for w in bench if positions[w] != 0))])
+    elif name == 'kit-requests' and context == 'pause':
+        match.answer(substitutions=[(eleven[11 - seen[context]], next(w for w in bench if positions[w] != 0 and match._available(w)))])
     elif name == 'kit-refused' and context == 'half_time' and seen[context] == 1:
         match.answer(substitutions=[(eleven[5], next(w for w in bench if positions[w] == 0))])
     elif name == 'kit-refused' and d.get('refused'):         # the second keeper off again, or the eleven stays refused
@@ -83,7 +93,7 @@ def answer_kit(name, match, d, seen):
         match.answer(shootout_order=[d['available'][3], d['available'][1]])
     elif name == 'kit-ticks' and context == 'pause':
         match.answer(quick=True)
-    elif name == 'kit-draws' and context == 'set_piece':
+    elif name in ('kit-draws', 'kit-takers') and context == 'set_piece':
         match.answer(taker=next(w for w in d['available'] if w != d['current']))
     elif name == 'kit-draws' and context == 'pause':
         match.answer(tactics=0x05)
@@ -95,15 +105,28 @@ def play_kit_match(name, cache, constants=None):
     from original_match import Fixture, Image, Match
     from original_match.assets import reference_image
     kind, index, pauses, options = KIT_MATCHES[name]
-    image = Image.from_savestate(reference_image(cache))
+    options = dict(options)
+    first, second = 7, 19
+    declaration = options.pop('declared', None)
+    if declaration is None:
+        image = Image.from_savestate(reference_image(cache))
+    else:                                               # a declared match's records and set-up, answered by `answer_kit`
+        spec, _ = declared()[declaration]
+        import families
+        import image_sources
+        image = image_sources.load(spec.image, cache)
+        first, second, index, kind = spec.fixture
+        for key, value in (('managed', spec.managed), ('seed', spec.seed), ('delay_byte', spec.delay_byte), ('substitutions', spec.substitutions)):
+            options.setdefault(key, value)
     if constants is not None:
         image = sealed(image, constants)
-    options = dict(options)
+    if declaration is not None and spec.edits:
+        options['players'], options['countries'] = families.apply_edits(image.players(), image.countries(), spec.edits)
     options.setdefault('managed', 7)
     if options.get('captain') == 'fourth':
         options['captain'] = image.squad(7)[3]
     started = time.process_time()
-    match = Match(image, Fixture(first=7, second=19, index=index, kind=kind), engine='port', timeout_s=1800, **options)
+    match = Match(image, Fixture(first=first, second=second, index=index, kind=kind), engine='port', timeout_s=1800, **options)
     contexts, seen, paused = [], collections.Counter(), set()
     for event in match.events():
         if event.kind == 'minute' and event.minute in pauses and event.minute not in paused:
@@ -115,7 +138,8 @@ def play_kit_match(name, cache, constants=None):
             seen[context] += 1
             answer_kit(name, match, event.data, seen)
     cpu = time.process_time() - started
-    about = {'match': name, 'fixture': [7, 19, index, kind], 'managed': match.opts['managed'], 'answers': name, 'source': 'reference'}
+    about = {'match': name, 'fixture': [first, second, index, kind], 'managed': match.opts['managed'], 'answers': name,
+             'source': declaration or 'reference'}
     return match, contexts, cpu, about
 
 

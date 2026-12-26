@@ -5504,7 +5504,7 @@ class T76Kit(unittest.TestCase):
         names = {r['match'] for r in rows}
         t75 = {r['match'] for r in json.loads((self.ROOT / 'out' / 'T75' / 'm1-all75-v1.json').read_text())['matches']}
         self.assertEqual(names, set(match_record.MATCHES) | t75 | set(match_record.KIT_MATCHES))
-        self.assertEqual(len(rows), 100)
+        self.assertEqual(len(rows), 104)
         self.assertEqual(match_receipt.check_kit(rows), [])
 
     def test_a_match_that_differs_or_an_answer_nobody_gives_fails_the_receipt(self):

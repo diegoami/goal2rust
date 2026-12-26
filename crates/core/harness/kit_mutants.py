@@ -24,7 +24,7 @@ S = 'src/kit/screens.rs'
 I = 'src/kit/image.rs'
 MUTANTS = [
     # -- set-up
-    (K, 'let count = self.rd_far(GAME_PTR, 0x28, 2)? as u16;', 'let count = self.rd_far(GAME_PTR, 0x28, 2)? as u16 - u16::from(index == 40);', 'set-up: the calendar one short'),
+    (K, 'at, &index.to_le_bytes())?;\n        self.fixture_ptr', 'at, &(index + 1).to_le_bytes())?;\n        self.fixture_ptr', 'set-up: the next fixture index'),
     (K, 'let mut rec = vec![0xFE, 0, kind, 0];', 'let mut rec = vec![0xFD, 0, kind, 0];', 'set-up: the watch mark'),
     (K, 'self.declare(&format!("manager 1\'s country := {managed}"), mgr, &[managed as u8])?;', '', 'set-up: manager 1 not moved'),
     (K, '&[0x81])?;\n        let _ = other;', '&[0x82])?;\n        let _ = other;', 'set-up: another manager byte'),
@@ -110,7 +110,16 @@ MUTANTS = [
 MUTANTS = [m for m in MUTANTS if m[3] != 'unused']
 
 # Planted changes that change nothing the kit produces, each with the reason. One of these caught would show its reason wrong.
-EQUIVALENT = {}
+EQUIVALENT = {
+    'quick engine: one goal a commit': 'one call of the quick engine commits at most one goal (record_goal 6443 adds 1 to the saved word; match.py '
+        'QUICK_COMMIT), so the loop over the difference never runs twice',
+    'flush: two goals at once, scorers crossed': 'the match loop (0791:976E on) calls the quick engine once and the clock 970C once a pass, the '
+        'quick engine commits at most one goal a call and a watched goal stops play, so the flush at each tick never holds two goals of one team',
+    'full time: still live': 'after 0791:F2E3 no watched byte changes in any recorded match (the rest of run_match and the post-match update write '
+        'records, not the match\'s counters); not shown for matches that were not recorded',
+    'flush: a shoot-out entry marked extra time': 'the mark is put on goals, cards and substitutions, and a shoot-out makes none of them: its kicks '
+        'are events of their own, and the flush at its start runs before the shoot-out is noted',
+}
 
 
 def check(paths):
