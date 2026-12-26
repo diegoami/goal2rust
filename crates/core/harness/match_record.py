@@ -2,7 +2,8 @@
 
 usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 match_record.py NAME OUTDIR [--cache DIR]
        pypy3 match_record.py --plain NAME [--cache DIR]      (no recording: the oracle's CPU time for the match)
-       pypy3 match_record.py --list
+       pypy3 match_record.py --list                        the matches of T74
+       pypy3 match_record.py --list-declared               ALL75 (T75): NAME is then FAMILY/match, from the family declarations
 
 Writes OUTDIR/image.bin (the memory at the first dispatch), OUTDIR/script.txt (registers, installed ports, every write and register set the
 kit made with the step it belongs to, the key service's answers, checkpoints of the step digest), OUTDIR/python.bin and python.txt (the
@@ -17,6 +18,9 @@ from pathlib import Path
 
 HARNESS = Path(__file__).resolve().parent
 ROOT = HARNESS.parents[2]
+
+# goal2-archaeology's declared matches (T75): families.py and family.py, run here on goal2's vendored kit.
+FAMILY_DIR = ROOT / '.cache' / 'goal2-archaeology' / 'experiments' / 'E036-match-port'
 
 MASK = (1 << 64) - 1
 DIGEST_START = 0xCBF29CE484222325
@@ -208,8 +212,62 @@ def answer_knockout(match, d):
         match.answer()
 
 
+def declared():
+    """{id: (MatchSpec, Family)} of ALL75 (every declared family but the sheets), in the families' order."""
+    import original_match
+    import original_match.match           # the oracle first: archaeology's modules then import this one
+    import original_match.port
+    if Path(original_match.__file__).resolve().is_relative_to(FAMILY_DIR.parents[1]):
+        raise AssertionError('archaeology\'s kit is on the path in place of the vendored oracle: set PYTHONPATH')
+    if str(FAMILY_DIR) not in sys.path:
+        sys.path.insert(0, str(FAMILY_DIR))
+    import families
+    return {m.id: (m, f) for f in families.select('ALL', families.discover()) for m in f.matches}
+
+
+def against_reference(spec, family, match, result, decisions, digest):
+    """Whether this run's score, ticks, draws and decisions are those of the family's reference record (the unhooked original under
+    Unicorn, with the kit of its day). None when there is no completed record of the match."""
+    with open(FAMILY_DIR.parents[1] / family.reference) as log:
+        row = next((r for r in map(json.loads, log) if r['id'] == spec.id), None)
+    if row is None or row['error']:
+        return None
+    draws = match.st['draws']
+    return {'declaration': row['spec_sha256'] == spec.sha256, 'score': list(result['score']) == row['score'],
+            'ticks': result['ticks'] == row['ticks'], 'decisions': decisions == row['decisions'],
+            'draws': [len(draws), digest(draws)] == [row['draws']['count'], row['draws']['digest']]}
+
+
+def play_declared(name, cache):
+    """A declared match run as `family.py` runs it (engine=port): its edits, seed, delay byte, budget and answer policy."""
+    spec, family = declared()[name]
+    import families
+    import family as runner
+    import image_sources
+    import records
+    from original_match import Fixture, Match
+    image = image_sources.load(spec.image, cache)
+    players = countries = None
+    if spec.edits:
+        players, countries = families.apply_edits(image.players(), image.countries(), spec.edits)
+    first, second, index, kind = spec.fixture
+    started = time.process_time()
+    match = Match(image, Fixture(first, second, index=index, kind=kind), engine='port', managed=spec.managed, seed=spec.seed,
+                  record_draws=True, delay_byte=spec.delay_byte, substitutions=spec.substitutions, players=players,
+                  countries=countries, timeout_s=1800, **({'set_piece': True} if 'set_piece' in spec.policy.contexts else {}))
+    _, decisions, strays, _ = runner.play(match, spec, time.time() + 3600)
+    cpu = time.process_time() - started
+    result = match.result()
+    about = {'match': name, 'fixture': list(spec.fixture), 'managed': spec.managed, 'answers': spec.policy_cls.__name__, 'source': spec.image,
+             'spec_sha256': spec.sha256, 'edits': len(spec.edits), 'seed_written': spec.seed is not None, 'strays': strays,
+             'reference': against_reference(spec, family, match, result, decisions, records.draws_digest)}
+    return match, [context for _, context in decisions], cpu, about
+
+
 def play(name, cache):
-    """The match, run to its end: the Match, the decisions' contexts, and the CPU seconds from building the Match to the end."""
+    """The match, run to its end: the Match, the decisions' contexts, the CPU seconds from building the Match to the end, and what it is."""
+    if '/' in name:
+        return play_declared(name, cache)
     from original_match import Fixture, Image, Match
     from original_match.port import tables
     source, first, second, index, kind, managed, answers = MATCHES[name]
@@ -231,25 +289,30 @@ def play(name, cache):
                     answer_knockout(match, event.data)
                 else:
                     match.answer()
-    return match, contexts, time.process_time() - started
+    about = {'match': name, 'fixture': [first, second, index, kind], 'managed': managed, 'answers': answers, 'source': source}
+    return match, contexts, time.process_time() - started, about
 
 
 def plain(name, cache):
     """The match in the oracle with nothing wrapped: its CPU seconds (Done-when 5) and its final memory's digest, which the recorded run's
     must equal (the recorder changes nothing)."""
-    match, _, cpu = play(name, cache)
+    match, _, cpu, _ = play(name, cache)
     print(json.dumps({'match': name, 'cpu_seconds': round(cpu, 3), 'memory_sha256': hashlib.sha256(bytes(match.m._memory)).hexdigest()}),
           flush=True)
 
 
 def record(name, out, cache):
     from original_match.port import load
-    source, first, second, index, kind, managed, answers = MATCHES[name]
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rec = Recorder()
     install(rec)
-    match, contexts, seconds = play(name, cache)
+    try:
+        match, contexts, seconds, about = play(name, cache)
+    except Exception as e:      # a match the oracle does not finish is listed with its error, never left out
+        (out / 'record.json').write_text(json.dumps({'match': name, 'error': f'{type(e).__name__}: {str(e).splitlines()[0]}'[:300],
+                                                     'steps': rec.step}, indent=1) + '\n')
+        raise
     machine = match.m
     addresses = {}
     for registry, _ in load(['all']):
@@ -268,8 +331,7 @@ def record(name, out, cache):
     (out / 'python.txt').write_text(''.join(f'{n} {machine._registers[n]}\n' for n in BASES))
     result = match.result()
     (out / 'record.json').write_text(json.dumps({
-        'match': name, 'fixture': [first, second, index, kind], 'managed': managed, 'answers': answers, 'source': source,
-        'steps': rec.step, 'digest': rec.end(), 'keys': rec.keys, 'decisions': contexts, 'score': result['score'],
+        **about, 'steps': rec.step, 'digest': rec.end(), 'keys': rec.keys, 'decisions': contexts, 'score': result['score'],
         'entered': {addresses[lin]: n for lin, n in sorted(rec.entered.items())}, 'seconds': round(seconds, 1),
         'memory_sha256': hashlib.sha256(bytes(machine._memory)).hexdigest()}, indent=1) + '\n')
     print(name, 'steps', rec.step, 'decisions', len(contexts), 'score', result['score'], 'seconds', round(seconds, 1), flush=True)
@@ -283,6 +345,8 @@ if __name__ == '__main__':
         del args[args.index('--cache'):args.index('--cache') + 2]
     if args[0] == '--list':
         print('\n'.join(MATCHES))
+    elif args[0] == '--list-declared':
+        print('\n'.join(declared()))
     elif args[0] == '--plain':
         plain(args[1], cache)
     else:

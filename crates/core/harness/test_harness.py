@@ -9,6 +9,7 @@ import json
 import os
 import re
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -5366,6 +5367,121 @@ class T74Engine(unittest.TestCase):
     def test_every_planted_match_fault_applies_once_and_was_caught(self):
         import match_mutants
         self.assertEqual(match_mutants.check([str(self.ROOT / 'out' / 'T74' / 'm3-match-mutants-v1.json')]), 0)
+
+
+class T75Family(unittest.TestCase):
+    """T75: the ALL75 receipt, and the recorder's reference comparison on a stand-in record (CI has no archaeology checkout)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def test_the_receipt_holds_all75_with_every_compared_match_equal(self):
+        import match_receipt
+        path = self.ROOT / 'out' / 'T75' / 'm1-all75-v1.json'
+        rows = json.loads(path.read_text())['matches']
+        families = collections.Counter(r['match'].split('/')[0] for r in rows)
+        self.assertEqual(dict(families), {'F40': 40, 'FS': 1, 'O8': 8, 'R': 10, 'S': 16})
+        self.assertEqual(len({r['match'] for r in rows}), 75)
+        self.assertEqual(match_receipt.check([str(path)]), 0)
+
+    def test_a_record_the_oracle_did_not_finish_is_listed_and_not_counted_equal(self):
+        import match_receipt
+        with tempfile.TemporaryDirectory() as tmp:
+            one = Path(tmp) / 'F40_x'
+            one.mkdir()
+            (one / 'record.json').write_text(json.dumps({'match': 'F40/x', 'error': 'MatchError: stopped', 'steps': 3}))
+            out = Path(tmp) / 'receipt.json'
+            match_receipt.matches(tmp, out)
+            data = json.loads(out.read_text())
+        self.assertEqual([(r['match'], r['error']) for r in data['matches']], [('F40/x', 'MatchError: stopped')])
+        self.assertNotIn('rust', data['matches'][0])
+
+    def declared_match(self, contexts):
+        """`play_declared` with stand-ins for archaeology's modules and for the kit's Match: what Match was given, and what came back."""
+        import types
+        from unittest import mock
+        import match_record
+        import original_match
+        seen = {}
+
+        class Match:
+            def __init__(self, image, fixture, **options):
+                seen.update(options, image=image, fixture=fixture)
+
+            def result(self):
+                return {'score': (0, 0), 'ticks': 1}
+
+        image = types.SimpleNamespace(players=lambda: ['p'], countries=lambda: ['c'])
+        spec = types.SimpleNamespace(id='F40/x', image='E006', edits=[{'e': 1}], fixture=[3, 4, 40, 200], managed=3, seed=9, delay_byte=2,
+                                     substitutions=5, sha256='aa', policy_cls=Match, policy=types.SimpleNamespace(contexts=contexts))
+        modules = {
+            'families': types.SimpleNamespace(apply_edits=lambda p, c, e: (p + ['edited'], c + ['edited'])),
+            'family': types.SimpleNamespace(play=lambda m, s, deadline: ([], [[45, 'half_time']], ['stray'], True)),
+            'image_sources': types.SimpleNamespace(load=lambda key, cache: image),
+            'records': types.SimpleNamespace(draws_digest=None)}
+        with mock.patch.dict(sys.modules, modules), mock.patch.object(original_match, 'Match', Match), \
+                mock.patch.object(match_record, 'declared', lambda: {'F40/x': (spec, None)}), \
+                mock.patch.object(match_record, 'against_reference', lambda *a: 'compared'):
+            _, contexts, _, about = match_record.play('F40/x', 'cache')
+        return seen, contexts, about
+
+    def test_a_declared_match_is_run_as_it_is_declared(self):
+        seen, contexts, about = self.declared_match(['half_time', 'set_piece'])
+        self.assertEqual({k: seen[k] for k in ('engine', 'managed', 'seed', 'delay_byte', 'substitutions', 'record_draws', 'set_piece')},
+                         {'engine': 'port', 'managed': 3, 'seed': 9, 'delay_byte': 2, 'substitutions': 5, 'record_draws': True, 'set_piece': True})
+        self.assertEqual((seen['players'], seen['countries']), (['p', 'edited'], ['c', 'edited']))
+        self.assertEqual((seen['fixture'].first, seen['fixture'].second, seen['fixture'].index, seen['fixture'].kind), (3, 4, 40, 200))
+        self.assertEqual(contexts, ['half_time'])
+        self.assertEqual((about['strays'], about['reference'], about['edits'], about['seed_written']), (['stray'], 'compared', 1, True))
+        self.assertNotIn('set_piece', self.declared_match(['half_time'])[0])
+
+    def test_the_families_are_read_with_the_vendored_oracle_and_no_other_kit(self):
+        import types
+        from unittest import mock
+        import match_record
+        import original_match
+        match = types.SimpleNamespace(id='F40/x')
+        family = types.SimpleNamespace(matches=[match])
+        fake = types.SimpleNamespace(discover=lambda: {}, select=lambda arg, fams: [family] if arg == 'ALL' else [])
+        with mock.patch.dict(sys.modules, {'families': fake}), mock.patch.object(sys, 'path', list(sys.path)):
+            self.assertEqual(match_record.declared(), {'F40/x': (match, family)})
+            kit = Path(original_match.__file__).resolve().parent            # as if the oracle on the path were archaeology's own kit
+            with mock.patch.object(match_record, 'FAMILY_DIR', kit.parent / 'experiments' / 'E036'):
+                with self.assertRaisesRegex(AssertionError, 'vendored oracle'):
+                    match_record.declared()
+
+    def test_a_match_the_oracle_does_not_finish_gets_an_error_record(self):
+        import original_match
+        # the oracle's folder as it is imported here: CI names it relative to the root, and the child runs in the harness folder
+        env = dict(os.environ, PYTHONPATH=str(Path(original_match.__file__).resolve().parents[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            code = ('import match_record\n'
+                    'def stop(*a):\n    raise ValueError("stopped here\\nmore")\n'
+                    'match_record.play = stop\n'
+                    f'match_record.record("F40/x", {tmp!r}, None)\n')
+            r = subprocess.run([sys.executable, '-c', code], cwd=self.ROOT / 'crates' / 'core' / 'harness', env=env, capture_output=True,
+                               text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(json.loads((Path(tmp) / 'record.json').read_text()),
+                             {'match': 'F40/x', 'error': 'ValueError: stopped here', 'steps': 0})
+
+    def test_the_reference_comparison_tells_each_field_apart(self):
+        import types
+        import match_record
+        row = {'id': 'F40/x', 'error': None, 'spec_sha256': 'aa', 'score': [1, 0], 'ticks': 5, 'decisions': [[45, 'half_time']],
+               'draws': {'count': 2, 'digest': 'd'}}
+        spec = types.SimpleNamespace(id='F40/x', sha256='aa')
+        match = types.SimpleNamespace(st={'draws': [1, 2]})
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'ref.jsonl'
+            log.write_text(json.dumps(row) + '\n')
+            family = types.SimpleNamespace(reference=str(log))
+            ask = lambda **change: match_record.against_reference(
+                spec, family, match, {'score': change.get('score', (1, 0)), 'ticks': change.get('ticks', 5)},
+                change.get('decisions', [[45, 'half_time']]), lambda draws: change.get('digest', 'd'))
+            self.assertEqual(set(ask().values()), {True})
+            for change, field in (({'score': (0, 0)}, 'score'), ({'ticks': 6}, 'ticks'), ({'decisions': []}, 'decisions'), ({'digest': 'e'}, 'draws')):
+                self.assertEqual([k for k, v in ask(**change).items() if not v], [field])
+            log.write_text(json.dumps(row | {'error': 'x'}) + '\n')
+            self.assertIsNone(ask())
 
 
 if __name__ == '__main__':
