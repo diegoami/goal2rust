@@ -1,0 +1,190 @@
+"""T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
+
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N]     run (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
+
+MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
+registers, events, result or `records_after` differ, or the kit fails; the run stops at the first. The T76 matches are tried first."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HARNESS = Path(__file__).resolve().parent
+sys.path.insert(0, str(HARNESS))
+import match_receipt  # noqa: E402
+
+CRATE = HARNESS.parent
+ROOT = CRATE.parents[1]
+
+K = 'src/kit/mod.rs'
+S = 'src/kit/screens.rs'
+I = 'src/kit/image.rs'
+MUTANTS = [
+    # -- set-up
+    (K, 'let count = self.rd_far(GAME_PTR, 0x28, 2)? as u16;', 'let count = self.rd_far(GAME_PTR, 0x28, 2)? as u16 - u16::from(index == 40);', 'set-up: the calendar one short'),
+    (K, 'let mut rec = vec![0xFE, 0, kind, 0];', 'let mut rec = vec![0xFD, 0, kind, 0];', 'set-up: the watch mark'),
+    (K, 'self.declare(&format!("manager 1\'s country := {managed}"), mgr, &[managed as u8])?;', '', 'set-up: manager 1 not moved'),
+    (K, '&[0x81])?;\n        let _ = other;', '&[0x82])?;\n        let _ = other;', 'set-up: another manager byte'),
+    (K, 'kit.declare("delay calibration dword DS:A9FF", at, &20u32.to_le_bytes())?;', 'kit.declare("delay calibration dword DS:A9FF", at, &21u32.to_le_bytes())?;', 'set-up: the delay calibration'),
+    (K, 'self.set16(EBP, ENTRY_BP);', 'self.set16(EBP, ENTRY_BP + 2);', 'set-up: BP at the call'),
+    (K, 'off as u16, seg]; // reversed(args)', 'seg, off as u16]; // reversed(args)', 'set-up: the arguments the other way'),
+    (K, 'kit.st.players_before = kit.players_now()?;', 'kit.st.players_before = vec![];', 'set-up: no players before'),
+    (K, 'if let Some(countries) = o.countries.clone() {', 'if let Some(countries) = o.countries.clone().filter(|_| false) {', 'set-up: country records not written'),
+    (K, 'kit.declare("goal2\'s player records [DS:A91B]", at, &players)?;', 'let _ = (at, players);', 'set-up: player records not written'),
+    # -- hooks
+    (K, 'self.st.ticks += 1;', 'self.st.ticks += 2;', 'tick: counted twice'),
+    (K, 'self.st.notice = None; // a notice', 'let _ = 0; // a notice', 'tick: a notice kept'),
+    (K, '            self.emit("tick", json!({"subtick": subtick}))?;', '            self.emit("tick", json!({"subtick": subtick + 1}))?;', 'tick event: the subtick'),
+    (K, 'self.st.recording = false;\n            self.emit("full_time", board)?;', 'self.emit("full_time", board)?;', 'board: the draws recorded on'),
+    (K, 'self.st.half_time_score = Some(self.st.score);', 'self.st.half_time_score = Some([self.st.score[1], self.st.score[0]]);', 'board: half-time score swapped'),
+    (K, 'self.st.live = false;', 'let _ = 0;', 'full time: still live'),
+    (K, 'plan.last_message = Some(text.clone());', 'let _ = plan;', 'message: not told to the plan'),
+    (K, 'self.st.message = Some(text);', 'let _ = text;', 'message: not kept'),
+    (K, 'self.st.shootout = true;\n        self.st.score_120 = Some(score);', 'self.st.shootout = true;\n        self.st.score_120 = Some([score[0], 0]);', 'shoot-out: its starting score'),
+    (K, '.count() + 1;', '.count();', 'kick: the round'),
+    (K, 'if !scored {\n            let [minute, a, b] = self.stamp()?;', 'if scored {\n            let [minute, a, b] = self.stamp()?;', 'kick: the misses'),
+    (K, 'let who = self.word_at(pitch + 0xD)?;', 'let who = self.word_at(pitch + 0xE)?;', 'cards: the player'),
+    (K, 'if self.st.prompt.is_some_and', 'if self.st.prompt.is_none_or', 'unused'),
+    (K, '} else if self.opts.set_piece && Some(side) == self.side && (2..=5).contains(&role) {', '} else if self.opts.set_piece && Some(side) == self.side && (3..=5).contains(&role) {', 'prompt: one taker role missed'),
+    (K, 'if taker && self.stack_word(0)? == 0xCED9 {', 'if taker && self.stack_word(0)? == 0xCED8 {', 'wait: the taker prompt'),
+    (K, 'self.declare("main seed DS:7B62 at the captain prompt", at, &seed.to_le_bytes())?;', 'let _ = (at, seed);', 'wait: the seed not written'),
+    (K, 'let at = self.far(GAME_PTR)? + 0x3F;\n            self.declare("delay byte [A923]+0x3F at the captain prompt"', 'let at = self.far(GAME_PTR)? + 0x3E;\n            self.declare("delay byte [A923]+0x3F at the captain prompt"', 'wait: the speed byte'),
+    (K, 'let want = if p.role == 1 { if p.initial { self.opts.captain } else { None } } else { p.target };', 'let want = if p.role == 1 { None } else { p.target };', 'captain: the chosen one ignored'),
+    (K, 'self.emit("set_piece", json!({"role": role, "player": player, "team": self.side}))?;', 'self.emit("set_piece", json!({"role": role, "player": player + 1, "team": self.side}))?;', 'taker event: the player'),
+    (K, 'self.declare("substitution budget DS:9B3A (team 0, team 1) after the set-up\'s (A605)", ds + u32::from(screens::SUBS_LEFT), &budget)?;', 'let _ = budget;', 'play: the budget not written'),
+    (K, 'self.st.budget = Some([b[0], b[1]]);', 'self.st.budget = Some([b[0], b[0]]);', 'play: the budget reported'),
+    # -- watched writes
+    (K, 'if n != 0 && n != u16::from_le_bytes([old[0], old[1]]) {', 'if n > 1 && n != u16::from_le_bytes([old[0], old[1]]) {', 'commentary: the first line missed'),
+    (K, 'for _ in 0..new[k].saturating_sub(old[k]) {', 'for _ in 0..new[k].saturating_sub(old[k]).min(u8::from(k != 0)) {', 'cards: bookings missed'),
+    (K, 'if self.pc() == self.lin(EXTRA_TIME_CLOCK) {', 'if self.pc() == self.lin(EXTRA_TIME_CLOCK) + 1 {', 'minute: extra time not seen'),
+    (K, 'if new[t] < old[t] {', 'if new[t] < old[t] && t == 0 {', 'substitutions: one team missed'),
+    (K, 'self.st.quick = Some([u16::from(old[0]), u16::from(old[1])]);', 'self.st.quick = Some([u16::from(new[0]), u16::from(new[1])]);', 'quick engine: the committed score'),
+    (K, 'for _ in 0..u16::from(new[t]) - saved[t] {', 'for _ in 0..(u16::from(new[t]) - saved[t]).min(1) {', 'quick engine: one goal a commit'),
+    (K, 'if result.is_ok() && draw {', 'if result.is_ok() && draw && data.len() > 2 {', 'draws: not recorded'),
+    # -- events
+    (K, 'join_words(&t.replace(\'\\x01\'', 'join_words(&t.replace(\'\\x03\'', 'flush: a name not put in the text'),
+    (K, 'swaps[team] = off.zip(on).map(|(&a, &b)| (a, b)).collect();', 'swaps[team] = off.zip(on).map(|(&a, &b)| (b, a)).collect();', 'flush: a substitution the other way'),
+    (K, 'let row = if !taken_back { rows[team].pop_front() } else { None };', 'let row = if !taken_back { rows[team].pop_back() } else { None };', 'flush: two goals at once, scorers crossed'),
+    (K, 'if self.st.extra_time && !self.st.shootout {', 'if self.st.extra_time {', 'flush: a shoot-out entry marked extra time'),
+    (K, 'Card::Injury => self.st.injuries.push((team, w, entry)),', 'Card::Injury => self.st.injuries.push((1 - team, w, entry)),', 'flush: an injury to the other side'),
+    # -- decisions
+    (K, '.filter(|(team, p, _)| *team == usize::from(side) && squad[..11].contains(p))', '.filter(|(team, p, _)| *team == usize::from(side) && squad.contains(p))', 'decision: injured off the pitch listed'),
+    (K, 'data.insert("substitutions_left".into(), json!(self.rd(screens::SUBS_LEFT + u16::from(side), 1)?));', 'data.insert("substitutions_left".into(), json!(self.rd(screens::SUBS_LEFT + u16::from(1 - side), 1)?));', 'decision: the other side\'s substitutions'),
+    (K, 'data.insert("half".into(), json!(self.st.menu_half.max(1)));', 'data.insert("half".into(), json!(1));', 'decision: always the first half of extra time'),
+    (K, 'data.insert("substitutions_now".into(), json!(allowed));', 'data.insert("substitutions_now".into(), json!(true));', 'decision: substitutions always now'),
+    (K, 'data.insert("keeper_unavailable".into(), json!(keeper));', 'data.insert("keeper_unavailable".into(), json!(!keeper));', 'notice: the keeper flag'),
+    (K, 'self.st.decisions.push(json!({"context": "shootout_order",', 'self.st.decisions.push(json!({"context": "shoot-out",', 'result decisions: the order\'s context'),
+    # -- menus and keys
+    (K, 'let item = self.frame_word(u32::from(self.frame_word(bp, 0)?), screens::MENU_ITEM_BP)?;', 'let item = self.frame_word(u32::from(self.frame_word(bp, 0)?), screens::MENU_ITEM_BP + 1)?;', 'menu: the highlighted item misread'),
+    (K, 'let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") ||', 'let decided = matches!(context.as_str(), "half_time" | "extra_time") ||', 'menu: a pause not decided'),
+    (K, 'if self.rd(screens::SUBS_ALLOWED, 1)? == 0 && !answer.substitutions.is_empty() {', 'if false && !answer.substitutions.is_empty() {', 'pause: the request not remembered'),
+    (K, 'let key = if speed < now { screens::RIGHT } else { screens::LEFT };', 'let key = if speed > now { screens::RIGHT } else { screens::LEFT };', 'speed: the other arrow'),
+    (K, 'self.st.poll_keys.push(screens::KEY_R);', 'self.st.poll_keys.push(screens::KEY_T);', 'quick: another key'),
+    (K, 'self.st.pending_subs.retain(|&(a, b)| !done.contains(&screens::Job::Sub(a, b)));', 'self.st.pending_subs.retain(|_| true);', 'close: made substitutions still pending'),
+    (K, 'data.insert("byte".into(), json!(byte));', 'data.insert("byte".into(), json!(byte ^ 1));', 'tactics event: the byte'),
+    (K, 'self.emit("refused", json!({"job": job.kind(), "player": job.player(), "target": target, "reason": why}))?;', 'let _ = (target, why);', 'refused event: not emitted'),
+    (K, 'answer.substitutions = self.st.pending_subs.clone(); // default: what was asked for', 'let _ = 0; // default: what was asked for', 'notice: the requested substitution not offered'),
+    (K, 'KP_WAIT => {\n                // inside 0791:CC2E', 'KP_POLL => {\n                // inside 0791:CC2E', 'key poll: the prompt\'s wait'),
+    (K, 'return Ok(Some(self.st.poll_keys.remove(0)));', 'return Ok(self.st.poll_keys.pop());', 'keys: the queue read from its end'),
+    (S, 'let base: u16 = if self.side == 0 { 6 } else { 1 };', 'let base: u16 = if self.side == 0 { 1 } else { 6 };', 'plan: the other team\'s menu'),
+    (S, 'let target = (1..9).find(|&r| element_of_row[r] == element)', 'let target = (1..9).find(|&r| element_of_row[r] == element % 8 + 1)', 'plan: another tactics row'),
+    (S, 'if s.request == 0 && s.subs_left != 0 && !self.requested {', 'if s.request != 0 && s.subs_left != 0 && !self.requested {', 'plan: the request latch'),
+    (S, 'return Ok(self.act(KEY_R));', 'return Ok(self.act(ENTER));', 'plan: the position key'),
+    (S, 'let has = own_set >> (e + 3) & 1 != 0;', 'let has = own_set >> (e + 2) & 1 != 0;', 'plan: whether he has a setting'),
+    (S, 'return self.moved(row, 5);', 'return self.moved(row, 4);', 'plan: the marking row'),
+    (S, 'self.refused.push((job, why));\n                self.own_failed = true;', 'self.own_failed = true;', 'unused'),
+    (K, 'want.pop_front();', 'want.pop_back();', 'shoot-out order: the takers crossed'),
+    # -- result and records_after
+    (K, '"winner": fx[3],', '"winner": fx[1],', 'result: the winner'),
+    (K, '"suspended": a.is_some_and(|a| a[3] & u16::from(SUSPENDED) != 0),', '"suspended": a.is_some_and(|a| a[3] & u16::from(SENT_OFF) != 0),', 'result: suspended'),
+    (K, 'json!([stats[k], stats[10 + k]])', 'json!([stats[k], stats[9 + k]])', 'board: the statistics'),
+    (K, 'bars.push(json!([self.rd(b, 2)?, self.rd(b + 2, 2)?]));', 'bars.push(json!([self.rd(b, 2)?, self.rd(b, 2)?]));', 'board: the bars'),
+    (K, 'final_score[t].as_i64().unwrap_or(0) - i64::from(score_120[t])', 'final_score[t].as_i64().unwrap_or(0)', 'result: the shoot-out score'),
+    (I, 'memory[module..module + MODULE_SIZE].fill(0);', 'memory[module..module + MODULE_SIZE - 16].fill(0);', 'state out: the module not all left out'),
+    (I, 'code.push(json!([off + i, memory[module + off + i]]));', 'code.push(json!([off + i, b]));', 'state out: the changed code bytes'),
+    (I, 'memory[ds + off] = value;', 'let _ = (off, value);', 'state in: the changed initialised bytes'),
+]
+MUTANTS = [m for m in MUTANTS if m[3] != 'unused']
+
+# Planted changes that change nothing the kit produces, each with the reason. One of these caught would show its reason wrong.
+EQUIVALENT = {}
+
+
+def check(paths):
+    problems = []
+    for file, old, new, what in MUTANTS:
+        if (CRATE / file).read_text().count(old) != 1:
+            problems.append(f'{what}: its text does not occur once')
+    for path in paths:
+        rows = json.loads(Path(path).read_text())
+        if [r['what'] for r in rows] != [m[3] for m in MUTANTS]:
+            problems.append(f'{path}: not the faults of this file')
+        problems += [f"{path}: caught by no match: {r['what']}" for r in rows if not r['caught'] and r['what'] not in EQUIVALENT]
+        problems += [f"{path}: classified equivalent but caught: {r['what']}" for r in rows if r['caught'] and r['what'] in EQUIVALENT]
+        print(f'{path}: {len(rows)} faults, {sum(bool(r["caught"]) for r in rows)} caught, {sum(r["what"] in EQUIVALENT for r in rows)} equivalent')
+    for p in problems:
+        print(p)
+    return 1 if problems else 0
+
+
+def build():
+    env = dict(os.environ, CARGO_PROFILE_RELEASE_LTO='off', CARGO_PROFILE_RELEASE_CODEGEN_UNITS='64', CARGO_PROFILE_RELEASE_INCREMENTAL='true',
+               CARGO_PROFILE_RELEASE_OPT_LEVEL='1')
+    return subprocess.run(['cargo', 'build', '-q', '--release', '--locked', '-p', 'goal2-core', '--bin', 'case'], cwd=ROOT, env=env,
+                          capture_output=True, text=True).returncode == 0
+
+
+def order(folder):
+    """The matches tried first: T76's own, then the knockout and the set-piece taker, then quick ones, then the rest."""
+    name = folder.name
+    if name.startswith('kit-'):
+        return 0, name
+    for k, start in enumerate(('knockout', 'S_set-piece', 'R_quick', 'S_', 'O8', 'F40'), 1):
+        if name.startswith(start):
+            return k, name
+    return 9, name
+
+
+def shows(binary, match, work):
+    try:
+        log = match_receipt.play_kit(binary, match, work)
+    except subprocess.TimeoutExpired:
+        return True
+    return bool(match_receipt.differences(match, work, log))
+
+
+def run(matches, out, part):
+    index, parts = (int(x) for x in part.split('/'))
+    folders = sorted((p.parent for p in Path(matches).glob('*/after.bin')), key=order)
+    binary = ROOT / 'target' / 'release' / 'case'
+    rows = json.loads(Path(out).read_text()) if Path(out).exists() else []
+    done = {r['what'] for r in rows}
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        assert build(), 'the tree does not build'
+        assert not shows(binary, folders[0], work), 'the tree without a fault differs'
+        for file, old, new, what in MUTANTS[index::parts]:
+            if what in done:
+                continue
+            path = CRATE / file
+            text = path.read_text()
+            assert text.count(old) == 1, what
+            path.write_text(text.replace(old, new))
+            try:
+                if not build():
+                    raise AssertionError(f'does not build: {what}')
+                caught = next((m.name for m in folders if shows(binary, m, work)), None)
+            finally:
+                path.write_text(text)
+            rows.append({'file': file, 'what': what, 'caught': caught})
+            Path(out).write_text(json.dumps(rows, indent=1) + '\n')
+            print(f'{what}: {caught or "NOT CAUGHT"}', flush=True)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--check':
+        sys.exit(check(sys.argv[2:]))
+    run(sys.argv[1], sys.argv[2], sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--part' else '0/1')

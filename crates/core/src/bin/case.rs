@@ -5,6 +5,7 @@ use goal2_core::host::Host;
 use goal2_core::mem::MEM_SIZE;
 use goal2_core::plain::{PlainHost, NAMES};
 use goal2_core::engine;
+use goal2_core::kit;
 use goal2_core::ports::{entry_of, routine};
 use std::fs;
 
@@ -85,8 +86,66 @@ fn match_mode(dir: &str) {
     }
 }
 
+/// `case --kit DIR TABLES`: T76, a match played by the Rust kit from DIR/state.json, the tables' folder, DIR/match.json (the options)
+/// and DIR/actions.json (the manager's answers and pauses, each after the event it followed). Writes DIR/rust-events.json,
+/// rust-result.json, rust-after.json, rust.bin and rust.txt.
+fn kit_mode(dir: &str, tables: &str) {
+    let read = |p: String| fs::read_to_string(&p).unwrap_or_else(|e| panic!("{p}: {e}"));
+    let json = |p: String| serde_json::from_str::<serde_json::Value>(&read(p)).expect("JSON");
+    let started = std::time::Instant::now();
+    let tables = kit::image::Tables::load(&read(format!("{tables}/manifest.json")), &read(format!("{tables}/ds.hex")), &read(format!("{tables}/code_data.hex")))
+        .expect("tables");
+    let image = kit::image::Image::from_state(&json(format!("{dir}/state.json")), &tables).expect("state");
+    let options = kit::Options::from_json(&json(format!("{dir}/match.json"))).expect("options");
+    let actions = json(format!("{dir}/actions.json"));
+    let cx = Cx::new(kit::Kit::new(image, options).expect("set-up"));
+    let mut game = kit::Match::new(&cx);
+    let mut events = vec![];
+    let played = (|| -> Result<(), String> {
+        let mut at = 0;
+        let actions = actions.as_array().ok_or("actions: a list")?;
+        while let Some(event) = game.next_event()? {
+            events.push(event.to_json());
+            while at < actions.len() && actions[at]["at"].as_u64() == Some(events.len() as u64) {
+                match actions[at]["kind"].as_str() {
+                    Some("answer") => game.answer(&actions[at]["args"])?,
+                    Some("pause") => game.pause()?,
+                    other => return Err(format!("an action of kind {other:?}")),
+                }
+                at += 1;
+            }
+        }
+        if at != actions.len() {
+            return Err(format!("{} actions were never reached", actions.len() - at));
+        }
+        Ok(())
+    })();
+    let seconds = started.elapsed().as_secs_f64();
+    fs::write(format!("{dir}/rust-events.json"), serde_json::Value::Array(events).to_string()).expect("events");
+    let outcome = played.and_then(|()| {
+        fs::write(format!("{dir}/rust-result.json"), game.result()?.to_string()).map_err(|e| e.to_string())?;
+        fs::write(format!("{dir}/rust-after.json"), game.records_after(&tables).to_string()).map_err(|e| e.to_string())
+    });
+    {
+        let host = cx.h();
+        fs::write(format!("{dir}/rust.bin"), &host.memory).expect("write the memory");
+        let regs: Vec<String> = goal2_core::engine::NAMES.iter().zip(host.regs).map(|(n, v)| format!("{n} {v}")).collect();
+        fs::write(format!("{dir}/rust.txt"), regs.join("\n") + "\n").expect("write the registers");
+    }
+    match outcome {
+        Ok(()) => println!("ok steps {} digest {} seconds {seconds:.3}", game.steps, game.digest()),
+        Err(e) => {
+            println!("error {e} (steps {}, after {seconds:.3} s)", game.steps);
+            std::process::exit(1);
+        }
+    }
+}
+
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
+    if path == "--kit" {
+        return kit_mode(&std::env::args().nth(2).expect("match folder"), &std::env::args().nth(3).expect("tables folder"));
+    }
     if path == "--match" {
         return match_mode(&std::env::args().nth(2).expect("match folder"));
     }

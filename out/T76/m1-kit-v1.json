@@ -1,0 +1,3541 @@
+{
+ "matches": [
+  {
+   "match": "F40/e032-0101",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9813550,
+   "digest": 5034709778478380240,
+   "events": 1079,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "70ce9f7907d69dbca7bc33f9606546ed6378ed7ecde18daf8b3eac7e9d0b7772",
+   "result_sha256": "362d266a3e2bbfdee39108565ccf982f134d6a2374db884dd6fe0fb139450349",
+   "after_sha256": "e236e40d9bff119958b6fe3315f6206bc07753eb25414a6de7c3dbb75c45dc85",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.841
+  },
+  {
+   "match": "F40/e032-1234",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9729400,
+   "digest": 9450985994943522288,
+   "events": 1178,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "9ef8137c48850e03e2ca5e5734cb0da7e64d0eab4b13ff621a472ad2275cf920",
+   "result_sha256": "f1a5f0189692069ff1616c777bd48c8a7dcde1cc1d198bf8ade2c4b1af33e430",
+   "after_sha256": "1b203353f5cef8b68de848aaad0d481b6a05747bf5309a47f9543a8d5ac9e3db",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.521
+  },
+  {
+   "match": "F40/e032-2345",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9705964,
+   "digest": 13580777025271507853,
+   "events": 1095,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "a0989f68644fd23054e7606a2dede4fd0d9ac8cc3057a31f161eb40fbfaa79c0",
+   "result_sha256": "00a8bf3e86e7f62661b9d1be4fa72a7aa2bfc36e06faf96c3d2671a4b745ac22",
+   "after_sha256": "0365c2a01237f37f2e75838b601e175032130758d0860e191d48ea3c38b78b59",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.696
+  },
+  {
+   "match": "F40/e032-2b7e",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9387484,
+   "digest": 3453974773545787997,
+   "events": 1179,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "9a613c4d39402d11656b3516512d6cc1483aa2dc77878c3f29cbc7cb25f08641",
+   "result_sha256": "27a65dec89a5b3e4689ae4e8109a39d02ff64044e68160f02a3c0c2aa084e969",
+   "after_sha256": "dec60a5002838c047b6b198235961fa1ca9722f62e7e280924b94e58a2e843e2",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.632
+  },
+  {
+   "match": "F40/e032-4c1d",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10692950,
+   "digest": 16700870485914496415,
+   "events": 1200,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "26e891316bac09315785741c4c50c00e3cc968965721b8b2dbbd8797ca24e811",
+   "result_sha256": "8573a7a5d3184ab358c96d485f20afde82233076f36c0818243c34e11087a1ae",
+   "after_sha256": "52903070cf2298fb7697d21b9bbe37b50f0a154af01f352eee252144cea59a13",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.992
+  },
+  {
+   "match": "F40/e032-6a33",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9627676,
+   "digest": 2260681838799607010,
+   "events": 1147,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "b1227909aa56609c1b8926ef8d61d0c61994ddd4ab1b6d14bdbb1e7d7f69d7a7",
+   "result_sha256": "d75854d2a18b1bbd8efe5b45a8813c7efaea7faa94cbf6067a8e2a6457832dbc",
+   "after_sha256": "237a13a5368f6e9f3b2d4f2f12999d97df48e16f2e6cc6465e8657a6e6cd954b",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.215
+  },
+  {
+   "match": "F40/e032-8e05",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9659268,
+   "digest": 2802911234102184050,
+   "events": 1146,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "bfe9a26ffcd643f80d437ab7c006cd5040b47991ea7b6ea605f7148582e37df1",
+   "result_sha256": "a5cc7c503a337339ab6ca0cadfdce3fe24e92faa7c7a1f186ed469c376200b49",
+   "after_sha256": "40d8cd43f55c6216d370226b7061179c59e30e8e7c0c6ca44d63c1d83dd54a64",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.929
+  },
+  {
+   "match": "F40/e032-a1f0",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9717814,
+   "digest": 2419877692435945454,
+   "events": 1147,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "fee35a43ca7d87ffeb614499810ae2b6a5893c6d27dcd245ef1b48632234005e",
+   "result_sha256": "5a15db9835f40c92d3ca997c886d94b20436388ea78796ef58ccb136f135bb62",
+   "after_sha256": "f365d9a7de561c2ea721361b7779bcb72d2d1288aa82ff6ca5e99d0781106523",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.066
+  },
+  {
+   "match": "F40/e032-c3c3",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9616576,
+   "digest": 12292977073875808108,
+   "events": 1162,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "6936264119c4944f275d93ee0e32fa3b56b35b65864b30564340277d110a303d",
+   "result_sha256": "ccbb23be0a11b8a7503f6499954286641d0f9eef999b6a38e490a3428ed7e75b",
+   "after_sha256": "5d9dcf9d10de0cb918a71ad10b912af26674dc5cd1e22d26274e5c5da8f5df1d",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.823
+  },
+  {
+   "match": "F40/e032-e719",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9834404,
+   "digest": 3048451459493344432,
+   "events": 1128,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "7527cbe674e2e9425f4dab02c42c168f017f27621ecbab4bb0dbb4efe21ce009",
+   "result_sha256": "b3f84a547997e891271f6c37d43b6ca45b9b019403d7c2884b70eaf15b4da451",
+   "after_sha256": "60fdd2be31fe10e9a86e82ede029a5542881dcd626df1436b32b03c497ef0378",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.107
+  },
+  {
+   "match": "F40/edit-0042",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9119824,
+   "digest": 10384114088659651462,
+   "events": 1034,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "91ffabc9a48267ac3af695ab59b4c678daf7d97d1c9129d216ef20017f9bb790",
+   "result_sha256": "796450ef5aa890cd961bb881537fea01e7e10e48344343a3fedbfa755ffad365",
+   "after_sha256": "12c91b71d9dbab714c76d7069814507e49b2c65c563bb485363f890f758d22cd",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.491
+  },
+  {
+   "match": "F40/edit-0101",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9520840,
+   "digest": 4813673525003905921,
+   "events": 1056,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "86dd0decfd2f390683ef8f835be9b2105c932dc8a51136eecc5deb60cbcbeada",
+   "result_sha256": "9b7b8b0329651e98f3ab38cb3d4cf076cf2de7bdc07fcd9da60dca7935281ce1",
+   "after_sha256": "47e6098e75a7b98b6fd60e3f85f8aed736c3840dfefa004dc913dd1cab0d799a",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.722
+  },
+  {
+   "match": "F40/edit-1111",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9581774,
+   "digest": 7966920901419838246,
+   "events": 1177,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "1d9c7d5605f4585dad52fe90a3220bfd5cbb20e8b34a552ee5732a7d7f4b5de1",
+   "result_sha256": "4e95a243e8e83c6ac41d60724229d8f350523ca2dfa3cb2ceb5e1efed21b163a",
+   "after_sha256": "3cf29c9fe950573bfb160514a7ac5416f57550800cb7dc695490bccf14a45936",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.083
+  },
+  {
+   "match": "F40/edit-1234",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9764558,
+   "digest": 8347627623679012844,
+   "events": 1087,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "6b97f5c9e1b3e3fc514e4cd456a7264199662872a15301d50ec8bc55e55f416b",
+   "result_sha256": "5ad725f11585870b8c6cc9d84e43287517ee19e2e300873c890f13b74b25003d",
+   "after_sha256": "c9bad424db625051bf86e22f3f8f1485856f8fd8e5750a427763736464fee486",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 5.852
+  },
+  {
+   "match": "F40/edit-2345",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9987218,
+   "digest": 15908105128560116987,
+   "events": 1090,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "040fb6db2dd50212e28735b7e4bde898dc9109bda21f6b7bb89079711b5fd9a3",
+   "result_sha256": "08fd326dff8e90bae40c6e481e3962c47a6a6f4d04845dbad33792201f034c9f",
+   "after_sha256": "40efe4bb1e9942989333e4b57d2b48593c97d99d2edacaf3f6d4569a99540109",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.726
+  },
+  {
+   "match": "F40/edit-2b7e",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9339376,
+   "digest": 11934422905159981030,
+   "events": 1135,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "44482058e11bacc23c722a68834eba421237c33ff5537576667fd06637935682",
+   "result_sha256": "417f090d108592531cd9520132b75002c73410fae6d2ade9654a246942103562",
+   "after_sha256": "6640e1798a69c5a3c5f9bb20c58b587b91ea8b77eb45a742de0c65ce19093910",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.222
+  },
+  {
+   "match": "F40/edit-3a5c",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10296250,
+   "digest": 5060182290951787715,
+   "events": 1087,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "0db8e074a283e93a2b523a183d5a209c30895634a49ad0d0e7a463a26f9b328c",
+   "result_sha256": "12e9c23456736b5239ecf0dddb839292611bb57e3f3d4d10d0f9df9083a8fe7a",
+   "after_sha256": "713e9abeb317651c8941086fe43e574f35a62436c199160971d5efd87de7adb8",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.309
+  },
+  {
+   "match": "F40/edit-4c1d",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9370518,
+   "digest": 6747034390044910184,
+   "events": 1079,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "bbbeafc322983d2cb3af19770a4e0011613f8903fc06769ead3e6b0dc292ec16",
+   "result_sha256": "6778bb7924a7ba0df4db60ed773b17f19b9e0608b5c067076fd9b50221483921",
+   "after_sha256": "55ff5b57adb2637006663ebdebdc4183939abd6c2390dcd7fc19671435101aff",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.547
+  },
+  {
+   "match": "F40/edit-5e5e",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9703182,
+   "digest": 5822404440686880219,
+   "events": 1066,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "d9ac5b849456744cb744cabd4b5430841a4217c089c2d9696b71f6edc2f64b9b",
+   "result_sha256": "d24f1aa2d671ced94dd2077243582d6b6de3d6b9a1eff1a243c1c933255d47b3",
+   "after_sha256": "781d80c276714264c086737ec0b5e2a4e86c7936d9a910a3f9c7323ec1ca0587",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.61
+  },
+  {
+   "match": "F40/edit-6a33",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9677476,
+   "digest": 17250558089309798833,
+   "events": 1146,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "5c50ed005a1bf39ac54817d710d2ed44be915147d0dd8bdcded13d1ab98adbe2",
+   "result_sha256": "707fecc682bb21776756ec7f2a4f6912cf51021e198360944cb66fb1db4cfed5",
+   "after_sha256": "2587deef17f4f97cd73e89c9f993a226eeb2c8786d7d67a834d2d2757e0a32eb",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.572
+  },
+  {
+   "match": "F40/edit-7f31",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10198334,
+   "digest": 15628125942439853465,
+   "events": 1207,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "e04ae0813d8f0035877b89eb6057de4e600bab0646825e755864510d642373a9",
+   "result_sha256": "a463b2464aca6ec05ae1f432d2f8d6df0d6f462f624e70546b0f642fd159b275",
+   "after_sha256": "7d439d17ae994ef2d6b704f70637cf238ed4f4f68224bb54e757ab4c02ef9ce6",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.903
+  },
+  {
+   "match": "F40/edit-8e05",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10319084,
+   "digest": 9893024170536666346,
+   "events": 1214,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "a15d4b8abeb54d37f5a345f4dbc80ddb381199ed97ea096ebd3dfeac8f17843c",
+   "result_sha256": "dc5ac05180ade8cf5b65940075d36a1f1d47c87ee9cf8611d95be1cc18d9e300",
+   "after_sha256": "a28908501ba79096cccfacce8aad471d09f3e94d60b9d96c7c9831a0cd667c93",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.148
+  },
+  {
+   "match": "F40/edit-9abc",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9876030,
+   "digest": 15430350527362951637,
+   "events": 1164,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "229e2c4146521cc04d3ea82fefa1f840b968ad765ba63ac1fe16dcde5a85f1ce",
+   "result_sha256": "ce670ae7d4a789dc48bce6a88890b4b9fb69386d448feb56fa2b150a2de2d758",
+   "after_sha256": "aba8af6bfa2a2acc133e59b539b9740a5f0eb5436ff7ce211e6388b83a8bc77b",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.242
+  },
+  {
+   "match": "F40/edit-a1f0",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9738666,
+   "digest": 16386751293083447692,
+   "events": 1238,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "922935392c0e1601d4c037ff8e5ea67d19ee134ab011c195746f4410273474b0",
+   "result_sha256": "88e5955e4e1e9a0bec4ee70586ccd6c77efc180e8b71988aa3b6a2ed84b23426",
+   "after_sha256": "fdf0821f9fdff4c3935009eb9b688dc6618ea1d4736cbd00b93e9652166beb25",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.054
+  },
+  {
+   "match": "F40/edit-b4d2",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10003004,
+   "digest": 5233109525884164077,
+   "events": 1161,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "ce91ee74a7089ca75ddeb16b2c8567b20795ffeeee4530d00e9ada36c8ee76e2",
+   "result_sha256": "c3e060e4d0ad7ac59cd33b14a41b3933e426a6b36a476da5abcaaa91e677873a",
+   "after_sha256": "d2a9368dcbea0057e425e347d0817014546900c868bfcc5a0dd94b621e5562c6",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.379
+  },
+  {
+   "match": "F40/edit-c3c3",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9611484,
+   "digest": 13892347239362512287,
+   "events": 1160,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "64e4df99b7cf4849b6f07623263f07840542e15d04569e24779ef562c168f6e5",
+   "result_sha256": "0d29e3e3d03cf7d2aab0a38fde9b47ca7f300644c6cad461a8aae87bc47c395d",
+   "after_sha256": "a1d10cbad9291af105db0e94621686011264bc31f838b7ef52eb996147cba32e",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.549
+  },
+  {
+   "match": "F40/edit-cafe",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9630488,
+   "digest": 10632909000803094528,
+   "events": 1135,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "4f95947acfd098b7e7640b17234e6d61c64d7c163e56764d92d126558a209dca",
+   "result_sha256": "d8f3f55fe1e511649c39d8717735e66de356900d7d431b5b726fb9b1b8e5dfa3",
+   "after_sha256": "285f393525b719b264c9bdf61ba5d21f10c5ac37c3b2a6e653976e654a4e46c8",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.725
+  },
+  {
+   "match": "F40/edit-d00d",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10076272,
+   "digest": 17894700636872751099,
+   "events": 1197,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "d6ae5a4ae38fe66b48136d3fc6d3148200f608348b6ac0c04cce4293a83c27ff",
+   "result_sha256": "605ddf1ddf4b5c0618cbf62320d1e144ea61b36dfb8b024dc90c9fd478504dba",
+   "after_sha256": "fd97fe659372f1d27a664c2d01a5f94adf67ef50f314acd6f385035e8c0f1a7e",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.997
+  },
+  {
+   "match": "F40/edit-e719",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9959260,
+   "digest": 1706363755568849792,
+   "events": 1147,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "55de6d97b7f78338e7f1fb36b3d6785ceb8d9ef758cfe6424655915d7185c82d",
+   "result_sha256": "988f1627bbbba05b21142327dbbc06034a6a70714b28caff72b3b84d52cbb88a",
+   "after_sha256": "86e62210b6a04328aa38f6ba8e4b1c71219b1effb0d72d030dcae3262386adb4",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.964
+  },
+  {
+   "match": "F40/edit-face",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10025746,
+   "digest": 5822108551490569235,
+   "events": 1118,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "745546f5bbec4b2fb2547b06f0a974d6bc203331b624e29a20a31ac6af0fac65",
+   "result_sha256": "b208abb3b7c6a572617ba1238c237d798f1d305989017dece9825f5a9f6f7ae2",
+   "after_sha256": "c3a4792344972cb30b2734aa536f3f5e964980aa105a106ed2439c00a59c3cc8",
+   "given": [],
+   "options": [
+    "countries",
+    "delay_byte",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.348
+  },
+  {
+   "match": "F40/more-0042",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9650474,
+   "digest": 14547412620161164952,
+   "events": 1053,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "cda16a5f497ca315e9ceacdb3ee36953b0a7efefad544cbb1d35ad179c9a4816",
+   "result_sha256": "219925e124c932f8b395aebb147bdaf4057e2c94de6e540e11408b2967a2d3e9",
+   "after_sha256": "e7d745312857ae081a8671d30cb20152a0884d62558af90915ecf292b341ee07",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.167
+  },
+  {
+   "match": "F40/more-1111",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9776838,
+   "digest": 16470190138239201956,
+   "events": 1173,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "7d8817dd1285e111408af76c501acc937bc1cc072b589d4f62359160324c1787",
+   "result_sha256": "41646f12a0a1ba68cfe1e4b357d09f9707619efaeb557fc4b80c5340db95af53",
+   "after_sha256": "e392987f7fc0604b13ec8bdd13b3f209ced5eb102c2c7934804cc013d1acf5bd",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.194
+  },
+  {
+   "match": "F40/more-3a5c",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9820006,
+   "digest": 8839657207164803454,
+   "events": 1206,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "440dfc4c1042ba7f6d4405f2d6e7a96bdc27583780990d613acb81f414c1e9c7",
+   "result_sha256": "43813d9cf92c8c0291fc3e1b59329c47d62f0b50652d826b86f9f2b7f2f833ef",
+   "after_sha256": "421247a05e7c5e68728c4812210fdd2ba2ad0ee800b6135c88a82aeb17933b61",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.855
+  },
+  {
+   "match": "F40/more-5e5e",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10116458,
+   "digest": 5023491954252012314,
+   "events": 1208,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "b32e6bcb1b719c917efffe82b14480e164fcc0039f3a619eaa371a27a43d5d45",
+   "result_sha256": "e8fb11e718e33214bed2e85415cd69ee5c45fc9669b5a7934699648a46fd4ca1",
+   "after_sha256": "bd110d508c1b147554eee1a080d5fd050a794e11230a99e88484992497b35039",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.66
+  },
+  {
+   "match": "F40/more-7f31",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9519136,
+   "digest": 11967315003045775428,
+   "events": 1133,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "36f9950277a39c13e51118baf590069d8d680e081be2caa89a7ef79cdbf42b00",
+   "result_sha256": "59431c1dc8e8abfa4dd31477bc6c9fcf8aabff69bd204a65033389eb7e541577",
+   "after_sha256": "4cd164542be69645a4570989d3fc4757dee34bae0ac32053d4b009c0910cf96f",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.995
+  },
+  {
+   "match": "F40/more-9abc",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9632872,
+   "digest": 5680673124845307444,
+   "events": 1116,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "003de502ea0f023d89917ec39a8accb1daa0d9919bf75a7632909184578ad52e",
+   "result_sha256": "8726496f5fc44ace1441055419bd515ecf7d752f937ca9400c279c82a77a4eac",
+   "after_sha256": "09d5d80bd3bf8ad37ab8341e9c32cf3c669875bca18d351963f92852ebcadefc",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.973
+  },
+  {
+   "match": "F40/more-b4d2",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9415096,
+   "digest": 6219409651547216542,
+   "events": 1135,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "f6091b0ce72ce8876e00ecd6ef3f86dbed87412285647705bebec8919dbf07e0",
+   "result_sha256": "02533f88ccc00927c8891f762b0d5adbf561fbf42f01a1bfc98dc647ded65fe0",
+   "after_sha256": "1887d3c37d4bfa37da1daa160a2e5a4bf0fa08152f832492fdd25f7d8fcecb31",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.577
+  },
+  {
+   "match": "F40/more-cafe",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9769804,
+   "digest": 15687199015409875017,
+   "events": 1201,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "6bdd2372e1568cf58127d1d8834e4875cbc7208db05caf9057b59a7c51d2eca3",
+   "result_sha256": "543aa4a1eb9a787f1176e6ecc2467b185117dffef7158105cc1415c9b6c89b9d",
+   "after_sha256": "c3ab23da42d40c4ab9df5281d566458909581ec57aba4ae77e5576f1c2e7dee7",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.871
+  },
+  {
+   "match": "F40/more-d00d",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9921380,
+   "digest": 4059818103776830099,
+   "events": 1157,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "79b1dd48e152d9d8b067da80a57a46cbd8f92c684f17cef754b96269af9f71d6",
+   "result_sha256": "d98b446d375dcecb2fb778744e996ad0bb35657fdd2d38a3f771a2950da2ef6f",
+   "after_sha256": "475cdbb7875d4e5a4bdadee8b1ffd940db7475aa9a45ae6f811ce4738f4a5cb1",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.174
+  },
+  {
+   "match": "F40/more-face",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9757176,
+   "digest": 18147892628589413305,
+   "events": 1216,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "e64a6fdf12b3378d14e7f082eb3243d0e1734a7bcf1daf8a61f572efd658d7c5",
+   "result_sha256": "e16275a997cf3b534f5fc93d2f2e79de4791b0aba3ab6e1097d41a309990c01c",
+   "after_sha256": "4823b55093c8cb4eb8dd602b9b60f1b9d20259eb43f1abc1f133b8bc0d226f03",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.098
+  },
+  {
+   "match": "FS/public-stage8-holland-belgium",
+   "fixture": [
+    20,
+    3,
+    2392,
+    8
+   ],
+   "answers": "PlayOn",
+   "steps": 10658142,
+   "digest": 2293748741661868701,
+   "events": 1139,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "7cea258bdfd81e54a54b169eb08b3d0af3f9b69638d47b0c289e01fe0bd2007d",
+   "result_sha256": "73e00d9f35ef4e4677901785b8021f383963c2363754d8e292e1369bec106694",
+   "after_sha256": "1514bc065c424700941f332685b783068c5c7f0131ac435888895254daf7123f",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 7.919
+  },
+  {
+   "match": "O8/c1-c2-friendly",
+   "fixture": [
+    1,
+    2,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10446628,
+   "digest": 17124829325514808326,
+   "events": 1211,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "58010bdc369ba380d08d85956ad8659afe6b2f0430db3594a75daaf8bab79ce4",
+   "result_sha256": "618e91060cd4953498a38a71547289480a9b3028decc78a55d61858ba6574809",
+   "after_sha256": "7aa66bcabfeb5523e38eb4c9288a66b1ef23b41256fc057ca8421cff9326323e",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.895
+  },
+  {
+   "match": "O8/c1-c2-qualifier",
+   "fixture": [
+    1,
+    2,
+    21,
+    2
+   ],
+   "answers": "PlayOn",
+   "steps": 10990038,
+   "digest": 129259891268796348,
+   "events": 1229,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "cedcede89e2cc0e8e3abc6d94bd7d184eab1e576b23f7e074a19514ea1fb618e",
+   "result_sha256": "1f4e6f37469d8c61ba49a93499c3d80839f8ca4d8f8d5a883cf82a5eba5e1b4e",
+   "after_sha256": "a827aff31a8305c936217267b29e0a705a177ab85c51ce2d6f2e0cdb27ba65b7",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.873
+  },
+  {
+   "match": "O8/c101-c120-friendly",
+   "fixture": [
+    101,
+    120,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10677618,
+   "digest": 12681980897495896981,
+   "events": 1183,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "7e77b5bb51f5afd8db35af1ba698d1b7d2bf84dd5c6d27c00423450ff9159339",
+   "result_sha256": "4031c96003612d3bd69b06edf4760e0f19b63ebc799fb9bd6299cde3929747c2",
+   "after_sha256": "745d4709dd05d476113030299727439d19f9f03f108ab3b36f1fa4a9b4a04e39",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.818
+  },
+  {
+   "match": "O8/c101-c120-qualifier",
+   "fixture": [
+    101,
+    120,
+    21,
+    2
+   ],
+   "answers": "PlayOn",
+   "steps": 9764092,
+   "digest": 7613512348038620585,
+   "events": 1172,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute"
+   ],
+   "events_sha256": "ac34c1e9f41dfae810ba491d8bd8643d7df20b1f242f0de18ae2c39138bce6b2",
+   "result_sha256": "268ddae3090456decb9ac759b7515143c625d8529ecbdf00053f70cf59f17814",
+   "after_sha256": "f8cc7c6263c05f3ab458c1e396f4fddc83eebfd3df5695c73a85aa87a6ea0708",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.963
+  },
+  {
+   "match": "O8/c30-c44-friendly",
+   "fixture": [
+    30,
+    44,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9378818,
+   "digest": 16308842390771182531,
+   "events": 1266,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "5e12c22efb3139b20090b391f1be9f96e6e2facdef60d8cabf5273494bf78e3b",
+   "result_sha256": "88bd4e128869633b4a5cd59f7a03817a16f3ebfad041e8e95830d5f93dbd9dad",
+   "after_sha256": "f0aa3534b0c56ac2b2d4f069b18a44aa600cf7d479a57b143dcc8bc919907227",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.455
+  },
+  {
+   "match": "O8/c30-c44-qualifier",
+   "fixture": [
+    30,
+    44,
+    21,
+    2
+   ],
+   "answers": "PlayOn",
+   "steps": 9724680,
+   "digest": 15267710909965824313,
+   "events": 1313,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "3de4d426b8b6d1a3f37b0c295fe62408aa87d2bf360422482ebc7db6677bb766",
+   "result_sha256": "cecf1434f9e7513594d8791dd32b3d11ef5465df70b0d8568042d8105a2f25ac",
+   "after_sha256": "29f433554873ec7727ecd3ed12a6292b79835bea24d62307c596459765033eb6",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.813
+  },
+  {
+   "match": "O8/c64-c90-friendly",
+   "fixture": [
+    64,
+    90,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9752094,
+   "digest": 6472995958248894592,
+   "events": 1098,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "bb4eb538a6fdc41898c1017f1c5a2fe08ab89457699a44903933a69671ec70c8",
+   "result_sha256": "972fdbb47561f0d0714c5e7ea7170699fb3a48233300c5ee9877035579d3d430",
+   "after_sha256": "37fcd1704ccfaeb38d1de183472bf632a726e737249dbd91b71e4a0b82b1f755",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.017
+  },
+  {
+   "match": "O8/c64-c90-qualifier",
+   "fixture": [
+    64,
+    90,
+    21,
+    2
+   ],
+   "answers": "PlayOn",
+   "steps": 9438386,
+   "digest": 9262796173749544124,
+   "events": 990,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "47a23b777739a2c32d658a0149d5c12f428cee917d63acfa0ba9b3b2a814dba0",
+   "result_sha256": "ae9b46755b0c89d201b66390b33c02b65c0350bc6d2b6b0d66f450f2f206a198",
+   "after_sha256": "1a719e8b1a0e75394ce138c1a5d70c2112f5c940ea05a8a03b6459e2ea42dc51",
+   "given": [],
+   "options": [
+    "delay_byte",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.557
+  },
+  {
+   "match": "R/quick-hard-1",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 182848,
+   "digest": 8918651100594564086,
+   "events": 124,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "034023ebd7a6f6d2d81edd03b1d219b2a0302db65950bd9914ffeed8ed657d29",
+   "result_sha256": "1431165db21840eb24afbe0a31252c6b9ee2edb366bdfaffc6c1f056a079381a",
+   "after_sha256": "e915ee2e3a325d18f1784e73523f3e68bcc903d5272a1efb0d4f5fc07fdc77ec",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.196
+  },
+  {
+   "match": "R/quick-hard-2",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 176694,
+   "digest": 12716578785688461323,
+   "events": 111,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "9fbb1e2d3c3ab04e179a1188f3ce72b58b90d8189d7f8f34989a38ee820ab480",
+   "result_sha256": "b3096ec436634cb5c6966c208f9f36287defe98de1231a1d1299840f191eb93e",
+   "after_sha256": "1e82ffe6a0178a9701d74532f7b82ecce5ac9d2e7117ba913d8762c73caeaa6a",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.159
+  },
+  {
+   "match": "R/quick-hard-3",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 325442,
+   "digest": 11542950876193935732,
+   "events": 211,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "8a89d1681137c9d5303718814600fda1787ab268f5b2fe6220c0c49fca052f18",
+   "result_sha256": "374ac3f917985015107558d66006a58e86229dfe24b729d3551a0b9fcea8dfa7",
+   "after_sha256": "630cee1734ff757ac3f93cd82fb02a8a05f25426d418b5da4c0422516c08117d",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.289
+  },
+  {
+   "match": "R/quick-hard-4",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 180328,
+   "digest": 2929613102513744112,
+   "events": 118,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "04c68b275e780abc8af8ae3ae3f147f293ae8ca93bf3cca00ba5a0454f8e4211",
+   "result_sha256": "282c694995e4b0bcf68a97695d50fd304053af8f547231554fea4367a0f18608",
+   "after_sha256": "6de1c169e707656b79091f4c67d73b5c55bbd4a050081e297b6cc11bd8fe6e56",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.199
+  },
+  {
+   "match": "R/quick-hard-5",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 181446,
+   "digest": 12574951708294335381,
+   "events": 125,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "f9fa3618c9f9a83bc78a1d76a269ad19e49f3be8847bc0fea63f1568566a32ae",
+   "result_sha256": "45d37860b2b008935ed857a2d9631c22140a1e2be821e69055f6a1fae4ad9e7a",
+   "after_sha256": "28b84a0ef55ff3fea881efd19d161eebbb320c4033f85203cb4780b2465ab4d7",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.198
+  },
+  {
+   "match": "R/quick-hard-6",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 182496,
+   "digest": 18211127145600104786,
+   "events": 127,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "998807e1ec546541e15e60128a46b9a827150f4bf8c21fd4a6057f3d95be42fd",
+   "result_sha256": "cd73ec843a049cc9f95e9ae734bb1a90630e579b4a49ef9277dc41163edbfdd9",
+   "after_sha256": "d3a36d7bab9c09f5399f3208ac13903c379595f55d355d6dbfe903c79a116e2a",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.186
+  },
+  {
+   "match": "R/quick-hard-7",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 179190,
+   "digest": 11760700887964617933,
+   "events": 123,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "683536c2cb2eafc97c523a7f4ec366c111414c89b9545806a1e690caa76d31da",
+   "result_sha256": "d270513b0c59420c1ca84e2beb8c89b6142bdd94f5e203980a70e29f2be3472b",
+   "after_sha256": "c47141ba3428489e0bb0088114cd6730896f59fd0f43d48ee49033fb59ba955f",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.178
+  },
+  {
+   "match": "R/quick-tired-8",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 179878,
+   "digest": 1667082645983292142,
+   "events": 116,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "f4d1b4cb6010a1aa6cb9af1b4fe94d2c712f70344366bb6ecb99e9013f683e30",
+   "result_sha256": "4a17b1d15ea64ce469b0c8dafdbc276b1934fb137c36cc62087b32e11799e179",
+   "after_sha256": "2140b8b9f02da18d7fb50b213993f64508ca72274e2d7d4a12a7e7a05068893d",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 0.208
+  },
+  {
+   "match": "R/quick-zero-budget-28",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "Quick",
+   "steps": 178318,
+   "digest": 122331778230872874,
+   "events": 122,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off"
+   ],
+   "events_sha256": "278d186afdb1a3dd4396e1874b4f10ce4cd08421cc4316a5654a7d7892640846",
+   "result_sha256": "27ed9bb06a800f3352cc460e6f0153cfd1b08b48e9f129a66e60401dfcabd6b6",
+   "after_sha256": "b217377f883d0c6f9acffbd9b1684cdc69775df758503737499a7f03676da5fe",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed",
+    "substitutions"
+   ],
+   "differs": [],
+   "run_seconds": 0.194
+  },
+  {
+   "match": "R/watched-away-hard-4",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10095986,
+   "digest": 10309353497816840530,
+   "events": 1170,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "half_time",
+    "injury",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "04554cfb650d87ecec8f20d232cc9701af48665543d3c9f088700adcdcf72961",
+   "result_sha256": "e7326afc5fa9de6785788ce27a8f520bff3a75c4b590e5a6f17e0a453ac034bf",
+   "after_sha256": "5ad91c3ab5137a2882f39e145f9c12e2909cd4b0446a2186535583b3819f74e1",
+   "given": [],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.913
+  },
+  {
+   "match": "S/decisions-70",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "Decisions",
+   "steps": 10136188,
+   "digest": 11109081081211718141,
+   "events": 1162,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "refused",
+    "substitution",
+    "substitution_requested",
+    "tactics"
+   ],
+   "events_sha256": "27f1899f20ce65e842480aadb5147a2611f01e88fae5205bde8386fce611519d",
+   "result_sha256": "c27be92594beae267f75c694c4f1401a0adaa63f72669e5f66636ea2f5706be2",
+   "after_sha256": "65b693017ec8f40c6bb1da8adc82e9cab69aa5876af34fbbc326ae999a53009d",
+   "given": [
+    "pause",
+    "substitutions",
+    "tactics"
+   ],
+   "options": [
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.175
+  },
+  {
+   "match": "S/decisions-quick-60",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "Quick",
+   "steps": 6233228,
+   "digest": 5280538846521698871,
+   "events": 789,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "substitution",
+    "substitution_requested",
+    "tactics"
+   ],
+   "events_sha256": "f3d43231a4404c0b2f969fc5c5adfb1a334f63be27f8200657353e0303ab127b",
+   "result_sha256": "99a2c95e0c473ddb897c6629edaac869029aa5e7fcbb41b55e956a2e0aa0e8e5",
+   "after_sha256": "b5e53fa660315b4abff5edaa7b6478e1c0d413d8d9d31c4162a2359516b1db25",
+   "given": [
+    "pause",
+    "quick",
+    "speed",
+    "substitutions",
+    "tactics"
+   ],
+   "options": [
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 4.112
+  },
+  {
+   "match": "S/hard-4",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9640990,
+   "digest": 14136833513922866796,
+   "events": 1243,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "sending_off",
+    "substitution"
+   ],
+   "events_sha256": "ad9a2fa9ef9f3242799bfeb78ace0147f5bd59cb6b4586e1f2fe6b082816c0ea",
+   "result_sha256": "0eed87929bb5a5ff4bf7ce34bd9d8aa1b4be9099598e00782116c7e65198430d",
+   "after_sha256": "9bc93e8417bf578445bd3d9f1c7c7c74b6cd47c455960d45e45bd53ec6352823",
+   "given": [],
+   "options": [
+    "countries",
+    "players",
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 7.099
+  },
+  {
+   "match": "S/injury-70",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9949352,
+   "digest": 13213343354812991832,
+   "events": 1248,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "69c11e5afba5c8cc557aa0933b42a8167cb2a5b5ce31233bf36b9ab1f7c1319b",
+   "result_sha256": "8be36f24be002000367b9bb3a4a2f4a7bbe41d7b977841bcc0daea714e151625",
+   "after_sha256": "46f82a7e93fe0f7efbdacd1d84b022f08cfe674b34df27f3388e8e1713148a74",
+   "given": [],
+   "options": [
+    "record_draws",
+    "seed"
+   ],
+   "differs": [],
+   "run_seconds": 6.641
+  },
+  {
+   "match": "S/ko-30-extra-time",
+   "fixture": [
+    7,
+    19,
+    30,
+    200
+   ],
+   "answers": "PlayOn",
+   "steps": 13022488,
+   "digest": 4690005066254882212,
+   "events": 1467,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "half_time",
+    "injury",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "ac1c83c8d9d2f2a97442fcdec00a9bb820b50953e309c374fe6e73782e599010",
+   "result_sha256": "9cab39820da5139e4873c1bd8cf9ee62c1f7dd985ec38bee56fc5564f3a194c7",
+   "after_sha256": "c7d4501fe743cab19d88fcf2a4ab6411a51998e99a636a4bf340da9fc5dd4883",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 9.424
+  },
+  {
+   "match": "S/ko-39-budget-5",
+   "fixture": [
+    7,
+    19,
+    39,
+    200
+   ],
+   "answers": "Knockout",
+   "steps": 14370708,
+   "digest": 3778827594699816659,
+   "events": 1731,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "injury",
+    "minute",
+    "shootout",
+    "shootout_kick",
+    "substitution",
+    "tactics"
+   ],
+   "events_sha256": "bd028c44220deb591640c2f970f8337186b3d98ae3afe4e2be6f747338b0a617",
+   "result_sha256": "63ee4a570f678c9e93326d2c8dc5baf15048ba14e5acae2afafd24a548641e7b",
+   "after_sha256": "64154ffd529b7fdf62c093fce25c9cb2f26c71acc8f2a84d7689714619150747",
+   "given": [
+    "shootout_order",
+    "substitutions",
+    "tactics"
+   ],
+   "options": [
+    "record_draws",
+    "substitutions"
+   ],
+   "differs": [],
+   "run_seconds": 10.709
+  },
+  {
+   "match": "S/ko-42-quick-g19",
+   "fixture": [
+    7,
+    19,
+    42,
+    200
+   ],
+   "answers": "QuickAtHalfTime",
+   "steps": 5391214,
+   "digest": 4135764621213838130,
+   "events": 725,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "half_time",
+    "minute",
+    "shootout",
+    "shootout_kick",
+    "substitution"
+   ],
+   "events_sha256": "086a158450f8b5b8e62e24371fefa0d1973836b5ef81ced5804aea61c000ebdb",
+   "result_sha256": "9561bc16d62061e1676ca0e7a2100aa29f05ff1282c8e6edd80c6cdea91cec6b",
+   "after_sha256": "eed40895332c9b455cc16b00967d1626ef47e69760910e49c36494ffa7859cd7",
+   "given": [
+    "quick"
+   ],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 3.787
+  },
+  {
+   "match": "S/ko-42-sudden-death",
+   "fixture": [
+    7,
+    19,
+    42,
+    200
+   ],
+   "answers": "PlayOn",
+   "steps": 13828878,
+   "digest": 3240461749927661873,
+   "events": 1621,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "half_time",
+    "minute",
+    "shootout",
+    "shootout_kick",
+    "substitution"
+   ],
+   "events_sha256": "2f54a90a3f52f2a12a910a48e5afd00591647e3d543f4d2ee72e83c7d01b66f8",
+   "result_sha256": "db920e0403d38e1afc6392bfb721a2733e5c775e411a9360ff0fd537ed56a336",
+   "after_sha256": "e1d6313a72bc9b1749b490e09feda9fa520c92f8d29899686e431773f756a735",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 10.355
+  },
+  {
+   "match": "S/ko-53-quick",
+   "fixture": [
+    7,
+    19,
+    53,
+    200
+   ],
+   "answers": "QuickAtHalfTime",
+   "steps": 5685196,
+   "digest": 7668775080746956281,
+   "events": 735,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "shootout",
+    "shootout_kick",
+    "substitution"
+   ],
+   "events_sha256": "3b0bd31b9ee0117824d50720172aba5eaea31de1680db73c021e8124b2fc1193",
+   "result_sha256": "e03df22613e3ef5528ad34b40c5ac73b10dce0c183b4817a9bbd9bf31f0a8a4e",
+   "after_sha256": "ced4244d1dbb74172c0558c141a1319734719216dd937f5960c88a7f88d68d91",
+   "given": [
+    "quick"
+   ],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 3.765
+  },
+  {
+   "match": "S/ko-9-quick",
+   "fixture": [
+    7,
+    19,
+    9,
+    200
+   ],
+   "answers": "QuickAtHalfTime",
+   "steps": 6207376,
+   "digest": 4132648892461774602,
+   "events": 831,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "sending_off",
+    "shootout",
+    "shootout_kick",
+    "substitution"
+   ],
+   "events_sha256": "5eb9e5d795bb47f996c045463393123390a4821abdfa9e98865a92a9e7058de5",
+   "result_sha256": "6929bdf4e94e4e07cbc249fa7f7b44aa5f61849ef9ad4f6b40f38ee3722fd419",
+   "after_sha256": "a8d0a1bb73259b637aad63055fa7a1a2b8a830751e215111b24a323cf2f20fde",
+   "given": [
+    "quick"
+   ],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 4.497
+  },
+  {
+   "match": "S/no-managed-side",
+   "fixture": [
+    1,
+    2,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 10508484,
+   "digest": 18150844758381917501,
+   "events": 1181,
+   "event_kinds": [
+    "commentary",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "a1d6b2aaa19066d78690236a8d90ec9a31ed3f2ae364a1c0d5b17bab2e1db49d",
+   "result_sha256": "f906f7fdb43b23d49c11a492f75026e57a13e5160f13430079218431c38f4b78",
+   "after_sha256": "c2a5e8ff182887940ccd8def28383fc5cb0d7d3a9fc90a678b9f47223b70e17c",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 7.683
+  },
+  {
+   "match": "S/qualifier-21",
+   "fixture": [
+    7,
+    19,
+    21,
+    2
+   ],
+   "answers": "PlayOn",
+   "steps": 9562830,
+   "digest": 2242154583105371345,
+   "events": 1124,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "bbecbdafd383204bd12676a21d98549e69b56cc0611c72c5838184734f67302a",
+   "result_sha256": "9872df561b6f29c3f3a60b2d7aab8827c961748371d79f0ffa3aad228c668729",
+   "after_sha256": "413977b665ae967c766bff9c9b28850ee06cec7825a967477c3f10b21ec474c0",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 6.927
+  },
+  {
+   "match": "S/quick-1",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "Quick",
+   "steps": 178160,
+   "digest": 2679400843498763572,
+   "events": 114,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "d15b05991492e297129e776a37359d07bcbb02c5911aac5826fe64d626c63f77",
+   "result_sha256": "e976217425c5af0a6c9e037eaa033f5d6dcf91ca7916e8ad62e6e112ed6abaf2",
+   "after_sha256": "9f6d1fccf11522940acc98f069468360adea016b1318bb2a8e998ecb7e4b0028",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 0.193
+  },
+  {
+   "match": "S/quick-30",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "Quick",
+   "steps": 3051178,
+   "digest": 10246999917594449213,
+   "events": 436,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "b9d5602bd72e0fdf18e73f631bfdd97a02934a5b9084c436125fbafd35d5dc96",
+   "result_sha256": "6da8b6e3b551ea0630a07fb144854e00723c278a0aac7fe77f0a11b4ed3a5a5d",
+   "after_sha256": "13361106eeeba8ee0bb02bc0e0ff37661b3c2867256fa2dde1f8d479a89c2501",
+   "given": [
+    "pause",
+    "quick",
+    "speed"
+   ],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 2.226
+  },
+  {
+   "match": "S/reference",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "PlayOn",
+   "steps": 9561626,
+   "digest": 8431050255714278185,
+   "events": 1124,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "36ae0b23578d61d202c6e59a128261270b15741bb8305bc2097ed650e0ac9b7b",
+   "result_sha256": "e77e0c599bfa3736bb2480e4f85d0dce178065b60d58b5ecc7c9c88f6c2aff01",
+   "after_sha256": "ca8e24f231cb270fb43aed271599b5f0332e82194dd1a5221db92ba9d375b9a1",
+   "given": [],
+   "options": [
+    "record_draws"
+   ],
+   "differs": [],
+   "run_seconds": 7.198
+  },
+  {
+   "match": "S/set-piece-taker",
+   "fixture": [
+    7,
+    19,
+    21,
+    1
+   ],
+   "answers": "SetPieceTaker",
+   "steps": 9854574,
+   "digest": 17952217150659147453,
+   "events": 1186,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "set_piece",
+    "substitution"
+   ],
+   "events_sha256": "4f3b30072e079167bf9f137e341c4b62e6e2c08db41ac417fe4fd37b5644e620",
+   "result_sha256": "3f97d465e1fec0f2755510ff32af86fbcbd84eb2f092b12619a9daf79fc11c7f",
+   "after_sha256": "59b9a24b3ad478c70b4686d77249290a6de97a74f6d29c229dabd86bb8a46603",
+   "given": [
+    "taker"
+   ],
+   "options": [
+    "record_draws",
+    "set_piece"
+   ],
+   "differs": [],
+   "run_seconds": 6.651
+  },
+  {
+   "match": "kind-1",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "default",
+   "steps": 9773114,
+   "digest": 16906994555817884143,
+   "events": 1055,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "33d311a5d578a61217d6d758a9630720c1e543dee85e516730618b752354fdba",
+   "result_sha256": "a7aa72a7db259022791e021c1ef2db005f65709f5b43b0a49e09c7b5ebc7035e",
+   "after_sha256": "7e7fffba0b1a265da4b19607f445bf98124a5f4995e51dee5ef7709f9ea4eec0",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.157
+  },
+  {
+   "match": "kind-101",
+   "fixture": [
+    7,
+    19,
+    40,
+    101
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 11498763866855611359,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "c56d211e97cec7de025771c0837701d62bfdaa270fbfe24358b9561269e5ef87",
+   "result_sha256": "758218fbd6941fe78446f640c4740b0b1bdd68e66c10c49c9a91293147154ca0",
+   "after_sha256": "1927d39edad30d9fd8b721718de1510d0070626be53d9b8030d5237dd8ad815c",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.878
+  },
+  {
+   "match": "kind-102",
+   "fixture": [
+    7,
+    19,
+    40,
+    102
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 4438485269800995831,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "87ce13b11c9df0622d4a02e57edcbda45316b57c7e39cb619506bde1bca9a0cc",
+   "result_sha256": "a986fd7fd956ddd6c1ce65978af582cc7e865d1253edebd7aa18a248e97100af",
+   "after_sha256": "e79b49ccf135af428840cff483f37cf50a699becedd18fb30bee1dd29b3dbe66",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.899
+  },
+  {
+   "match": "kind-103",
+   "fixture": [
+    7,
+    19,
+    40,
+    103
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 13717387472646967695,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "e561570238d8e2a68f21a70b4ed6e3c6434163b0b330cc7cd3175a21e48b415e",
+   "result_sha256": "f4e12b80413e7590d5df62e46bd571653086b8cd48ea4bec658ae3ac04e44faa",
+   "after_sha256": "b0c32097244bd88952898039529329cf83965e5af6bd5ace2e861403f301c61d",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.926
+  },
+  {
+   "match": "kind-2",
+   "fixture": [
+    7,
+    19,
+    40,
+    2
+   ],
+   "answers": "default",
+   "steps": 9790332,
+   "digest": 17193546818843347199,
+   "events": 1033,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "ca88b6e3895e516db0db3a0d4d22a21c69ef8dd2def4e280ee95cee3db488e13",
+   "result_sha256": "835a45925d7208bae08dea7a635171ff925637a9c548e9048a96cb794f8df732",
+   "after_sha256": "ab7a9a2086e1930f7e38e95f538ca33534121ce4817d42f6126c5875e8ac12be",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.934
+  },
+  {
+   "match": "kind-200",
+   "fixture": [
+    7,
+    19,
+    40,
+    200
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 17996366853321778030,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "2fca9eef9dc04efa431f91897b8b44fffbedb183b7a3255cd64de6b4d7b42149",
+   "result_sha256": "82465904d40cdf2dc7a0bfe0ada05942a021e1b02e20891413e3a1b84ddc4ec2",
+   "after_sha256": "7a98e5ba1c069817de88ff3bfcc03ddbcf6fb51882da181a25f9943b050b204d",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.562
+  },
+  {
+   "match": "kind-201",
+   "fixture": [
+    7,
+    19,
+    40,
+    201
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 17611563563348123387,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "c56d211e97cec7de025771c0837701d62bfdaa270fbfe24358b9561269e5ef87",
+   "result_sha256": "91ddf3e677dff058db519ae9523ded7b42ba70a25e296fd16ac9eeb635be029d",
+   "after_sha256": "1bb0729f7bf5fbf8f7a4d80cd243c8868e61524bcbd308cffe88cfd028ed9430",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.251
+  },
+  {
+   "match": "kind-202",
+   "fixture": [
+    7,
+    19,
+    40,
+    202
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 17229724392004612272,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "87ce13b11c9df0622d4a02e57edcbda45316b57c7e39cb619506bde1bca9a0cc",
+   "result_sha256": "1e98c85d0d19c4ef1f1de01988f93fbe5c97c8d8d8c7761b9cd130096f29658c",
+   "after_sha256": "1abb4501d58837fddcb760fc9e9520239a20fe19a9b99a4d1da93341b8fd9f13",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.941
+  },
+  {
+   "match": "kind-203",
+   "fixture": [
+    7,
+    19,
+    40,
+    203
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 7225880452609030629,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "e561570238d8e2a68f21a70b4ed6e3c6434163b0b330cc7cd3175a21e48b415e",
+   "result_sha256": "0a4b568754828ab095f167540db52cfc62c93e0d9bf81e43fd94fff2f7fb92a5",
+   "after_sha256": "94d581706c49550ad3a97c6b4221ed375b8c3ac8fabe0f8b3e6a5ff54c798955",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.093
+  },
+  {
+   "match": "kind-3",
+   "fixture": [
+    7,
+    19,
+    40,
+    3
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 2972771679675035550,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "de654bc253ee30769fdf7454ef80408a627315484e1b55f8a5e84191735923db",
+   "result_sha256": "883b8bac548380cbc117f8cf45c778eed8ca09ab122744c562755b3ffc635684",
+   "after_sha256": "814d2cf9828f77737b03851e95830e8735feb527b762e00b7718eedaec3fc223",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.478
+  },
+  {
+   "match": "kind-5",
+   "fixture": [
+    7,
+    19,
+    40,
+    5
+   ],
+   "answers": "default",
+   "steps": 9790328,
+   "digest": 15952578643405726917,
+   "events": 1033,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "ca88b6e3895e516db0db3a0d4d22a21c69ef8dd2def4e280ee95cee3db488e13",
+   "result_sha256": "612564ef939ed8d111162bd859f8df0a7ed2dd9b7b751fa5b6c1ed4490cf1d69",
+   "after_sha256": "d440bd32e9a684773d5fde065f113875bc1a4df10b2d6c89bf2cd8f4602cc9bf",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 8.105
+  },
+  {
+   "match": "kind-6",
+   "fixture": [
+    7,
+    19,
+    40,
+    6
+   ],
+   "answers": "default",
+   "steps": 9790328,
+   "digest": 3833480099371919470,
+   "events": 1033,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "73f1dc32b9849d4368ee05584dadbc2be901b694d7ad45ad8c936b19bf6aa224",
+   "result_sha256": "e604b2b20c38e003be25180e61fbb03442e6bcc2cec09ecc7430ea616ac7d317",
+   "after_sha256": "62310ed324c1bbc374098c4f1d88f4798c985332f796aaa36664b0a0761c982e",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.139
+  },
+  {
+   "match": "kind-7",
+   "fixture": [
+    7,
+    19,
+    40,
+    7
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 13982226203060465070,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "de654bc253ee30769fdf7454ef80408a627315484e1b55f8a5e84191735923db",
+   "result_sha256": "28d84671fc121eb2d636605c75fa96f282f4e3e65a62264457bdbed7b47508d1",
+   "after_sha256": "c46ceb785c92eca92c8546c165c571bc2d50f481d02a4fc32b2407666e3597d9",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 9.691
+  },
+  {
+   "match": "kind-8",
+   "fixture": [
+    7,
+    19,
+    40,
+    8
+   ],
+   "answers": "default",
+   "steps": 9862414,
+   "digest": 12891604038272345371,
+   "events": 1154,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "4de314ba1e6c701ec8d9f73df51dbe5e4563ceb40f0db5464798f46064b5d675",
+   "result_sha256": "d5512c3449eeaa2192b7b0b62d5b6f64002ae4cf2e55cce506a659bb935e2bcb",
+   "after_sha256": "97ff255c61c9aff8ce64fc56b9a3327fc0bf7f71ffcd2036f6142dcfeb8acf4b",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 9.705
+  },
+  {
+   "match": "kit-draws",
+   "fixture": [
+    7,
+    19,
+    40,
+    102
+   ],
+   "answers": "kit-draws",
+   "steps": 10074682,
+   "digest": 9528338126678423020,
+   "events": 975,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "set_piece",
+    "substitution",
+    "tactics"
+   ],
+   "events_sha256": "5cecb95e536028d0cd12ea907c12c935eb6131dde5a4857c314dc4db5bc55ff9",
+   "result_sha256": "988847c596cba9d806f5032923f0b6b50f303a4cf79de264aa6b3a854b9908a6",
+   "after_sha256": "bb241027bfb04b0bc0d8244747e789b5483dbf928fef2b0901b9aa93af8f5a92",
+   "given": [
+    "pause",
+    "tactics",
+    "taker"
+   ],
+   "options": [
+    "record_draws",
+    "set_piece"
+   ],
+   "differs": [],
+   "run_seconds": 10.466
+  },
+  {
+   "match": "kit-options",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-options",
+   "steps": 9604684,
+   "digest": 9052472050633072901,
+   "events": 1163,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "b457d2c3a6a5d3a7b328fc9ba1ccd7f9e1a1059e3c9313edf5274474d4bcf3be",
+   "result_sha256": "53b2f4687c602e06b572497dee3d22c8c6bf9612656bc0d48ea932a1b410b4d9",
+   "after_sha256": "5b23a4ba64ec2730e946af75a9d282329b28c10940b34f216edb347118ed0e0a",
+   "given": [],
+   "options": [
+    "captain",
+    "delay_byte",
+    "seed",
+    "substitutions",
+    "managed from the image"
+   ],
+   "differs": [],
+   "run_seconds": 7.072
+  },
+  {
+   "match": "kit-order",
+   "fixture": [
+    7,
+    19,
+    39,
+    200
+   ],
+   "answers": "kit-order",
+   "steps": 13555110,
+   "digest": 14327591508508228655,
+   "events": 1637,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "069d4565b83bc032d5d0e58404ca1706a87c6b59a793538dd5f64eb2df336cff",
+   "result_sha256": "13e83ff8880791c4a9ac9210a40297ac7962e18fab9c9816d184d213d8252f1d",
+   "after_sha256": "fbfc730c26fad219c32058f632713b87b9bd1c394299c2f71259749cdf23dca2",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 10.122
+  },
+  {
+   "match": "kit-pauses",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-pauses",
+   "steps": 7221216,
+   "digest": 2783623563142833058,
+   "events": 923,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "player_tactics",
+    "position",
+    "substitution",
+    "substitution_requested",
+    "tactics"
+   ],
+   "events_sha256": "c38b279cb49a0115258ed055a608e5f51a814d2f15292a7212ba3710d5c1fcbd",
+   "result_sha256": "833556f683fbcd03345ebe7e7ad1a633dd83d1fa5c15f32833f55e781215fb98",
+   "after_sha256": "d63c92d46bc0474d2317543da00017f43b148defa807a9f39955f0ec418eb114",
+   "given": [
+    "marking",
+    "own_tactics",
+    "pause",
+    "positions",
+    "quick",
+    "speed",
+    "substitutions",
+    "tactics"
+   ],
+   "options": [],
+   "differs": [],
+   "run_seconds": 5.317
+  },
+  {
+   "match": "kit-personal",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-personal",
+   "steps": 9412584,
+   "digest": 12411351190911906753,
+   "events": 1017,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "player_tactics",
+    "position",
+    "refused",
+    "substitution"
+   ],
+   "events_sha256": "e8ab8c08ffae4077da2efd6520990c485da1200bcb0f248713a7e422f726cb04",
+   "result_sha256": "d4ab8e97f0f922198f0c19ea8edb42d6f0d4dbda936f05fab81256f99a316c98",
+   "after_sha256": "b3be1d28851c429860f7c15a784acbeffad9e1b0c4454f78efa8c8d024db95da",
+   "given": [
+    "marking",
+    "own_tactics",
+    "positions"
+   ],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.425
+  },
+  {
+   "match": "kit-refused",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-refused",
+   "steps": 9698532,
+   "digest": 15972942176263621205,
+   "events": 1063,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "d200876535d3c42421936a785027ec11aa45dc1659087b0da70d6951c208c360",
+   "result_sha256": "7a0349e8f69603d9c71ddd076139bb6d97449dc92f76dc50eceee742aa78a04c",
+   "after_sha256": "a179a96abb00e185dded4811f4dffd52c9cd6ffb6a4da9c22f7ef16fc79847ff",
+   "given": [
+    "substitutions"
+   ],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.068
+  },
+  {
+   "match": "kit-speed",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-speed",
+   "steps": 9775144,
+   "digest": 16474010276826412318,
+   "events": 1057,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "ea8467de2c79b1b06c0a1b478c12bef7587f1a9be503ac710d0570a310cabe8c",
+   "result_sha256": "68bf2e69684b340eec8af1622ca8a0bbb129c0e7042f4cf002a0832570ea12d2",
+   "after_sha256": "c00aef1b22a9aef05c767955e1907a5ac7772e308acc6b8458e14f79f89e0d4d",
+   "given": [
+    "pause",
+    "speed"
+   ],
+   "options": [],
+   "differs": [],
+   "run_seconds": 6.955
+  },
+  {
+   "match": "kit-tail",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-tail",
+   "steps": 9772103,
+   "digest": 931753878099848640,
+   "events": 1055,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "33d311a5d578a61217d6d758a9630720c1e543dee85e516730618b752354fdba",
+   "result_sha256": "748a3b11a04b36444cf3fa42980d00d23a9a130347a0036bb682ee26a6ad6bb5",
+   "after_sha256": "850e8d384eca92936251757044df694ee18d0e825ea470103f8bffd36d918d88",
+   "given": [],
+   "options": [
+    "no tail"
+   ],
+   "differs": [],
+   "run_seconds": 7.274
+  },
+  {
+   "match": "kit-ticks",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "kit-ticks",
+   "steps": 398806,
+   "digest": 274819138485106494,
+   "events": 385,
+   "event_kinds": [
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution",
+    "tick"
+   ],
+   "events_sha256": "ad24292ce13858c0a7c3a87ab8d0033104659d297fc1e377e22ba32006ea5ae7",
+   "result_sha256": "8eeb54e5cfce88ca8f58efdbcede1a5504b6d065cab3793d17c86a4e0d0adce6",
+   "after_sha256": "44f7be2c158b946b834bf120f8304e1d4690b32de57afbc0ba9d25afbd4fb238",
+   "given": [
+    "pause",
+    "quick"
+   ],
+   "options": [
+    "ticks"
+   ],
+   "differs": [],
+   "run_seconds": 0.364
+  },
+  {
+   "match": "knockout-penalties",
+   "fixture": [
+    7,
+    19,
+    39,
+    200
+   ],
+   "answers": "knockout",
+   "steps": 14370708,
+   "digest": 3778827594699816659,
+   "events": 1731,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "extra_time",
+    "full_time",
+    "goal",
+    "goal_disallowed",
+    "half_time",
+    "injury",
+    "minute",
+    "shootout",
+    "shootout_kick",
+    "substitution",
+    "tactics"
+   ],
+   "events_sha256": "bd028c44220deb591640c2f970f8337186b3d98ae3afe4e2be6f747338b0a617",
+   "result_sha256": "f387bc6861572d8247d96ace67155d99c3c0469ca1bfeca16d05b1c47ea0d2d4",
+   "after_sha256": "64154ffd529b7fdf62c093fce25c9cb2f26c71acc8f2a84d7689714619150747",
+   "given": [
+    "shootout_order",
+    "substitutions",
+    "tactics"
+   ],
+   "options": [
+    "substitutions"
+   ],
+   "differs": [],
+   "run_seconds": 10.536
+  },
+  {
+   "match": "state-friendly",
+   "fixture": [
+    7,
+    19,
+    40,
+    1
+   ],
+   "answers": "default",
+   "steps": 9773114,
+   "digest": 16906994555817884143,
+   "events": 1055,
+   "event_kinds": [
+    "booking",
+    "commentary",
+    "decision",
+    "end",
+    "full_time",
+    "goal",
+    "half_time",
+    "minute",
+    "substitution"
+   ],
+   "events_sha256": "33d311a5d578a61217d6d758a9630720c1e543dee85e516730618b752354fdba",
+   "result_sha256": "a7aa72a7db259022791e021c1ef2db005f65709f5b43b0a49e09c7b5ebc7035e",
+   "after_sha256": "7e7fffba0b1a265da4b19607f445bf98124a5f4995e51dee5ef7709f9ea4eec0",
+   "given": [],
+   "options": [],
+   "differs": [],
+   "run_seconds": 7.409
+  }
+ ]
+}

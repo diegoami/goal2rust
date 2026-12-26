@@ -5484,5 +5484,105 @@ class T75Family(unittest.TestCase):
             self.assertIsNone(ask())
 
 
+class T76Kit(unittest.TestCase):
+    """T76: the Rust kit's receipt, the recorder of what a kit needs and produces, and the comparison (no private data here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def rows(self):
+        return json.loads((self.ROOT / 'out' / 'T76' / 'm1-kit-v1.json').read_text())['matches']
+
+    def test_the_kit_dispatches_to_the_ports_the_oracle_installs(self):
+        from original_match.port import load
+        text = (self.ROOT / 'crates' / 'core' / 'src' / 'kit' / 'installed.rs').read_text()
+        listed = re.findall(r'"([0-9A-F]{3,4}:[0-9A-F]{4})"', text)
+        self.assertEqual(listed, sorted(a for reg, _ in load(['all']) for a in reg.entries))
+
+    def test_every_match_of_t74_t75_and_the_further_ones_is_equal_with_every_answer_given(self):
+        import match_receipt
+        import match_record
+        rows = self.rows()
+        names = {r['match'] for r in rows}
+        t75 = {r['match'] for r in json.loads((self.ROOT / 'out' / 'T75' / 'm1-all75-v1.json').read_text())['matches']}
+        self.assertEqual(names, set(match_record.MATCHES) | t75 | set(match_record.KIT_MATCHES))
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(match_receipt.check_kit(rows), [])
+
+    def test_a_match_that_differs_or_an_answer_nobody_gives_fails_the_receipt(self):
+        import match_receipt
+        rows = self.rows()
+        self.assertEqual(match_receipt.check_kit([rows[0] | {'differs': ['events']}] + rows[1:]), [f"{rows[0]['match']} differs in ['events']"])
+        without = [r | {'given': [g for g in r['given'] if g != 'marking'], 'options': [o for o in r['options'] if o != 'ticks']} for r in rows]
+        self.assertEqual(match_receipt.check_kit(without), ["answers no match gives: ['marking']", "options no match gives: ['ticks']"])
+
+    def test_every_output_of_the_rust_kit_is_compared(self):
+        import base64
+        import zlib
+        import match_receipt
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, work = Path(tmp) / 'python', Path(tmp) / 'rust'
+            folder.mkdir(), work.mkdir()
+            (folder / 'record.json').write_text(json.dumps({'steps': 3, 'digest': 9}))
+            after = {'load': 1, 'initialised': []}
+            for name, value in (('events.json', [1]), ('result.json', {'a': 1}), ('after.json', after)):
+                (folder / name).write_text(json.dumps(value))
+            for folder_, python, rust, data in ((folder, 'python.bin', 'rust.bin', b'm'), (folder, 'python.txt', 'rust.txt', b'r')):
+                (folder / python).write_bytes(data)
+                (work / rust).write_bytes(data)
+            (folder / 'after.bin').write_bytes(b'memory')
+            (work / 'rust-events.json').write_text('[1]')
+            (work / 'rust-result.json').write_text('{"a": 1}')
+            state = lambda memory, **more: json.dumps(after | more | {'memory': base64.b64encode(zlib.compress(memory)).decode()})
+            (work / 'rust-after.json').write_text(state(b'memory'))
+            good = 'ok steps 3 digest 9 seconds 1.0'
+            self.assertEqual(match_receipt.differences(folder, work, good), [])
+            self.assertEqual(match_receipt.differences(folder, work, 'ok steps 3 digest 8 seconds 1.0'), ['steps or digest'])
+            for name, text, what in (('rust.bin', 'M', 'memory'), ('rust.txt', 'R', 'registers'), ('rust-events.json', '[2]', 'events'),
+                                     ('rust-result.json', '{"a": 2}', 'result'), ('rust-after.json', state(b'memorY'), 'records_after'),
+                                     ('rust-after.json', state(b'memory', load=2), 'records_after')):
+                kept = (work / name).read_bytes()
+                (work / name).write_text(text)
+                self.assertEqual(match_receipt.differences(folder, work, good), [what], name)
+                (work / name).write_bytes(kept)
+            (work / 'rust-after.json').unlink()
+            self.assertEqual(match_receipt.differences(folder, work, good), ['records_after'])
+
+    def test_the_recorder_keeps_what_the_kit_was_given_and_answered(self):
+        import types
+        from unittest import mock
+        import match_record
+        from original_match import match as M
+
+        class Match:
+            def __init__(self, image, fixture, **options):
+                pass
+
+            def events(self):
+                yield types.SimpleNamespace(kind='decision', minute=45, score=(1, 0), data={'context': 'half_time'})
+                self.answer()
+
+            def answer(self, **args):
+                pass
+
+            def pause(self):
+                pass
+
+        image = types.SimpleNamespace(state=lambda: {'state': 1})
+        fixture = types.SimpleNamespace(first=7, second=19, index=40, kind=1)
+        with mock.patch.object(M, 'Match', Match):
+            log = match_record.KitLog()
+            log.install()
+            m = M.Match(image, fixture, engine='port', timeout_s=1, managed=None, seed=0, ticks=False, tail=False, players=[b'\x01', b'\x02'])
+            for _ in m.events():
+                m.pause()
+        self.assertEqual(log.state, {'state': 1})
+        self.assertEqual(log.options, {'first': 7, 'second': 19, 'index': 40, 'kind': 1, 'seed': 0, 'tail': False, 'players': '0102'})
+        self.assertEqual(log.actions, [{'at': 1, 'kind': 'pause'}, {'at': 1, 'kind': 'answer', 'args': {}}])
+        self.assertEqual(log.events, [{'kind': 'decision', 'minute': 45, 'score': [1, 0], 'data': {'context': 'half_time'}}])
+
+    def test_every_planted_kit_fault_applies_once_and_was_caught(self):
+        import kit_mutants
+        self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T76' / 'm3-kit-mutants-v1.json')]), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

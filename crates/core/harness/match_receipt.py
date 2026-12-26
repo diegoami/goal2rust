@@ -2,16 +2,21 @@
 
     python3 match_receipt.py matches MATCHES OUT.json     replay every recorded match with the release `case` and compare
     python3 match_receipt.py timing MATCHES OUT.json      CPU seconds, one match at a time: the oracle under PyPy (unrecorded), the executor
+    python3 match_receipt.py kit MATCHES OUT.json         (T76) play every match with the Rust kit and compare all it produces
+    python3 match_receipt.py kit-timing MATCHES OUT.json  (T76) CPU seconds, the Rust kit and the Python kit under PyPy; resumable
     python3 match_receipt.py check OUT.json...            every compared match equal, every kernel adapter entered by some match
 
 `matches` needs the private match folders; `timing` also needs the oracle on PYTHONPATH and `.venv-pypy`."""
+import base64
 import hashlib
 import json
 import os
 import re
 import resource
+import shutil
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parents[1]
@@ -63,6 +68,117 @@ def matches(source, out):
         'stubs': len(stubs), 'stubs_not_entered': [a for a in stubs if a not in entered]}, indent=1) + '\n')
 
 
+# -- T76: the Rust kit ------------------------------------------------------------------------------------------------
+TABLES = ROOT / '.cache' / 'T07-tables'
+KIT_INPUTS = ('state.json', 'match.json', 'actions.json')
+ANSWERS = ('substitutions', 'tactics', 'positions', 'marking', 'own_tactics', 'quick', 'speed', 'shootout_order', 'taker')
+OPTIONS = ('seed', 'delay_byte', 'substitutions', 'players', 'countries', 'set_piece', 'ticks', 'captain', 'record_draws')
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+
+def state_memory(after):
+    """The records_after state's memory, decompressed, and the state without it."""
+    after = dict(after)
+    return zlib.decompress(base64.b64decode(after.pop('memory'))), after
+
+
+def differences(folder, work, log):
+    """What the Rust kit's outputs in `work` differ in from the recorded Python run in `folder`; `log` is `case --kit`'s line."""
+    record = read_json(folder / 'record.json')
+    found = []
+    if not log.startswith(f"ok steps {record['steps']} digest {record['digest']} "):
+        found.append('steps or digest')
+    for rust, python, what in (('rust.bin', 'python.bin', 'memory'), ('rust.txt', 'python.txt', 'registers')):
+        if not (work / rust).exists() or (work / rust).read_bytes() != (folder / python).read_bytes():
+            found.append(what)
+    for rust, python, what in (('rust-events.json', 'events.json', 'events'), ('rust-result.json', 'result.json', 'result')):
+        if not (work / rust).exists() or read_json(work / rust) != read_json(folder / python):
+            found.append(what)
+    if not (work / 'rust-after.json').exists():
+        found.append('records_after')
+    else:
+        memory, rest = state_memory(read_json(work / 'rust-after.json'))
+        if rest != read_json(folder / 'after.json') or memory != (folder / 'after.bin').read_bytes():
+            found.append('records_after')
+    return found
+
+
+def play_kit(binary, folder, work):
+    """Run the Rust kit on a recorded match, in `work` (a folder of its own, or the match's)."""
+    if work != folder:
+        for name in KIT_INPUTS:
+            shutil.copy(folder / name, work / name)
+    for name in ('rust.bin', 'rust.txt', 'rust-events.json', 'rust-result.json', 'rust-after.json'):
+        (work / name).unlink(missing_ok=True)
+    r = subprocess.run([str(binary), '--kit', str(work), str(TABLES)], capture_output=True, text=True, timeout=1800)
+    return r.stdout.strip() or r.stderr.strip()[-300:]
+
+
+def digest_of(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def kit(source, out):
+    rows = []
+    for folder in folders(source):
+        record = read_json(folder / 'record.json')
+        log = play_kit(CASE, folder, folder)
+        m = re.match(r'ok steps (\d+) digest (\d+) seconds ([0-9.]+)', log)
+        options, actions, events = read_json(folder / 'match.json'), read_json(folder / 'actions.json'), read_json(folder / 'events.json')
+        given = {k for a in actions if a['kind'] == 'answer' for k, v in a['args'].items() if v not in (None, [], {}, False)}
+        if any(a['kind'] == 'pause' for a in actions):
+            given.add('pause')
+        used = sorted(k for k in options if k in OPTIONS and options[k] is not None)
+        if options.get('managed') is None:
+            used.append('managed from the image')
+        if options.get('tail') is False:
+            used.append('no tail')
+        row = {'match': record['match'], 'fixture': record['fixture'], 'answers': record['answers'], 'steps': record['steps'],
+               'digest': record['digest'], 'events': len(events), 'event_kinds': sorted({e['kind'] for e in events}),
+               'events_sha256': digest_of(events), 'result_sha256': digest_of(read_json(folder / 'result.json')),
+               'after_sha256': hashlib.sha256((folder / 'after.bin').read_bytes()).hexdigest(),
+               'given': sorted(given), 'options': used, 'differs': differences(folder, folder, log),
+               'run_seconds': float(m[3]) if m else None}
+        rows.append(row)
+        print(row['match'], row['differs'] or 'equal', flush=True)
+    Path(out).write_text(json.dumps({'matches': rows}, indent=1) + '\n')
+
+
+def kit_timing(source, out):
+    """T76: CPU seconds of each match, one process at a time: the Python kit under PyPy (unrecorded, from state and tables) and the Rust
+    kit (the whole process: reading the state and tables, the match, writing what it produced). Appends; matches already in OUT are kept."""
+    out = Path(out)
+    rows = read_json(out) if out.exists() else []
+    done = {r['match'] for r in rows}
+    pypy = str(ROOT / '.venv-pypy' / 'bin' / 'python')
+    for folder in folders(source):
+        record = read_json(folder / 'record.json')
+        if record['match'] in done:
+            continue
+        text, process, load = timed([pypy, str(CRATE / 'harness' / 'match_record.py'), '--plain-kit', record['match']])
+        plain = json.loads(text.splitlines()[-1])
+        _, rust, rust_load = timed([str(CASE), '--kit', str(folder), str(TABLES)])
+        rows.append({'match': record['match'], 'pypy_process_cpu': process, 'pypy_match_cpu': plain['cpu_seconds'], 'rust_process_cpu': rust,
+                     'load_before': [load, rust_load], 'unrecorded_memory_matches_recorded': plain['memory_sha256'] == record['memory_sha256']})
+        out.write_text(json.dumps(rows, indent=1) + '\n')
+        print(rows[-1], flush=True)
+
+
+def check_kit(rows):
+    """Every match equal in everything, and every answer and option of the scope given by some match."""
+    problems = [f"{r['match']} differs in {r['differs']}" for r in rows if r['differs']]
+    given = {a for r in rows for a in r['given']}
+    used = {o for r in rows for o in r['options']}
+    for what, have, want in (('answers', given, (*ANSWERS, 'pause')), ('options', used, (*OPTIONS, 'managed from the image', 'no tail'))):
+        missing = [w for w in want if w not in have]
+        if missing:
+            problems.append(f'{what} no match gives: {missing}')
+    return problems
+
+
 def child_cpu():
     u = resource.getrusage(resource.RUSAGE_CHILDREN)
     return u.ru_utime + u.ru_stime
@@ -97,6 +213,10 @@ def check(paths):
     problems = []
     for path in paths:
         data = json.loads(Path(path).read_text())
+        if data['matches'] and 'differs' in data['matches'][0]:
+            problems += [f'{path}: {p}' for p in check_kit(data['matches'])]
+            print(f"{path}: {len(data['matches'])} matches of the Rust kit")
+            continue
         compared = [r for r in data['matches'] if 'error' not in r]
         for r in compared:
             rust = r['rust']
@@ -116,4 +236,4 @@ def check(paths):
 if __name__ == '__main__':
     if sys.argv[1] == 'check':
         sys.exit(check(sys.argv[2:]))
-    {'matches': matches, 'timing': timing}[sys.argv[1]](sys.argv[2], sys.argv[3])
+    {'matches': matches, 'timing': timing, 'kit': kit, 'kit-timing': kit_timing}[sys.argv[1]](sys.argv[2], sys.argv[3])

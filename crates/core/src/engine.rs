@@ -28,7 +28,7 @@ const SS: usize = 12;
 const EIP: usize = 13;
 const ESP: usize = 7;
 
-fn slot(r: Reg) -> (usize, u32) {
+pub(crate) fn slot(r: Reg) -> (usize, u32) {
     match r {
         Reg::Ax => (0, 0xFFFF),
         Reg::Bx => (1, 0xFFFF),

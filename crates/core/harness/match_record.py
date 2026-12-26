@@ -2,18 +2,23 @@
 
 usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 match_record.py NAME OUTDIR [--cache DIR]
        pypy3 match_record.py --plain NAME [--cache DIR]      (no recording: the oracle's CPU time for the match)
+       pypy3 match_record.py --plain-kit NAME                (the same from state and tables, as `--kit` records it)
+       pypy3 match_record.py --kit NAME OUTDIR               (T76: from state and tables, with what a kit of its own needs and produces)
        pypy3 match_record.py --list                        the matches of T74
+       pypy3 match_record.py --list-kit                    the further matches of T76, for what the others never give the kit
        pypy3 match_record.py --list-declared               ALL75 (T75): NAME is then FAMILY/match, from the family declarations
 
 Writes OUTDIR/image.bin (the memory at the first dispatch), OUTDIR/script.txt (registers, installed ports, every write and register set the
 kit made with the step it belongs to, the key service's answers, checkpoints of the step digest), OUTDIR/python.bin and python.txt (the
 memory and registers at the end) and OUTDIR/record.json (what was run, the ports it entered, the time taken). All of these hold the
 original's data: they stay in the ignored cache."""
+import base64
 import collections
 import hashlib
 import json
 import sys
 import time
+import zlib
 from pathlib import Path
 
 HARNESS = Path(__file__).resolve().parent
@@ -34,6 +39,84 @@ MATCHES = {'state-friendly': ('state', 7, 19, 40, 1, 7, 'default')}
 for _k in (1, 2, 3, 5, 6, 7, 8, 101, 102, 103, 200, 201, 202, 203):
     MATCHES[f'kind-{_k}'] = ('reference', 7, 19, 40, _k, 7, 'default')
 MATCHES['knockout-penalties'] = ('reference', 7, 19, 39, 200, 7, 'knockout')
+
+# T76: matches for what the families never give the kit: name: (kind, index, the minutes to pause at, Match options; managed 7 unless the
+# options say otherwise). Each one's answers are `answer_kit`'s.
+KIT_MATCHES = {
+    'kit-personal': (1, 40, (), {}),                    # positions, own tactics and marking at half time, one of them refused
+    'kit-pauses': (1, 40, (5, 30, 50, 70), {}),         # changes at pauses: a requested substitution, then a quick result
+    'kit-refused': (1, 40, (), {}),                     # a second keeper on: the game refuses the eleven
+    'kit-speed': (1, 40, (5, 20), {}),
+    'kit-order': (200, 39, (), {}),                     # a shoot-out order naming two takers
+    'kit-ticks': (1, 40, (3,), {'ticks': True}),
+    'kit-options': (1, 40, (), {'managed': None, 'captain': 'fourth', 'substitutions': [0, 9], 'seed': 1234, 'delay_byte': 2}),
+    'kit-tail': (1, 40, (), {'tail': False}),
+    'kit-draws': (102, 40, (10,), {'record_draws': True, 'set_piece': True}),
+}
+
+
+def answer_kit(name, match, d, seen):
+    """The answers of the T76 matches. `seen` counts this match's decisions by context."""
+    context = d['context']
+    positions, eleven, bench = dict(d.get('positions', [])), d.get('eleven', []), [w for w in d.get('bench', []) if w]
+    opponents = match._squad(match.opts['second' if match.side == 0 else 'first'])
+    if name == 'kit-personal' and context == 'half_time':
+        match.answer(positions={eleven[2]: (positions[eleven[2]] + 3) % 14, eleven[3]: positions[eleven[3]]},
+                     own_tactics={eleven[4]: {1: True, 2: False}, eleven[5]: {3: None, 4: True}},
+                     marking={eleven[6]: opponents[3], eleven[0]: opponents[2]})
+    elif name == 'kit-pauses' and context == 'pause':
+        if seen[context] == 1:
+            match.answer(substitutions=[(eleven[10], next(w for w in bench if positions[w] != 0))])
+        elif seen[context] == 2:
+            match.answer(tactics={1: True, 8: True}, positions={eleven[7]: (positions[eleven[7]] + 1) % 14})
+        elif seen[context] == 3:
+            match.answer(own_tactics={eleven[8]: {2: True}}, marking={eleven[9]: opponents[9]})
+        else:
+            match.answer(quick=True, speed=3)
+    elif name == 'kit-refused' and context == 'half_time' and seen[context] == 1:
+        match.answer(substitutions=[(eleven[5], next(w for w in bench if positions[w] == 0))])
+    elif name == 'kit-refused' and d.get('refused'):         # the second keeper off again, or the eleven stays refused
+        match.answer(substitutions=[([w for w in eleven if positions[w] == 0][-1], next(w for w in bench if positions[w] != 0))])
+    elif name == 'kit-speed' and context == 'pause':
+        match.answer(speed=0 if seen[context] == 1 else 5)
+    elif name == 'kit-order' and context == 'shootout_order':
+        match.answer(shootout_order=[d['available'][3], d['available'][1]])
+    elif name == 'kit-ticks' and context == 'pause':
+        match.answer(quick=True)
+    elif name == 'kit-draws' and context == 'set_piece':
+        match.answer(taker=next(w for w in d['available'] if w != d['current']))
+    elif name == 'kit-draws' and context == 'pause':
+        match.answer(tactics=0x05)
+    else:
+        match.answer()
+
+
+def play_kit_match(name, cache, constants=None):
+    from original_match import Fixture, Image, Match
+    from original_match.assets import reference_image
+    kind, index, pauses, options = KIT_MATCHES[name]
+    image = Image.from_savestate(reference_image(cache))
+    if constants is not None:
+        image = sealed(image, constants)
+    options = dict(options)
+    options.setdefault('managed', 7)
+    if options.get('captain') == 'fourth':
+        options['captain'] = image.squad(7)[3]
+    started = time.process_time()
+    match = Match(image, Fixture(first=7, second=19, index=index, kind=kind), engine='port', timeout_s=1800, **options)
+    contexts, seen, paused = [], collections.Counter(), set()
+    for event in match.events():
+        if event.kind == 'minute' and event.minute in pauses and event.minute not in paused:
+            paused.add(event.minute)
+            match.pause()
+        if event.kind == 'decision':
+            context = event.data['context']
+            contexts.append(context)
+            seen[context] += 1
+            answer_kit(name, match, event.data, seen)
+    cpu = time.process_time() - started
+    about = {'match': name, 'fixture': [7, 19, index, kind], 'managed': match.opts['managed'], 'answers': name, 'source': 'reference'}
+    return match, contexts, cpu, about
 
 
 class Recorder:
@@ -238,7 +321,13 @@ def against_reference(spec, family, match, result, decisions, digest):
             'draws': [len(draws), digest(draws)] == [row['draws']['count'], row['draws']['digest']]}
 
 
-def play_declared(name, cache):
+def sealed(image, tables):
+    """The image as the sealed engine takes it (T76): goal2's state of it and GOAL.EXE's tables, and nothing else."""
+    from original_match import Image
+    return Image.from_state(image.state(tables), tables)
+
+
+def play_declared(name, cache, constants=None):
     """A declared match run as `family.py` runs it (engine=port): its edits, seed, delay byte, budget and answer policy."""
     spec, family = declared()[name]
     import families
@@ -247,6 +336,8 @@ def play_declared(name, cache):
     import records
     from original_match import Fixture, Match
     image = image_sources.load(spec.image, cache)
+    if constants is not None:
+        image = sealed(image, constants)
     players = countries = None
     if spec.edits:
         players, countries = families.apply_edits(image.players(), image.countries(), spec.edits)
@@ -264,10 +355,13 @@ def play_declared(name, cache):
     return match, [context for _, context in decisions], cpu, about
 
 
-def play(name, cache):
-    """The match, run to its end: the Match, the decisions' contexts, the CPU seconds from building the Match to the end, and what it is."""
+def play(name, cache, constants=None):
+    """The match, run to its end: the Match, the decisions' contexts, the CPU seconds from building the Match to the end, and what it is.
+    With `constants` (GOAL.EXE's tables), the image is built from goal2's state of the source's and them."""
     if '/' in name:
-        return play_declared(name, cache)
+        return play_declared(name, cache, constants)
+    if name in KIT_MATCHES:
+        return play_kit_match(name, cache, constants)
     from original_match import Fixture, Image, Match
     from original_match.port import tables
     source, first, second, index, kind, managed, answers = MATCHES[name]
@@ -277,6 +371,8 @@ def play(name, cache):
     else:
         from original_match.assets import reference_image
         image = Image.from_savestate(reference_image(cache))
+    if constants is not None:
+        image = sealed(image, constants)
     started = time.process_time()
     extra = {'substitutions': 5} if answers == 'knockout' else {}
     match = Match(image, Fixture(first=first, second=second, index=index, kind=kind), managed=managed, engine='port', timeout_s=1800, **extra)
@@ -293,22 +389,77 @@ def play(name, cache):
     return match, contexts, time.process_time() - started, about
 
 
-def plain(name, cache):
+def plain(name, cache, kit=False):
     """The match in the oracle with nothing wrapped: its CPU seconds (Done-when 5) and its final memory's digest, which the recorded run's
     must equal (the recorder changes nothing)."""
-    match, _, cpu, _ = play(name, cache)
+    from original_match.port import tables
+    match, _, cpu, _ = play(name, cache, tables.load(str(ROOT / '.cache' / 'T07-tables')) if kit else None)
     print(json.dumps({'match': name, 'cpu_seconds': round(cpu, 3), 'memory_sha256': hashlib.sha256(bytes(match.m._memory)).hexdigest()}),
           flush=True)
 
 
-def record(name, out, cache):
-    from original_match.port import load
+class KitLog:
+    """What a kit of its own needs, and what it must produce (T76): the state and options the Match was built from, the consumer's answers
+    and pauses with the number of events before each, and the events. Gathered by wrappers, which change nothing."""
+
+    OPTIONS = ('managed', 'captain', 'seed', 'delay_byte', 'substitutions', 'ticks', 'record_draws', 'set_piece', 'tail')
+
+    def __init__(self):
+        self.state = self.options = None
+        self.actions, self.events = [], []
+
+    def install(self):
+        from original_match import match as M
+        init, events, answer, pause = M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause
+        log = self
+
+        def wrapped_init(self, image, fixture, **options):
+            log.state = image.state()
+            log.options = {'first': fixture.first, 'second': fixture.second, 'index': fixture.index, 'kind': fixture.kind}
+            for key, value in options.items():
+                if key in ('players', 'countries'):
+                    log.options[key] = None if value is None else b''.join(value).hex()
+                elif key not in ('engine', 'timeout_s') and value is not None and (value is not False or key == 'tail'):
+                    log.options[key] = value          # tail's default is True: its False is an option given
+            init(self, image, fixture, **options)
+
+        def wrapped_events(self):
+            for event in events(self):
+                log.events.append({'kind': event.kind, 'minute': event.minute, 'score': list(event.score), 'data': event.data})
+                yield event
+
+        def wrapped_answer(self, **args):
+            log.actions.append({'at': len(log.events), 'kind': 'answer', 'args': args})
+            return answer(self, **args)
+
+        def wrapped_pause(self):
+            log.actions.append({'at': len(log.events), 'kind': 'pause'})
+            return pause(self)
+
+        M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause = wrapped_init, wrapped_events, wrapped_answer, wrapped_pause
+
+    def write(self, out, match):
+        result = dict(match.result())
+        result.pop('ports', None)
+        after = match.records_after()
+        memory = zlib.decompress(base64.b64decode(after.pop('memory')))
+        for name, value in (('state', self.state), ('match', self.options), ('actions', self.actions), ('events', self.events),
+                            ('result', result), ('after', after)):
+            (out / f'{name}.json').write_text(json.dumps(value))
+        (out / 'after.bin').write_bytes(memory)
+
+
+def record(name, out, cache, kit=False):
+    from original_match.port import load, tables
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rec = Recorder()
     install(rec)
+    log = KitLog() if kit else None
+    if kit:
+        log.install()
     try:
-        match, contexts, seconds, about = play(name, cache)
+        match, contexts, seconds, about = play(name, cache, tables.load(str(ROOT / '.cache' / 'T07-tables')) if kit else None)
     except Exception as e:      # a match the oracle does not finish is listed with its error, never left out
         (out / 'record.json').write_text(json.dumps({'match': name, 'error': f'{type(e).__name__}: {str(e).splitlines()[0]}'[:300],
                                                      'steps': rec.step}, indent=1) + '\n')
@@ -330,6 +481,8 @@ def record(name, out, cache):
     (out / 'python.bin').write_bytes(bytes(machine._memory))
     (out / 'python.txt').write_text(''.join(f'{n} {machine._registers[n]}\n' for n in BASES))
     result = match.result()
+    if kit:
+        log.write(out, match)
     (out / 'record.json').write_text(json.dumps({
         **about, 'steps': rec.step, 'digest': rec.end(), 'keys': rec.keys, 'decisions': contexts, 'score': result['score'],
         'entered': {addresses[lin]: n for lin, n in sorted(rec.entered.items())}, 'seconds': round(seconds, 1),
@@ -345,9 +498,15 @@ if __name__ == '__main__':
         del args[args.index('--cache'):args.index('--cache') + 2]
     if args[0] == '--list':
         print('\n'.join(MATCHES))
+    elif args[0] == '--list-kit':
+        print('\n'.join(KIT_MATCHES))
     elif args[0] == '--list-declared':
         print('\n'.join(declared()))
     elif args[0] == '--plain':
         plain(args[1], cache)
+    elif args[0] == '--plain-kit':
+        plain(args[1], cache, kit=True)
+    elif args[0] == '--kit':
+        record(args[1], args[2], cache, kit=True)
     else:
         record(args[0], args[1], cache)
