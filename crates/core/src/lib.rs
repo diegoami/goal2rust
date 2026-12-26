@@ -91,6 +91,8 @@ pub mod wave_newgame;
 pub mod wave_season;
 pub mod wave_retire;
 pub mod wave_route;
+pub mod kernels;
+pub mod engine;
 pub mod wave_menu;
 pub mod wave_sel;
 pub mod wave_tak;

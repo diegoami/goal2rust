@@ -1,0 +1,357 @@
+[
+ {
+  "file": "src/engine.rs",
+  "what": "driver: the kit effects a step late",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: a frame resumed when not returned",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: the key poll inverted",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: the key read one off",
+  "caught": null
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: a key call's writes dropped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: DS a paragraph off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: the outermost entry",
+  "caught": null
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: the reserved flag bit",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/engine.rs",
+  "what": "driver: a kit register one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "strength: the quick path given a reply",
+  "caught": null
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "strength: the reply one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "commentary: the value dropped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "text strings: another routine's kind",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "text cells: the direction reversed",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "key wait: the second half skipped",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "key poll: the answer inverted",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "key read: the pushed key ignored",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "key push: skipped",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "string store: the bounded one",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "string store max: the unbounded one",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "string concat: a store",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "offside: DS put in another argument",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "sprite move: the value one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "ball travel: the value one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "long multiply: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "chase gate: the value one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "goal strips: the other side",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "depth: the reply one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "slot in side: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "coin: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "destination: the wrong root",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "destination: the reply one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "draw table: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "energy gate: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "mirror: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "ahead of the ball: reversed",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "goal area: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "long minimum: the maximum",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "clamp: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "set membership: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "marking: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "holder side: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "own half: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "random n: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "run step: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "player sprite: DS not passed",
+  "caught": null
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "player sprite: the reply one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "player update: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "play state: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "watched engine: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "ball draw: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "key poll menu: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "speaker: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "seed draw: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "speaker off: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "nearest to ball: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "offside candidate: the other routine",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "near zone: another return",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "pass receiver: the value one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "skill of record: the skill one off",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "unavailable on pitch: another return",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "derived skill: its planted difference",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "unavailable player: the energy bound",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "direction: the keeper test",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "ball side: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "tactic: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "keeper: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "idle slot: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "player at ball: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "side: skipped",
+  "caught": "state-friendly"
+ },
+ {
+  "file": "src/kernels.rs",
+  "what": "stubs: a value returned",
+  "caught": "state-friendly"
+ }
+]

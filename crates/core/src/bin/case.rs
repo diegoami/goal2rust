@@ -18,6 +18,7 @@ use goal2_core::wave_newgame;
 use goal2_core::wave_season;
 use goal2_core::wave_retire;
 use goal2_core::wave_route;
+use goal2_core::engine;
 use goal2_core::wave_news;
 use goal2_core::wave_small;
 use goal2_core::wave_mix;
@@ -420,6 +421,7 @@ fn entry_of(address: &str) -> EntryInfo {
         rtl::SYS_LONG_DIV => EntryInfo { far: true, pop: 0, return_stack_delta: 0, long: true },
         rtl::WRAP_ADD_IN_RANGE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: true },
         rtl::WRAP_ADD_IN_RANGE_BYTE => EntryInfo { far: true, pop: 10, return_stack_delta: 0, long: false },
+        _ if goal2_core::kernels::entry(address).is_some() => goal2_core::kernels::entry(address).unwrap(),
         _ => {
             let ret = restarts::ENTRIES.iter().find(|(a, _)| *a == address).unwrap_or_else(|| panic!("no routine {address}")).1;
             let far = ret.starts_with("retf");
@@ -914,12 +916,38 @@ fn routine<'a, H: Machine + 'a>(address: &str, cx: &'a Cx<H>, variant: Option<&'
         "0791:690C" => Box::pin(restarts::penalty_contest(cx)),
         "0791:6F3E" => Box::pin(restarts::dead_ball_free_kick(cx)),
         "0791:71E8" => Box::pin(restarts::goal_kick_taker(cx)),
-        _ => panic!("no routine {address}"),
+        _ => goal2_core::kernels::routine(address, cx).unwrap_or_else(|| panic!("no routine {address}")),
+    }
+}
+
+/// `case --match DIR`: T74, a whole match from DIR/script.txt and DIR/image.bin (`goal2_core::engine`); the memory it leaves is written to
+/// DIR/rust.bin, its registers to DIR/rust.txt.
+fn match_mode(dir: &str) {
+    let text = fs::read_to_string(format!("{dir}/script.txt")).expect("read the match script");
+    let memory = fs::read(format!("{dir}/image.bin")).expect("read the memory image");
+    let host = engine::MatchHost::new(memory, engine::Script::parse(&text));
+    let cx = Cx::new(host);
+    let started = std::time::Instant::now();
+    let result = engine::run(&cx, |address| (entry_of(address), routine(address, &cx, None)));
+    let seconds = started.elapsed().as_secs_f64();
+    let host = cx.h();
+    fs::write(format!("{dir}/rust.bin"), &host.memory).expect("write the memory");
+    let regs: Vec<String> = engine::NAMES.iter().zip(host.regs).map(|(n, v)| format!("{n} {v}")).collect();
+    fs::write(format!("{dir}/rust.txt"), regs.join("\n") + "\n").expect("write the registers");
+    match result {
+        Ok(digest) => println!("ok steps {} digest {digest} seconds {seconds:.3}", host.script.end.0),
+        Err(e) => {
+            println!("error {e} (after {seconds:.3} s)");
+            std::process::exit(1);
+        }
     }
 }
 
 fn main() {
     let path = std::env::args().nth(1).expect("case file");
+    if path == "--match" {
+        return match_mode(&std::env::args().nth(2).expect("match folder"));
+    }
     let text = fs::read_to_string(&path).expect("read case");
     let mut case = Case { routine: String::new(), load: 0x823, ss: 0x2000, far: false, sp: 0, script: vec![], draws: vec![], answers: vec![], regs: vec![], variant: None, stop: None, badret: None, zf: vec![], bump: None, pokes: vec![], polls: vec![], kitkeys: vec![], files: None, reads: vec![], clock: None };
     let mut host = PlainHost::new(0x823);

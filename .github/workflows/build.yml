@@ -83,6 +83,8 @@ jobs:
         run: |
           python -m unittest discover -s crates/core/harness -p 'test_*.py'
           python crates/core/harness/mutants.py --check out/T31/m2-mutants-v1.json out/T34/m2-mutants-v1.json out/T36/m2-mutants-v1.json out/T36/m3-copy-mutants-v1.json out/PR79/m3-nested-mutants-frames-v1.json out/PR79/m3-nested-mutants-frames-v2.json out/T40/m3-mutants-v1.json out/T41/m3-mutants-v1.json out/T42/m3-mutants-v1.json out/T46/m3-mutants-v1.json out/T47/m3-mutants-v1.json out/T48/m3-mutants-v1.json out/T49/m3-mutants-v1.json out/T50/m3-mutants-v1.json out/T51/m3-mutants-v1.json out/T52/m3-mutants-v1.json out/T53/m3-mutants-v1.json out/T54/m3-mutants-v1.json out/T55/m3-mutants-v1.json out/T56/m3-mutants-v1.json out/T57/m3-mutants-v1.json out/T58/m3-mutants-v1.json out/T59/m3-mutants-v1.json out/T60/m3-mutants-v1.json out/T61/m3-mutants-v1.json out/T62/m3-mutants-v1.json out/T63/m3-mutants-v1.json out/T64/m3-mutants-v1.json out/T65/m3-mutants-v1.json out/T66/m3-mutants-v1.json out/T67/m3-mutants-v1.json out/T68/m3-mutants-v1.json out/T70/m3-mutants-v1.json out/T71/m3-mutants-v1.json out/T72/m3-mutants-v1.json out/T73/m3-mutants-v1.json
+          python crates/core/harness/match_mutants.py --check out/T74/m3-match-mutants-v1.json
+          python crates/core/harness/match_receipt.py check out/T74/m1-matches-v1.json
       - name: every oracle line, branch and jump the steered cases never reach is classified (T37)
         env:
           PYTHONHASHSEED: "0"

@@ -5275,9 +5275,8 @@ class T73Rest(unittest.TestCase):
             self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest, name)
 
     def test_every_oracle_port_has_a_rust_body_or_is_a_stub_without_one(self):
-        """Done-when 7. A port's Rust body is one of: an arm of the pure executor (`bin/case.rs`, `routine`); a kernel of T03 to T30, which only
-        the hybrid engine dispatches (by address, in `engine/src` or a core kernel); or none, and then the port must be a stub, which has no
-        body in the oracle either."""
+        """Done-when 7 (T73), closed further by T74: every port of the oracle is dispatched by the pure executor (`bin/case.rs`): by an arm, by
+        a kernel adapter (`kernels.rs`, T74) or, for the oracle's stubs, which have no body either, by a row that returns nothing."""
         ports = self.oracle_ports()
         case_rs = self.source('bin/case.rs')
         body = case_rs[case_rs.index("fn routine<'a"):case_rs.index('fn main()')]
@@ -5286,22 +5285,87 @@ class T73Rest(unittest.TestCase):
         executor = {a for p in src.glob('*.rs') for n, a in
                     re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', p.read_text()) if (p.stem, n) in arms}
         executor |= set(re.findall(r'"([0-9A-F]{3,4}:[0-9A-F]{4})"\s*=>', body))
-        kernels = set()
-        for p in [*(self.ROOT / 'engine' / 'src').glob('*.rs'), *(p for p in src.glob('*.rs') if not p.name.startswith('wave_'))]:
-            text = p.read_text()
-            for m in re.finditer(r'((?:"[0-9A-F]{3,4}:[0-9A-F]{4}"\s*\|?\s*)+)\)?\s*=>', text):
-                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
-            for m in re.finditer(r'const \w*(?:BODIES|LEAVES)\w*\s*:\s*\[&str;\s*\d+\]\s*=\s*\[([^\]]*)\]', text):
-                kernels.update(re.findall(r'[0-9A-F]{3,4}:[0-9A-F]{4}', m.group(1)))
-            if p.name == 'routines.inc.rs':
-                kernels.update(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})",', text))
+        self.assertIn('goal2_core::kernels::routine(address, cx)', body)
+        kernels = (src / 'kernels.rs').read_text()
+        adapted = set(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (?:true|false), \d+, (?:true|false)\)', kernels))
+        stubbed = set(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (?:true|false), \d+\),', kernels))
         stubs = {a for a, e in ports.items() if e.stub}
-        without = set(ports) - executor - kernels
-        self.assertEqual(without - stubs, set())            # a port with a body in the oracle and none in Rust
-        self.assertEqual(sorted(without), ['0791:0425', '1771:3947', '1771:50F1', '214B:0661', '214B:0755', '214B:1EA1', '214B:1EBC',
-                                           '2382:0099', '2382:00E7', '2382:016D', '2382:0215', '2382:04FC', '2382:0608'])
-        # the pure executor alone does not cover these: 89 kernels that only the hybrid engine reaches
-        self.assertEqual((len(ports), len(set(ports) & executor), len((set(ports) & kernels) - executor), len(without)), (579, 477, 89, 13))
+        self.assertEqual(set(ports) - executor - adapted - stubbed, set())
+        self.assertLessEqual(stubbed, stubs)
+        self.assertEqual(adapted & stubs, set())
+        self.assertEqual((len(ports), len(set(ports) & executor), len(adapted - executor), len(stubbed - executor)), (579, 477, 89, 13))
+
+
+class T74Engine(unittest.TestCase):
+    """T74: the kernel adapters' table and the match recorder's digest. The entry forms read the oracle; none needs a Rust build."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def rows(self):
+        text = (self.ROOT / 'crates' / 'core' / 'src' / 'kernels.rs').read_text()
+        kernels = {a: (far == 'true', int(pop), long == 'true') for a, far, pop, long in
+                   re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (true|false), (\d+), (true|false)\)', text)}
+        stubs = {a: (far == 'true', int(pop)) for a, far, pop in re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (true|false), (\d+)\),', text)}
+        return text, kernels, stubs
+
+    def test_the_adapter_rows_are_the_oracles_decorators_and_each_has_an_arm(self):
+        from original_match.port import load
+        entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
+        text, kernels, stubs = self.rows()
+        self.assertEqual((len(kernels), len(stubs)), (89, 13))
+        for address, (far, pop, long) in kernels.items():
+            e = entries[address]
+            self.assertEqual((far, pop, long, 0), (e.far, e.pop, bool(e.long), e.return_stack_delta), address)
+            self.assertFalse(e.stub, address)
+            self.assertGreaterEqual(text.count(f'"{address}"'), 2, address)          # the table row and the adapter's arm
+        for address, (far, pop) in stubs.items():
+            e = entries[address]
+            self.assertEqual((far, pop, False, 0), (e.far, e.pop, bool(e.long), e.return_stack_delta), address)
+            self.assertTrue(e.stub, address)
+
+    def test_the_recorders_digest_is_the_drivers(self):
+        import match_record
+
+        class Machine:
+            _registers = dict.fromkeys(match_record.BASES, 7) | {'ss': 0x3853, 'esp': 0x3EC0}
+        rec = match_record.Recorder()
+        rec.mix(0x12345, Machine())
+        rec.started = True
+        rec.context.append('port')
+        rec.kit_write(100, b'\x01\x02')           # a port's write: traced, not scripted
+        rec.context.pop()
+        rec.mix(0x0FFEE, Machine())
+        values = [Machine._registers[n] for n in match_record.BASES]
+        x = lambda pc: pc | 0x3853 << 32 | 0x3EC0 << 48
+        t, d = 0, 0xCBF29CE484222325
+        for pc, written in ((0x12345, (100 * 256 + 1, 101 * 256 + 2)), (0x0FFEE, ())):
+            for v in values:
+                t = (t * 1000003 + v) % 2147483647
+            d = ((d ^ x(pc)) * 0x100000001B3) % 2 ** 64
+            d = ((d ^ t) * 0x100000001B3) % 2 ** 64
+            for v in written:
+                t = (t * 1000003 + v) % 2147483647
+        self.assertEqual((rec.digest, rec.step, rec.lines), (d, 2, []))
+        self.assertEqual(rec.end(), ((d ^ t) * 0x100000001B3) % 2 ** 64)
+        engine = (self.ROOT / 'crates' / 'core' / 'src' / 'engine.rs').read_text()
+        for constant in ('0x0000_0100_0000_01B3', '0xCBF2_9CE4_8422_2325', '1_000_003', '2_147_483_647'):
+            self.assertIn(constant, engine)
+
+    def test_the_matches_cover_every_fixture_kind_and_one_goes_to_penalties(self):
+        import match_record
+        from original_match import match
+        self.assertEqual({m[4] for m in match_record.MATCHES.values()}, set(match.KINDS))
+        self.assertIn('knockout', {m[6] for m in match_record.MATCHES.values()})
+        rows = json.loads((self.ROOT / 'out' / 'T74' / 'm1-matches-v1.json').read_text())['matches']
+        self.assertEqual({r['match'] for r in rows}, set(match_record.MATCHES))
+        self.assertIn('shootout_order', next(r for r in rows if r['match'] == 'knockout-penalties')['decisions'])
+
+    def test_every_match_is_equal_and_every_adapter_entered(self):
+        import match_receipt
+        self.assertEqual(match_receipt.check([str(self.ROOT / 'out' / 'T74' / 'm1-matches-v1.json')]), 0)
+
+    def test_every_planted_match_fault_applies_once_and_was_caught(self):
+        import match_mutants
+        self.assertEqual(match_mutants.check([str(self.ROOT / 'out' / 'T74' / 'm3-match-mutants-v1.json')]), 0)
 
 
 if __name__ == '__main__':
