@@ -225,10 +225,6 @@ def declared():
     return {m.id: (m, f) for f in families.select('ALL', families.discover()) for m in f.matches}
 
 
-def folder_name(name):
-    return name.replace('/', '_')
-
-
 def against_reference(spec, family, match, result, decisions, digest):
     """Whether this run's score, ticks, draws and decisions are those of the family's reference record (the unhooked original under
     Unicorn, with the kit of its day). None when there is no completed record of the match."""

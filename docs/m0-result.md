@@ -2059,3 +2059,32 @@ On the first round of all 16 the median ratio is **0.098**: about a tenth of PyP
 Limits, in full. The kit's logic is not in Rust, and its effects are replayed, not computed. All 16 matches are the same two teams (7 against 19), at fixture index 40 (the knockout at 39), with the fixture kind varied: this is not a sample of the game's matches (ALL75 and F40 are T75). Two of the 16 are the same match from two sources, so there are 15 distinct ones. 201 ports are entered by none of these matches; their evidence remains the per-routine cases. No hook at a site inside a port wrote anything in these matches, so the driver's replay of such writes is exercised by a unit test only. Watchers' writes would be replayed before the step, not at their instruction; none occurred.
 
 **Input for the owner.** A whole match now runs in Rust with no Python in the loop, equal to the oracle on every match tried. What is left of the engine milestone, as the roadmap has it: the wider match families (T75), the kit in Rust, so that a match can be started and answered without the Python recording (T76), and the milestone's acceptance and your review.
+
+## Thirty-seventh sample (T75, the whole ALL75 family on the pure executor)
+
+[confirmed: measured 2026-12-26 on goal2's vendored oracle (goal2 `10fe5feb`), with goal2-archaeology's declarations and reference records at `2cbeb36f`; receipt `out/T75/m1-all75-v1.json`; task: [T75](tasks/T75.md), "Start T75".]
+
+### What was done
+
+The recorder runs a declared match as archaeology's `family.py` runs it: its record edits, the seed and speed byte written at the captain prompt, its substitution budget and its answer policy, on goal2's vendored kit. **The executor needed no change**: the Rust code is T74's.
+
+### Results
+
+| | |
+| --- | --- |
+| Matches | **75 of 75 equal** (F40 40, FS 1, O8 8, R 10, S 16); every one finished in the Python port, no undeclared decision |
+| Compared | as in T74: all registers at every dispatch step, every byte the ports write, then the whole memory and the registers |
+| Against the reference records | score, ticks, decisions and random draws equal on 75 of 75, and each declaration's digest: these are the declared matches, and the Python port plays them as the unhooked original did |
+| Answered | 109 substitution, 74 half-time, 15 pause, 12 extra-time, 5 shoot-out-order and 2 set-piece decisions |
+| Steps | 630.8 million over the 75; 0.18 to 14.4 million a match |
+| Ports entered | 394 of 579, 16 of them in no T74 match; T74's matches entered none that these do not. The same 9 stubs are never entered |
+| Executor's time | 0.12 to 9.95 s a match, 430 s in all (the dispatch loop, one match at a time) |
+
+### What the runs taught
+
+- The protocol of T74 held unchanged over teams, edits, pauses, quick results, the set-piece taker and the stage-8 savestate.
+- Archaeology's reference records, taken under Unicorn with an earlier kit, still agree with the vendored port on all 75. That is a check of the oracle itself that costs nothing extra once the match is run.
+
+Limits, in full. The kit is still replayed, not translated. The 75 matches have 6 pairs of teams between them. 185 ports are entered by no match of T74 or T75; their evidence remains the per-routine cases. No kit write at a site inside a port occurred, as in T74. The reference comparison covers score, ticks, decisions and draws, not the commentary, the board's statistics or the memory after the match. No timing comparison with PyPy was repeated; T74 has it.
+
+**Input for the owner.** The engine has now played every match of the admitted family in Rust, equal to the oracle. What is left of the engine milestone is the kit (T76), so that a match can be started and answered without the Python recording, then the acceptance and your review.
