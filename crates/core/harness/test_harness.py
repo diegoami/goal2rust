@@ -288,7 +288,7 @@ class T40Audit(unittest.TestCase):
         import oracle
         addresses = ('0791:FFF4', '0791:FFF6')
         probes = oracle.probes()
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         for address, const in zip(addresses, ('PROBE_STRINGS', 'PROBE_STORES')):
             self.assertIn(address, probes)
             self.assertIn(address, cases.PROBES)
@@ -321,7 +321,7 @@ class T41Pilot(unittest.TestCase):
     ADDRESSES = ('0791:D5C1', '0791:7B77')
 
     def test_both_routines_are_registered_everywhere(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         for address, const in zip(self.ADDRESSES, ('pilot_quick::LISTING_D5C1', 'pilot_rare::LISTING_7B77')):
             self.assertIn(address, cases.PILOT)
             self.assertIs(cases.ENTRIES[address], cases.PILOT[address][1])
@@ -396,7 +396,7 @@ class T42SecondShape(unittest.TestCase):
         return memory, {k: memory[cases.DS_LINEAR + record + k][0] for k in (0, 1, 6, 8, 0xD, 0xE)}
 
     def test_both_routines_are_registered_everywhere(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         for address, const in zip(self.ADDRESSES, ('HOLDER_ACTION_CHOICE', 'ENERGY_CHANCE_BRANCH')):
             self.assertIn(address, cases.SHAPE2)
             self.assertIs(cases.ENTRIES[address], False)                      # both are `ret 2`, near
@@ -934,7 +934,7 @@ class T46News(unittest.TestCase):
         return {int(l.split()[1], 16): bytes.fromhex(l.split()[2]) for l in lines if l.startswith('mem ')}, lines
 
     def test_the_seventeen_are_registered_everywhere(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.NEWS1), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertIs(cases.ENTRIES[address], False, address)                  # every one is a near entry
@@ -1057,7 +1057,7 @@ class T47Small(unittest.TestCase):
         return int.from_bytes(memory[cases.SS * 16 + sp + (4 if far else 2) + 2 * k], 'little')
 
     def test_the_nineteen_are_registered_everywhere_and_none_suspends(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.SMALL), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], address not in self.NEAR, address)
@@ -1175,7 +1175,7 @@ class T48Mix(unittest.TestCase):
         return int.from_bytes(memory[cases.SS * 16 + sp + (4 if cases.MIX[routine][1] else 2) + 2 * k], 'little')
 
     def test_the_twenty_four_are_registered_everywhere_and_thirteen_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.MIX), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.MIX[address][1], address)
@@ -1280,7 +1280,7 @@ class T49More(unittest.TestCase):
         return int.from_bytes(memory[cases.SS * 16 + sp + (4 if cases.MORE[routine][1] else 2) + 2 * k], 'little')
 
     def test_the_twenty_two_are_registered_everywhere_and_fourteen_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.MORE), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.MORE[address][1], address)
@@ -1405,7 +1405,7 @@ class T50Next(unittest.TestCase):
         return int.from_bytes(memory[cases.SS * 16 + sp + (4 if cases.NEXT[routine][1] else 2) + 2 * k], 'little')
 
     def test_the_twenty_one_are_registered_everywhere_and_seventeen_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.NEXT), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.NEXT[address][1], address)
@@ -1597,7 +1597,7 @@ class T51Tiny(unittest.TestCase):
         return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
 
     def test_the_twenty_two_are_registered_everywhere_and_thirteen_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.TINY), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.TINY[address][1], address)
@@ -1767,7 +1767,7 @@ class T52Mid(unittest.TestCase):
         return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
 
     def test_the_fourteen_are_registered_everywhere_and_seven_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.MID), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.MID[address][1], address)
@@ -1944,7 +1944,7 @@ class T53Geo(unittest.TestCase):
         return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
 
     def test_the_twelve_are_registered_everywhere_and_eleven_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.GEO), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.GEO[address][1], address)
@@ -2111,7 +2111,7 @@ class Wave1(unittest.TestCase):
             self.assertEqual(at, [cases.SS * 16 + sp + 2, cases.SS * 16 + sp + 4, cases.SS * 16 + sp + 6])
 
     def test_every_wave1_routine_has_an_entry_form_in_the_core_and_the_harness(self):
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, (name, far) in cases.WAVE1.items():
             self.assertEqual(cases.ENTRIES[address], far, address)
             const = {'23E4:025D': 'SYS_MOVE', '23E4:08BF': 'SYS_SET_COMPACT', '214B:06D0': 'RANDOM_IS_ONE', '0791:287C': 'SKILL_DRAW_PASSES',
@@ -2167,7 +2167,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_wave1_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         consts = {'23E4:025D': 'SYS_MOVE', '23E4:08BF': 'SYS_SET_COMPACT', '214B:06D0': 'RANDOM_IS_ONE', '0791:287C': 'SKILL_DRAW_PASSES',
                   '214B:09A7': 'WAIT_KEY_IN_SET', '214B:1560': 'MENU_READ_MOVE', '0791:E2A0': 'SUBSTITUTION_INSTRUCTIONS',
                   '000E:05F6': 'NEWS_KEY_WAIT', '1771:2FFB': 'PLAYER_HARDNESS', '1771:2FAD': 'PLAYER_HEIGHT', '1771:30D9': 'PLAYER_LEADERSHIP',
@@ -2200,7 +2200,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_news_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T46News.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2225,7 +2225,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_small_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T47Small.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_small::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2237,7 +2237,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_mix_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T48Mix.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_mix::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2249,7 +2249,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_more_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T49More.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_more::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2261,7 +2261,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_next_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T50Next.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_next::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2273,7 +2273,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_tiny_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T51Tiny.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_tiny::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2285,7 +2285,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_mid_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T52Mid.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_mid::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2297,7 +2297,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_geo_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T53Geo.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_geo::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2309,7 +2309,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_ord_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T54Ord.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_ord::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2321,7 +2321,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_tak_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T55Tak.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_tak::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2333,7 +2333,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_card_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T56Card.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_card::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2358,7 +2358,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_shoot_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T57Shoot.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_shoot::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2370,7 +2370,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_unpack_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T58Unpack.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_unpack::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2382,7 +2382,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_prompt_entry_form_is_that_of_the_oracles_port_decorator(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         entry = entries['0791:CC7B']
         m = re.search(r'wave_prompt::CHOOSE_CAPTAIN_OR_TAKER\s*=>\s*EntryInfo \{ far: (\w+), pop: (\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
         self.assertIsNotNone(m)
@@ -2409,7 +2409,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_stop_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T60Stop.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_stop::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2436,7 +2436,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_kick_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T61Kick.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_kick::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2448,7 +2448,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_pass_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T62Pass.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])wave_pass::' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2460,7 +2460,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_leaf_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T63Leaf.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2472,7 +2472,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_swap_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T64Swap.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2491,7 +2491,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_foul_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T65Foul.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2503,7 +2503,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_goal_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T66Goal.CONSTS.items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2521,7 +2521,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_view_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T67View.consts().items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2539,7 +2539,7 @@ class WithOracleAndCore(unittest.TestCase):
     def test_the_last_entry_forms_are_those_of_the_oracles_port_decorators(self):
         from original_match.port import load
         entries = {a: e for reg, _ in load(['all']) for a, e in reg.entries.items()}
-        rust = (Path(__file__).resolve().parents[1] / 'src/bin/case.rs').read_text()
+        rust = (Path(__file__).resolve().parents[1] / 'src/ports.rs').read_text()
         for address, const in T68Last.consts().items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), return_stack_delta: (-?\d+), long: (\w+) \}', rust)
@@ -2699,7 +2699,7 @@ class T54Ord(unittest.TestCase):
         return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
 
     def test_the_twelve_are_registered_everywhere_and_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.ORD), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.ORD[address][1], address)
@@ -2922,7 +2922,7 @@ class T55Tak(unittest.TestCase):
         return bytes(image.get(lin + 1 + i, 0) for i in range(n))
 
     def test_the_eleven_are_registered_everywhere_and_eight_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.TAK), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.TAK[address][1], address)
@@ -3117,7 +3117,7 @@ class T56Card(unittest.TestCase):
         return [int(x) for x in [l for l in lines if l.startswith('script ')][-1].split()[1:]]
 
     def test_the_two_are_registered_everywhere_and_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.CARD), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.CARD[address][1], address)
@@ -3268,7 +3268,7 @@ class T57Shoot(unittest.TestCase):
         return got[-1] if got else None
 
     def test_the_six_are_registered_everywhere_and_get_chain_rows(self):
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.SHOOT), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.SHOOT[address][1], address)
@@ -3466,7 +3466,7 @@ class T58Unpack(unittest.TestCase):
 
     def test_the_four_are_registered_and_have_no_chain_row_or_variant(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.UNPACK), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], True, address)
@@ -3547,7 +3547,7 @@ class T59Prompt(unittest.TestCase):
 
     def test_it_is_registered_gets_a_chain_row_and_runs_its_variant(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(cases.ENTRIES['0791:CC7B'], False)
         self.assertIn('0791:CC7B', [a for a, _, _ in run_all.ROUTINES])
         self.assertIn('0791:CC7B', run_all.CHAIN)
@@ -3644,7 +3644,7 @@ class T60Stop(unittest.TestCase):
 
     def test_the_eight_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.STOP), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.STOP[address][1], address)
@@ -3774,7 +3774,7 @@ class T61Kick(unittest.TestCase):
 
     def test_the_nine_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.KICK), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.KICK[address][1], address)
@@ -3905,7 +3905,7 @@ class T62Pass(unittest.TestCase):
 
     def test_the_eleven_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.PASS), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.PASS[address][1], address)
@@ -4067,7 +4067,7 @@ class T63Leaf(unittest.TestCase):
 
     def test_the_thirteen_are_registered_and_the_callers_get_chain_rows_and_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.LEAF), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.LEAF[address][1], address)
@@ -4210,7 +4210,7 @@ class T64Swap(unittest.TestCase):
 
     def test_the_six_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.SWAP), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.SWAP[address][1], address)
@@ -4338,7 +4338,7 @@ class T65Foul(unittest.TestCase):
 
     def test_the_nine_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.FOUL), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.FOUL[address][1], address)
@@ -4453,7 +4453,7 @@ class T66Goal(unittest.TestCase):
 
     def test_the_eleven_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         self.assertEqual(sorted(cases.GOAL), sorted(self.CONSTS))
         for address, const in self.CONSTS.items():
             self.assertEqual(cases.ENTRIES[address], cases.GOAL[address][1], address)
@@ -4582,7 +4582,7 @@ class T67View(unittest.TestCase):
 
     def test_the_twenty_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         consts = self.consts()
         self.assertEqual(sorted(cases.VIEW), sorted(consts))
         for address, const in consts.items():
@@ -4713,7 +4713,7 @@ class T68Last(unittest.TestCase):
 
     def test_the_thirty_four_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'bin' / 'case.rs').read_text()
+        case_rs = (self.ROOT / 'crates' / 'core' / 'src' / 'ports.rs').read_text()
         consts = self.consts()
         self.assertEqual((len(cases.LAST), sorted(cases.LAST)), (34, sorted(consts)))
         for address, const in consts.items():
@@ -4883,7 +4883,7 @@ class T70Dead(unittest.TestCase):
 
     def test_the_thirty_one_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = self.source('bin/case.rs')
+        case_rs = self.source('ports.rs')
         consts = self.consts()
         self.assertEqual((len(cases.DEAD), sorted(cases.DEAD)), (31, sorted(consts)))
         self.assertTrue(self.THROUGH_TABLES <= set(cases.DEAD))
@@ -5007,7 +5007,7 @@ class T71Screens(unittest.TestCase):
 
     def test_the_twenty_six_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = self.source('bin/case.rs')
+        case_rs = self.source('ports.rs')
         consts = {a: n for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source('wave_screens_listing.rs'))}
         self.assertEqual((len(cases.SCREENS), sorted(cases.SCREENS)), (26, sorted(consts)))
         for address, const in consts.items():
@@ -5089,7 +5089,7 @@ class T72Match(unittest.TestCase):
 
     def test_the_thirty_three_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs = self.source('bin/case.rs')
+        case_rs = self.source('ports.rs')
         consts = {a: f'{m}::{n}' for m in self.MODULES
                   for n, a in re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', self.source(m + '.rs'))}
         self.assertEqual((len(cases.MATCH), sorted(cases.MATCH)), (33, sorted(consts)))
@@ -5185,7 +5185,7 @@ class T73Rest(unittest.TestCase):
 
     def test_the_thirty_nine_are_registered_get_chain_rows_and_run_their_variants(self):
         import oracle_coverage
-        case_rs, consts, table = self.source('bin/case.rs'), self.consts(self.MODULES), self.table()
+        case_rs, consts, table = self.source('ports.rs'), self.consts(self.MODULES), self.table()
         self.assertEqual((len(table), sorted(table)), (39, sorted(consts)))
         for address, const in consts.items():
             self.assertEqual(cases.ENTRIES[address], table[address][1], address)
@@ -5197,7 +5197,7 @@ class T73Rest(unittest.TestCase):
             self.assertEqual(oracle_coverage.variants_of(address), variants, address)
 
     def test_the_entry_forms_are_those_of_the_oracles_port_decorators(self):
-        entries, rust = self.oracle_ports(), self.source('bin/case.rs')
+        entries, rust = self.oracle_ports(), self.source('ports.rs')
         for address, const in self.consts(self.MODULES).items():
             entry = entries[address]
             m = re.search(r'(?<![\w])' + const + r'\b(?:\s*\|\s*[\w:]+)*\s*=>\s*\{?\s*EntryInfo \{ far: (\w+), pop: (0x[0-9A-Fa-f]+|\d+), '
@@ -5279,14 +5279,14 @@ class T73Rest(unittest.TestCase):
         """Done-when 7 (T73), closed further by T74: every port of the oracle is dispatched by the pure executor (`bin/case.rs`): by an arm, by
         a kernel adapter (`kernels.rs`, T74) or, for the oracle's stubs, which have no body either, by a row that returns nothing."""
         ports = self.oracle_ports()
-        case_rs = self.source('bin/case.rs')
-        body = case_rs[case_rs.index("fn routine<'a"):case_rs.index('fn main()')]
+        case_rs = self.source('ports.rs')
+        body = case_rs[case_rs.index("fn routine<'a"):]
         arms = set(re.findall(r'(\w+)::(\w+)(?=\s*(?:\||=>))', body))
         src = self.ROOT / 'crates' / 'core' / 'src'
         executor = {a for p in src.glob('*.rs') for n, a in
                     re.findall(r'pub const (\w+): &str = "([0-9A-F]{3,4}:[0-9A-F]{4})";', p.read_text()) if (p.stem, n) in arms}
         executor |= set(re.findall(r'"([0-9A-F]{3,4}:[0-9A-F]{4})"\s*=>', body))
-        self.assertIn('goal2_core::kernels::routine(address, cx)', body)
+        self.assertIn('crate::kernels::routine(address, cx)', body)
         kernels = (src / 'kernels.rs').read_text()
         adapted = set(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (?:true|false), \d+, (?:true|false)\)', kernels))
         stubbed = set(re.findall(r'\("([0-9A-F]{3,4}:[0-9A-F]{4})", (?:true|false), \d+\),', kernels))
