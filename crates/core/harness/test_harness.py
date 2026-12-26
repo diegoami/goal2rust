@@ -5449,12 +5449,16 @@ class T75Family(unittest.TestCase):
                     match_record.declared()
 
     def test_a_match_the_oracle_does_not_finish_gets_an_error_record(self):
+        import original_match
+        # the oracle's folder as it is imported here: CI names it relative to the root, and the child runs in the harness folder
+        env = dict(os.environ, PYTHONPATH=str(Path(original_match.__file__).resolve().parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             code = ('import match_record\n'
                     'def stop(*a):\n    raise ValueError("stopped here\\nmore")\n'
                     'match_record.play = stop\n'
                     f'match_record.record("F40/x", {tmp!r}, None)\n')
-            r = subprocess.run([sys.executable, '-c', code], cwd=self.ROOT / 'crates' / 'core' / 'harness', capture_output=True, text=True)
+            r = subprocess.run([sys.executable, '-c', code], cwd=self.ROOT / 'crates' / 'core' / 'harness', env=env, capture_output=True,
+                               text=True)
             self.assertNotEqual(r.returncode, 0)
             self.assertEqual(json.loads((Path(tmp) / 'record.json').read_text()),
                              {'match': 'F40/x', 'error': 'ValueError: stopped here', 'steps': 0})
