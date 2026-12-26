@@ -2015,3 +2015,39 @@ By the stamps of `timing.log` (UTC, 2026-12-25 15:16 to 22:45): **about 7.5 h wa
 Limits, in full. The records, fixtures, strings, files, keys and callee answers in the cases are synthetic, and the news cases' answers are steered and partly chosen by search: they show equality on the paths they take, not how often a game takes them. The callees draw nothing and write nothing unless a case pokes it. The chain rows end by design at a planted stop or bad return. A case equal per routine says nothing about a whole match run through these together, and no speed was measured.
 
 **Input for the owner.** 437 routines since T46; no port of the oracle with a body is left without one in Rust. Next by the roadmap is the engine milestone (whole matches compared), which needs the 89 hybrid-only kernels wired into the pure executor or the hybrid run used for it. It does not start without the owner.
+
+## Thirty-sixth sample (T74, the pure executor plays a whole match)
+
+[confirmed: measured 2026-12-25 and 26 on goal2's vendored oracle (goal2 `10fe5feb`); receipts in `out/T74/` (README there); task: [T74](tasks/T74.md), "Start whole-match work".]
+
+### What was built
+
+- **Every port dispatched.** `kernels.rs` drives the 89 kernels of T03 to T30 with the step functions the hybrid uses, and returns for the 13 stubs; `1771:3216`, whose body was only in the hybrid engine, is in it too. All 579 ports of the oracle now run in the pure executor.
+- **The driver** (`engine.rs`, `case --match`): the dispatch protocol of `port/engine.py`, replaying a match script.
+- **The recorder** (`harness/match_record.py`): a match in the Python port, writing down the memory and registers it started from, the ports installed, every write and register set the kit made with the dispatch step it belongs to, and the answer of every key poll and read.
+
+**The kit is not translated.** The executor does not start or steer a match by itself: it replays what the Python kit did and runs the game's code.
+
+### Results
+
+| | |
+| --- | --- |
+| Matches (`m1-matches-v1.json`) | **16 of 16 equal**: one from the cached state, one per fixture kind (14) from the reference savestate, one knockout to a shoot-out. 9.8 million dispatch steps each, 14.4 million for the knockout |
+| Compared | at every step the linear PC, SS, SP and all fourteen registers, and every byte the ports wrote, in order (a running digest, checked each 100,000 steps); at the end the whole memory and the registers |
+| Ports entered | 378 of 579 over the 16; **all 89 kernels**; 4 of the 13 stubs. The list of each match is in the receipt |
+| The gate (`m3-match-mutants-v1.json`) | 71 faults in the driver and every adapter family: **67 caught by the match comparison, 4 equivalent** |
+
+The four equivalents: the key value the driver returns (one reader discards it, the other overwrites AX before reading it); the driver's "outermost entry" (the stack never holds more than one); the reply to the strength quick path (never read); the DS override of the player sprite's draw call (the request already carries the data segment).
+
+### Time
+
+TIMING
+
+### What the runs taught
+
+- **Comparing the end of a match is not enough.** The first comparison was the PC, SS and SP of each step, then the final memory. Two planted faults left wrong values that later writes hid before the end, and passed it. The digest now holds every register at every step and every written byte.
+- **A planted fault can be nothing.** One of the first 69 passed a variant number that the routine does not have, so it changed no code.
+
+Limits, in full. The kit's logic is not in Rust, and its effects are replayed, not computed. All 16 matches are the same two teams (7 against 19), at fixture index 40 (the knockout at 39), with the fixture kind varied: this is not a sample of the game's matches (ALL75 and F40 are T75). Two of the 16 are the same match from two sources, so there are 15 distinct ones. 201 ports are entered by none of these matches; their evidence remains the per-routine cases. No hook at a site inside a port wrote anything in these matches, so the driver's replay of such writes is exercised by a unit test only. Watchers' writes would be replayed before the step, not at their instruction; none occurred.
+
+**Input for the owner.** A whole match now runs in Rust with no Python in the loop, equal to the oracle on every match tried. What is left of the engine milestone, as the roadmap has it: the wider match families (T75), the kit in Rust, so that a match can be started and answered without the Python recording (T76), and the milestone's acceptance and your review.
