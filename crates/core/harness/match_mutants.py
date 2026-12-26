@@ -95,6 +95,13 @@ MUTANTS = [
     (K, '    if STUBS.iter().any(|s| s.0 == address) {\n        return Some(Box::pin(async { Ok(None) }));', '    if STUBS.iter().any(|s| s.0 == address) {\n        return Some(Box::pin(async { Ok(Some(1)) }));', 'stubs: a value returned'),
 ]
 
+# Planted changes that change nothing the guest can see, each with the reason. One of these caught would show its reason wrong.
+EQUIVALENT = {
+    'driver: the key read one off': 'the driver\'s key value has two readers and neither keeps it: 214B:08DD\'s adapter discards it (the kit has '
+        'written DS:A976/A977 itself), and 7881 (walk_player_off, the site at 7902) overwrites AX on every path before anything reads it; '
+        'the kit also gives a walk-off no key (match.py `_key_waiting`), so no match reaches that site',
+}
+
 
 def check(paths):
     problems = []
@@ -105,8 +112,9 @@ def check(paths):
         rows = json.loads(Path(path).read_text())
         if [r['what'] for r in rows] != [m[3] for m in MUTANTS]:
             problems.append(f'{path}: not the faults of this file')
-        problems += [f"{path}: caught by no match: {r['what']}" for r in rows if not r['caught']]
-        print(f'{path}: {len(rows)} faults, {sum(bool(r["caught"]) for r in rows)} caught')
+        problems += [f"{path}: caught by no match: {r['what']}" for r in rows if not r['caught'] and r['what'] not in EQUIVALENT]
+        problems += [f"{path}: classified equivalent but caught: {r['what']}" for r in rows if r['caught'] and r['what'] in EQUIVALENT]
+        print(f'{path}: {len(rows)} faults, {sum(bool(r["caught"]) for r in rows)} caught, {sum(r["what"] in EQUIVALENT for r in rows)} equivalent')
     for p in problems:
         print(p)
     return 1 if problems else 0

@@ -20,6 +20,7 @@ ROOT = HARNESS.parents[2]
 
 MASK = (1 << 64) - 1
 DIGEST_START = 0xCBF29CE484222325
+M31 = 2147483647
 EVERY = 100000
 BASES = ('eax', 'ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp', 'esp', 'eflags', 'cs', 'ds', 'es', 'ss', 'eip')
 
@@ -38,6 +39,7 @@ class Recorder:
         self.context = ['kit']
         self.step = 0
         self.digest = DIGEST_START
+        self.trace = 0              # of the ports' written bytes and the registers at each step (engine.rs, `fold`)
         self.lines = []
         self.marks = []
         self.fired = 0              # sites in the current step
@@ -49,7 +51,14 @@ class Recorder:
 
     def kit_write(self, linear, data):
         where = self.context[-1]
-        if where == 'port' or not self.started:
+        if not self.started:
+            return
+        if where == 'port':
+            t = self.trace
+            for byte in bytearray(data):
+                t = (t * 1000003 + linear * 256 + byte) % M31
+                linear += 1
+            self.trace = t
             return
         if where == 'site':
             self.lines.append(f'site {self.step} {self.fired - 1} {linear} {bytes(data).hex()}')
@@ -76,11 +85,20 @@ class Recorder:
     def mix(self, linear, machine):
         r = machine._registers
         x = linear | (r['ss'] & 0xFFFF) << 32 | (r['esp'] & 0xFFFF) << 48
+        t = self.trace
+        for name in BASES:
+            t = (t * 1000003 + r[name]) % M31
+        self.trace = t
         self.digest = ((self.digest ^ x) * 0x100000001B3) & MASK
+        self.digest = ((self.digest ^ t) * 0x100000001B3) & MASK
         self.step += 1
         self.fired = 0
         if self.step % EVERY == 0:
             self.marks.append(f'h {self.step} {self.digest}')
+
+    def end(self):
+        """The digest at the end: with the writes of the last step, which no later step folds in."""
+        return ((self.digest ^ self.trace) * 0x100000001B3) & MASK
 
 
 def install(rec):
@@ -244,14 +262,14 @@ def record(name, out, cache):
             addresses.setdefault(machine.lin(address), address)
     head = [f'load {machine.load}', 'regs ' + ' '.join(map(str, rec.first_regs))]
     head += [f'port {addresses[lin]}' for lin in sorted(machine._ports)]
-    (out / 'script.txt').write_text('\n'.join(head + rec.lines + rec.marks + [f'end {rec.step} {rec.digest}']) + '\n')
+    (out / 'script.txt').write_text('\n'.join(head + rec.lines + rec.marks + [f'end {rec.step} {rec.end()}']) + '\n')
     (out / 'image.bin').write_bytes(rec.image)
     (out / 'python.bin').write_bytes(bytes(machine._memory))
     (out / 'python.txt').write_text(''.join(f'{n} {machine._registers[n]}\n' for n in BASES))
     result = match.result()
     (out / 'record.json').write_text(json.dumps({
         'match': name, 'fixture': [first, second, index, kind], 'managed': managed, 'answers': answers, 'source': source,
-        'steps': rec.step, 'digest': rec.digest, 'keys': rec.keys, 'decisions': contexts, 'score': result['score'],
+        'steps': rec.step, 'digest': rec.end(), 'keys': rec.keys, 'decisions': contexts, 'score': result['score'],
         'entered': {addresses[lin]: n for lin, n in sorted(rec.entered.items())}, 'seconds': round(seconds, 1),
         'memory_sha256': hashlib.sha256(bytes(machine._memory)).hexdigest()}, indent=1) + '\n')
     print(name, 'steps', rec.step, 'decisions', len(contexts), 'score', result['score'], 'seconds', round(seconds, 1), flush=True)

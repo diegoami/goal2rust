@@ -12,6 +12,9 @@
 //!   kw N LINEAR HEX     a kit write during the N-th key service call
 //!   h S DIGEST          the digest after S steps
 //!   end S DIGEST        the number of steps and the digest at the end
+//!
+//! The digest covers, at every step, the linear PC, SS and SP, all fourteen registers, and every byte the ports have written so far, in the
+//! order they wrote them (the kit's writes are the script's and are not in it). A wrong value that a later write hides still changes it.
 use crate::frame::{Call, Cx, EntryInfo, Machine, PortFrame, Routine, Step};
 use crate::host::{Host, Reg};
 use crate::mem::MEM_SIZE;
@@ -111,12 +114,14 @@ pub struct MatchHost {
     step: u64,
     sites: u32,
     keys: u64,
+    /// The running hash of the ports' written bytes and of the registers at each step.
+    trace: u64,
 }
 
 impl MatchHost {
     pub fn new(memory: Vec<u8>, script: Script) -> MatchHost {
         assert_eq!(memory.len(), MEM_SIZE as usize, "the memory image is the whole guest");
-        MatchHost { memory, load: script.load, regs: script.regs, script, entries: vec![], step: 0, sites: 0, keys: 0 }
+        MatchHost { memory, load: script.load, regs: script.regs, script, entries: vec![], step: 0, sites: 0, keys: 0, trace: 0 }
     }
     fn bounds(&self, linear: u32, n: usize) -> Result<(), String> {
         if linear as u64 + n as u64 > MEM_SIZE as u64 {
@@ -193,7 +198,11 @@ impl Host for MatchHost {
         Ok(self.memory[linear as usize..linear as usize + n].to_vec())
     }
     fn write(&mut self, linear: u32, data: &[u8], _at: u32) -> Result<(), String> {
-        self.put(linear, data)
+        self.put(linear, data)?;
+        for (k, &b) in data.iter().enumerate() {
+            self.trace = fold(self.trace, u64::from(linear + k as u32) * 256 + u64::from(b));
+        }
+        Ok(())
     }
     fn ss_lin(&mut self, off: u32) -> Result<u32, String> {
         Ok((self.regs[SS] & 0xFFFF) * 16 + (off & 0xFFFF))
@@ -248,10 +257,16 @@ impl Machine for MatchHost {
     fn note_call(&mut self, _call: &Call) {}
 }
 
-/// FNV-1a over a step: the linear PC, SS and SP.
-pub fn mix(digest: u64, pc: u32, ss: u32, sp: u32) -> u64 {
+/// The trace of written bytes and registers: a polynomial hash modulo 2^31 - 1, small enough that the recorder's Python stays in machine words.
+pub fn fold(trace: u64, x: u64) -> u64 {
+    (trace * 1_000_003 + x) % 2_147_483_647
+}
+
+/// FNV-1a over a step: the linear PC, SS and SP, then the trace.
+pub fn mix(digest: u64, pc: u32, ss: u32, sp: u32, trace: u64) -> u64 {
     let x = (pc as u64) | ((ss as u64 & 0xFFFF) << 32) | ((sp as u64 & 0xFFFF) << 48);
-    (digest ^ x).wrapping_mul(0x0000_0100_0000_01B3)
+    let d = (digest ^ x).wrapping_mul(0x0000_0100_0000_01B3);
+    (d ^ trace).wrapping_mul(0x0000_0100_0000_01B3)
 }
 pub const DIGEST_START: u64 = 0xCBF2_9CE4_8422_2325;
 
@@ -272,11 +287,12 @@ where
     let mut frames: Vec<PortFrame<'a, MatchHost>> = Vec::new();
     let mut digest = DIGEST_START;
     for step in 0..total {
-        let (pc, ss, sp) = cx.with(|h| -> Result<(u32, u32, u32), String> {
+        let (pc, ss, sp, trace) = cx.with(|h| -> Result<(u32, u32, u32, u64), String> {
             h.before(step)?;
-            Ok((h.pc(), h.regs[SS] & 0xFFFF, h.regs[ESP] & 0xFFFF))
+            h.trace = h.regs.iter().fold(h.trace, |t, &v| fold(t, u64::from(v)));
+            Ok((h.pc(), h.regs[SS] & 0xFFFF, h.regs[ESP] & 0xFFFF, h.trace))
         })?;
-        digest = mix(digest, pc, ss, sp);
+        digest = mix(digest, pc, ss, sp, trace);
         if let Some(address) = ports.get(&pc) {
             let (entry, routine) = table(address);
             let mut frame = PortFrame::new(cx, address, entry, routine)?;
@@ -305,7 +321,9 @@ where
             }
         }
     }
-    cx.with(|h| h.before(total))?;
+    let trace = cx.with(|h| h.before(total).map(|()| h.trace))?;
+    // the writes of the last step, which no later step folds in
+    let digest = (digest ^ trace).wrapping_mul(0x0000_0100_0000_01B3);
     if digest != expected_end {
         return Err(format!("the digest of {total} steps differs"));
     }
@@ -343,7 +361,9 @@ mod tests {
     #[test]
     fn a_stub_returns_and_the_digest_is_checked() {
         let (host, pc) = script(1, 0);
-        let want = mix(DIGEST_START, pc, 0x3000, 0x100);
+        // a stub writes nothing: the trace holds the registers of the one step
+        let trace = host.regs.iter().fold(0, |t, &v| fold(t, u64::from(v)));
+        let want = (mix(DIGEST_START, pc, 0x3000, 0x100, trace) ^ trace).wrapping_mul(0x0000_0100_0000_01B3);
         let (mut host2, _) = script(1, want);
         host2.memory = host.memory.clone();
         let cx = Cx::new(host2);
@@ -362,6 +382,22 @@ mod tests {
         let e = run(&cx, table(&cx)).unwrap_err();
         assert!(e.starts_with("step 1: no port or return at"), "{e}");
         assert_ne!(pc, 0);
+    }
+
+    #[test]
+    fn the_trace_tells_apart_what_was_written_and_in_what_order() {
+        let after = |writes: &[(u32, u8)]| {
+            let (mut host, _) = script(0, DIGEST_START);
+            for &(linear, byte) in writes {
+                host.write(linear, &[byte], 0).unwrap();
+            }
+            host.trace
+        };
+        assert_ne!(after(&[(16, 1), (16, 0)]), after(&[(16, 2), (16, 0)]));       // a value a later write hides
+        assert_ne!(after(&[(16, 1), (17, 2)]), after(&[(17, 2), (16, 1)]));
+        let (mut word, _) = script(0, DIGEST_START);
+        word.write(16, &[1, 2], 0).unwrap();
+        assert_eq!(word.trace, after(&[(16, 1), (17, 2)]));                       // byte by byte, however the write is cut
     }
 
     #[test]
