@@ -16,3 +16,9 @@ for m in $(python3 crates/core/harness/match_record.py --list; python3 crates/co
 ```
 python3 crates/core/harness/match_receipt.py kit .cache/match76 out/T76/m1-kit-v1.json
 ```
+
+The times (after a release build of `case`; resumable, about three and a half hours):
+
+```
+PYTHONPATH=$PWD/.cache/goal2-oracle/goal2/engine PYTHONHASHSEED=0 python3 crates/core/harness/match_receipt.py kit-timing .cache/match76 out/T76/m2-timing-v1.json
+```

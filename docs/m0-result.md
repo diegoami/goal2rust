@@ -2116,7 +2116,17 @@ The four equivalents: the quick engine commits one goal a call, and the watched 
 
 ### Time
 
-TIMING
+Each of the 104 matches was timed by itself, one process at a time, on the same machine (`out/T76/m2-timing-v1.json`; CPU seconds of the whole process). Both sides now run the whole kit: the Rust kit reads the state and tables, plays and writes what it produced; the Python kit under PyPy plays the same match from the same state and tables, without recording. All 104 Python runs ended with the recorded memory.
+
+| Matches | PyPy, median (range) | Rust, median (range) | PyPy ÷ Rust, median (range) |
+|---|---|---|---|
+| All 104 | 99.5 s (4.7 to 167.4) | 7.1 s (0.23 to 11.1) | 14.3 (9.6 to 23.2) |
+| 92 full matches | 100.7 s (61.4 to 167.4) | 7.2 s (3.7 to 11.1) | 14.1 (9.6 to 18.5) |
+| 12 short matches (quick results and `kit-ticks`) | 5.3 s (4.7 to 36.2) | 0.29 s (0.23 to 2.3) | 18.3 (15.8 to 23.2) |
+
+In total: 9,615 s against 686 s, a ratio of 14.0.
+
+What the ratio does not say: each Python match ran in a new PyPy process, so its compiler started cold every time, while goal2 keeps one engine process and may do better from the second match on. And the Python side is the pinned oracle (goal2 `10fe5feb`); goal2 has since taken a faster engine, which its own T394 reports at 57% of the time under PyPy. Neither was measured here, so against goal2 as it is now the gain is likely smaller than 14.
 
 ### What the runs taught
 
