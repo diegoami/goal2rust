@@ -1,6 +1,7 @@
 """T74: run a whole match in the oracle's Python port and write its match script for `case --match` (crates/core/src/engine.rs).
 
 usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 match_record.py NAME OUTDIR [--cache DIR]
+       pypy3 match_record.py --plain NAME [--cache DIR]      (no recording: the oracle's CPU time for the match)
        pypy3 match_record.py --list
 
 Writes OUTDIR/image.bin (the memory at the first dispatch), OUTDIR/script.txt (registers, installed ports, every write and register set the
@@ -189,21 +190,18 @@ def answer_knockout(match, d):
         match.answer()
 
 
-def record(name, out, cache):
+def play(name, cache):
+    """The match, run to its end: the Match, the decisions' contexts, and the CPU seconds from building the Match to the end."""
     from original_match import Fixture, Image, Match
-    from original_match.port import load, tables
+    from original_match.port import tables
     source, first, second, index, kind, managed, answers = MATCHES[name]
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    rec = Recorder()
-    install(rec)
     if source == 'state':
         t = tables.load(str(ROOT / '.cache' / 'T07-tables'))
         image = Image.from_state(json.loads((ROOT / '.cache' / 'T07-state-v2-v1.json').read_text()), t)
     else:
         from original_match.assets import reference_image
         image = Image.from_savestate(reference_image(cache))
-    started = time.time()
+    started = time.process_time()
     extra = {'substitutions': 5} if answers == 'knockout' else {}
     match = Match(image, Fixture(first=first, second=second, index=index, kind=kind), managed=managed, engine='port', timeout_s=1800, **extra)
     contexts = []
@@ -215,7 +213,25 @@ def record(name, out, cache):
                     answer_knockout(match, event.data)
                 else:
                     match.answer()
-    seconds = time.time() - started
+    return match, contexts, time.process_time() - started
+
+
+def plain(name, cache):
+    """The match in the oracle with nothing wrapped: its CPU seconds (Done-when 5) and its final memory's digest, which the recorded run's
+    must equal (the recorder changes nothing)."""
+    match, _, cpu = play(name, cache)
+    print(json.dumps({'match': name, 'cpu_seconds': round(cpu, 3), 'memory_sha256': hashlib.sha256(bytes(match.m._memory)).hexdigest()}),
+          flush=True)
+
+
+def record(name, out, cache):
+    from original_match.port import load
+    source, first, second, index, kind, managed, answers = MATCHES[name]
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    rec = Recorder()
+    install(rec)
+    match, contexts, seconds = play(name, cache)
     machine = match.m
     addresses = {}
     for registry, _ in load(['all']):
@@ -242,8 +258,14 @@ def record(name, out, cache):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--list':
+    args = sys.argv[1:]
+    cache = str(ROOT / '.cache' / 'goal2-archaeology' / '.cache' / 'dl')
+    if '--cache' in args:
+        cache = args[args.index('--cache') + 1]
+        del args[args.index('--cache'):args.index('--cache') + 2]
+    if args[0] == '--list':
         print('\n'.join(MATCHES))
+    elif args[0] == '--plain':
+        plain(args[1], cache)
     else:
-        cache = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--cache' else str(ROOT / '.cache' / 'goal2-archaeology' / '.cache' / 'dl')
-        record(sys.argv[1], sys.argv[2], cache)
+        record(args[0], args[1], cache)
