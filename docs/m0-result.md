@@ -2088,3 +2088,43 @@ The recorder runs a declared match as archaeology's `family.py` runs it: its rec
 Limits, in full. The kit is still replayed, not translated. The 75 matches have 6 pairs of teams between them. 185 ports are entered by no match of T74 or T75; their evidence remains the per-routine cases. No kit write at a site inside a port occurred, as in T74. The reference comparison covers score, ticks, decisions and draws, not the commentary, the board's statistics or the memory after the match. No timing comparison with PyPy was repeated; T74 has it.
 
 **Input for the owner.** The engine has now played every match of the admitted family in Rust, equal to the oracle. What is left of the engine milestone is the kit (T76), so that a match can be started and answered without the Python recording, then the acceptance and your review.
+
+## Thirty-eighth sample (T76, the match kit in Rust)
+
+[confirmed: measured 2026-12-26 on goal2's vendored oracle (goal2 `10fe5feb`), with goal2-archaeology's declarations at `2cbeb36f`; receipts in `out/T76/` (README there); task: [T76](tasks/T76.md), "Start T76".]
+
+### What was built
+
+`crates/core/src/kit/`: the match kit of `original_match/match.py` in Rust. `mod.rs` (2,148 lines) writes the fixture into the image, hooks the addresses, watches the writes, answers the key reads, turns the game's writes into events, stops at decisions and returns the result; `screens.rs` (315) presses the menu keys a manager would; `image.rs` (220) takes goal2's state and GOAL.EXE's tables in and gives `records_after` out. The port table moved from the case binary into the library (`ports.rs`). The core gained four dependencies (`serde_json`, `sha2`, `base64`, `miniz_oxide`), all pure Rust and building for wasm32.
+
+**A match now needs no Python**: `case --kit` takes the state, the tables, the options and the manager's answers and pauses, and produces what the Python kit produces.
+
+### Results
+
+| | |
+| --- | --- |
+| Matches (`m1-kit-v1.json`) | **104 of 104 equal**: T74's 16, the 75 of ALL75, and 13 further ones for what those never reach |
+| Compared | every register at every step and every byte the ports write (the digest), memory and registers at the end, **every event** (of 22 kinds), **the result** (every field but `ports`, which names Python's modules) and **`records_after`** |
+| Given by some match | every answer of the scope (tactics, substitutions, positions, marking, own tactics, quick, speed, shoot-out order, taker, pause) and every option |
+| The gate (`m3-kit-mutants-v1.json`) | 74 faults in set-up, hooks, watched writes, events, decisions, menus, result and state: **70 caught, 4 equivalent** |
+
+The 13 further matches cover: positions, own tactics and marking (one refused); changes at four pauses, with a requested substitution; a second goalkeeper, which the game refuses; speed changes; a shoot-out order naming two takers; tick events; a chosen captain, a split budget and the managed side read from the image; `tail: false`; the draw record with a set-piece taker. Five of them were added because a planted fault survived without them: a second set-piece role, two requests in one match, an injured player replaced before a later decision, and a request still listed after it was made (two matches on S/injury-70's records, one with another seed).
+
+The four equivalents: the quick engine commits one goal a call, and the watched game stops at a goal, so a flush never holds two goals of one team (two faults); nothing made in a shoot-out carries the extra-time mark; and no watched byte changes after full time in any recorded match (not shown beyond them).
+
+**Not translated, and refused with an error**: pre-match edits, edit-only visits and substitution requests, post-match review, substitution opportunities, live player records, national squads, route entry, save and load, proof mode and the Unicorn engine. Those are goal2's application features; adopting the engine in goal2 needs them.
+
+### Time
+
+TIMING
+
+### What the runs taught
+
+- The first run of a match was equal in everything but one event: the kit's `_emit("end", score=...)` binds `score` to its own parameter, so the event's data is empty. The Rust kit now does the same. Reading the far call before running had already caught its arguments being pushed in reverse order.
+- The recorder dropped `tail: false`, as it dropped every `False`; the comparison showed it at once.
+- A consumer that answers nothing after the game refuses an eleven is asked the same question for ever: both kits behave so, because the original does not go on with such an eleven. Two of the test policies did this and looped. goal2 should not play on blindly after `refused`.
+- `records_after` is equal field by field with the memory compared decompressed; the compressed bytes differ from Python's, since the Rust compressor is not zlib. If the acceptance wants byte-equal files, that is a small change to decide.
+
+Limits, in full. All 104 matches come from two images, and most are teams 7 against 19. Set-piece roles 3 and 4 are prompted in no match. The command line is the test binary's `case --kit`, not a product CLI, and nothing was run on wasm or Windows: only built for wasm32.
+
+**Input for the owner.** With T76 the engine milestone's translation is done. What is left of the milestone is its acceptance: the A700 corpus, goal2's season receipts, a wasm and a Windows smoke, the question of byte-equal `records_after`, and your review.
