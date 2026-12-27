@@ -82,7 +82,7 @@ MUTANTS = [
     (K, 'let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") ||', 'let decided = matches!(context.as_str(), "half_time" | "extra_time") ||', 'menu: a pause not decided'),
     (K, 'if self.rd(screens::SUBS_ALLOWED, 1)? == 0 && !answer.substitutions.is_empty() {', 'if false && !answer.substitutions.is_empty() {', 'pause: the request not remembered'),
     (K, 'let key = if speed < now { screens::RIGHT } else { screens::LEFT };', 'let key = if speed > now { screens::RIGHT } else { screens::LEFT };', 'speed: the other arrow'),
-    (K, 'self.st.poll_keys.push(screens::KEY_R);', 'self.st.poll_keys.push(screens::KEY_T);', 'quick: another key'),
+    (K, 'if a.quick {\n            self.st.poll_keys.push(screens::KEY_R);', 'if a.quick {\n            self.st.poll_keys.push(screens::KEY_T);', 'quick: another key'),
     (K, 'self.st.pending_subs.retain(|&(a, b)| !done.contains(&screens::Job::Sub(a, b)));', 'self.st.pending_subs.retain(|_| true);', 'close: made substitutions still pending'),
     (K, 'data.insert("byte".into(), json!(byte));', 'data.insert("byte".into(), json!(byte ^ 1));', 'tactics event: the byte'),
     (K, 'self.emit("refused", json!({"job": job.kind(), "player": job.player(), "target": target, "reason": why}))?;', 'let _ = (target, why);', 'refused event: not emitted'),

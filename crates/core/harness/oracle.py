@@ -214,6 +214,9 @@ def build(case, module_path='original_match.port'):
     entries.update(probes())
     m = PortMachine(bytes(0x110000), case['load'])
     mem = m.port_memory()
+    # [T78] goal2's faster engine (its T150) reads SS early to see whether a port's stack words may go straight to memory; the tap
+    # would log that read. The view takes its ordinary path, which reads SS where the port first pushes, as the core does.
+    mem.stack_raw = None
     return m, mem, entries, PortFrame
 
 

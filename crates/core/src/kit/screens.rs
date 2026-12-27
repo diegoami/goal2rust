@@ -1,5 +1,7 @@
 //! T76: the key drivers for the original's screens (`original_match/screens.py`): a manager's decision, pressed as the original's keys.
 //! Each is closed-loop: at every key read it looks at the screen's own state and returns the next key.
+use std::collections::VecDeque;
+
 pub const ENTER: u8 = 0x0D;
 pub const ESC: u8 = 0x1B;
 pub const UP: u8 = 0xAC;
@@ -8,6 +10,10 @@ pub const LEFT: u8 = 0xAE;
 pub const RIGHT: u8 = 0xAF;
 pub const KEY_R: u8 = b'R';
 pub const KEY_T: u8 = b'T';
+/// F2 on SELECT TEAM: the highlighted player's name editor (1771:4859).
+pub const KEY_F2: u8 = 0xA0;
+/// The characters 1771:4859 lets its editor take, the initial included.
+pub const NAME_MAX: usize = 12;
 pub const MENU_ITEM_BP: i32 = -7;
 pub const TACTICS_ROW: u16 = 0x0D8E;
 pub const TACTICS_ELEMENT_OF_ROW: u16 = 0x6BBF;
@@ -31,6 +37,8 @@ pub enum Job {
     Position(u16, u16),
     /// player, {element: Some(on) or None for the team's}, in element order; the marked opponent
     Own(u16, Vec<(u8, Option<bool>)>, Option<u16>),
+    /// player, the text typed into F2's editor
+    Name(u16, String),
 }
 
 impl Job {
@@ -39,11 +47,12 @@ impl Job {
             Job::Sub(..) => "sub",
             Job::Position(..) => "position",
             Job::Own(..) => "own",
+            Job::Name(..) => "name",
         }
     }
     pub fn player(&self) -> u16 {
         match self {
-            Job::Sub(a, _) | Job::Position(a, _) | Job::Own(a, _, _) => *a,
+            Job::Sub(a, _) | Job::Position(a, _) | Job::Own(a, _, _) | Job::Name(a, _) => *a,
         }
     }
 }
@@ -86,12 +95,24 @@ pub struct MenuPlan {
     pub last_message: Option<String>,
     moves: u32,
     pub closed: bool,
+    /// the visit ends before Play, and the decision is asked again
+    pub edit_only: bool,
+    /// at an ordinary pause, protected zone must be chosen explicitly (status bit 0x40), not left automatic
+    pub require_protected_mark: bool,
+    pub mark_status: u8,
+    in_name: bool,
+    /// the editor's keys still to be read (214B:112B)
+    pub name_keys: VecDeque<u8>,
+    name_entered: bool,
+    name_returned: bool,
 }
 
 pub type Own = Vec<(u16, Vec<(u8, Option<bool>)>)>;
 
 impl MenuPlan {
-    pub fn new(side: u8, tactics: &[(u8, bool)], subs: &[(u16, u16)], positions: &[(u16, u16)], marking: &[(u16, u16)], own: &Own) -> MenuPlan {
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(side: u8, tactics: &[(u8, bool)], subs: &[(u16, u16)], positions: &[(u16, u16)], marking: &[(u16, u16)], own: &Own,
+               names: &[(u16, String)]) -> MenuPlan {
         let mut jobs: Vec<Job> = subs.iter().map(|&(a, b)| Job::Sub(a, b)).collect();
         jobs.extend(positions.iter().map(|&(p, c)| Job::Position(p, c)));
         let mut players: Vec<u16> = marking.iter().map(|&(p, _)| p).chain(own.iter().map(|(p, _)| *p)).collect();
@@ -101,6 +122,8 @@ impl MenuPlan {
             let settings = own.iter().find(|(q, _)| *q == p).map(|(_, s)| s.clone()).unwrap_or_default();
             jobs.push(Job::Own(p, settings, marking.iter().find(|(q, _)| *q == p).map(|&(_, o)| o)));
         }
+        // a rename is the last job of a visit: the editor changes no squad order, position or marking
+        jobs.extend(names.iter().map(|(p, t)| Job::Name(*p, t.clone())));
         let mut steps = Vec::new();
         if !tactics.is_empty() {
             steps.push(Screen::Tactics);
@@ -111,7 +134,8 @@ impl MenuPlan {
         steps.push(Screen::Play);
         MenuPlan { side, tactics: tactics.to_vec(), jobs, steps, in_screen: None, job: 0, sub_marked: false, presses: 0, in_own: false,
                    own_failed: false, done: vec![], refused: vec![], requested: false, menu_reads_after_play: 0, pending_check: None,
-                   last_message: None, moves: 0, closed: false }
+                   last_message: None, moves: 0, closed: false, edit_only: false, require_protected_mark: false, mark_status: 0, in_name: false,
+                   name_keys: VecDeque::new(), name_entered: false, name_returned: false }
     }
 
     fn moved(&mut self, current: u16, target: u16) -> Result<u8, String> {
@@ -245,6 +269,22 @@ impl MenuPlan {
                     }
                     return Ok(self.act(KEY_R));
                 }
+                Job::Name(_, ref text) => {
+                    if self.in_name {
+                        // back from the editor: done only if the original's own routine was entered for this job and returned
+                        // with every key read
+                        if !(self.name_entered && self.name_returned) {
+                            return Err("the original's name editor was not visited for the requested rename".to_string());
+                        }
+                        (self.in_name, self.name_entered, self.name_returned) = (false, false, false);
+                        self.done.push(job.clone());
+                        self.next_job(None);
+                        continue;
+                    }
+                    self.in_name = true;
+                    self.name_keys = text.bytes().chain([ENTER]).collect();
+                    return Ok(self.act(KEY_F2));
+                }
                 Job::Own(..) => {
                     if self.in_own {
                         self.in_own = false;
@@ -290,7 +330,8 @@ impl MenuPlan {
             }
         }
         if let Some(mark) = mark {
-            if marking_word != mark {
+            // both automatic and zone can have a zero marking word: the status bit 0x40 tells an explicit choice
+            if marking_word != mark || (self.require_protected_mark && self.mark_status & 0x40 == 0) {
                 if !can_mark {
                     return Ok(self.own_refused(job, "the original offers no man-marking for this player".to_string()));
                 }
@@ -305,6 +346,35 @@ impl MenuPlan {
             }
         }
         Ok(self.act(ESC))
+    }
+
+    // -- the name editor (1771:4859 over 214B:1086) ------------------------------------------------------
+    /// The routine is entered for this job's player, from F2.
+    pub fn observe_name_entry(&mut self, player: u16, row: u8, column: u8, key: u8) -> Result<(), String> {
+        let job = self.jobs.get(self.job);
+        if !self.in_name || self.name_entered || !matches!(job, Some(Job::Name(p, _)) if *p == player) || (row, column, key) != (8, 2, KEY_F2) {
+            return Err("the original's name editor was entered for something other than the requested rename".to_string());
+        }
+        self.name_entered = true;
+        Ok(())
+    }
+
+    /// E44F's return from 1771:4859: the editor took every typed key, Enter last.
+    pub fn observe_name_return(&mut self, player: u16) -> Result<(), String> {
+        let job = self.jobs.get(self.job);
+        if !self.name_entered || self.name_returned || !self.name_keys.is_empty() || !matches!(job, Some(Job::Name(p, _)) if *p == player) {
+            return Err("the original's name editor returned before it read every typed key".to_string());
+        }
+        self.name_returned = true;
+        Ok(())
+    }
+
+    /// The editor's next key.
+    pub fn name_key(&mut self) -> Result<u8, String> {
+        match self.name_keys.pop_front() {
+            Some(key) if self.in_name => Ok(key),
+            _ => Err("the name editor asked for a key the plan did not queue".to_string()),
+        }
     }
 
     fn own_refused(&mut self, job: Job, why: String) -> u8 {

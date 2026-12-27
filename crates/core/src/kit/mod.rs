@@ -39,6 +39,11 @@ const SITE_PROMPT: &str = "0791:CEED";
 const SITE_SELECT: &str = "0791:E61F";
 const SITE_MENU: &str = "214B:157C";
 const SITE_MESSAGE: &str = "214B:098A";
+const SITE_NAME_KEY: &str = "214B:112B"; // 214B:1086's key read: the name editor F2 opens
+const KP_NAME: &str = "214B:0DB9"; // the editor's wait for a key
+const INITIALS_PTR: u16 = 0x9B70; // far pointer to the players' initials, one byte a word
+/// The decisions whose team menu opens SELECT TEAM, where F2 renames (a pre-match rename needs pre-match edits, not translated).
+const NAME_CONTEXTS: [&str; 4] = ["half_time", "substitution", "pause", "extra_time"];
 const KP_POLL: &str = "0791:93C2";
 const KP_WAIT: &str = "0791:CC54";
 const KP_PROMPT: &str = "0791:CEDE";
@@ -93,6 +98,8 @@ enum Hook {
     Prompt,
     Wait,
     TakerAccepted,
+    NameEntry,
+    NameReturn,
     Tick,
     Play,
     Played,
@@ -225,7 +232,8 @@ impl Event {
 }
 
 /// The arguments of `Match.answer` the kit translates.
-const ANSWERS: [&str; 9] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker"];
+const ANSWERS: [&str; 11] =
+    ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker", "edit_only", "names"];
 
 /// An answer's arguments; one the kit does not translate is refused, whatever the match is waiting for.
 fn answer_keys(args: &Value) -> Result<&Map<String, Value>, String> {
@@ -248,11 +256,14 @@ struct Answer {
     speed: Option<u8>,
     taker: Option<u16>,
     shootout_order: Vec<u16>,
+    edit_only: bool,
+    names: Vec<(u16, String)>,
 }
 
 impl Answer {
     fn changes(&self) -> bool {
-        !(self.substitutions.is_empty() && self.tactics.is_empty() && self.positions.is_empty() && self.marking.is_empty() && self.own.is_empty())
+        !(self.substitutions.is_empty() && self.tactics.is_empty() && self.positions.is_empty() && self.marking.is_empty() && self.own.is_empty()
+            && self.names.is_empty())
     }
 }
 
@@ -299,6 +310,8 @@ struct State {
     scorers: [Vec<(u16, u8)>; 2],
     candidates: [Vec<u16>; 3],
     menu_context: Option<String>,
+    /// an edit kept the menu open: the next visit asks the decision again
+    editing_menu: bool,
     menu_half: u8,
     notice: Option<Answer>,
     answer: Option<Answer>,
@@ -447,6 +460,7 @@ impl Kit {
         for (address, hook) in [
             ("214B:0723", Hook::KeyPressed), ("214B:08DD", Hook::ReadKey), ("0791:ED8A", Hook::TeamMenu), ("0791:7FCF", Hook::Notice),
             ("0791:CC7B", Hook::Prompt), ("0791:CC2E", Hook::Wait), ("0791:D010", Hook::TakerAccepted), ("0791:970C", Hook::Tick),
+            ("1771:4859", Hook::NameEntry), ("0791:E700", Hook::NameReturn),
             ("0791:F098", Hook::Play), ("0791:F2E3", Hook::Played), ("214B:1765", Hook::Message), ("0791:A10A", Hook::Shootout),
             ("0791:A006", Hook::Kick), ("0791:A1EF", Hook::Kicked), ("000E:05F6", Hook::WaitFamily), ("000E:0572", Hook::WaitFamily),
             ("000E:04F5", Hook::WaitFamily), ("000E:045D", Hook::WaitFamily), ("0791:798D", Hook::Candidate(Card::Booking)),
@@ -934,6 +948,8 @@ impl Kit {
             Hook::Prompt => self.on_prompt(replay),
             Hook::Wait => self.on_wait(replay),
             Hook::TakerAccepted => self.on_taker_accepted(replay),
+            Hook::NameEntry => self.on_name_entry(replay),
+            Hook::NameReturn => self.on_name_return(replay),
             Hook::Tick => self.on_tick(replay),
             Hook::Play => self.on_play(replay),
             Hook::Played => {
@@ -1016,6 +1032,7 @@ impl Kit {
                 };
                 prompt_key(from)
             }
+            KP_NAME => self.menu.as_ref().is_some_and(|m| !m.name_keys.is_empty()),
             KP_PROMPT => prompt_key(Some(false)),
             KP_NOTICE => prompt_key(Some(true)),
             _ => false,
@@ -1064,6 +1081,12 @@ impl Kit {
             SITE_NOTICE => {
                 self.st.prompt = None;
                 return Ok(Some(screens::ENTER));
+            }
+            SITE_NAME_KEY => {
+                return match self.menu.as_mut() {
+                    Some(plan) => plan.name_key().map(Some),
+                    None => Err(self.fail("the name editor read a key the kit did not ask for")),
+                };
             }
             SITE_MESSAGE => return Ok(Some(screens::ENTER)),
             _ => {}
@@ -1114,6 +1137,8 @@ impl Kit {
                 let row = self.rd(screens::OWN_ROW, 2)? as u16;
                 let own_set = self.player(player, OWN_TACTICS)?;
                 let can_mark = self.frame_word(bp, 6)? & 0xFF == 5;
+                let status = self.player(player, STATUS)?;
+                self.menu.as_mut().expect("checked").mark_status = status;
                 return self.menu.as_mut().expect("checked").own_key(row, own_set, marking, can_mark).map(Some);
             }
             return Err(self.fail(&format!("an undeclared menu read (214B:1560 called from {caller})")));
@@ -1143,11 +1168,37 @@ impl Kit {
     }
 
     fn plain_plan(side: u8) -> MenuPlan {
-        MenuPlan::new(side, &[], &[], &[], &[], &vec![])
+        MenuPlan::new(side, &[], &[], &[], &[], &vec![], &[])
     }
 
     fn plan_of(&self, a: &Answer) -> MenuPlan {
-        MenuPlan::new(self.side.expect("a decision is a managed side's"), &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own)
+        let side = self.side.expect("a decision is a managed side's");
+        let mut plan = MenuPlan::new(side, &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own, &a.names);
+        plan.edit_only = a.edit_only;
+        plan.require_protected_mark = a.edit_only && self.st.menu_context.as_deref() == Some("pause");
+        plan
+    }
+
+    // -- the name editor ----------------------------------------------------------------------------------
+    /// 1771:4859's first instruction, from E44F's F2 case: the column at SP+4, the row at SP+6, the player at SP+8.
+    fn on_name_entry(&mut self, replay: bool) -> Result<(), String> {
+        if replay || self.menu.is_none() {
+            return Ok(());
+        }
+        let (player, row, column) = (self.stack_word(8)?, (self.stack_word(6)? & 0xFF) as u8, (self.stack_word(4)? & 0xFF) as u8);
+        let key = self.rd(KEY, 1)? as u8;
+        let seen = self.menu.as_mut().expect("checked").observe_name_entry(player, row, column, key);
+        seen.map_err(|e| self.fail(&e))
+    }
+
+    /// The return from 1771:4859: its discarded player word is still below the stack pointer.
+    fn on_name_return(&mut self, replay: bool) -> Result<(), String> {
+        if replay || self.menu.is_none() {
+            return Ok(());
+        }
+        let player = self.stack_word(-2)?;
+        let seen = self.menu.as_mut().expect("checked").observe_name_return(player);
+        seen.map_err(|e| self.fail(&e))
     }
 
     fn team_menu_key(&mut self, item: u16) -> Result<Option<u8>, String> {
@@ -1165,7 +1216,8 @@ impl Kit {
             }
         }
         if self.menu.is_none() {
-            let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") || (context == "substitution" && self.st.refused.is_some());
+            let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") || self.st.editing_menu
+                || (context == "substitution" && self.st.refused.is_some());
             let plan = match self.side {
                 None => Self::plain_plan(1),
                 Some(side) => {
@@ -1184,6 +1236,7 @@ impl Kit {
                         if self.rd(screens::SUBS_ALLOWED, 1)? == 0 && !answer.substitutions.is_empty() {
                             self.st.pending_subs = answer.substitutions.clone(); // the original makes them at the next stoppage
                         }
+                        self.st.editing_menu = false;
                         self.plan_of(&answer)
                     } else if context == "substitution" {
                         let answer = self.st.notice.take().unwrap_or_default();
@@ -1196,6 +1249,27 @@ impl Kit {
             self.menu = Some(plan);
         }
         let mut plan = self.menu.take().expect("set above");
+        // an edit ends before Play: the submenu just left is dropped, and with nothing left the decision is asked again
+        if plan.edit_only {
+            if plan.in_screen.is_some() {
+                plan.steps.remove(0);
+                plan.in_screen = None;
+            }
+            if plan.steps == [screens::Screen::Play] {
+                plan.closed = true;
+                self.menu = Some(plan);
+                self.close_plan()?;
+                self.menu = None;
+                self.st.editing_menu = true;
+                let requested: Vec<Value> = self.st.pending_subs.iter().map(|&(a, b)| json!([a, b])).collect();
+                let mut data = Map::new();
+                data.insert("substitutions_now".into(), json!(self.rd(screens::SUBS_ALLOWED, 1)? != 0));
+                data.insert("requested".into(), json!(requested));
+                data.insert("edited".into(), json!(true));
+                self.decide(&context, data)?;
+                return Ok(None);
+            }
+        }
         let key = plan.menu_key(item)?;
         let close = plan.steps[0] == screens::Screen::Play && key == screens::ENTER && !plan.closed;
         if close {
@@ -1230,6 +1304,7 @@ impl Kit {
                 screens::Job::Sub(_, on) => json!(on),
                 screens::Job::Position(_, code) => json!(code),
                 screens::Job::Own(_, _, mark) => json!(mark),
+                screens::Job::Name(_, text) => json!(text),
             };
             self.emit("refused", json!({"job": job.kind(), "player": job.player(), "target": target, "reason": why}))?;
         }
@@ -1258,6 +1333,11 @@ impl Kit {
                     };
                     let data = json!({"player": p, "name": self.name(p)?, "own_set": self.player(p, OWN_TACTICS)?, "marking": mark, "marking_name": self.name(mark)?});
                     self.emit("player_tactics", data)?;
+                }
+                screens::Job::Name(p, _) => {
+                    let initial = char::from(self.byte(self.far(INITIALS_PTR)? + u32::from(p))?);
+                    let name = self.name(p)?;
+                    self.emit("player_name", json!({"player": p, "initial": initial.to_string(), "name": name}))?;
                 }
                 screens::Job::Sub(..) => {}
             }
@@ -1913,6 +1993,11 @@ impl<'a> Match<'a> {
         self.cx.h().pause()
     }
 
+    /// R at the next key poll (`Match.quick`): the rest as a quick result, without a decision.
+    pub fn quick(&mut self) -> Result<(), String> {
+        self.cx.h().quick()
+    }
+
     pub fn result(&self) -> Result<&Value, String> {
         self.result.as_ref().ok_or_else(|| "the match is not over".to_string())
     }
@@ -1946,6 +2031,22 @@ impl Kit {
         Ok(())
     }
 
+    fn quick(&mut self) -> Result<(), String> {
+        if self.st.waiting.is_some() {
+            return Err("a decision is waiting: answer it (with quick for the quick result)".to_string());
+        }
+        if self.st.over || self.st.full_time {
+            return Err("the match is over".to_string());
+        }
+        if self.st.shootout {
+            return Err("the kit takes no quick result in the shoot-out".to_string());
+        }
+        if !self.st.poll_keys.contains(&screens::KEY_R) {
+            self.st.poll_keys.push(screens::KEY_R);
+        }
+        Ok(())
+    }
+
     fn answer(&mut self, args: &Value) -> Result<(), String> {
         let map = answer_keys(args)?;
         let Some(waiting) = self.st.waiting.clone() else { return Err("no decision is waiting".to_string()) };
@@ -1960,6 +2061,14 @@ impl Kit {
         let others = |allowed: &str| ANSWERS.iter().any(|k| *k != allowed && !empty(k));
         let player = |v: &Value| -> Result<u16, String> { Ok(number(v, "a player word", 0xFFFF)? as u16) };
         let listed = |key: &str, v: u16| waiting[key].as_array().is_some_and(|a| a.iter().any(|x| x.as_u64() == Some(u64::from(v))));
+        let truth = |v: &Value| !matches!(v, Value::Null | Value::Bool(false)) && v.as_u64() != Some(0);
+        let edit_only = map.get("edit_only").is_some_and(truth);
+        if map.get("names").is_some_and(|v| !v.is_null() && !v.is_object()) {
+            return Err("names needs a {player word: text} map".to_string());
+        }
+        if !empty("names") && (!edit_only || !NAME_CONTEXTS.contains(&context.as_str())) {
+            return Err(format!("names (F2) need edit_only at a stopped team menu of {}, not at {context}", NAME_CONTEXTS.join(", ")));
+        }
         if context == "set_piece" {
             if others("taker") {
                 return Err("the set-piece prompt takes taker only".to_string());
@@ -2018,7 +2127,36 @@ impl Kit {
                 Some(v) => Err(format!("a map, not {v}")),
             }
         };
-        let truth = |v: &Value| !matches!(v, Value::Null | Value::Bool(false)) && v.as_u64() != Some(0);
+        // an edit is a real stopped-menu visit without Play: which menus take which edit
+        let mut paused_personal = false;
+        if edit_only {
+            let given = |k: &str| !empty(k);
+            let any = |keys: &[&str]| keys.iter().any(|k| !empty(k));
+            let tactics_given = !matches!(map.get("tactics"), None | Some(Value::Null));
+            let allowed = self.rd(screens::SUBS_ALLOWED, 1)? != 0;
+            let pause = context == "pause";
+            let paused_tactics = (pause || context == "extra_time") && (tactics_given || given("names"))
+                && !any(&["substitutions", "positions", "marking", "own_tactics"]);
+            paused_personal = pause && !allowed && given("marking") != given("own_tactics") && !tactics_given
+                && !any(&["substitutions", "positions", "names"]);
+            let paused_positions = pause && !allowed && given("positions") && !tactics_given
+                && !any(&["substitutions", "marking", "own_tactics", "names"]);
+            if paused_positions {
+                let managed = self.squad(self.managed)?;
+                for (k, v) in entries(map.get("positions"))? {
+                    let p = key_number(&k, 0xFFFF)? as u16;
+                    if p == 0 || !managed.contains(&p) || !v.as_u64().is_some_and(|c| c <= 13) {
+                        return Err("positions at a pause: {player of the managed twenty: position code 0..13}".to_string());
+                    }
+                }
+            }
+            let legal_bench = (context == "half_time" || context == "substitution")
+                && (allowed || (given("names") && !any(&["substitutions", "positions", "marking", "own_tactics"])));
+            let play_on = map.get("quick").is_some_and(truth) || !matches!(map.get("speed"), None | Some(Value::Null));
+            if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {
+                return Err("edit_only needs a legal stopped bench or a supported paused-menu edit, without play-on inputs".to_string());
+            }
+        }
         let tactics: Vec<(u8, bool)> = match map.get("tactics") {
             Some(Value::Number(n)) => {
                 let byte = n.as_u64().ok_or("tactics: a byte")?;
@@ -2058,7 +2196,15 @@ impl Kit {
         let mut marking = vec![];
         for (k, v) in entries(map.get("marking"))? {
             let (p, o) = (key_number(&k, 0xFFFF)? as u16, player(&v)?);
-            if !squad[..11].contains(&p) || (o != 0 && !other[..11].contains(&o)) {
+            if paused_personal {
+                let position = if squad.contains(&p) { self.player(p, PLAYER_POSITION)? } else { 0 };
+                if p == 0 || !squad.contains(&p) || position < 2 || !self.available(p)? || self.rd(0x0C1E, 1)? == 0 {
+                    return Err("marking needs an available outfield squad player during setup".to_string());
+                }
+                if o != 0 && (!other[1..11].contains(&o) || !self.available(o)?) {
+                    return Err("marking target is outside available opponent slots 2..11".to_string());
+                }
+            } else if !squad[..11].contains(&p) || (o != 0 && !other[..11].contains(&o)) {
                 return Err("marking: {player of the managed eleven: an opponent of their eleven, or 0}".to_string());
             }
             marking.push((p, o));
@@ -2066,16 +2212,32 @@ impl Kit {
         let mut own: Own = vec![];
         for (k, v) in entries(map.get("own_tactics"))? {
             let p = key_number(&k, 0xFFFF)? as u16;
+            if paused_personal && !v.as_object().is_some_and(|o| !o.is_empty() && o.values().all(|x| x.is_null() || x.is_boolean())) {
+                return Err("own tactics need nonempty element maps of False/True/None".to_string());
+            }
             let mut settings = vec![];
             for (element, value) in entries(Some(&v))? {
                 let e = key_number(&element, 4).ok().filter(|&e| e >= 1)
                     .ok_or("own_tactics: {player of the managed squad: {element 1..4: True, False or None}}")?;
                 settings.push((e as u8, if value.is_null() { None } else { Some(truth(&value)) }));
             }
-            if !squad.contains(&p) {
+            if !squad.contains(&p) || (paused_personal && p == 0) {
                 return Err("own_tactics: {player of the managed squad: {element 1..4: True, False or None}}".to_string());
             }
             own.push((p, settings));
+        }
+        // every rename is checked before the decision is consumed: what the original's editor can take
+        let mut names: Vec<(u16, String)> = vec![];
+        for (k, v) in entries(map.get("names"))? {
+            let p = key_number(&k, 0xFFFF)? as u16;
+            let text = v.as_str().ok_or("names: {player word: text}")?;
+            if p == 0 || names.iter().any(|(q, _)| *q == p) || !squad.contains(&p) {
+                return Err("names: a distinct player of the current managed squad".to_string());
+            }
+            if !(1..=screens::NAME_MAX).contains(&text.len()) || text.bytes().any(|c| !(0x20..=0x7E).contains(&c)) || text.starts_with(' ') {
+                return Err(format!("names: 1..{} printable ASCII characters, the first not a space", screens::NAME_MAX));
+            }
+            names.push((p, text.to_string()));
         }
         let quick = map.get("quick").is_some_and(truth);
         let mut recorded_own: Vec<(u16, Vec<(u8, Option<bool>)>)> = own.iter().map(|(p, s)| {
@@ -2091,13 +2253,23 @@ impl Kit {
         let mut recorded_tactics = tactics.clone();
         recorded_tactics.sort_by_key(|x| x.0);
         let pairs = |v: &[(u16, u16)]| v.iter().map(|&(a, b)| json!([a, b])).collect::<Vec<_>>();
-        self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": {
+        let mut renamed = names.clone();
+        renamed.sort_by_key(|x| x.0);
+        let mut recorded = json!({
             "substitutions": pairs(&substitutions),
             "tactics": recorded_tactics.iter().map(|&(e, v)| json!([e, v])).collect::<Vec<_>>(),
             "positions": pairs(&sorted(positions.clone())), "marking": pairs(&sorted(marking.clone())),
             "own_tactics": recorded_own.iter().map(|(p, s)| json!([p, s.iter().map(|&(e, v)| json!([e, v])).collect::<Vec<_>>()])).collect::<Vec<_>>(),
-            "quick": quick, "speed": speed}}));
-        self.st.answer = Some(Answer { substitutions, tactics, positions, marking, own, quick, speed, taker: None, shootout_order: vec![] });
+            "quick": quick, "speed": speed});
+        if edit_only {
+            recorded["edit_only"] = json!(true);
+        }
+        if !renamed.is_empty() {
+            recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());
+        }
+        self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": recorded}));
+        self.st.answer = Some(Answer { substitutions, tactics, positions, marking, own, quick, speed, taker: None, shootout_order: vec![], edit_only,
+                                       names });
         self.st.waiting = None;
         Ok(())
     }
@@ -2120,7 +2292,7 @@ mod tests {
 
     #[test]
     fn every_answer_outside_the_scope_is_refused() {
-        for key in ["edit_only", "request_substitution", "opportunity", "captain", "post_match_exit", "unknown"] {
+        for key in ["request_substitution", "opportunity", "captain", "post_match_exit", "unknown"] {
             let e = answer_keys(&json!({key: true})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
@@ -2138,7 +2310,7 @@ mod tests {
 
     #[test]
     fn a_plan_presses_toward_its_step_and_bounds_its_moves() {
-        let mut plan = MenuPlan::new(0, &[(2, true)], &[], &[], &[], &vec![]);
+        let mut plan = MenuPlan::new(0, &[(2, true)], &[], &[], &[], &vec![], &[]);
         assert_eq!(plan.menu_key(1), Ok(screens::DOWN));                 // team 0's items are 6..10
         assert_eq!(plan.menu_key(6), Ok(screens::ENTER));                // team tactics
         assert_eq!(plan.tactics_key(1, &[0, 1, 2, 3, 4, 5, 6, 7, 8], 0), Ok(screens::DOWN));

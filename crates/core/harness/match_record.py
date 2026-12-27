@@ -143,6 +143,16 @@ def play_kit_match(name, cache, constants=None):
     return match, contexts, cpu, about
 
 
+class QuietTap:
+    """A site tap that records nothing (see `install`)."""
+
+    def site_enter(self, *args, **kwargs):
+        pass
+
+    def site_leave(self, *args, **kwargs):
+        pass
+
+
 class Recorder:
     """The kit's effects and the step digest, gathered by wrappers around PortMachine and the kit's key service."""
 
@@ -286,6 +296,22 @@ def install(rec):
             rec.context.pop()
 
     P.write, P.set_reg, P.write_as, P._dispatch, P.fire, P._listen = w, s, wa, d, f, l
+    # [T78] goal2's faster engine (its T150) writes a port's stack words straight to memory and skips `write_as` where nothing listens.
+    # The recorder has to see every write, in the order and grouping the port makes them, so the port's view takes its ordinary path.
+    View = engine._PortMemory
+    View.stack_raw = None                       # the stack words are collected and written in runs, through `_write`
+    View.plain_registers = None                 # a guest call sets the registers and pushes through the machine
+    View.w8 = lambda self, linear, value, at: self.m.write_as(linear, 1, value & 0xFF, self._at(at))
+    View.w16 = lambda self, linear, value, at: self.m.write_as(linear, 2, value & 0xFFFF, self._at(at))
+    # ...and its run loop dispatches in place unless a tap listens: a tap that says nothing sends every step through `_dispatch`.
+    run = P.run
+
+    def tapped(self, *args, **kwargs):
+        if self.site_tap is None:
+            self.site_tap = QuietTap()
+        return run(self, *args, **kwargs)
+
+    P.run = tapped
     for name in ('key', 'keypressed'):
         original = getattr(M._PortKeys, name)
 
