@@ -12,7 +12,7 @@ jobs:
         with:
           # the oracle: goal2's vendored original_match at the commit of oracle/pin.json (tools/oracle.py verifies it)
           repository: diegoami/goal2
-          ref: 09c98daa10d143187c7317b127d4b148d259089c
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
           path: .cache/goal2-oracle
           sparse-checkout: goal2/engine/original_match
           persist-credentials: false
@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
+      # [T78] the hybrid engine of T04 to T29 and its tests are bound to the oracle of T31 to T77: the pure executor replaced it
+      - name: put the pin this job was built against back in place
+        run: cp oracle/earlier/10fe5feb/pin.json oracle/earlier/10fe5feb/goal2-vendored.sha256 oracle/
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
       - name: cargo test (no interpreter linked)
@@ -158,13 +161,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: diegoami/goal2
-          ref: 09c98daa10d143187c7317b127d4b148d259089c
+          ref: 10fe5febf700516eeebfeec83484196112841aa9
           path: .cache/goal2-oracle
           sparse-checkout: goal2/engine/original_match
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # [T78] the translator survey is a record of the oracle of T31 to T77
+      - name: put the pin this job was built against back in place
+        run: cp oracle/earlier/10fe5feb/pin.json oracle/earlier/10fe5feb/goal2-vendored.sha256 oracle/
       - name: the oracle is the pinned file set
         run: python tools/oracle.py verify
       - name: unit tests of the survey

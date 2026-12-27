@@ -312,6 +312,8 @@ struct State {
     menu_context: Option<String>,
     /// an edit kept the menu open: the next visit asks the decision again
     editing_menu: bool,
+    /// an edit kept SELECT TEAM open: the next answer continues at this same key read
+    editing_select: bool,
     menu_half: u8,
     notice: Option<Answer>,
     answer: Option<Answer>,
@@ -1094,6 +1096,23 @@ impl Kit {
         if site == TABLE_KEY && self.st.full_time {
             return Ok(Some(screens::ENTER));
         }
+        if site == SITE_SELECT && self.st.editing_select {
+            let Some(answer) = self.st.answer.clone() else {
+                return self.ask_edited().map(|()| None);
+            };
+            self.st.editing_select = false;
+            if !answer.tactics.is_empty() {
+                // team tactics need the parent menu: the answer is kept for that menu
+                self.st.editing_menu = true;
+                return Ok(Some(screens::ESC));
+            }
+            self.st.answer = None;
+            self.extras(&answer)?;
+            let mut plan = self.plan_of(&answer);
+            plan.steps = vec![screens::Screen::Select, screens::Screen::Play];
+            plan.in_screen = Some(screens::Screen::Select);
+            self.menu = Some(plan);
+        }
         if site == SITE_SELECT && self.menu.is_some() {
             let mut plan = self.menu.take().expect("checked");
             let side = self.side.expect("a menu plan is a managed side's");
@@ -1103,7 +1122,15 @@ impl Kit {
                                                          self.rd(screens::SUBS_REQUEST, 1)? as u16, self.rd(screens::SUBS_LEFT + u16::from(side), 1)? as u16);
             let position = |p: u16| self.memory.get(base as usize + PLAYER_SIZE * usize::from(p) + PLAYER_POSITION).copied().unwrap_or(0);
             let key = plan.select_key(&SelectState { cursor, squad, allowed, request, subs_left, position: &position });
+            let edit_done = plan.edit_only && key == Ok(screens::ESC);
             self.menu = Some(plan);
+            if edit_done {
+                // SELECT TEAM stays open between edits: leaving and entering it again would run the original's housekeeping again
+                self.close_plan()?;
+                self.menu = None;
+                self.st.editing_select = true;
+                return self.ask_edited().map(|()| None);
+            }
             return key.map(Some);
         }
         if site == SITE_MENU {
@@ -1396,6 +1423,15 @@ impl Kit {
         self.emit("decision", Value::Object(data))?;
         self.stop = Some(Stop::Decision);
         Ok(())
+    }
+
+    /// The decision asked again after an edit inside SELECT TEAM.
+    fn ask_edited(&mut self) -> Result<(), String> {
+        let context = self.st.menu_context.clone().unwrap_or_default();
+        let mut data = Map::new();
+        data.insert("substitutions_now".into(), json!(self.rd(screens::SUBS_ALLOWED, 1)? != 0));
+        data.insert("edited".into(), json!(true));
+        self.decide(&context, data)
     }
 
     // -- the captain prompt -------------------------------------------------------------------------------

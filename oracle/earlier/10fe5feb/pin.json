@@ -1,0 +1,20 @@
+{
+  "kind": "goal2-vendored",
+  "decision": "owner, 2026-12-16 (docs/pure-rust-go-no-go.md, Owner decisions)",
+  "repository": "https://github.com/diegoami/goal2",
+  "commit": "10fe5febf700516eeebfeec83484196112841aa9",
+  "path": "goal2/engine/original_match",
+  "python_files": 53,
+  "source_sha256": "e387c8920a4b8e7234671e2a8a5375b3551b2f52d56b53e6bff2aeea2abd8533",
+  "source_sha256_of": "sha256 of json.dumps({relative path: sha256 of file}, sort_keys=True) over the .py files under `path`",
+  "file_list": "oracle/goal2-vendored.sha256",
+  "previous": {
+    "kind": "archaeology-commit",
+    "repository": "https://github.com/diegoami/goal2-archaeology",
+    "commit": "2cbeb36fdd3feb369324aaa88e6e4d2aa3b3d99c",
+    "path": "runtime/original_match",
+    "python_files": 39,
+    "source_sha256": "cc30cd7dd1dfd4846321c7ad15fa8de27b64e2b0b21464c6db3c3f4c3863c60b",
+    "note": "the oracle of T03 to T30; every receipt of those tasks stays bound to it"
+  }
+}
