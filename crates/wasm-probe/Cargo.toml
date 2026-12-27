@@ -1,0 +1,14 @@
+[package]
+name = "goal2-wasm-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "goal2rust T77: the match kit behind a plain C ABI, to time it in a browser"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+goal2-core = { path = "../core" }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }

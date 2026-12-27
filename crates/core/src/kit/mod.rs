@@ -485,6 +485,10 @@ impl Kit {
         let b = self.read(linear, 2)?;
         Ok(u16::from_le_bytes([b[0], b[1]]))
     }
+    /// The linear address of the game's data segment (for a host that reads what it draws from `memory`, T77).
+    pub fn data_linear(&self) -> usize {
+        usize::from(self.ds()) * 16
+    }
     fn rd(&self, off: u16, n: usize) -> Result<u32, String> {
         let b = self.read(u32::from(self.ds()) * 16 + u32::from(off), n)?;
         Ok(b.iter().rev().fold(0, |v, &x| v << 8 | u32::from(x)))
