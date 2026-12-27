@@ -7,6 +7,7 @@ usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 match_record.py NAME OUTDIR [-
        pypy3 match_record.py --list                        the matches of T74
        pypy3 match_record.py --list-kit                    the further matches of T76, for what the others never give the kit
        pypy3 match_record.py --list-t78                    the matches of T78, for the stopped-menu edits and quick()
+       pypy3 match_record.py --list-t80                    the matches of T80, for the substitution offer and live records
        pypy3 match_record.py --list-declared               ALL75 (T75): NAME is then FAMILY/match, from the family declarations
 
 Writes OUTDIR/image.bin (the memory at the first dispatch), OUTDIR/script.txt (registers, installed ports, every write and register set the
@@ -151,6 +152,36 @@ T78_SCRIPTS = {
 }
 
 
+# -- T80: the substitution offer (`substitution_control`) and live player records, on a declared match with an injury.
+
+_OFFERS = {'declared': 'S/injury-70', 'substitution_control': True, 'live_players': True}
+T80_MATCHES = {
+    'kit-offer-accept': (1, 40, (), _OFFERS),
+    'kit-offer-dismiss': (1, 40, (), _OFFERS),
+    'kit-offer-timeout': (1, 40, (), _OFFERS),
+    'kit-offer-refusals': (1, 40, (30,), _OFFERS),
+    'kit-offer-away': (1, 40, (), _OFFERS | {'swapped': True, 'seed': 10}),   # the managed team second: the offer's side word is not 0
+}
+_OFFER = lambda response: A(lambda v: {'opportunity': response})
+_SWAP = A(lambda v: {'substitutions': [((v.d['injured'] or [v.eleven[10]])[0], v.fit[0])]})
+T78_SCRIPTS |= {
+    'kit-offer-accept': {'substitution_opportunity': [_OFFER('accept')], 'substitution': [_SWAP]},
+    'kit-offer-dismiss': {'substitution_opportunity': [_OFFER('dismiss')] * 6},
+    'kit-offer-away': {'substitution_opportunity': [_OFFER('dismiss')] * 6},
+    'kit-offer-timeout': {'substitution_opportunity': [_OFFER('timeout')] * 6},
+    'kit-offer-refusals': {
+        'substitution_opportunity': [
+            R(lambda v: {'opportunity': 'later'}, edit=False),
+            R(lambda v: {}, edit=False),
+            R(lambda v: {'opportunity': 'accept', 'quick': True}, edit=False),
+            R(lambda v: {'opportunity': 'accept', 'tactics': {}}, edit=False),
+            R(lambda v: {'post_match_exit': True}, edit=False),
+            _OFFER('accept')],
+        'substitution': [R(lambda v: {'opportunity': 'accept'}, edit=False), _SWAP],
+        'pause': [R(lambda v: {'post_match_exit': True}, edit=False), R(lambda v: {'opportunity': 'timeout'}, edit=False), A()]},
+}
+
+
 def answer_t78(name, match, d, left):
     """The next answers of a T78 match's script at this decision: the refused ones, then one that is taken."""
     from types import SimpleNamespace
@@ -175,7 +206,7 @@ def answer_t78(name, match, d, left):
         except (ValueError, MatchError):
             continue
         raise AssertionError(f'{name}: the Python kit took an answer the script expects it to refuse')
-    match.answer()
+    match.answer(**({'opportunity': 'timeout'} if d['context'] == 'substitution_opportunity' else {}))       # an offer must be answered
 
 
 def answer_kit(name, match, d, seen):
@@ -223,11 +254,11 @@ def answer_kit(name, match, d, seen):
 def play_kit_match(name, cache, constants=None):
     from original_match import Fixture, Image, Match
     from original_match.assets import reference_image
-    kind, index, pauses, options = (KIT_MATCHES | T78_MATCHES)[name]
+    kind, index, pauses, options = (KIT_MATCHES | T78_MATCHES | T80_MATCHES)[name]
     options = dict(options)
     first, second = options.pop('teams', (7, 19))
     quicks, scripts = T78_QUICKS.get(name, ()), {k: list(v) for k, v in T78_SCRIPTS.get(name, {}).items()}
-    declaration = options.pop('declared', None)
+    declaration, swapped = options.pop('declared', None), options.pop('swapped', False)
     if declaration is None:
         image = Image.from_savestate(reference_image(cache))
     else:                                               # a declared match's records and set-up, answered by `answer_kit`
@@ -236,6 +267,8 @@ def play_kit_match(name, cache, constants=None):
         import image_sources
         image = image_sources.load(spec.image, cache)
         first, second, index, kind = spec.fixture
+        if swapped:
+            first, second = second, first
         for key, value in (('managed', spec.managed), ('seed', spec.seed), ('delay_byte', spec.delay_byte), ('substitutions', spec.substitutions)):
             options.setdefault(key, value)
     if constants is not None:
@@ -259,7 +292,7 @@ def play_kit_match(name, cache, constants=None):
             context = event.data['context']
             contexts.append(context)
             seen[context] += 1
-            if name in T78_MATCHES:
+            if name in T78_MATCHES or name in T80_MATCHES:
                 answer_t78(name, match, event.data, scripts)
             else:
                 answer_kit(name, match, event.data, seen)
@@ -549,7 +582,7 @@ def play(name, cache, constants=None):
     With `constants` (GOAL.EXE's tables), the image is built from goal2's state of the source's and them."""
     if '/' in name:
         return play_declared(name, cache, constants)
-    if name in KIT_MATCHES or name in T78_MATCHES:
+    if name in KIT_MATCHES or name in T78_MATCHES or name in T80_MATCHES:
         return play_kit_match(name, cache, constants)
     from original_match import Fixture, Image, Match
     from original_match.port import tables
@@ -703,6 +736,8 @@ if __name__ == '__main__':
         print('\n'.join(KIT_MATCHES))
     elif args[0] == '--list-t78':
         print('\n'.join(T78_MATCHES))
+    elif args[0] == '--list-t80':
+        print('\n'.join(T80_MATCHES))
     elif args[0] == '--list-declared':
         print('\n'.join(declared()))
     elif args[0] == '--plain':

@@ -48,9 +48,20 @@ def pyodide_of(goal2):
     return pin, read_json(goal2 / 'goal2' / 'webapp' / 'engine' / 'build.json')
 
 
+CAREER = 'career-'              # a match named so is a career record of T79, played from the season's handoff (T80)
+CAREERS = ROOT / '.cache' / 'career' / 'a'
+
+
+def commit_of(matches):
+    """The goal2 commit a run is at: T77's kit matches keep T77's; career matches take the oracle's pin."""
+    career = {m.startswith(CAREER) for m in matches}
+    assert len(career) == 1, 'kit matches and career matches are timed apart'
+    return read_json(ROOT / 'oracle' / 'pin.json')['commit'] if career.pop() else GOAL2_COMMIT
+
+
 def prepare(goal2, matches):
     head = subprocess.run(['git', '-C', str(goal2), 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
-    assert head == GOAL2_COMMIT, f'goal2 at {head}, not {GOAL2_COMMIT}'
+    assert head == commit_of(matches), f'goal2 at {head}, not {commit_of(matches)}'
     pin, built = pyodide_of(goal2)
     assert built['pyodide'] == pin['version'], 'the compiled part is for another Pyodide'
     shutil.rmtree(SITE, ignore_errors=True)
@@ -76,8 +87,12 @@ def prepare(goal2, matches):
     shutil.copytree(TABLES, SITE / 'tables')
     for match in matches:
         (SITE / 'data' / match).mkdir(parents=True)
-        for name in ('state.json', 'match.json', 'actions.json'):
-            shutil.copy(RECORDED / match / name, SITE / 'data' / match / name)
+        if match.startswith(CAREER):
+            source, names = CAREERS / match[len(CAREER):], ('handoff.json', 'header.bin', 'memory.bin', 'actions.json')
+        else:
+            source, names = RECORDED / match, ('state.json', 'match.json', 'actions.json')
+        for name in names:
+            shutil.copy(source / name, SITE / 'data' / match / name)
     return pin['version']
 
 
@@ -129,6 +144,13 @@ def row(match, runs, recorded):
             'differs': differs}
 
 
+def recorded_of_career(folder):
+    """A career record's outputs, in the shape `against_recorded` compares (its events hold the ticks, set aside there)."""
+    after, result = read_json(folder / 'after.json'), read_json(folder / 'result.json')
+    return {'events': [e for e in read_json(folder / 'events.json') if e['kind'] != 'tick'], 'result': result,
+            'memory_sha256': sha((folder / 'after.bin').read_bytes()), 'steps': after['steps'], 'digest': after['digest']}
+
+
 def recorded_of(folder):
     record, result = read_json(folder / 'record.json'), read_json(folder / 'result.json')
     result.pop('ports', None)
@@ -146,8 +168,10 @@ def run(goal2, out, matches):
     rows, answers = [], {}
     for match in matches:
         answers = {engine: [read_json(ANSWERS / f'{match}.{engine}.{k}.json') for k in range(n)] for engine, n in (('rust', RUST_RUNS), ('goal2', 1))}
-        rows.append(row(match, answers, recorded_of(RECORDED / match)))
-    receipt = {'goal2': GOAL2_COMMIT, 'pyodide': version, 'browser': f"Chromium {answers['rust'][0]['browser']}", 'cpus': answers['rust'][0]['cpus'],
+        recorded = recorded_of_career(CAREERS / match[len(CAREER):]) if match.startswith(CAREER) else recorded_of(RECORDED / match)
+        rows.append(row(match, answers, recorded))
+    career = {'career': True} if matches[0].startswith(CAREER) else {}
+    receipt = {**career, 'goal2': commit_of(matches), 'pyodide': version, 'browser': f"Chromium {answers['rust'][0]['browser']}", 'cpus': answers['rust'][0]['cpus'],
                'wasm_bytes': WASM.stat().st_size, 'matches': rows}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(receipt, indent=1) + '\n')
@@ -158,8 +182,10 @@ def run(goal2, out, matches):
 
 def problems_of(receipt):
     rows = receipt['matches']
-    found = [] if len(rows) >= MATCHES else [f'{len(rows)} matches, not the {MATCHES} asked']
-    if receipt['goal2'] != GOAL2_COMMIT:
+    career = receipt.get('career', False)
+    wanted = 1 if career else MATCHES
+    found = [] if len(rows) >= wanted else [f'{len(rows)} matches, not the {wanted} asked']
+    if receipt['goal2'] != (read_json(ROOT / 'oracle' / 'pin.json')['commit'] if career else GOAL2_COMMIT):
         found.append('another goal2 commit')
     for r in rows:
         if r['differs']:

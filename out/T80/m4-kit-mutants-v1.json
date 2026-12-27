@@ -1,0 +1,117 @@
+[
+ {
+  "file": "src/kit/mod.rs",
+  "what": "entry: another manager's country in a computer match",
+  "caught": "reference-03"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "entry: the player update run here",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "entry: the fixture record a byte on",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pre-match: not said to be",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pre-match: no pool",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pre-match: the pool a word on",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "decision: the request inverted",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "records: a byte lost",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "records: the sides swapped",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "review: no board",
+  "caught": "reference-01"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "review: not asked",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pre-match: not asked",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: the wrong word for the keeper",
+  "caught": "kit-offer-away"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: the other wait's length",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: accept presses Esc",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: dismiss presses Enter",
+  "caught": "kit-offer-dismiss"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: a timeout presses Enter",
+  "caught": "kit-offer-dismiss"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: the answered key not used",
+  "caught": "kit-offer-dismiss"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: not recorded in the result",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "offer: the menu after it not asked",
+  "caught": "kit-offer-accept"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: any answer to an offer",
+  "caught": "kit-offer-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: an offer answered with more",
+  "caught": "kit-offer-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: an exit anywhere",
+  "caught": "kit-offer-refusals"
+ }
+]

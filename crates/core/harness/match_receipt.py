@@ -133,7 +133,7 @@ def kit(source, out):
         given |= {'quick()' if a['kind'] == 'quick' else a['kind'] for a in taken if a['kind'] != 'answer'}    # not the answer `quick`
         if len(taken) < len(actions):
             given.add('refused')
-        used = sorted(k for k in options if k in OPTIONS and options[k] is not None)
+        used = sorted(k for k in options if k in OPTIONS + T80_OPTIONS and options[k] is not None)
         if options.get('managed') is None:
             used.append('managed from the image')
         if options.get('tail') is False:
@@ -172,6 +172,10 @@ def kit_timing(source, out):
 T78_MARKS = ('kit-edit-half', 'kit-edit-pause', 'kit-edit-notice', 'kit-edit-extra', 'kit-quick-key', 'kit-quick-computer', 'kit-refusals')
 
 
+T80_OPTIONS = ('live_players', 'substitution_control')
+T80_MARKS = ('kit-offer-accept', 'kit-offer-dismiss', 'kit-offer-timeout', 'kit-offer-refusals', 'kit-offer-away')
+
+
 def check_kit(rows):
     """Every match equal in everything, and every answer and option of the scope given by some match."""
     problems = [f"{r['match']} differs in {r['differs']}" for r in rows if r['differs']]
@@ -180,7 +184,10 @@ def check_kit(rows):
     want_answers = (*ANSWERS, 'pause')
     if any(r['match'] in T78_MARKS for r in rows):              # a receipt with T78's matches holds what they are for
         want_answers += ('edit_only', 'names', 'quick()', 'refused')
-    for what, have, want in (('answers', given, want_answers), ('options', used, (*OPTIONS, 'managed from the image', 'no tail'))):
+    want_options = (*OPTIONS, 'managed from the image', 'no tail')
+    if any(r['match'] in T80_MARKS for r in rows):              # ...and T80's offer and live records
+        want_answers, want_options = want_answers + ('opportunity',), want_options + T80_OPTIONS
+    for what, have, want in (('answers', given, want_answers), ('options', used, want_options)):
         missing = [w for w in want if w not in have]
         if missing:
             problems.append(f'{what} no match gives: {missing}')
