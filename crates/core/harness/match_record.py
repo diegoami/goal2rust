@@ -295,6 +295,7 @@ class Recorder:
         self.started = False
         self.image = None
         self.first_regs = None
+        self.only = None            # T79: with a season's machine in the same process, the one machine recorded
 
     def kit_write(self, linear, data):
         where = self.context[-1]
@@ -355,19 +356,27 @@ def install(rec):
     P = engine.PortMachine
     write, set_reg, write_as, dispatch, fire, listen = P.write, P.set_reg, P.write_as, P._dispatch, P.fire, P._listen
 
+    def other(machine):
+        return rec.only is not None and machine is not rec.only
+
     def w(self, linear, data):
-        rec.kit_write(linear, data)
+        if not other(self):
+            rec.kit_write(linear, data)
         return write(self, linear, data)
 
     def s(self, name, value):
         set_reg(self, name, value)
-        rec.kit_reg(self, name)
+        if not other(self):
+            rec.kit_reg(self, name)
 
     def wa(self, linear, size, value, at):
-        rec.kit_write(linear, (value & ((1 << 8 * size) - 1)).to_bytes(size, 'little'))
+        if not other(self):
+            rec.kit_write(linear, (value & ((1 << 8 * size) - 1)).to_bytes(size, 'little'))
         return write_as(self, linear, size, value, at)
 
     def d(self, linear):
+        if other(self):
+            return dispatch(self, linear)
         if not rec.started:
             rec.begin(self)
         replay = linear == self._resume_lin
@@ -407,6 +416,8 @@ def install(rec):
             self.no_replay_at = self.pc()
 
     def f(self, address):
+        if other(self):
+            return fire(self, address)
         rec.context.append('site')
         rec.fired += 1
         try:
@@ -415,6 +426,8 @@ def install(rec):
             rec.context.pop()
 
     def l(self, *a):
+        if other(self):
+            return listen(self, *a)
         rec.context.append('watch')
         try:
             return listen(self, *a)

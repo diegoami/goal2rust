@@ -5705,5 +5705,77 @@ class T78Kit(unittest.TestCase):
         self.assertEqual(current['earlier_vendored'][0]['source_sha256'], pin['source_sha256'])
 
 
+class T79Career(unittest.TestCase):
+    """T79: the career recorder's manager, options, comparison and receipt (no private data here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def receipt(self):
+        return json.loads((self.ROOT / 'out' / 'T79' / 'm1-career-v1.json').read_text())
+
+    def team(self, out=()):
+        import types
+        keepers = {1, 12}
+        return types.SimpleNamespace(_available=lambda w: w not in out, _player=lambda w, field: 0 if w in keepers else 3)
+
+    def test_the_receipt_holds_what_the_task_asks(self):
+        import career_record
+        self.assertEqual(career_record.problems_of(self.receipt()), [])
+
+    def test_a_receipt_that_does_not_replay_or_repeat_or_lacks_a_kind_fails(self):
+        import career_record
+
+        def problems(change):
+            data = self.receipt()
+            change(data['matches'])
+            return career_record.problems_of(data)
+        name = self.receipt()['matches'][0]['match']
+        self.assertEqual(problems(lambda m: m[0]['replay_differs'].append('memory')), [f"{name}: the replay differs in ['memory']"])
+        self.assertEqual(problems(lambda m: m[0]['second_recording_differs'].append('events.json')),
+                         [f"{name}: the second recording differs in ['events.json']"])
+        self.assertIn('reference: no watched computer match', problems(
+            lambda m: m.__setitem__(slice(None), [r for r in m if r['side'] is not None or not r['match'].startswith('reference')])))
+        self.assertEqual(problems(lambda m: [r.update(refused_eleven=False) for r in m]), ['missing: a refused eleven'])
+
+    def test_the_manager_changes_nothing_unless_the_eleven_is_refused(self):
+        import career_record
+        plain = {'context': 'half_time', 'refused': None}
+        self.assertEqual(career_record.answer_for(self.team(), plain), {})
+        self.assertEqual(career_record.answer_for(self.team(), {'context': 'substitution_opportunity'}), {'opportunity': 'timeout'})
+        self.assertEqual(career_record.answer_for(self.team(), {'context': 'post_match'}), {'post_match_exit': True})
+        refused = {'context': 'pre_match', 'refused': 'ineligible', 'eleven': [1, 2, 3], 'bench': [4, 12], 'pool': [5]}
+        # the keeper for the keeper, an outfield player for an outfield player, an edit that stays at the menu
+        self.assertEqual(career_record.answer_for(self.team(out={1, 3}), refused), {'edit_only': True, 'substitutions': [[1, 12], [3, 4]]})
+        self.assertEqual(career_record.answer_for(self.team(out={2}), refused | {'context': 'half_time'}), {'substitutions': [[2, 4]]})
+        with self.assertRaises(RuntimeError):
+            career_record.answer_for(self.team(), refused)          # refused for another reason: no swap answers it
+
+    def test_the_match_options_are_goal2s(self):
+        import career_record
+        self.assertEqual(career_record.options_of(1, None), {'ticks': True})
+        self.assertEqual(career_record.options_of(1, 0)['substitutions'], 255)
+        competitive = career_record.options_of(2, 1)
+        self.assertEqual(competitive['substitutions'], 5)
+        for flag in ('ticks', 'record_draws', 'set_piece', 'live_players', 'substitution_control', 'pre_match_edits', 'post_match_review'):
+            self.assertIs(competitive[flag], True, flag)
+
+    def test_a_second_recording_is_compared_file_by_file(self):
+        import career_record
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / 'a' / 'reference-01', Path(tmp) / 'b' / 'reference-01'
+            for folder in (first, second):
+                folder.mkdir(parents=True)
+                for name in career_record.RECORDED:
+                    (folder / name).write_text('[]')
+                (folder / 'handoff.json').write_text(json.dumps({'fixture': {'kind': 1}, 'managed': 7, 'side': 0}))
+                (folder / 'after.json').write_text('{"steps": 1, "digest": 2}')
+                (folder / 'season.json').write_text('{"status": "complete"}')
+                (folder / 'record.json').write_text('{"seconds": 1}')
+            (second / 'record.json').write_text('{"seconds": 9}')                 # the time taken is not compared
+            self.assertEqual(career_record.row(first, second, [])['second_recording_differs'], [])
+            (second / 'seeds.json').write_text('[1]')
+            (second / 'memory.bin').unlink()
+            self.assertEqual(career_record.row(first, second, [])['second_recording_differs'], ['memory.bin', 'seeds.json'])
+
+
 if __name__ == '__main__':
     unittest.main()
