@@ -5777,5 +5777,97 @@ class T79Career(unittest.TestCase):
             self.assertEqual(career_record.row(first, second, [])['second_recording_differs'], ['memory.bin', 'seeds.json'])
 
 
+class T80Career(unittest.TestCase):
+    """T80: the comparison of a career match, the handback to the season and the receipts (no private data here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def career(self):
+        return json.loads((self.ROOT / 'out' / 'T80' / 'm1-career-rust-v1.json').read_text())
+
+    def test_the_receipt_has_every_match_without_an_edit_equal_and_the_season_unchanged(self):
+        import career_record
+        self.assertEqual(career_record.career_problems(self.career()), [])
+
+    def test_a_difference_in_a_match_or_its_season_or_a_quiet_refusal_fails_the_receipt(self):
+        import career_record
+
+        def problems(change):
+            data = self.career()
+            change(data['matches'])
+            return career_record.career_problems(data)
+        name = self.career()['matches'][0]['match']
+        self.assertEqual(problems(lambda m: m[0]['differs'].append('memory')), [f"{name}: Rust differs in ['memory']"])
+        self.assertEqual(problems(lambda m: m[0].update(same_season_after=False)), [f"{name}: the season's state after differs"])
+        self.assertEqual(problems(lambda m: m[0].update(same_handoff=False)), [f"{name}: the season's handoff differs"])
+        edit = next(r['match'] for r in self.career()['matches'] if r['played_by'] == 'python')
+        self.assertEqual(problems(lambda m: [r.update(refused='error') for r in m if r['match'] == edit]),
+                         [f'{edit}: an edit before kick-off was not refused by name'])
+        self.assertIn('13 matches played by Rust, not the 14 that need no edit', problems(
+            lambda m: m.remove(next(r for r in m if r['played_by'] == 'rust'))))
+
+    def test_every_output_of_a_career_match_is_compared(self):
+        import career_record
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, work = Path(tmp) / 'record', Path(tmp) / 'rust'
+            folder.mkdir(), work.mkdir()
+            regs = {'EAX': 1, 'FS': 3, 'GS': 4}
+            (folder / 'handoff.json').write_text(json.dumps({'context': {'FS': 3, 'GS': 4}}))
+            (folder / 'after.json').write_text(json.dumps({'steps': 2, 'digest': 5, 'regs': regs}))
+            (folder / 'events.json').write_text('[1]'), (work / 'rust-events.json').write_text('[1]')
+            (folder / 'result.json').write_text('{"a": 1}'), (work / 'rust-result.json').write_text('{"a": 1}')
+            (folder / 'after.bin').write_bytes(b'm'), (work / 'rust.bin').write_bytes(b'm')
+            (work / 'rust-regs.json').write_text('{"EAX": 1}')
+            good = 'ok steps 2 digest 5 seconds 1.0'
+            self.assertEqual(career_record.rust_differences(folder, work, good), [])
+            self.assertEqual(career_record.rust_differences(folder, work, 'ok steps 2 digest 6 seconds 1.0'), ['steps or digest'])
+            for name, text, what in (('rust.bin', 'M', 'memory'), ('rust-regs.json', '{"EAX": 2}', 'registers'), ('rust-events.json', '[2]', 'events'),
+                                     ('rust-result.json', '{"a": 2}', 'result')):
+                kept = (work / name).read_bytes()
+                (work / name).write_text(text)
+                self.assertEqual(career_record.rust_differences(folder, work, good), [what], name)
+                (work / name).write_bytes(kept)
+
+    def test_a_swap_before_kick_off_marks_a_match_as_needing_an_edit(self):
+        import career_record
+        with tempfile.TemporaryDirectory() as tmp:
+            for actions, edit in (([{'at': 1, 'args': {}}, {'at': 9, 'args': {'post_match_exit': True}}], False),
+                                  ([{'at': 1, 'args': {'edit_only': True, 'substitutions': [[1, 2]]}}], True)):
+                (Path(tmp) / 'actions.json').write_text(json.dumps(actions))
+                self.assertIs(career_record.needs_edit(Path(tmp)), edit)
+
+    def test_the_pending_match_takes_the_rust_memory_registers_and_result(self):
+        import types
+        import career_record
+        from original_match.machine import MEM_SIZE, REGS
+        set_to = {}
+        match = types.SimpleNamespace(m=types.SimpleNamespace(_memory=bytearray(MEM_SIZE), set_reg=lambda n, v: set_to.__setitem__(n, v)),
+                                      st={'over': False})
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, work = Path(tmp) / 'record', Path(tmp) / 'rust'
+            folder.mkdir(), work.mkdir()
+            (folder / 'handoff.json').write_text(json.dumps({'context': {'FS': 3, 'GS': 4}}))
+            (work / 'rust.bin').write_bytes(b'\x07' * MEM_SIZE)
+            (work / 'rust-regs.json').write_text(json.dumps({name: k for k, name in enumerate(REGS) if name not in ('FS', 'GS')}))
+            (work / 'rust-result.json').write_text('{"winner": 7}')
+            career_record.take_rust_result(match, folder, work)
+        self.assertEqual((match.m._memory[0], match.m._memory[-1], match.st['over'], match.result()), (7, 7, True, {'winner': 7}))
+        self.assertEqual(set_to, {name: {'FS': 3, 'GS': 4}.get(name, k) for k, name in enumerate(REGS)})
+
+    def test_the_kit_receipt_has_t78s_matches_and_the_offers_answered_every_way(self):
+        import match_receipt
+        import match_record
+        rows = json.loads((self.ROOT / 'out' / 'T80' / 'm2-kit-v1.json').read_text())['matches']
+        t78 = {r['match'] for r in json.loads((self.ROOT / 'out' / 'T78' / 'm1-kit-v1.json').read_text())['matches']}
+        self.assertEqual({r['match'] for r in rows}, t78 | set(match_record.T80_MATCHES))
+        self.assertEqual(set(match_receipt.T80_MARKS), set(match_record.T80_MATCHES))
+        self.assertEqual(match_receipt.check_kit(rows), [])
+        without = [r | {'given': [g for g in r['given'] if g != 'opportunity'], 'options': [o for o in r['options'] if o != 'live_players']} for r in rows]
+        self.assertEqual(match_receipt.check_kit(without), ["answers no match gives: ['opportunity']", "options no match gives: ['live_players']"])
+
+    def test_every_planted_fault_of_t80_applies_once_and_was_caught(self):
+        import kit_mutants
+        self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T80' / 'm4-kit-mutants-v1.json')]), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

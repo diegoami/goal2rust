@@ -51,13 +51,13 @@ One task and one pull request each. Every task is done when its matches equal th
 |---|---|---|---|
 | 1 | Move to current goal2 (**done, T78**) | The pin moved; `quick()`, and every edit that keeps the menu open: half time, stoppage, pause and extra time, renaming included | The 104 matches again, plus matches for each new action |
 | 2 | Record career matches (**done, T79**) | A harness that drives goal2's season and records each handoff | The Python recording repeats itself, and each record replays on its own |
-| 3 | Start and end inside the season | Career matches with no changes made, and watched computer matches; with them the pre-match decision, the post-match review and player records, which goal2 asks of every match (T79) | Both saved games |
+| 3 | Start and end inside the season (**done, T80**) | Career matches with no changes made, and watched computer matches; with them the pre-match decision, the post-match review and player records, which goal2 asks of every match (T79) | Both saved games |
 | 4 | Edits before kick-off | Every pre-match change | A match per kind of change, refusals included |
 | 5 | The rest during the match | Substitution offers and requests, 22-player squad | The same |
 | 6 | Web app | The adapter, the hook, the WebAssembly in goal2's build | goal2's own tests with Rust on; a whole career round in Chromium, timed |
 | 7 | Desktop | The native library, Windows included | goal2's tests, a Windows run, your playtest |
 
-**Early check:** after step 3 a real career match can be timed in the browser, before the larger steps 4 and 5. If the gain is disappointing there, stop.
+**Early check:** after step 3 a real career match can be timed in the browser, before the larger steps 4 and 5. If the gain is disappointing there, stop. **Done (T80):** two career matches took 11.8 and 11.9 s in Rust against 130 and 133 s on goal2's engine, 11 times faster.
 
 The roadmap also asks, before goal2 adopts the engine, for application fidelity, saved games, cancellation and a playtest; steps 6 and 7 carry those. The engine milestone's own acceptance and your review are still open and are not replaced by this plan.
 

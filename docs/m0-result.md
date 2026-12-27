@@ -2231,3 +2231,41 @@ All matches come from two images. Edits before kick-off, substitution requests a
 ### Limits
 
 Two saved games, so two careers. The answers are one policy. The times in the receipt are of recording, not of play, and say nothing about speed.
+
+## Forty-second sample (T80, career matches inside the season)
+
+[designed: owner, 2026-12-28] "Start step 3" of [the career-matches plan](career-matches-plan.md). Receipts in `out/T80/`.
+
+### What was built
+
+The Rust kit takes a match as goal2's season hands it over (`from_route_entry` with its checks, and `configure_route_entry`) and returns what the season takes. It has the pre-match decision (answered by playing on), the post-match review, live player records, watched computer matches and the original's substitution offer with its three answers. Edits before kick-off are still refused.
+
+### Results
+
+| | |
+|---|---|
+| T79's 14 career matches without an edit (12 managed, 2 computer) | equal: events, result, memory, registers, steps and digest |
+| Both seasons played on those results (`m1-career-rust-v1.json`) | every later handoff and every season state is the recorded one byte for byte; the 4 matches with a swap are refused by name and played by Python |
+| 116 kit matches (`m2-kit-v1.json`): T78's 111 and 5 with offers | all equal |
+| Planted faults (`m4-kit-mutants-v1.json`) | 23: all caught |
+
+The first run of the 14 career matches was equal.
+
+### The early check
+
+A career match of each saved game in headless Chromium, as T77 did (`m3-browser-v1.json`): equal events, pitch bytes, result, memory and digest.
+
+| Match | Ticks | Rust wasm, median of 3 | goal2 under Pyodide, one run | goal2 ÷ Rust |
+|---|---|---|---|---|
+| reference-01 | 4,258 | 11.9 s (357 ticks a second) | 130.3 s (33) | 10.9 |
+| stage8-05 | 4,491 | 11.8 s (380) | 133.3 s (34) | 11.3 |
+
+The gain holds for career matches: about eleven times, against twelve on T77's kit matches. The same limits apply: one machine, headless Chromium, nothing drawn or paced, and the season code itself still runs in Python.
+
+### A defect in goal2's kit
+
+`substitution` decisions of a match without `substitution_control` report `keeper_unavailable` from the wrong stack word. At 0791:80E5 to 80F0 the original pushes the keeper flag first and the side last, so at the notice's entry the flag is at SP+4 and the side at SP+2. goal2's `_on_notice` reads SP+4 with offers on (right) and SP+2 with them off, which gives "the keeper is unavailable" to whoever manages the second team. goal2's career matches have offers on. The Rust kit reproduces both, as it must; the report of it belongs to goal2-archaeology (CLAUDE.md), where this session cannot write. No recorded match with offers off manages the second team, so it has not been seen in a run here.
+
+### Limits
+
+Two saved games. The 4 career matches that begin with a refused eleven wait for step 4, as do all edits before kick-off and the captain's choice there. `request_substitution` and the 22-player squad are step 5's. The list of seed writes the season keeps is not produced: goal2 does not read it. A career match whose offer is accepted is proven only on the kit's own matches, since no career record has an offer.

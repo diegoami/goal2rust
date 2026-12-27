@@ -1,0 +1,96 @@
+{
+ "career": true,
+ "goal2": "09c98daa10d143187c7317b127d4b148d259089c",
+ "pyodide": "314.0.8",
+ "browser": "Chromium 158.0.8127.88",
+ "cpus": 4,
+ "wasm_bytes": 7259206,
+ "matches": [
+  {
+   "match": "career-reference-01",
+   "ticks": 4258,
+   "events": 5530,
+   "pitch_bytes": 2137516,
+   "pitch_sha256": "ce47615fa3b9983c83a44ad3e2b3913962702eec4a14b5d1d8435460e1287f35",
+   "memory_sha256": "7dcc5b7e3e37ea9c68ce52a7201e071fefd6a07db90967fa6090b2bdf2e8154b",
+   "events_sha256": "144cfd189aaabc8a95e57a8849e2fcbdf47d8ceb2d397acf049728793fcc9ddb",
+   "rust": {
+    "seconds": [
+     12.196,
+     11.932,
+     11.927
+    ],
+    "load_seconds": [
+     0.046,
+     0.037,
+     0.036
+    ],
+    "load_before": [
+     0.55,
+     0.65,
+     1.1
+    ],
+    "heap_bytes": 74186752
+   },
+   "goal2": {
+    "seconds": [
+     130.272
+    ],
+    "load_seconds": [
+     2.07
+    ],
+    "load_before": [
+     1.08
+    ],
+    "snapshot_seconds": [
+     1.14
+    ],
+    "heap_bytes": 136839168
+   },
+   "differs": []
+  },
+  {
+   "match": "career-stage8-05",
+   "ticks": 4491,
+   "events": 5644,
+   "pitch_bytes": 2254482,
+   "pitch_sha256": "fbebd79ff6a8c986269f974fc0659b31e91eb6277ea47c9be71e2869a592eaf0",
+   "memory_sha256": "973da19a44fdce96dc5a61c49b665f937bbe495fe066cce97f79b50a1374de73",
+   "events_sha256": "c9d5d2cb1fa45eb2fcad67778cd63c41f0961c8ba32dbc0ebdf8a704797e93ef",
+   "rust": {
+    "seconds": [
+     11.652,
+     11.832,
+     11.807
+    ],
+    "load_seconds": [
+     0.041,
+     0.037,
+     0.043
+    ],
+    "load_before": [
+     1.01,
+     1,
+     1
+    ],
+    "heap_bytes": 74711040
+   },
+   "goal2": {
+    "seconds": [
+     133.325
+    ],
+    "load_seconds": [
+     2.089
+    ],
+    "load_before": [
+     1
+    ],
+    "snapshot_seconds": [
+     1.271
+    ],
+    "heap_bytes": 136839168
+   },
+   "differs": []
+  }
+ ]
+}
