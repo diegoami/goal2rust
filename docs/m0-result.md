@@ -2138,3 +2138,39 @@ What the ratio does not say: each Python match ran in a new PyPy process, so its
 Limits, in full. All 104 matches come from two images, and most are teams 7 against 19. Set-piece roles 3 and 4 are prompted in no match. The command line is the test binary's `case --kit`, not a product CLI, and nothing was run on wasm or Windows: only built for wasm32.
 
 **Input for the owner.** With T76 the engine milestone's translation is done. What is left of the milestone is its acceptance: the A700 corpus, goal2's season receipts, a wasm and a Windows smoke, the question of byte-equal `records_after`, and your review.
+
+## Thirty-ninth sample (T77, the browser speed probe)
+
+[designed: owner, 2026-12-27] "Run the browser probe". One question: is the Rust engine fast enough in a browser to be worth taking to goal2's web app? Receipt `out/T77/m1-browser-v1.json`.
+
+### What was built
+
+`crates/wasm-probe`: the match kit behind a plain C ABI, compiled to wasm32 (no pyo3, no wasm-bindgen), and `browser_probe.py`, which plays the same match in headless Chromium two ways, one at a time, each in a new Web Worker: the Rust wasm, and goal2's engine (goal2 `9823266`) under Pyodide 314.0.8 with its compiled part. Both play from the same state, tables, options and answers, with a tick event at every pitch sample, and copy the same 502 bytes of the game at each tick.
+
+### Results
+
+On one machine (4 cores, Chromium 158.0.8127.88), three of T76's matches:
+
+| Match | Ticks | Rust wasm, median of 3 | goal2 under Pyodide, one run | goal2 ÷ Rust |
+|---|---|---|---|---|
+| F40/e032-4c1d | 4,659 | 10.1 s (461 ticks a second) | 129.8 s (36) | 12.8 |
+| kit-pauses | 3,006 | 7.3 s (411) | 85.8 s (35) | 11.7 |
+| S/ko-39-budget-5 (extra time and a shoot-out) | 6,033 | 13.1 s (462) | 156.5 s (39) | 12.0 |
+
+**No difference anywhere.** Both engines gave the recorded run's events (tick events aside), result and final memory (oracle goal2 `10fe5feb`), the Rust side also its steps and digest; and they gave each other the same events, tick events included, and the same pitch bytes at every tick. So on these three matches goal2's newer engine does what the pinned one did.
+
+goal2's normal speed is 60 pitch samples a second. Its engine here gives 35 to 39, and goal2's own page says about half the normal speed; the Rust engine gives about seven times the normal speed.
+
+| | Rust wasm | goal2 under Pyodide |
+|---|---|---|
+| Ready to play (files from the same machine) | 0.05 s | 2.3 s |
+| WebAssembly memory | 72 to 77 MB | 132 MB |
+| Size of the engine | 7.2 MB, 1.4 MB compressed with gzip; not trimmed | Pyodide, about 13 MB (goal2's figure), and goal2's modules |
+
+The Rust times in WebAssembly are about 1.3 times T76's native times for the same matches, which had no ticks. goal2's time includes building its own pitch frame at each tick, 0.8 to 1.4 s of it; the Rust side hands out the bytes and builds no frame.
+
+### What this does not show
+
+One cloud machine and one browser, headless: no Firefox, Safari or phone. Nothing is drawn or paced, and no frame crosses to a page's main thread. goal2 ran once per match (two trial runs of the first match gave 125.3 and 123.6 s). The three matches are set up as T76's kit takes them. goal2's career matches start inside its career code (route entry), with pre-match edits, live player records and substitution offers, which the Rust kit still refuses; and the career itself would still need Pyodide, so the module adds to the download and does not replace it.
+
+**Input for the owner.** Speed is no longer the question: in this browser the Rust engine leaves a wide margin over goal2's normal speed, which goal2's own engine does not reach. What adopting it would take, in order: the pin moved to current goal2 and what changed there translated; route entry, pre-match edits, live player records and substitution offers in the Rust kit; and JavaScript glue behind the web app's match messages. It also means keeping two copies of the match code equal from then on.

@@ -1,0 +1,138 @@
+{
+ "goal2": "9823266580348698899da680c548e6f76677b94f",
+ "pyodide": "314.0.8",
+ "browser": "Chromium 158.0.8127.88",
+ "cpus": 4,
+ "wasm_bytes": 7183394,
+ "matches": [
+  {
+   "match": "F40/e032-4c1d",
+   "ticks": 4659,
+   "events": 5859,
+   "pitch_bytes": 2338818,
+   "pitch_sha256": "a392ca0495c18784e2bbebc799e92017e70bd3e04b7536299207359ac5f4a837",
+   "memory_sha256": "16573f27b9b9424d91ac29946ae62637df7e4a621d7e4d4ab90d9a4b38ec8262",
+   "events_sha256": "e979f89d405cc558a05d0fe679534461f03228d95c50db813ed9eb8a8a128a2a",
+   "rust": {
+    "seconds": [
+     10.102,
+     9.703,
+     10.532
+    ],
+    "load_seconds": [
+     0.05,
+     0.053,
+     0.046
+    ],
+    "load_before": [
+     0.92,
+     0.94,
+     0.95
+    ],
+    "heap_bytes": 75825152
+   },
+   "goal2": {
+    "seconds": [
+     129.778
+    ],
+    "load_seconds": [
+     2.355
+    ],
+    "load_before": [
+     0.96
+    ],
+    "snapshot_seconds": [
+     1.173
+    ],
+    "heap_bytes": 132317184
+   },
+   "differs": []
+  },
+  {
+   "match": "kit-pauses",
+   "ticks": 3006,
+   "events": 3929,
+   "pitch_bytes": 1509012,
+   "pitch_sha256": "3c7b4d113b82ebc3ae2f2519a9c59ec811246d6be99fe0a72630d433d106b789",
+   "memory_sha256": "c1ca635de5e3a7a1e8f40b2a9b7b355f0f321688c8d68b82122d10738170532f",
+   "events_sha256": "78778806f7c497d4bde520b216e910f1253c788e8dc8a0ce6362ec93db6c9955",
+   "rust": {
+    "seconds": [
+     7.314,
+     6.876,
+     7.601
+    ],
+    "load_seconds": [
+     0.055,
+     0.046,
+     0.042
+    ],
+    "load_before": [
+     1,
+     1,
+     1
+    ],
+    "heap_bytes": 72155136
+   },
+   "goal2": {
+    "seconds": [
+     85.84
+    ],
+    "load_seconds": [
+     2.204
+    ],
+    "load_before": [
+     1.07
+    ],
+    "snapshot_seconds": [
+     0.751
+    ],
+    "heap_bytes": 132317184
+   },
+   "differs": []
+  },
+  {
+   "match": "S/ko-39-budget-5",
+   "ticks": 6033,
+   "events": 7764,
+   "pitch_bytes": 3028566,
+   "pitch_sha256": "8d211ef615d614ea23a59a2cd7fe896535dde9615f3eb944f1b35cdd998199ed",
+   "memory_sha256": "f8762d6cda1da00fd14a135b1792d6683ed027b7f09fd1933837b7c49b39c586",
+   "events_sha256": "0059ca84ba9dd50cdfb4a8b01aa9ba6637efba37c0572f7201f1a07a8900a705",
+   "rust": {
+    "seconds": [
+     13.045,
+     13.389,
+     13.059
+    ],
+    "load_seconds": [
+     0.044,
+     0.042,
+     0.04
+    ],
+    "load_before": [
+     1.02,
+     1.28,
+     1.22
+    ],
+    "heap_bytes": 76808192
+   },
+   "goal2": {
+    "seconds": [
+     156.548
+    ],
+    "load_seconds": [
+     2.271
+    ],
+    "load_before": [
+     1.18
+    ],
+    "snapshot_seconds": [
+     1.382
+    ],
+    "heap_bytes": 132317184
+   },
+   "differs": []
+  }
+ ]
+}

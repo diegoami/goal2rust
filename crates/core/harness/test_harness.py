@@ -5584,5 +5584,56 @@ class T76Kit(unittest.TestCase):
         self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T76' / 'm3-kit-mutants-v1.json')]), 0)
 
 
+class T77Probe(unittest.TestCase):
+    """T77: the browser probe's receipt and comparison (no private data, no browser here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def receipt(self):
+        return json.loads((self.ROOT / 'out' / 'T77' / 'm1-browser-v1.json').read_text())
+
+    def test_the_receipt_has_three_matches_equal_everywhere(self):
+        import browser_probe
+        self.assertEqual(browser_probe.problems_of(self.receipt()), [])
+
+    def test_a_difference_a_missing_run_or_short_pitch_bytes_fail_the_receipt(self):
+        import browser_probe
+        def problems(change):
+            receipt = self.receipt()
+            change(receipt['matches'])
+            return browser_probe.problems_of(receipt)
+        name = self.receipt()['matches'][0]['match']
+        self.assertEqual(problems(lambda m: m[0]['differs'].append('rust 0: memory')), [f"{name} differs: ['rust 0: memory']"])
+        self.assertEqual(problems(lambda m: m[0]['goal2']['seconds'].clear()), [f'{name}: a run is missing'])
+        self.assertEqual(problems(lambda m: m[0].update(pitch_bytes=m[0]['pitch_bytes'] - 1)), [f'{name}: pitch bytes are not 502 a tick'])
+        self.assertEqual(problems(lambda m: m.pop()), ['2 matches, not the 3 asked'])
+
+    def test_every_output_of_a_browser_run_is_compared(self):
+        import browser_probe
+        events = [{'kind': 'tick', 'data': {}}, {'kind': 'goal', 'data': {}}]
+        rust = {'events': json.dumps(events), 'result': '{"a": 1}', 'memory_sha256': 'm', 'pitch_sha256': 'p', 'pitch_bytes': 502,
+                'ticks': 1, 'steps': 3, 'digest': '9'}
+        recorded = {'events': events[1:], 'result': {'a': 1}, 'memory_sha256': 'm', 'steps': 3, 'digest': 9}
+        goal2 = {k: v for k, v in rust.items() if k not in ('steps', 'digest')}
+        self.assertEqual(browser_probe.against_recorded(rust, recorded), [])
+        self.assertEqual(browser_probe.against_recorded(goal2, recorded), [])
+        self.assertEqual(browser_probe.against_each_other(rust, goal2), [])
+        for key, value, what in (('events', json.dumps(events[:1]), 'events'), ('result', '{"a": 2}', 'result'), ('memory_sha256', 'n', 'memory'),
+                                 ('digest', '8', 'steps or digest')):
+            self.assertEqual(browser_probe.against_recorded(rust | {key: value}, recorded), [what], key)
+        for key, value, what in (('events', json.dumps(events[1:]), 'events'), ('pitch_sha256', 'q', 'pitch'), ('ticks', 2, 'ticks'),
+                                 ('memory_sha256', 'n', 'memory'), ('result', '{}', 'result')):
+            self.assertEqual(browser_probe.against_each_other(rust, goal2 | {key: value}), [what], key)
+
+    def test_both_sides_copy_the_same_pitch_bytes(self):
+        import browser_probe
+        probe = (self.ROOT / 'crates' / 'wasm-probe' / 'web' / 'probe.py').read_text()
+        lines = lambda text, start, end: re.sub(r'\s', '', text[text.index(start) + len(start):text.index(end, text.index(start))])
+        rust = (self.ROOT / 'crates' / 'wasm-probe' / 'src' / 'lib.rs').read_text()
+        a = eval('[' + lines(rust, 'PITCH_READS: [(usize, usize); 11] =\n    [', '];') + ']')
+        b = eval('[' + lines(probe, 'PITCH_READS = (', '\n\n') [:-1] + ']')
+        self.assertEqual(a, b)
+        self.assertEqual(sum(n for _, n in a), browser_probe.PITCH_BYTES)
+
+
 if __name__ == '__main__':
     unittest.main()
