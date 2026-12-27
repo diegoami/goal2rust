@@ -160,12 +160,14 @@ T80_MATCHES = {
     'kit-offer-dismiss': (1, 40, (), _OFFERS),
     'kit-offer-timeout': (1, 40, (), _OFFERS),
     'kit-offer-refusals': (1, 40, (30,), _OFFERS),
+    'kit-offer-away': (1, 40, (), _OFFERS | {'swapped': True, 'seed': 10}),   # the managed team second: the offer's side word is not 0
 }
 _OFFER = lambda response: A(lambda v: {'opportunity': response})
 _SWAP = A(lambda v: {'substitutions': [((v.d['injured'] or [v.eleven[10]])[0], v.fit[0])]})
 T78_SCRIPTS |= {
     'kit-offer-accept': {'substitution_opportunity': [_OFFER('accept')], 'substitution': [_SWAP]},
     'kit-offer-dismiss': {'substitution_opportunity': [_OFFER('dismiss')] * 6},
+    'kit-offer-away': {'substitution_opportunity': [_OFFER('dismiss')] * 6},
     'kit-offer-timeout': {'substitution_opportunity': [_OFFER('timeout')] * 6},
     'kit-offer-refusals': {
         'substitution_opportunity': [
@@ -256,7 +258,7 @@ def play_kit_match(name, cache, constants=None):
     options = dict(options)
     first, second = options.pop('teams', (7, 19))
     quicks, scripts = T78_QUICKS.get(name, ()), {k: list(v) for k, v in T78_SCRIPTS.get(name, {}).items()}
-    declaration = options.pop('declared', None)
+    declaration, swapped = options.pop('declared', None), options.pop('swapped', False)
     if declaration is None:
         image = Image.from_savestate(reference_image(cache))
     else:                                               # a declared match's records and set-up, answered by `answer_kit`
@@ -265,6 +267,8 @@ def play_kit_match(name, cache, constants=None):
         import image_sources
         image = image_sources.load(spec.image, cache)
         first, second, index, kind = spec.fixture
+        if swapped:
+            first, second = second, first
         for key, value in (('managed', spec.managed), ('seed', spec.seed), ('delay_byte', spec.delay_byte), ('substitutions', spec.substitutions)):
             options.setdefault(key, value)
     if constants is not None:

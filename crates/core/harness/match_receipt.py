@@ -173,7 +173,7 @@ T78_MARKS = ('kit-edit-half', 'kit-edit-pause', 'kit-edit-notice', 'kit-edit-ext
 
 
 T80_OPTIONS = ('live_players', 'substitution_control')
-T80_MARKS = ('kit-offer-accept', 'kit-offer-dismiss', 'kit-offer-timeout', 'kit-offer-refusals')
+T80_MARKS = ('kit-offer-accept', 'kit-offer-dismiss', 'kit-offer-timeout', 'kit-offer-refusals', 'kit-offer-away')
 
 
 def check_kit(rows):
