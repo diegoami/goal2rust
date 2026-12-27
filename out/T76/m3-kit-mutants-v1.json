@@ -1,0 +1,372 @@
+[
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: the next fixture index",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: the watch mark",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: manager 1 not moved",
+  "caught": "S_ko-42-quick-g19"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: another manager byte",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: the delay calibration",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: BP at the call",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: the arguments the other way",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: no players before",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: country records not written",
+  "caught": "R_quick-hard-1"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "set-up: player records not written",
+  "caught": "R_quick-tired-8"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "tick: counted twice",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "tick: a notice kept",
+  "caught": "R_quick-hard-3"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "tick event: the subtick",
+  "caught": "kit-ticks"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "board: the draws recorded on",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "board: half-time score swapped",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "full time: still live",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "message: not told to the plan",
+  "caught": "S_decisions-70"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "message: not kept",
+  "caught": "kit-refused"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "shoot-out: its starting score",
+  "caught": "S_ko-53-quick"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "kick: the round",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "kick: the misses",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "cards: the player",
+  "caught": "kit-order"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "prompt: one taker role missed",
+  "caught": "kit-takers"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "wait: the taker prompt",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "wait: the seed not written",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "wait: the speed byte",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "captain: the chosen one ignored",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "taker event: the player",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "play: the budget not written",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "play: the budget reported",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "commentary: the first line missed",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "cards: bookings missed",
+  "caught": "kit-order"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "minute: extra time not seen",
+  "caught": "kit-order"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "substitutions: one team missed",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "quick engine: the committed score",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "quick engine: one goal a commit",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "draws: not recorded",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "flush: a name not put in the text",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "flush: a substitution the other way",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "flush: two goals at once, scorers crossed",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "flush: a shoot-out entry marked extra time",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "flush: an injury to the other side",
+  "caught": "R_quick-hard-3"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "decision: injured off the pitch listed",
+  "caught": "kit-injury"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "decision: the other side's substitutions",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "decision: always the first half of extra time",
+  "caught": "kit-order"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "decision: substitutions always now",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "notice: the keeper flag",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result decisions: the order's context",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "menu: the highlighted item misread",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "menu: a pause not decided",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pause: the request not remembered",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "speed: the other arrow",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "quick: another key",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "close: made substitutions still pending",
+  "caught": "kit-stale"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "tactics event: the byte",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refused event: not emitted",
+  "caught": "kit-personal"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "notice: the requested substitution not offered",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "key poll: the prompt's wait",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "keys: the queue read from its end",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: the other team's menu",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: another tactics row",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: the request latch",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: the position key",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: whether he has a setting",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "plan: the marking row",
+  "caught": "kit-pauses"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "shoot-out order: the takers crossed",
+  "caught": "knockout-penalties"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result: the winner",
+  "caught": "kit-options"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result: suspended",
+  "caught": "R_quick-hard-1"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "board: the statistics",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "board: the bars",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result: the shoot-out score",
+  "caught": "S_ko-53-quick"
+ },
+ {
+  "file": "src/kit/image.rs",
+  "what": "state out: the module not all left out",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/image.rs",
+  "what": "state out: the changed code bytes",
+  "caught": "kit-draws"
+ },
+ {
+  "file": "src/kit/image.rs",
+  "what": "state in: the changed initialised bytes",
+  "caught": "kit-draws"
+ }
+]

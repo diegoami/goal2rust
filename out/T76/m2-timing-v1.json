@@ -1,0 +1,1146 @@
+[
+ {
+  "match": "F40/e032-0101",
+  "pypy_process_cpu": 91.151,
+  "pypy_match_cpu": 90.557,
+  "rust_process_cpu": 6.364,
+  "load_before": [
+   0.75,
+   0.95
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-1234",
+  "pypy_process_cpu": 95.476,
+  "pypy_match_cpu": 94.871,
+  "rust_process_cpu": 7.1,
+  "load_before": [
+   0.95,
+   0.99
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-2345",
+  "pypy_process_cpu": 102.65,
+  "pypy_match_cpu": 102.047,
+  "rust_process_cpu": 6.504,
+  "load_before": [
+   0.99,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-2b7e",
+  "pypy_process_cpu": 90.534,
+  "pypy_match_cpu": 89.771,
+  "rust_process_cpu": 7.316,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-4c1d",
+  "pypy_process_cpu": 100.931,
+  "pypy_match_cpu": 100.317,
+  "rust_process_cpu": 7.488,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-6a33",
+  "pypy_process_cpu": 97.631,
+  "pypy_match_cpu": 96.993,
+  "rust_process_cpu": 7.06,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-8e05",
+  "pypy_process_cpu": 95.984,
+  "pypy_match_cpu": 95.364,
+  "rust_process_cpu": 6.781,
+  "load_before": [
+   1.0,
+   1.02
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-a1f0",
+  "pypy_process_cpu": 95.694,
+  "pypy_match_cpu": 94.906,
+  "rust_process_cpu": 8.572,
+  "load_before": [
+   1.01,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-c3c3",
+  "pypy_process_cpu": 100.41,
+  "pypy_match_cpu": 99.822,
+  "rust_process_cpu": 7.242,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/e032-e719",
+  "pypy_process_cpu": 94.32,
+  "pypy_match_cpu": 93.733,
+  "rust_process_cpu": 7.362,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-0042",
+  "pypy_process_cpu": 87.563,
+  "pypy_match_cpu": 86.959,
+  "rust_process_cpu": 6.482,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-0101",
+  "pypy_process_cpu": 90.248,
+  "pypy_match_cpu": 89.677,
+  "rust_process_cpu": 9.354,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-1111",
+  "pypy_process_cpu": 95.277,
+  "pypy_match_cpu": 94.658,
+  "rust_process_cpu": 7.274,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-1234",
+  "pypy_process_cpu": 99.583,
+  "pypy_match_cpu": 98.723,
+  "rust_process_cpu": 7.189,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-2345",
+  "pypy_process_cpu": 96.191,
+  "pypy_match_cpu": 95.618,
+  "rust_process_cpu": 7.086,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-2b7e",
+  "pypy_process_cpu": 95.89,
+  "pypy_match_cpu": 95.366,
+  "rust_process_cpu": 7.057,
+  "load_before": [
+   1.0,
+   1.02
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-3a5c",
+  "pypy_process_cpu": 99.127,
+  "pypy_match_cpu": 98.537,
+  "rust_process_cpu": 9.419,
+  "load_before": [
+   1.02,
+   1.05
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-4c1d",
+  "pypy_process_cpu": 105.969,
+  "pypy_match_cpu": 105.31,
+  "rust_process_cpu": 7.015,
+  "load_before": [
+   1.04,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-5e5e",
+  "pypy_process_cpu": 112.089,
+  "pypy_match_cpu": 111.36,
+  "rust_process_cpu": 7.609,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-6a33",
+  "pypy_process_cpu": 97.318,
+  "pypy_match_cpu": 96.715,
+  "rust_process_cpu": 8.783,
+  "load_before": [
+   1.07,
+   1.01
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-7f31",
+  "pypy_process_cpu": 104.181,
+  "pypy_match_cpu": 103.26,
+  "rust_process_cpu": 9.914,
+  "load_before": [
+   1.01,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-8e05",
+  "pypy_process_cpu": 107.204,
+  "pypy_match_cpu": 106.578,
+  "rust_process_cpu": 7.223,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-9abc",
+  "pypy_process_cpu": 102.592,
+  "pypy_match_cpu": 101.976,
+  "rust_process_cpu": 7.306,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-a1f0",
+  "pypy_process_cpu": 95.5,
+  "pypy_match_cpu": 94.881,
+  "rust_process_cpu": 7.269,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-b4d2",
+  "pypy_process_cpu": 99.058,
+  "pypy_match_cpu": 98.323,
+  "rust_process_cpu": 7.433,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-c3c3",
+  "pypy_process_cpu": 100.644,
+  "pypy_match_cpu": 99.779,
+  "rust_process_cpu": 7.437,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-cafe",
+  "pypy_process_cpu": 97.782,
+  "pypy_match_cpu": 97.161,
+  "rust_process_cpu": 6.568,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-d00d",
+  "pypy_process_cpu": 99.184,
+  "pypy_match_cpu": 98.535,
+  "rust_process_cpu": 7.917,
+  "load_before": [
+   1.0,
+   1.01
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-e719",
+  "pypy_process_cpu": 121.316,
+  "pypy_match_cpu": 120.569,
+  "rust_process_cpu": 7.977,
+  "load_before": [
+   1.01,
+   1.05
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/edit-face",
+  "pypy_process_cpu": 104.793,
+  "pypy_match_cpu": 104.173,
+  "rust_process_cpu": 7.445,
+  "load_before": [
+   1.04,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-0042",
+  "pypy_process_cpu": 102.371,
+  "pypy_match_cpu": 101.549,
+  "rust_process_cpu": 7.538,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-1111",
+  "pypy_process_cpu": 97.118,
+  "pypy_match_cpu": 96.522,
+  "rust_process_cpu": 6.584,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-3a5c",
+  "pypy_process_cpu": 93.041,
+  "pypy_match_cpu": 92.424,
+  "rust_process_cpu": 7.134,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-5e5e",
+  "pypy_process_cpu": 99.294,
+  "pypy_match_cpu": 98.683,
+  "rust_process_cpu": 7.846,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-7f31",
+  "pypy_process_cpu": 94.327,
+  "pypy_match_cpu": 93.73,
+  "rust_process_cpu": 6.495,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-9abc",
+  "pypy_process_cpu": 93.234,
+  "pypy_match_cpu": 92.668,
+  "rust_process_cpu": 7.178,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-b4d2",
+  "pypy_process_cpu": 110.644,
+  "pypy_match_cpu": 110.034,
+  "rust_process_cpu": 11.087,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-cafe",
+  "pypy_process_cpu": 108.453,
+  "pypy_match_cpu": 107.815,
+  "rust_process_cpu": 7.811,
+  "load_before": [
+   1.0,
+   1.01
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-d00d",
+  "pypy_process_cpu": 111.888,
+  "pypy_match_cpu": 111.227,
+  "rust_process_cpu": 8.007,
+  "load_before": [
+   1.01,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "F40/more-face",
+  "pypy_process_cpu": 117.827,
+  "pypy_match_cpu": 117.094,
+  "rust_process_cpu": 6.925,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "FS/public-stage8-holland-belgium",
+  "pypy_process_cpu": 129.294,
+  "pypy_match_cpu": 128.632,
+  "rust_process_cpu": 11.092,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c1-c2-friendly",
+  "pypy_process_cpu": 105.697,
+  "pypy_match_cpu": 105.127,
+  "rust_process_cpu": 7.564,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c1-c2-qualifier",
+  "pypy_process_cpu": 115.242,
+  "pypy_match_cpu": 114.634,
+  "rust_process_cpu": 7.757,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c101-c120-friendly",
+  "pypy_process_cpu": 107.758,
+  "pypy_match_cpu": 107.166,
+  "rust_process_cpu": 7.637,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c101-c120-qualifier",
+  "pypy_process_cpu": 116.645,
+  "pypy_match_cpu": 116.036,
+  "rust_process_cpu": 6.515,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c30-c44-friendly",
+  "pypy_process_cpu": 100.728,
+  "pypy_match_cpu": 100.14,
+  "rust_process_cpu": 6.142,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c30-c44-qualifier",
+  "pypy_process_cpu": 101.052,
+  "pypy_match_cpu": 100.441,
+  "rust_process_cpu": 8.544,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c64-c90-friendly",
+  "pypy_process_cpu": 103.707,
+  "pypy_match_cpu": 103.069,
+  "rust_process_cpu": 6.939,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "O8/c64-c90-qualifier",
+  "pypy_process_cpu": 110.94,
+  "pypy_match_cpu": 110.282,
+  "rust_process_cpu": 6.832,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-1",
+  "pypy_process_cpu": 5.398,
+  "pypy_match_cpu": 4.668,
+  "rust_process_cpu": 0.299,
+  "load_before": [
+   1.0,
+   1.08
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-2",
+  "pypy_process_cpu": 5.163,
+  "pypy_match_cpu": 4.458,
+  "rust_process_cpu": 0.274,
+  "load_before": [
+   1.08,
+   1.07
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-3",
+  "pypy_process_cpu": 6.08,
+  "pypy_match_cpu": 5.482,
+  "rust_process_cpu": 0.34,
+  "load_before": [
+   1.07,
+   1.07
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-4",
+  "pypy_process_cpu": 4.848,
+  "pypy_match_cpu": 4.289,
+  "rust_process_cpu": 0.265,
+  "load_before": [
+   1.07,
+   1.06
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-5",
+  "pypy_process_cpu": 5.114,
+  "pypy_match_cpu": 4.579,
+  "rust_process_cpu": 0.235,
+  "load_before": [
+   1.06,
+   1.06
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-6",
+  "pypy_process_cpu": 5.154,
+  "pypy_match_cpu": 4.557,
+  "rust_process_cpu": 0.271,
+  "load_before": [
+   1.05,
+   1.05
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-hard-7",
+  "pypy_process_cpu": 5.188,
+  "pypy_match_cpu": 4.622,
+  "rust_process_cpu": 0.282,
+  "load_before": [
+   1.05,
+   1.04
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-tired-8",
+  "pypy_process_cpu": 5.317,
+  "pypy_match_cpu": 4.745,
+  "rust_process_cpu": 0.294,
+  "load_before": [
+   1.04,
+   1.04
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/quick-zero-budget-28",
+  "pypy_process_cpu": 6.685,
+  "pypy_match_cpu": 5.867,
+  "rust_process_cpu": 0.302,
+  "load_before": [
+   1.04,
+   1.04
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "R/watched-away-hard-4",
+  "pypy_process_cpu": 106.799,
+  "pypy_match_cpu": 106.011,
+  "rust_process_cpu": 7.578,
+  "load_before": [
+   1.04,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/decisions-70",
+  "pypy_process_cpu": 111.045,
+  "pypy_match_cpu": 110.441,
+  "rust_process_cpu": 8.167,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/decisions-quick-60",
+  "pypy_process_cpu": 70.448,
+  "pypy_match_cpu": 69.88,
+  "rust_process_cpu": 4.544,
+  "load_before": [
+   1.0,
+   1.03
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/hard-4",
+  "pypy_process_cpu": 103.273,
+  "pypy_match_cpu": 102.435,
+  "rust_process_cpu": 6.963,
+  "load_before": [
+   1.02,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/injury-70",
+  "pypy_process_cpu": 94.137,
+  "pypy_match_cpu": 93.535,
+  "rust_process_cpu": 6.924,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-30-extra-time",
+  "pypy_process_cpu": 126.425,
+  "pypy_match_cpu": 125.846,
+  "rust_process_cpu": 9.224,
+  "load_before": [
+   1.0,
+   1.02
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-39-budget-5",
+  "pypy_process_cpu": 153.447,
+  "pypy_match_cpu": 152.84,
+  "rust_process_cpu": 9.932,
+  "load_before": [
+   1.02,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-42-quick-g19",
+  "pypy_process_cpu": 61.401,
+  "pypy_match_cpu": 60.833,
+  "rust_process_cpu": 3.698,
+  "load_before": [
+   1.07,
+   1.02
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-42-sudden-death",
+  "pypy_process_cpu": 136.308,
+  "pypy_match_cpu": 135.681,
+  "rust_process_cpu": 9.715,
+  "load_before": [
+   1.02,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-53-quick",
+  "pypy_process_cpu": 64.007,
+  "pypy_match_cpu": 63.431,
+  "rust_process_cpu": 3.804,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/ko-9-quick",
+  "pypy_process_cpu": 69.77,
+  "pypy_match_cpu": 69.178,
+  "rust_process_cpu": 4.442,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/no-managed-side",
+  "pypy_process_cpu": 108.467,
+  "pypy_match_cpu": 107.897,
+  "rust_process_cpu": 7.459,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/qualifier-21",
+  "pypy_process_cpu": 92.646,
+  "pypy_match_cpu": 92.032,
+  "rust_process_cpu": 6.963,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/quick-1",
+  "pypy_process_cpu": 4.718,
+  "pypy_match_cpu": 4.151,
+  "rust_process_cpu": 0.269,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/quick-30",
+  "pypy_process_cpu": 36.186,
+  "pypy_match_cpu": 35.597,
+  "rust_process_cpu": 2.289,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/reference",
+  "pypy_process_cpu": 91.228,
+  "pypy_match_cpu": 90.631,
+  "rust_process_cpu": 6.443,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "S/set-piece-taker",
+  "pypy_process_cpu": 93.262,
+  "pypy_match_cpu": 92.728,
+  "rust_process_cpu": 7.481,
+  "load_before": [
+   1.0,
+   1.07
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-1",
+  "pypy_process_cpu": 102.561,
+  "pypy_match_cpu": 102.202,
+  "rust_process_cpu": 6.843,
+  "load_before": [
+   1.01,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-101",
+  "pypy_process_cpu": 98.269,
+  "pypy_match_cpu": 97.902,
+  "rust_process_cpu": 6.985,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-102",
+  "pypy_process_cpu": 99.882,
+  "pypy_match_cpu": 99.517,
+  "rust_process_cpu": 7.164,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-103",
+  "pypy_process_cpu": 99.507,
+  "pypy_match_cpu": 99.14,
+  "rust_process_cpu": 6.649,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-2",
+  "pypy_process_cpu": 100.92,
+  "pypy_match_cpu": 100.544,
+  "rust_process_cpu": 7.156,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-200",
+  "pypy_process_cpu": 98.355,
+  "pypy_match_cpu": 98.024,
+  "rust_process_cpu": 7.321,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-201",
+  "pypy_process_cpu": 98.581,
+  "pypy_match_cpu": 98.248,
+  "rust_process_cpu": 6.899,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-202",
+  "pypy_process_cpu": 101.955,
+  "pypy_match_cpu": 101.596,
+  "rust_process_cpu": 7.038,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-203",
+  "pypy_process_cpu": 100.406,
+  "pypy_match_cpu": 100.02,
+  "rust_process_cpu": 7.005,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-3",
+  "pypy_process_cpu": 103.176,
+  "pypy_match_cpu": 102.796,
+  "rust_process_cpu": 6.844,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-5",
+  "pypy_process_cpu": 98.361,
+  "pypy_match_cpu": 97.999,
+  "rust_process_cpu": 6.7,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-6",
+  "pypy_process_cpu": 99.505,
+  "pypy_match_cpu": 99.176,
+  "rust_process_cpu": 6.834,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-7",
+  "pypy_process_cpu": 99.179,
+  "pypy_match_cpu": 98.818,
+  "rust_process_cpu": 6.588,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kind-8",
+  "pypy_process_cpu": 99.517,
+  "pypy_match_cpu": 99.135,
+  "rust_process_cpu": 6.559,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-draws",
+  "pypy_process_cpu": 95.902,
+  "pypy_match_cpu": 95.524,
+  "rust_process_cpu": 7.132,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-injury",
+  "pypy_process_cpu": 100.944,
+  "pypy_match_cpu": 100.435,
+  "rust_process_cpu": 7.227,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-options",
+  "pypy_process_cpu": 112.829,
+  "pypy_match_cpu": 112.478,
+  "rust_process_cpu": 7.264,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-order",
+  "pypy_process_cpu": 132.494,
+  "pypy_match_cpu": 132.117,
+  "rust_process_cpu": 9.405,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-pauses",
+  "pypy_process_cpu": 80.268,
+  "pypy_match_cpu": 79.89,
+  "rust_process_cpu": 5.539,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-personal",
+  "pypy_process_cpu": 105.189,
+  "pypy_match_cpu": 104.812,
+  "rust_process_cpu": 7.137,
+  "load_before": [
+   1.0,
+   1.02
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-refused",
+  "pypy_process_cpu": 106.702,
+  "pypy_match_cpu": 106.367,
+  "rust_process_cpu": 6.912,
+  "load_before": [
+   1.02,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-requests",
+  "pypy_process_cpu": 112.094,
+  "pypy_match_cpu": 111.673,
+  "rust_process_cpu": 8.129,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-speed",
+  "pypy_process_cpu": 121.322,
+  "pypy_match_cpu": 120.812,
+  "rust_process_cpu": 7.294,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-stale",
+  "pypy_process_cpu": 120.265,
+  "pypy_match_cpu": 119.718,
+  "rust_process_cpu": 9.71,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-tail",
+  "pypy_process_cpu": 157.476,
+  "pypy_match_cpu": 156.91,
+  "rust_process_cpu": 8.533,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-takers",
+  "pypy_process_cpu": 118.25,
+  "pypy_match_cpu": 117.809,
+  "rust_process_cpu": 7.276,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "kit-ticks",
+  "pypy_process_cpu": 10.133,
+  "pypy_match_cpu": 9.76,
+  "rust_process_cpu": 0.436,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "knockout-penalties",
+  "pypy_process_cpu": 167.414,
+  "pypy_match_cpu": 167.041,
+  "rust_process_cpu": 10.638,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ },
+ {
+  "match": "state-friendly",
+  "pypy_process_cpu": 105.181,
+  "pypy_match_cpu": 104.818,
+  "rust_process_cpu": 7.27,
+  "load_before": [
+   1.0,
+   1.0
+  ],
+  "unrecorded_memory_matches_recorded": true
+ }
+]
