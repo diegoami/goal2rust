@@ -163,6 +163,14 @@ pub struct Options {
     pub record_draws: bool,
     pub set_piece: bool,
     pub tail: bool,
+    /// the managed squad's player records at every decision
+    pub live_players: bool,
+    /// the original's substitution offers are asked: accept, dismiss or let it time out
+    pub substitution_control: bool,
+    /// route entry only: the menu before kick-off is a decision
+    pub pre_match_edits: bool,
+    /// route entry only: the review after full time is a decision, left by `post_match_exit`
+    pub post_match_review: bool,
 }
 
 fn number(v: &Value, what: &str, max: u64) -> Result<u64, String> {
@@ -210,11 +218,47 @@ impl Options {
                 "record_draws" => o.record_draws = x.as_bool().ok_or("record_draws: a boolean")?,
                 "set_piece" => o.set_piece = x.as_bool().ok_or("set_piece: a boolean")?,
                 "tail" => o.tail = x.as_bool().ok_or("tail: a boolean")?,
+                "live_players" => o.live_players = x.as_bool().ok_or("live_players: a boolean")?,
+                "substitution_control" => o.substitution_control = x.as_bool().ok_or("substitution_control: a boolean")?,
                 other => return Err(format!("the Rust kit does not translate the option `{other}`")),
             }
         }
         Ok(o)
     }
+}
+
+impl Options {
+    /// `Match.configure_route_entry`'s keyword arguments. The captain's choice and the 22-player squad are not translated.
+    pub fn route_config(v: &Value) -> Result<Options, String> {
+        let map = v.as_object().ok_or("options: an object")?;
+        let mut rest = map.clone();
+        let flag = |map: &mut Map<String, Value>, key: &str| match map.remove(key) {
+            None => Ok(false),
+            Some(x) => x.as_bool().ok_or_else(|| format!("{key}: a boolean")),
+        };
+        let pre_match_edits = flag(&mut rest, "pre_match_edits")?;
+        let post_match_review = flag(&mut rest, "post_match_review")?;
+        for key in ["captain", "extra_players"] {
+            if rest.remove(key).is_some_and(|x| !x.is_null()) {
+                return Err(format!("the Rust kit does not translate the option `{key}` at a route entry"));
+            }
+        }
+        if let Some(key) = rest.keys().find(|k| !["substitutions", "ticks", "record_draws", "set_piece", "live_players", "substitution_control"].contains(&k.as_str())) {
+            return Err(format!("`{key}` is no option of a route entry"));
+        }
+        let mut o = Options::from_json(&Value::Object(rest))?;
+        (o.pre_match_edits, o.post_match_review) = (pre_match_edits, post_match_review);
+        Ok(o)
+    }
+}
+
+/// The match a season stopped at (`Match.from_route_entry`): the processor's 16 registers and the fixture at the season's cursor.
+pub struct RouteEntry {
+    pub context: Map<String, Value>,
+    pub first: u16,
+    pub second: u16,
+    pub index: u16,
+    pub kind: u8,
 }
 
 #[derive(Clone, Debug)]
@@ -232,8 +276,8 @@ impl Event {
 }
 
 /// The arguments of `Match.answer` the kit translates.
-const ANSWERS: [&str; 11] =
-    ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker", "edit_only", "names"];
+const ANSWERS: [&str; 13] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker",
+                             "edit_only", "names", "opportunity", "post_match_exit"];
 
 /// An answer's arguments; one the kit does not translate is refused, whatever the match is waiting for.
 fn answer_keys(args: &Value) -> Result<&Map<String, Value>, String> {
@@ -258,6 +302,8 @@ struct Answer {
     shootout_order: Vec<u16>,
     edit_only: bool,
     names: Vec<(u16, String)>,
+    /// the key a substitution offer is answered with: Some(None) lets it time out
+    opportunity: Option<Option<u8>>,
 }
 
 impl Answer {
@@ -458,7 +504,114 @@ impl Kit {
         kit.write_fixture(index)?;
         let at = u32::from(kit.ds()) * 16 + u32::from(DELAY_COUNT);
         kit.declare("delay calibration dword DS:A9FF", at, &20u32.to_le_bytes())?;
-        kit.st.players_before = kit.players_now()?;
+        kit.session()?;
+        kit.call(RUN_MATCH)?;
+        Ok(kit)
+    }
+
+    /// `Match.from_route_entry` and `configure_route_entry`: the season's own memory and registers at 0791:F1F6, nothing set up.
+    pub fn route_entry(image: Image, entry: &RouteEntry, options: Options) -> Result<Kit, String> {
+        let mut o = options;
+        if image.memory.len() < MEM_SIZE as usize {
+            return Err("the image is shorter than the guest's memory".to_string());
+        }
+        let mut full = image.header.clone();
+        full.extend_from_slice(&image.memory);
+        let image_sha256 = sha256_hex(&full);
+        let mut memory = image.memory;
+        let tail_memory = memory.split_off(MEM_SIZE as usize);
+        let load = image.load;
+        let mut regs = [0u32; 14];
+        for name in ["fs", "gs"] {
+            if !entry.context.contains_key(&name.to_uppercase()) {
+                return Err("route entry requires the complete 16-register context".to_string());
+            }
+        }
+        for (k, name) in crate::engine::NAMES.iter().enumerate() {
+            regs[k] = entry.context.get(&name.to_uppercase()).and_then(Value::as_u64).filter(|&v| v <= u64::from(u32::MAX))
+                .ok_or("route entry requires the complete 16-register context")? as u32;
+        }
+        if entry.context.len() != 16 {
+            return Err("route entry requires the complete 16-register context".to_string());
+        }
+        let lin = |a: &str| {
+            let (seg, off) = a.split_once(':').expect("SSSS:OOOO");
+            u32::from(load.wrapping_add(u16::from_str_radix(seg, 16).unwrap())) * 16 + u32::from_str_radix(off, 16).unwrap()
+        };
+        let mut kit = Kit {
+            memory, tail_memory, header: image.header, regs, load, entries: vec![], trace: 0, pc_override: None, stop: None,
+            hooks: HashMap::new(), watches: vec![], ports: INSTALLED.iter().map(|a| (lin(a), *a)).collect(), opts: Options::default(), managed: 0,
+            side: None, st: State::default(), queue: VecDeque::new(), menu: None, ported_key: None, inputs: vec![], fixture_ptr: (0, 0),
+            image_sha256, templates: None,
+        };
+        let (cs, ip) = (regs[CS] & 0xFFFF, regs[EIP] & 0xFFFF);
+        if (cs.wrapping_sub(u32::from(load)), ip) != (0x0791, 0xF1F6) {
+            return Err("route entry must be actual 0791:F1F6".to_string());
+        }
+        let ds = u32::from(kit.ds());
+        if (regs[SS] & 0xFFFF, regs[ESP] & 0xFFFF, regs[EBP] & 0xFFFF, regs[DS] & 0xFFFF)
+            != (u32::from(kit.seg(SS_PARAGRAPH)), u32::from(ENTRY_SP), u32::from(ENTRY_BP), ds) {
+            return Err("route entry has the wrong SS/SP/BP/DS frame".to_string());
+        }
+        let sp = u32::from(kit.seg(SS_PARAGRAPH)) * 16 + u32::from(ENTRY_SP);
+        if (kit.word_at(sp)?, kit.word_at(sp + 2)?) != (0x6F1D, load.wrapping_add(0xE)) {
+            return Err("route entry far return is not 000E:6F1D".to_string());
+        }
+        let game = kit.far(GAME_PTR)?;
+        let index = kit.word_at(game + 0x26)?;
+        if entry.index != index || !KINDS.contains(&entry.kind) || !(1..kit.word_at(game + 0x28)?).contains(&index) {
+            return Err("route entry fixture/index is not the pending cursor".to_string());
+        }
+        let offset = kit.rd(FIXTURES_PTR, 2)?.wrapping_add(FIXTURE_SIZE as u32 * u32::from(index - 1)) as u16;
+        let segment = kit.rd(FIXTURES_PTR + 2, 2)? as u16;
+        if (kit.word_at(sp + 4)?, kit.word_at(sp + 6)?) != (offset, segment) {
+            return Err("route entry fixture far argument differs".to_string());
+        }
+        let fx = u32::from(segment) * 16 + u32::from(offset);
+        if (kit.word_at(fx + 4)?, kit.word_at(fx + 6)?, kit.byte(fx + 2)?) != (entry.first, entry.second, entry.kind) {
+            return Err("route entry fixture record differs".to_string());
+        }
+        if !(1..=128).contains(&entry.first) || !(1..=128).contains(&entry.second) || entry.first == entry.second {
+            return Err("route entry needs distinct valid countries".to_string());
+        }
+        let mut humans = vec![];
+        for c in [entry.first, entry.second] {
+            if kit.manager_byte(c)? > 128 {
+                humans.push(c);
+            }
+        }
+        if humans.len() > 1 {
+            return Err("two human participants are not supported".to_string());
+        }
+        let managed = match humans.first() {
+            Some(&c) => c,
+            None => {
+                let at = kit.far(MANAGERS_PTR)? + 3 * (128 + u32::from(kit.byte(game + 1)?));
+                u16::from(kit.byte(at)?)
+            }
+        };
+        if !(1..=128).contains(&managed) {
+            return Err("route entry managed country does not match its existing manager".to_string());
+        }
+        (o.first, o.second, o.index, o.kind, o.tail) = (entry.first, entry.second, Some(index), entry.kind, false);
+        (o.managed, o.captain, o.seed, o.delay_byte, o.players, o.countries) = (Some(managed), None, None, None, None, None);
+        kit.managed = managed;
+        kit.side = if managed == entry.first { Some(0) } else if managed == entry.second { Some(1) } else { None };
+        kit.fixture_ptr = (segment, u32::from(offset));
+        kit.opts = o;
+        kit.session()?;
+        kit.st.fresh = true;
+        Ok(kit)
+    }
+
+    /// `_initialize_session`: the players as they are, the hooks and the watched words.
+    fn session(&mut self) -> Result<(), String> {
+        let load = self.load;
+        let lin = |a: &str| {
+            let (seg, off) = a.split_once(':').expect("SSSS:OOOO");
+            u32::from(load.wrapping_add(u16::from_str_radix(seg, 16).unwrap())) * 16 + u32::from_str_radix(off, 16).unwrap()
+        };
+        self.st.players_before = self.players_now()?;
         for (address, hook) in [
             ("214B:0723", Hook::KeyPressed), ("214B:08DD", Hook::ReadKey), ("0791:ED8A", Hook::TeamMenu), ("0791:7FCF", Hook::Notice),
             ("0791:CC7B", Hook::Prompt), ("0791:CC2E", Hook::Wait), ("0791:D010", Hook::TakerAccepted), ("0791:970C", Hook::Tick),
@@ -468,10 +621,10 @@ impl Kit {
             ("000E:04F5", Hook::WaitFamily), ("000E:045D", Hook::WaitFamily), ("0791:798D", Hook::Candidate(Card::Booking)),
             ("0791:7B77", Hook::Candidate(Card::SendingOff)), ("0791:7D56", Hook::Candidate(Card::Injury)),
         ] {
-            kit.hooks.insert(lin(address), hook);
+            self.hooks.insert(lin(address), hook);
         }
-        let ds = u32::from(kit.ds()) * 16;
-        kit.watches = vec![
+        let ds = u32::from(self.ds()) * 16;
+        self.watches = vec![
             (ds + u32::from(RING_NEWEST), 2, Watch::Line),
             (ds + u32::from(SCORE), 2, Watch::Score),
             (ds + u32::from(STATS) + 7, 3, Watch::Cards(0)),
@@ -479,8 +632,7 @@ impl Kit {
             (ds + u32::from(MINUTE), 2, Watch::Minute),
             (ds + u32::from(screens::SUBS_LEFT), 2, Watch::SubsLeft),
         ];
-        kit.call(RUN_MATCH)?;
-        Ok(kit)
+        Ok(())
     }
 
     // -- reading and writing as the kit does (never a port's) ------------------------------------------
@@ -1081,8 +1233,9 @@ impl Kit {
             }
             SITE_PROMPT => return self.captain_key().map(Some),
             SITE_NOTICE => {
+                let key = if self.opts.substitution_control { self.st.prompt.as_ref().and_then(|p| p.key) } else { Some(screens::ENTER) };
                 self.st.prompt = None;
-                return Ok(Some(screens::ENTER));
+                return Ok(key);
             }
             SITE_NAME_KEY => {
                 return match self.menu.as_mut() {
@@ -1234,7 +1387,8 @@ impl Kit {
             if plan.steps == [screens::Screen::Play] && plan.in_screen.is_none() && plan.menu_reads_after_play > 0 {
                 // "play" was pressed and the menu is read again: 0791:EA09 refused the eleven
                 let refusal = self.st.message.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| "the original refused the managed eleven".to_string());
-                if !["half_time", "pause", "extra_time", "substitution"].contains(&context.as_str()) {
+                let before_kick_off = context == "pre_match" && self.side.is_some() && self.opts.pre_match_edits;
+                if !["half_time", "pause", "extra_time", "substitution"].contains(&context.as_str()) && !before_kick_off {
                     return Err(format!("the original refuses goal2's eleven: {refusal}"));
                 }
                 self.st.refused = Some(refusal);
@@ -1244,11 +1398,35 @@ impl Kit {
         }
         if self.menu.is_none() {
             let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") || self.st.editing_menu
-                || (context == "substitution" && self.st.refused.is_some());
+                || (context == "substitution" && (self.st.refused.is_some() || self.opts.substitution_control));
             let plan = match self.side {
                 None => Self::plain_plan(1),
                 Some(side) => {
-                    if decided {
+                    if context == "pre_match" && self.opts.pre_match_edits {
+                        // the menu before kick-off is a decision of a configured route entry
+                        if self.st.answer.is_none() {
+                            let mut data = Map::new();
+                            data.insert("pre_match".into(), json!(true));
+                            data.insert("refused".into(), json!(self.st.refused));
+                            self.decide(&context, data)?;
+                            return Ok(None);
+                        }
+                        let answer = self.st.answer.take().expect("checked");
+                        self.st.refused = None;
+                        self.extras(&answer)?;
+                        self.st.editing_menu = false;
+                        self.plan_of(&answer)
+                    } else if context == "post_match" && self.opts.post_match_review {
+                        // after the board, before the players are restored: the review, left by its explicit exit
+                        if self.st.answer.is_none() {
+                            let mut data = Map::new();
+                            data.insert("board".into(), self.st.board.clone().unwrap_or(Value::Null));
+                            self.decide(&context, data)?;
+                            return Ok(None);
+                        }
+                        self.st.answer = None;
+                        Self::plain_plan(side)
+                    } else if decided {
                         if self.st.answer.is_none() {
                             let allowed = self.rd(screens::SUBS_ALLOWED, 1)? != 0;
                             let mut data = Map::new();
@@ -1377,6 +1555,21 @@ impl Kit {
     }
 
     fn on_notice(&mut self) -> Result<(), String> {
+        if self.opts.substitution_control {
+            let Some(answer) = self.st.answer.take() else {
+                let keeper = self.stack_word(4)? & 0xFF != 0;
+                let mut data = Map::new();
+                data.insert("keeper_unavailable".into(), json!(keeper));
+                data.insert("timeout_polls".into(), json!(self.rd(0x087C + 2 * u16::from(keeper), 2)?));
+                data.insert("poll_ms".into(), json!(10));
+                data.insert("substitutions_now".into(), json!(self.rd(screens::SUBS_ALLOWED, 1)? != 0));
+                return self.decide("substitution_opportunity", data);
+            };
+            // Esc or no key skips an ordinary menu; a keeper's forced menu is the guest's own branch
+            let key = answer.opportunity.ok_or("a substitution offer was answered with something else")?;
+            self.st.prompt = Some(Prompt { notice: true, key, role: 0, waited: false, initial: false, target: None, moves: 0 });
+            return Ok(());
+        }
         if self.st.answer.is_none() && self.st.notice.is_none() {
             let keeper = self.stack_word(2)? & 0xFF != 0;
             let requested: Vec<Value> = self.st.pending_subs.iter().map(|&(a, b)| json!([a, b])).collect();
@@ -1417,12 +1610,37 @@ impl Kit {
         data.insert("positions".into(), Value::Array(positions));
         data.insert("substitutions_left".into(), json!(self.rd(screens::SUBS_LEFT + u16::from(side), 1)?));
         data.insert("tactics".into(), json!(self.tactics()?));
+        if context == "pre_match" {
+            data.insert("pool".into(), json!(self.pool()?));
+        }
+        if self.opts.substitution_control {
+            data.insert("request_substitution".into(), json!(self.rd(screens::SUBS_REQUEST, 1)? != 0));
+        }
+        if self.opts.live_players || context == "post_match" {
+            let base = self.far(PLAYERS_PTR)?;
+            let mut records = vec![];
+            for &w in squad.iter().filter(|&&w| w != 0) {
+                let raw = self.read(base + (PLAYER_SIZE * usize::from(w)) as u32, PLAYER_SIZE)?;
+                records.push(json!([w, raw.iter().map(|b| format!("{b:02x}")).collect::<String>()]));
+            }
+            data.insert("player_records".into(), Value::Array(records));
+            data.insert("team_context".into(), json!({"match_set_up": self.rd(0x0C1E, 1)?, "in_match_menu_used": self.rd(0x0C1F, 1)?,
+                                                      "sides": [self.rd(0x9B34, 2)?, self.rd(0x9B36, 2)?]}));
+        }
         if context == "extra_time" {
             data.insert("half".into(), json!(self.st.menu_half.max(1)));
         }
         self.emit("decision", Value::Object(data))?;
         self.stop = Some(Stop::Decision);
         Ok(())
+    }
+
+    /// `Match._pool`: the current manager's made pool, eighty words.
+    fn pool(&self) -> Result<Vec<u16>, String> {
+        let manager = u32::from(self.byte(self.far(GAME_PTR)? + 1)?);
+        let base = u32::from(self.word_at(u32::from(self.ds()) * 16 + 0x6D18 + 2 * manager)?);
+        let words = self.far(0xA927)?;
+        (0..80).map(|i| self.word_at(words + 2 * (base + i))).collect()
     }
 
     /// The decision asked again after an edit inside SELECT TEAM.
@@ -2105,6 +2323,37 @@ impl Kit {
         if !empty("names") && (!edit_only || !NAME_CONTEXTS.contains(&context.as_str())) {
             return Err(format!("names (F2) need edit_only at a stopped team menu of {}, not at {context}", NAME_CONTEXTS.join(", ")));
         }
+        // anything but the one answer: a tactics map, a speed, a taker or an order counts even when empty
+        let besides = |allowed: &str| {
+            others(allowed) || ["tactics", "speed", "taker", "shootout_order"].iter().any(|k| !matches!(map.get(*k), None | Some(Value::Null)))
+        };
+        if context == "post_match" || !matches!(map.get("post_match_exit"), None | Some(Value::Null)) {
+            if context != "post_match" || map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {
+                return Err("post-match review requires an explicit exit by itself".to_string());
+            }
+            self.st.answer = Some(Answer::default());
+            self.st.waiting = None;
+            return Ok(());
+        }
+        if context == "substitution_opportunity" || !matches!(map.get("opportunity"), None | Some(Value::Null)) {
+            let response = map.get("opportunity").and_then(Value::as_str).unwrap_or("");
+            let key = match response {
+                "accept" => Some(screens::ENTER),
+                "dismiss" => Some(screens::ESC),
+                _ => None,
+            };
+            if !self.opts.substitution_control || context != "substitution_opportunity" || !["accept", "dismiss", "timeout"].contains(&response)
+                || besides("opportunity") {
+                return Err("opportunity needs accept/dismiss/timeout at its waiting offer only".to_string());
+            }
+            self.st.answer = Some(Answer { opportunity: Some(key), ..Answer::default() });
+            self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": {"opportunity": response}}));
+            self.st.waiting = None;
+            return Ok(());
+        }
+        if context == "pre_match" && ["substitutions", "tactics", "positions", "marking", "own_tactics", "edit_only", "names"].iter().any(|k| !empty(k)) {
+            return Err("the Rust kit does not translate edits before kick-off".to_string());
+        }
         if context == "set_piece" {
             if others("taker") {
                 return Err("the set-piece prompt takes taker only".to_string());
@@ -2305,7 +2554,7 @@ impl Kit {
         }
         self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": recorded}));
         self.st.answer = Some(Answer { substitutions, tactics, positions, marking, own, quick, speed, taker: None, shootout_order: vec![], edit_only,
-                                       names });
+                                       names, opportunity: None });
         self.st.waiting = None;
         Ok(())
     }
@@ -2318,7 +2567,7 @@ mod tests {
     /// Done-when 5: each option and answer outside T76's scope is refused by name, never ignored.
     #[test]
     fn every_option_outside_the_scope_is_refused() {
-        for key in ["pre_match_edits", "post_match_review", "substitution_control", "live_players", "extra_players", "prove", "engine",
+        for key in ["pre_match_edits", "post_match_review", "extra_players", "prove", "engine",
                     "route_entry", "context", "timeout_s"] {
             let e = Options::from_json(&json!({"first": 7, "second": 19, key: true})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
@@ -2328,11 +2577,81 @@ mod tests {
 
     #[test]
     fn every_answer_outside_the_scope_is_refused() {
-        for key in ["request_substitution", "opportunity", "captain", "post_match_exit", "unknown"] {
+        for key in ["request_substitution", "captain", "unknown"] {
             let e = answer_keys(&json!({key: true})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
         assert!(answer_keys(&json!({"substitutions": [], "taker": null})).is_ok());
+    }
+
+    #[test]
+    fn a_route_entry_takes_goal2s_options_and_refuses_what_is_not_translated() {
+        let o = Options::route_config(&json!({"ticks": true, "record_draws": true, "set_piece": true, "live_players": true,
+            "substitution_control": true, "pre_match_edits": true, "post_match_review": true, "substitutions": 5, "captain": null})).unwrap();
+        assert!(o.ticks && o.live_players && o.substitution_control && o.pre_match_edits && o.post_match_review);
+        assert_eq!(o.substitutions, Some([5, 5]));
+        for (key, value) in [("captain", json!(7)), ("extra_players", json!([1])), ("seed", json!(1)), ("tail", json!(true))] {
+            let e = Options::route_config(&json!({key: value})).err().unwrap_or_else(|| panic!("{key} was taken"));
+            assert!(e.contains(key), "{e}");
+        }
+    }
+
+    /// A made-up memory holding only what a route entry checks: no byte of the game.
+    fn entered() -> (Image, RouteEntry) {
+        let load = 0x823u16;
+        let mut memory = vec![0u8; MEM_SIZE as usize];
+        let ds = (usize::from(load) + DS_PARAGRAPH as usize) * 16;
+        let ss = load + SS_PARAGRAPH;
+        let mut word = |at: usize, v: u16| memory[at..at + 2].copy_from_slice(&v.to_le_bytes());
+        let far = |seg: u16| (0u16, seg);
+        for (pointer, seg) in [(GAME_PTR, 0x5000u16), (FIXTURES_PTR, 0x6000), (COUNTRIES_PTR, 0x7000), (MANAGERS_PTR, 0x8000), (PLAYERS_PTR, 0x9000)] {
+            word(ds + usize::from(pointer), far(seg).0);
+            word(ds + usize::from(pointer) + 2, far(seg).1);
+        }
+        word(0x50000 + 0x26, 3); // the cursor
+        word(0x50000 + 0x28, 9); // the fixtures
+        word(0x60000 + 16 + 4, 7);
+        word(0x60000 + 16 + 6, 19);
+        let sp = usize::from(ss) * 16 + usize::from(ENTRY_SP);
+        for (k, v) in [0x6F1D, load + 0xE, 16, 0x6000].into_iter().enumerate() {
+            word(sp + 2 * k, v);
+        }
+        memory[0x60000 + 16 + 2] = 1;
+        memory[0x80000 + 3 * 128] = 7; // the manager's country
+        let mut context = Map::new();
+        for name in ["EAX", "EBX", "ECX", "EDX", "ESI", "EDI", "FS", "GS"] {
+            context.insert(name.into(), json!(0));
+        }
+        for (name, value) in [("EFLAGS", 2), ("CS", u32::from(load + 0x791)), ("EIP", 0xF1F6), ("SS", u32::from(ss)), ("ESP", u32::from(ENTRY_SP)),
+                              ("EBP", u32::from(ENTRY_BP)), ("DS", u32::from(load) + DS_PARAGRAPH), ("ES", u32::from(load) + DS_PARAGRAPH)] {
+            context.insert(name.into(), json!(value));
+        }
+        (Image { header: vec![], memory, load }, RouteEntry { context, first: 7, second: 19, index: 3, kind: 1 })
+    }
+
+    #[test]
+    fn a_route_entry_from_the_wrong_place_is_refused() {
+        let refusal = |change: &dyn Fn(&mut Image, &mut RouteEntry)| {
+            let (mut image, mut entry) = entered();
+            change(&mut image, &mut entry);
+            Kit::route_entry(image, &entry, Options::default()).err()
+        };
+        assert_eq!(refusal(&|_, _| {}), None);
+        let cases: [(&str, &dyn Fn(&mut Image, &mut RouteEntry)); 9] = [
+            ("16-register context", &|_, e| { e.context.remove("GS"); }),
+            ("0791:F1F6", &|_, e| { e.context.insert("EIP".into(), json!(0xF1F7)); }),
+            ("SS/SP/BP/DS", &|_, e| { e.context.insert("ESP".into(), json!(ENTRY_SP - 2)); }),
+            ("far return", &|i, _| { let at = (usize::from(i.load + SS_PARAGRAPH)) * 16 + usize::from(ENTRY_SP); i.memory[at] ^= 1; }),
+            ("pending cursor", &|_, e| e.index = 4),
+            ("fixture record", &|_, e| e.second = 20),
+            ("two human participants", &|i, _| { for c in [7, 19] { i.memory[0x70000 + COUNTRY_SIZE * c + MANAGER] = 129; } }),
+            ("existing manager", &|i, _| i.memory[0x80000 + 3 * 128] = 0),
+            ("far argument", &|i, _| { let at = (usize::from(i.load + SS_PARAGRAPH)) * 16 + usize::from(ENTRY_SP) + 4; i.memory[at] ^= 8; }),
+        ];
+        for (words, change) in cases {
+            let e = refusal(change).unwrap_or_else(|| panic!("taken: {words}"));
+            assert!(e.contains(words), "{words}: {e}");
+        }
     }
 
     #[test]

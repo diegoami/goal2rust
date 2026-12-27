@@ -1,6 +1,6 @@
 """T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
 
-    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78]   run (T78's list with --t78) (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80]   run (that task's list) (in a tree of its own: it edits the sources)
     python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
 
 MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
@@ -14,6 +14,7 @@ from pathlib import Path
 
 HARNESS = Path(__file__).resolve().parent
 sys.path.insert(0, str(HARNESS))
+import career_record  # noqa: E402
 import match_receipt  # noqa: E402
 
 CRATE = HARNESS.parent
@@ -31,7 +32,7 @@ MUTANTS = [
     (K, 'kit.declare("delay calibration dword DS:A9FF", at, &20u32.to_le_bytes())?;', 'kit.declare("delay calibration dword DS:A9FF", at, &21u32.to_le_bytes())?;', 'set-up: the delay calibration'),
     (K, 'self.set16(EBP, ENTRY_BP);', 'self.set16(EBP, ENTRY_BP + 2);', 'set-up: BP at the call'),
     (K, 'off as u16, seg]; // reversed(args)', 'seg, off as u16]; // reversed(args)', 'set-up: the arguments the other way'),
-    (K, 'kit.st.players_before = kit.players_now()?;', 'kit.st.players_before = vec![];', 'set-up: no players before'),
+    (K, 'self.st.players_before = self.players_now()?;', 'self.st.players_before = vec![];', 'set-up: no players before'),
     (K, 'if let Some(countries) = o.countries.clone() {', 'if let Some(countries) = o.countries.clone().filter(|_| false) {', 'set-up: country records not written'),
     (K, 'kit.declare("goal2\'s player records [DS:A91B]", at, &players)?;', 'let _ = (at, players);', 'set-up: player records not written'),
     # -- hooks
@@ -75,7 +76,7 @@ MUTANTS = [
     (K, 'data.insert("substitutions_left".into(), json!(self.rd(screens::SUBS_LEFT + u16::from(side), 1)?));', 'data.insert("substitutions_left".into(), json!(self.rd(screens::SUBS_LEFT + u16::from(1 - side), 1)?));', 'decision: the other side\'s substitutions'),
     (K, 'data.insert("half".into(), json!(self.st.menu_half.max(1)));', 'data.insert("half".into(), json!(1));', 'decision: always the first half of extra time'),
     (K, 'data.insert("substitutions_now".into(), json!(allowed));', 'data.insert("substitutions_now".into(), json!(true));', 'decision: substitutions always now'),
-    (K, 'data.insert("keeper_unavailable".into(), json!(keeper));', 'data.insert("keeper_unavailable".into(), json!(!keeper));', 'notice: the keeper flag'),
+    (K, 'let keeper = self.stack_word(2)? & 0xFF != 0;', 'let keeper = self.stack_word(2)? & 0xFF == 0;', 'notice: the keeper flag'),
     (K, 'self.st.decisions.push(json!({"context": "shootout_order",', 'self.st.decisions.push(json!({"context": "shoot-out",', 'result decisions: the order\'s context'),
     # -- menus and keys
     (K, 'let item = self.frame_word(u32::from(self.frame_word(bp, 0)?), screens::MENU_ITEM_BP)?;', 'let item = self.frame_word(u32::from(self.frame_word(bp, 0)?), screens::MENU_ITEM_BP + 1)?;', 'menu: the highlighted item misread'),
@@ -162,7 +163,34 @@ T78_MUTANTS = [
     (K, 'Hook::NameReturn => self.on_name_return(replay),', 'Hook::NameReturn => Ok(()),', 'rename: the return not witnessed'),
 ]
 
-LISTS = (MUTANTS, T78_MUTANTS)
+# T80: faults in the route entry, the season's decisions and the substitution offer, shown by T79's career records and T80's matches.
+T80_MUTANTS = [
+    (K, 'let at = kit.far(MANAGERS_PTR)? + 3 * (128 + u32::from(kit.byte(game + 1)?));', 'let at = kit.far(MANAGERS_PTR)? + 3 * (127 + u32::from(kit.byte(game + 1)?));', "entry: another manager's country in a computer match"),
+    (K, '(o.first, o.second, o.index, o.kind, o.tail) = (entry.first, entry.second, Some(index), entry.kind, false);', '(o.first, o.second, o.index, o.kind, o.tail) = (entry.first, entry.second, Some(index), entry.kind, true);', 'entry: the player update run here'),
+    (K, 'kit.fixture_ptr = (segment, u32::from(offset));', 'kit.fixture_ptr = (segment, u32::from(offset) + 1);', 'entry: the fixture record a byte on'),
+    (K, 'data.insert("pre_match".into(), json!(true));', 'data.insert("pre_match".into(), json!(false));', 'pre-match: not said to be'),
+    (K, 'data.insert("pool".into(), json!(self.pool()?));', '', 'pre-match: no pool'),
+    (K, '(0..80).map(|i| self.word_at(words + 2 * (base + i))).collect()', '(0..80).map(|i| self.word_at(words + 2 * (base + i + 1))).collect()', "pre-match: the pool a word on"),
+    (K, 'data.insert("request_substitution".into(), json!(self.rd(screens::SUBS_REQUEST, 1)? != 0));', 'data.insert("request_substitution".into(), json!(self.rd(screens::SUBS_REQUEST, 1)? == 0));', 'decision: the request inverted'),
+    (K, 'records.push(json!([w, raw.iter().map(|b| format!("{b:02x}")).collect::<String>()]));', 'records.push(json!([w, raw.iter().skip(1).map(|b| format!("{b:02x}")).collect::<String>()]));', 'records: a byte lost'),
+    (K, '"sides": [self.rd(0x9B34, 2)?, self.rd(0x9B36, 2)?]}));', '"sides": [self.rd(0x9B36, 2)?, self.rd(0x9B34, 2)?]}));', 'records: the sides swapped'),
+    (K, 'data.insert("board".into(), self.st.board.clone().unwrap_or(Value::Null));', 'data.insert("board".into(), Value::Null);', 'review: no board'),
+    (K, '} else if context == "post_match" && self.opts.post_match_review {', '} else if context == "post_match" && !self.opts.post_match_review {', 'review: not asked'),
+    (K, 'if context == "pre_match" && self.opts.pre_match_edits {\n                        // the menu', 'if context == "pre_match" && !self.opts.pre_match_edits {\n                        // the menu', 'pre-match: not asked'),
+    (K, 'let keeper = self.stack_word(4)? & 0xFF != 0;', 'let keeper = self.stack_word(2)? & 0xFF != 0;', 'offer: the wrong word for the keeper'),
+    (K, 'data.insert("timeout_polls".into(), json!(self.rd(0x087C + 2 * u16::from(keeper), 2)?));', 'data.insert("timeout_polls".into(), json!(self.rd(0x087C + 2 * u16::from(!keeper), 2)?));', "offer: the other wait's length"),
+    (K, '"accept" => Some(screens::ENTER),\n                "dismiss" => Some(screens::ESC),', '"accept" => Some(screens::ESC),\n                "dismiss" => Some(screens::ESC),', 'offer: accept presses Esc'),
+    (K, '"accept" => Some(screens::ENTER),\n                "dismiss" => Some(screens::ESC),', '"accept" => Some(screens::ENTER),\n                "dismiss" => Some(screens::ENTER),', 'offer: dismiss presses Enter'),
+    (K, '"dismiss" => Some(screens::ESC),\n                _ => None,', '"dismiss" => Some(screens::ESC),\n                _ => Some(screens::ENTER),', 'offer: a timeout presses Enter'),
+    (K, 'let key = if self.opts.substitution_control { self.st.prompt.as_ref().and_then(|p| p.key) } else { Some(screens::ENTER) };', 'let key = Some(screens::ENTER);', 'offer: the answered key not used'),
+    (K, 'self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": {"opportunity": response}}));', '', 'offer: not recorded in the result'),
+    (K, '|| (context == "substitution" && (self.st.refused.is_some() || self.opts.substitution_control));', '|| (context == "substitution" && self.st.refused.is_some());', 'offer: the menu after it not asked'),
+    (K, 'if !self.opts.substitution_control || context != "substitution_opportunity" || !["accept", "dismiss", "timeout"].contains(&response)', 'if !self.opts.substitution_control || context != "substitution_opportunity"', 'refusal: any answer to an offer'),
+    (K, '|| besides("opportunity") {', '{', 'refusal: an offer answered with more'),
+    (K, 'if context != "post_match" || map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'if map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'refusal: an exit anywhere'),
+]
+
+LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS)
 
 
 def list_of(rows):
@@ -172,7 +200,7 @@ def list_of(rows):
 
 def check(paths):
     problems = []
-    for file, old, new, what in MUTANTS + T78_MUTANTS:
+    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS:
         if (CRATE / file).read_text().count(old) != 1:
             problems.append(f'{what}: its text does not occur once')
     for path in paths:
@@ -206,6 +234,9 @@ def order(folder):
 
 
 def shows(binary, match, work):
+    if (match / 'handoff.json').exists():                       # a career record (T79): the season's handoff, not a kit match
+        career_record.CASE = binary
+        return bool(career_record.rust_differences(match, work, career_record.play_rust(match, work)))
     try:
         log = match_receipt.play_kit(binary, match, work)
     except subprocess.TimeoutExpired:
@@ -244,5 +275,6 @@ def run(matches, out, part, faults=MUTANTS):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    args = [a for a in sys.argv[1:] if a != '--t78']
-    run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', T78_MUTANTS if '--t78' in sys.argv else MUTANTS)
+    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80')]
+    faults = T78_MUTANTS if '--t78' in sys.argv else T80_MUTANTS if '--t80' in sys.argv else MUTANTS
+    run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', faults)

@@ -89,6 +89,65 @@ fn match_mode(dir: &str) {
 /// `case --kit DIR TABLES`: T76, a match played by the Rust kit from DIR/state.json, the tables' folder, DIR/match.json (the options)
 /// and DIR/actions.json (the manager's answers and pauses, each after the event it followed). Writes DIR/rust-events.json,
 /// rust-result.json, rust-after.json, rust.bin and rust.txt.
+/// T80: a career match from its record alone (career_record.py): the season's handoff, the answers, what comes back.
+fn career_mode(dir: &str) {
+    let read = |name: &str| fs::read(format!("{dir}/{name}")).unwrap_or_else(|e| panic!("{dir}/{name}: {e}"));
+    let json = |name: &str| serde_json::from_slice::<serde_json::Value>(&read(name)).expect("JSON");
+    let started = std::time::Instant::now();
+    let handoff = json("handoff.json");
+    let number = |v: &serde_json::Value| v.as_u64().expect("a number");
+    let image = kit::image::Image { header: read("header.bin"), memory: read("memory.bin"), load: number(&handoff["load"]) as u16 };
+    let fixture = &handoff["fixture"];
+    let entry = kit::RouteEntry {
+        context: handoff["context"].as_object().expect("a context").clone(),
+        first: number(&fixture["first"]) as u16,
+        second: number(&fixture["second"]) as u16,
+        index: number(&fixture["index"]) as u16,
+        kind: number(&fixture["kind"]) as u8,
+    };
+    let actions = json("actions.json");
+    let options = kit::Options::route_config(&handoff["options"]);
+    let kit = options.and_then(|options| kit::Kit::route_entry(image, &entry, options)).unwrap_or_else(|e| {
+        println!("error {e}");
+        std::process::exit(1);
+    });
+    let cx = Cx::new(kit);
+    let mut game = kit::Match::new(&cx);
+    let mut events = vec![];
+    let played = (|| -> Result<(), String> {
+        let mut at = 0;
+        let actions = actions.as_array().ok_or("actions: a list")?;
+        while let Some(event) = game.next_event()? {
+            events.push(event.to_json());
+            while at < actions.len() && actions[at]["at"].as_u64() == Some(events.len() as u64) {
+                game.answer(&actions[at]["args"])?;
+                at += 1;
+            }
+        }
+        if at != actions.len() {
+            return Err(format!("{} actions were never reached", actions.len() - at));
+        }
+        Ok(())
+    })();
+    let seconds = started.elapsed().as_secs_f64();
+    fs::write(format!("{dir}/rust-events.json"), serde_json::Value::Array(events).to_string()).expect("events");
+    let outcome = played.and_then(|()| fs::write(format!("{dir}/rust-result.json"), game.result()?.to_string()).map_err(|e| e.to_string()));
+    {
+        let host = cx.h();
+        fs::write(format!("{dir}/rust.bin"), &host.memory).expect("write the memory");
+        let regs: serde_json::Map<String, serde_json::Value> =
+            goal2_core::engine::NAMES.iter().zip(host.regs).map(|(n, v)| (n.to_uppercase(), v.into())).collect();
+        fs::write(format!("{dir}/rust-regs.json"), serde_json::Value::Object(regs).to_string()).expect("write the registers");
+    }
+    match outcome {
+        Ok(()) => println!("ok steps {} digest {} seconds {seconds:.3}", game.steps, game.digest()),
+        Err(e) => {
+            println!("error {e} (steps {}, after {seconds:.3} s)", game.steps);
+            std::process::exit(1);
+        }
+    }
+}
+
 fn kit_mode(dir: &str, tables: &str) {
     let read = |p: String| fs::read_to_string(&p).unwrap_or_else(|e| panic!("{p}: {e}"));
     let json = |p: String| serde_json::from_str::<serde_json::Value>(&read(p)).expect("JSON");
@@ -152,6 +211,9 @@ fn main() {
     let path = std::env::args().nth(1).expect("case file");
     if path == "--kit" {
         return kit_mode(&std::env::args().nth(2).expect("match folder"), &std::env::args().nth(3).expect("tables folder"));
+    }
+    if path == "--career" {
+        return career_mode(&std::env::args().nth(2).expect("career record folder"));
     }
     if path == "--match" {
         return match_mode(&std::env::args().nth(2).expect("match folder"));
