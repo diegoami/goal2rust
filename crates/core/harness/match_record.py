@@ -111,7 +111,7 @@ T78_SCRIPTS = {
         E(lambda v: {'own_tactics': {v.eleven[8]: {2: True}}}),
         E(lambda v: {'marking': {v.eleven[9]: v.opp[9]}}),
         E(lambda v: {'marking': {v.eleven[9]: 0}}),
-        E(lambda v: {'marking': {v.eleven[5]: 0}}),             # protected zone chosen for a player left automatic
+        E(lambda v: {'marking': {v.eleven[6]: 0}}),             # protected zone chosen for a player left automatic, with no mark
         E(lambda v: {'tactics': {1: True, 8: True}}),
         E(lambda v: {'names': {v.eleven[5]: 'B Renamed', v.eleven[0]: 'K Keeper'}}),
         A(),
@@ -119,7 +119,9 @@ T78_SCRIPTS = {
         E(lambda v: {'marking': {v.eleven[9]: v.opp[1]}}),
         A()]},
     'kit-edit-notice': {'substitution': [
+        E(lambda v: {'tactics': {2: True}}),                    # an edit at the team menu of a stoppage: the menu is kept for the next
         E(lambda v: {'names': {(v.d['injured'] or [v.eleven[10]])[0]: 'I Hurtfoot'}}),
+        E(lambda v: {'tactics': {3: True}}),                    # ...and from inside SELECT TEAM, back to the team menu
         E(lambda v: {'substitutions': [((v.d['injured'] or [v.eleven[10]])[0], v.fit[0])]}),
         A()]},
     'kit-edit-extra': {
@@ -584,7 +586,8 @@ class KitLog:
 
     def install(self):
         from original_match import match as M
-        init, events, answer, pause, quick = M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause, M.Match.quick
+        init, events, answer, pause = M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause
+        quick = getattr(M.Match, 'quick', None)          # not in the kit before goal2's T148
         log = self
 
         def wrapped_init(self, image, fixture, **options):
@@ -620,7 +623,8 @@ class KitLog:
             return given({'at': len(log.events), 'kind': 'quick'}, lambda: quick(self))
 
         M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause = wrapped_init, wrapped_events, wrapped_answer, wrapped_pause
-        M.Match.quick = wrapped_quick
+        if quick:
+            M.Match.quick = wrapped_quick
 
     def write(self, out, match):
         result = dict(match.result())

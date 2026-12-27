@@ -117,6 +117,10 @@ EQUIVALENT = {
         'quick engine commits at most one goal a call and a watched goal stops play, so the flush at each tick never holds two goals of one team',
     'full time: still live': 'after 0791:F2E3 no watched byte changes in any recorded match (the rest of run_match and the post-match update write '
         'records, not the match\'s counters); not shown for matches that were not recorded',
+    'refusal: names alone at a closed bench': 'the original\'s bench is open at every half time and substitution stoppage of the recorded '
+        'matches (268 decisions), so the second arm is never needed; it repeats the Python kit\'s guard; not shown beyond them',
+    'refusal: any position code at a pause': 'the general check of positions below refuses the same values (a code past 13, a player outside '
+        'the squad), so the earlier check changes no outcome; it repeats the Python kit\'s order of checks',
     'flush: a shoot-out entry marked extra time': 'the mark is put on goals, cards and substitutions, and a shoot-out makes none of them: its kicks '
         'are events of their own, and the flush at its start runs before the shoot-out is noted',
 }

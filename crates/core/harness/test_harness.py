@@ -5635,5 +5635,75 @@ class T77Probe(unittest.TestCase):
         self.assertEqual(sum(n for _, n in a), browser_probe.PITCH_BYTES)
 
 
+class T78Kit(unittest.TestCase):
+    """T78: the receipts at goal2's current engine, the recorder of quick() and refusals, and the previous pin kept whole."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def rows(self):
+        return json.loads((self.ROOT / 'out' / 'T78' / 'm1-kit-v1.json').read_text())['matches']
+
+    def test_t76s_104_matches_and_the_new_ones_are_equal(self):
+        import match_receipt
+        import match_record
+        rows = self.rows()
+        names = {r['match'] for r in rows}
+        t76 = {r['match'] for r in json.loads((self.ROOT / 'out' / 'T76' / 'm1-kit-v1.json').read_text())['matches']}
+        self.assertEqual(names, t76 | set(match_record.T78_MATCHES))
+        self.assertEqual(set(match_receipt.T78_MARKS), set(match_record.T78_MATCHES))
+        self.assertEqual(match_receipt.check_kit(rows), [])
+
+    def test_a_receipt_without_an_edit_a_quick_or_a_refusal_fails(self):
+        import match_receipt
+        for missing in ('edit_only', 'names', 'quick()', 'refused'):
+            without = [r | {'given': [g for g in r['given'] if g != missing]} for r in self.rows()]
+            self.assertEqual(match_receipt.check_kit(without), [f"answers no match gives: ['{missing}']"])
+
+    def test_the_recorder_keeps_quick_and_what_the_kit_refused(self):
+        import types
+        from unittest import mock
+        import match_record
+        from original_match import match as M
+
+        class Match:
+            def __init__(self, image, fixture, **options):
+                pass
+
+            def events(self):
+                return iter(())
+
+            def answer(self, **args):
+                if args:
+                    raise ValueError('refused')
+
+            def pause(self):
+                pass
+
+            def quick(self):
+                raise RuntimeError('a decision is waiting')
+
+        with mock.patch.object(M, 'Match', Match):
+            log = match_record.KitLog()
+            log.install()
+            m = M.Match(types.SimpleNamespace(state=lambda: {}), types.SimpleNamespace(first=7, second=19, index=40, kind=1))
+            self.assertRaises(ValueError, m.answer, edit_only=True)
+            self.assertRaises(RuntimeError, m.quick)
+            m.answer()
+        self.assertEqual(log.actions, [{'at': 0, 'kind': 'answer', 'args': {'edit_only': True}, 'refused': True},
+                                       {'at': 0, 'kind': 'quick', 'refused': True}, {'at': 0, 'kind': 'answer', 'args': {}}])
+
+    def test_every_planted_fault_of_t78_applies_once_and_was_caught(self):
+        import kit_mutants
+        self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T78' / 'm3-kit-mutants-v1.json')]), 0)
+
+    def test_the_previous_pin_is_kept_whole_for_the_jobs_bound_to_it(self):
+        pin = json.loads((self.ROOT / 'oracle' / 'earlier' / '10fe5feb' / 'pin.json').read_text())
+        files = dict(reversed(line.split(None, 1)) for line in
+                     (self.ROOT / 'oracle' / 'earlier' / '10fe5feb' / 'goal2-vendored.sha256').read_text().splitlines())
+        files = {name.strip().removeprefix('./'): digest for name, digest in files.items()}
+        self.assertEqual(hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), pin['source_sha256'])
+        current = json.loads((self.ROOT / 'oracle' / 'pin.json').read_text())
+        self.assertEqual(current['earlier_vendored'][0]['source_sha256'], pin['source_sha256'])
+
+
 if __name__ == '__main__':
     unittest.main()

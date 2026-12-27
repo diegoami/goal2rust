@@ -1,6 +1,6 @@
 # Plan: goal2's career matches on the Rust engine
 
-**Draft for the owner's decision, 2026-12-27. Nothing in it is started.** Read from goal2 `09c98da`.
+**Drafted 2026-12-27; step 1 started by the owner the same day ([T78](tasks/T78.md)) and done there. The decisions at the end are still open.** Read from goal2 `09c98da`.
 
 ## The aim
 
@@ -49,11 +49,11 @@ One task and one pull request each. Every task is done when its matches equal th
 
 | # | Step | Delivers | Proven on |
 |---|---|---|---|
-| 1 | Move to current goal2 | The pin moved; renaming, `quick()` and pause positions translated | The 104 matches again, plus matches for each new action |
+| 1 | Move to current goal2 (**done, T78**) | The pin moved; `quick()`, and every edit that keeps the menu open: half time, stoppage, pause and extra time, renaming included | The 104 matches again, plus matches for each new action |
 | 2 | Record career matches | A harness that drives goal2's season and records each handoff | The Python recording repeats itself |
 | 3 | Start and end inside the season | Career matches with no changes made, and watched computer matches | Both saved games |
 | 4 | Edits before kick-off | Every pre-match change | A match per kind of change, refusals included |
-| 5 | Edits during the match | Substitution offers and requests, pause edits, player records, review, 22-player squad | The same |
+| 5 | The rest during the match | Substitution offers and requests, player records, review, 22-player squad | The same |
 | 6 | Web app | The adapter, the hook, the WebAssembly in goal2's build | goal2's own tests with Rust on; a whole career round in Chromium, timed |
 | 7 | Desktop | The native library, Windows included | goal2's tests, a Windows run, your playtest |
 
