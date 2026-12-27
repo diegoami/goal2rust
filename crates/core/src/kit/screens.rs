@@ -383,3 +383,47 @@ impl MenuPlan {
         self.act(ESC)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn renaming() -> MenuPlan {
+        MenuPlan::new(0, &[], &[], &[], &[], &vec![], &[(5, "Ab".to_string())])
+    }
+
+    fn squad_key(plan: &mut MenuPlan) -> Result<u8, String> {
+        let position = |_| 3;
+        plan.select_key(&SelectState { cursor: 2, squad: vec![4, 5], allowed: 1, request: 0, subs_left: 2, position: &position })
+    }
+
+    #[test]
+    fn a_rename_is_f2_then_the_typed_keys_and_is_done_only_when_the_originals_routine_was_seen() {
+        let mut plan = renaming();
+        assert_eq!(squad_key(&mut plan), Ok(KEY_F2));
+        assert!(plan.observe_name_entry(4, 8, 2, KEY_F2).is_err()); // another player
+        assert_eq!(plan.observe_name_entry(5, 8, 2, KEY_F2), Ok(()));
+        assert!(plan.observe_name_return(5).is_err()); // before every key was read
+        assert_eq!([plan.name_key(), plan.name_key(), plan.name_key()], [Ok(b'A'), Ok(b'b'), Ok(ENTER)]);
+        assert!(plan.name_key().is_err());
+        assert_eq!(plan.observe_name_return(5), Ok(()));
+        assert_eq!(squad_key(&mut plan), Ok(ESC));
+        assert_eq!(plan.done, [Job::Name(5, "Ab".to_string())]);
+        // the editor never entered: the visit is not taken as made
+        let mut plan = renaming();
+        squad_key(&mut plan).unwrap();
+        assert!(squad_key(&mut plan).unwrap_err().contains("was not visited"));
+    }
+
+    #[test]
+    fn protected_zone_is_chosen_where_an_automatic_mark_would_look_the_same() {
+        let marking = || MenuPlan::new(0, &[], &[], &[], &[(5, 0)], &vec![], &[]);
+        assert_eq!(marking().own_key(5, 0, 0, true), Ok(ESC)); // the marking word already reads 0
+        let mut plan = marking();
+        plan.require_protected_mark = true;
+        assert_eq!(plan.own_key(1, 0, 0, true), Ok(DOWN)); // towards the marking row
+        assert_eq!(plan.own_key(5, 0, 0, true), Ok(ENTER));
+        plan.mark_status = 0x40; // now chosen
+        assert_eq!(plan.own_key(5, 0, 0, true), Ok(ESC));
+    }
+}

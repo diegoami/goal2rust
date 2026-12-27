@@ -128,9 +128,11 @@ def kit(source, out):
         log = play_kit(CASE, folder, folder)
         m = re.match(r'ok steps (\d+) digest (\d+) seconds ([0-9.]+)', log)
         options, actions, events = read_json(folder / 'match.json'), read_json(folder / 'actions.json'), read_json(folder / 'events.json')
-        given = {k for a in actions if a['kind'] == 'answer' for k, v in a['args'].items() if v not in (None, [], {}, False)}
-        if any(a['kind'] == 'pause' for a in actions):
-            given.add('pause')
+        taken = [a for a in actions if not a.get('refused')]
+        given = {k for a in taken if a['kind'] == 'answer' for k, v in a['args'].items() if v not in (None, [], {}, False)}
+        given |= {a['kind'] for a in taken if a['kind'] != 'answer'}
+        if len(taken) < len(actions):
+            given.add('refused')
         used = sorted(k for k in options if k in OPTIONS and options[k] is not None)
         if options.get('managed') is None:
             used.append('managed from the image')
@@ -167,12 +169,18 @@ def kit_timing(source, out):
         print(rows[-1], flush=True)
 
 
+T78_MARKS = ('kit-edit-half', 'kit-edit-pause', 'kit-edit-notice', 'kit-edit-extra', 'kit-quick-key', 'kit-quick-computer', 'kit-refusals')
+
+
 def check_kit(rows):
     """Every match equal in everything, and every answer and option of the scope given by some match."""
     problems = [f"{r['match']} differs in {r['differs']}" for r in rows if r['differs']]
     given = {a for r in rows for a in r['given']}
     used = {o for r in rows for o in r['options']}
-    for what, have, want in (('answers', given, (*ANSWERS, 'pause')), ('options', used, (*OPTIONS, 'managed from the image', 'no tail'))):
+    want_answers = (*ANSWERS, 'pause')
+    if any(r['match'] in T78_MARKS for r in rows):              # a receipt with T78's matches holds what they are for
+        want_answers += ('edit_only', 'names', 'quick', 'refused')
+    for what, have, want in (('answers', given, want_answers), ('options', used, (*OPTIONS, 'managed from the image', 'no tail'))):
         missing = [w for w in want if w not in have]
         if missing:
             problems.append(f'{what} no match gives: {missing}')
