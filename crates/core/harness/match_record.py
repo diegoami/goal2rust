@@ -6,6 +6,7 @@ usage: PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 match_record.py NAME OUTDIR [-
        pypy3 match_record.py --kit NAME OUTDIR               (T76: from state and tables, with what a kit of its own needs and produces)
        pypy3 match_record.py --list                        the matches of T74
        pypy3 match_record.py --list-kit                    the further matches of T76, for what the others never give the kit
+       pypy3 match_record.py --list-t78                    the matches of T78, for the stopped-menu edits and quick()
        pypy3 match_record.py --list-declared               ALL75 (T75): NAME is then FAMILY/match, from the family declarations
 
 Writes OUTDIR/image.bin (the memory at the first dispatch), OUTDIR/script.txt (registers, installed ports, every write and register set the
@@ -59,6 +60,124 @@ KIT_MATCHES = {
 }
 
 
+# -- T78: the stopped-menu edits, renaming and quick(). The same shape as KIT_MATCHES; the answers are scripts, one list a context.
+
+
+class E(dict):
+    """An edit: the answer of the lambda, with edit_only."""
+
+    def __init__(self, make=lambda v: {}):
+        self.make, self.edit, self.refused = make, True, False
+
+
+class A(E):
+    """An answer that plays on."""
+
+    def __init__(self, make=lambda v: {}):
+        self.make, self.edit, self.refused = make, False, False
+
+
+class R(E):
+    """An answer the kit refuses: tried, and the same decision then takes the next entry."""
+
+    def __init__(self, make, edit=True):
+        self.make, self.edit, self.refused = make, edit, True
+
+
+QUICK_WAITING = R(None)          # quick() while a decision waits: refused
+
+T78_MATCHES = {
+    'kit-edit-half': (1, 40, (), {}),                       # every bench edit at half time, renames, an edit of nothing
+    'kit-edit-pause': (1, 40, (10, 25, 45, 65), {}),        # positions, own tactics, marking, tactics and names at a pause
+    'kit-edit-notice': (1, 40, (), {'declared': 'S/injury-70'}),     # rename and swap at a substitution notice
+    'kit-edit-extra': (200, 39, (), {}),                    # renames and tactics at half time and before extra time
+    'kit-quick-key': (1, 40, (), {}),                       # R in play, through quick()
+    'kit-quick-computer': (1, 40, (), {'teams': (19, 30)}),  # the same in a match with no managed side
+    'kit-refusals': (1, 40, (10, 30), {}),                  # what both kits must refuse, then play on
+}
+T78_QUICKS = {'kit-quick-key': (15,), 'kit-quick-computer': (15,)}       # the minutes quick() is called at
+
+T78_SCRIPTS = {
+    'kit-edit-half': {'half_time': [
+        E(lambda v: {'tactics': {2: True, 5: True}}),
+        E(lambda v: {'substitutions': [(v.eleven[10], v.fit[0])]}),
+        E(lambda v: {'positions': {v.eleven[7]: (v.pos[v.eleven[7]] + 1) % 14}}),
+        E(lambda v: {'own_tactics': {v.eleven[4]: {1: True, 3: None}}, 'marking': {v.eleven[6]: v.opp[3]}}),
+        E(lambda v: {'names': {v.eleven[9]: 'Z Quickly', v.bench[1]: 'abcdefghijkl'}}),
+        E(),
+        A(lambda v: {'tactics': {1: True}})]},
+    'kit-edit-pause': {'pause': [
+        E(lambda v: {'positions': {v.eleven[7]: (v.pos[v.eleven[7]] + 1) % 14, v.eleven[8]: (v.pos[v.eleven[8]] + 2) % 14}}),
+        E(lambda v: {'own_tactics': {v.eleven[8]: {2: True}}}),
+        E(lambda v: {'marking': {v.eleven[9]: v.opp[9]}}),
+        E(lambda v: {'marking': {v.eleven[9]: 0}}),
+        E(lambda v: {'marking': {v.eleven[6]: 0}}),             # protected zone chosen for a player left automatic, with no mark
+        E(lambda v: {'tactics': {1: True, 8: True}}),
+        E(lambda v: {'names': {v.eleven[5]: 'B Renamed', v.eleven[0]: 'K Keeper'}}),
+        A(),
+        A(lambda v: {'substitutions': [(v.eleven[5], v.fit[0])]}),
+        E(lambda v: {'marking': {v.eleven[9]: v.opp[1]}}),
+        A()]},
+    'kit-edit-notice': {'substitution': [
+        E(lambda v: {'tactics': {2: True}}),                    # an edit at the team menu of a stoppage: the menu is kept for the next
+        E(lambda v: {'names': {(v.d['injured'] or [v.eleven[10]])[0]: 'I Hurtfoot'}}),
+        E(lambda v: {'tactics': {3: True}}),                    # ...and from inside SELECT TEAM, back to the team menu
+        E(lambda v: {'substitutions': [((v.d['injured'] or [v.eleven[10]])[0], v.fit[0])]}),
+        A()]},
+    'kit-edit-extra': {
+        'half_time': [E(lambda v: {'names': {v.eleven[2]: 'Half Time'}}), A()],
+        'extra_time': [E(lambda v: {'tactics': {4: True}}), E(lambda v: {'names': {v.eleven[3]: 'Extra Time'}}), A()]},
+    'kit-refusals': {
+        'pause': [
+            R(lambda v: {'substitutions': [(v.eleven[10], v.fit[0])]}),
+            R(lambda v: {'names': {v.eleven[5]: 'No Edit'}}, edit=False),
+            R(lambda v: {'names': {v.eleven[5]: 'Thirteen char'}}),
+            R(lambda v: {'names': {v.eleven[5]: ' leading'}}),
+            R(lambda v: {'names': {v.eleven[5]: ''}}),
+            R(lambda v: {'names': {v.eleven[5]: 'Ren\u00e9'}}),
+            R(lambda v: {'names': {v.opp[3]: 'Not Mine'}}),
+            R(lambda v: {'positions': {v.opp[3]: 2}}),
+            R(lambda v: {'positions': {v.eleven[5]: 14}}),
+            R(lambda v: {'marking': {v.eleven[0]: v.opp[3]}}),
+            R(lambda v: {'marking': {v.eleven[9]: v.opp[3]}, 'own_tactics': {v.eleven[9]: {1: True}}}),
+            R(lambda v: {'own_tactics': {v.eleven[9]: {}}}),
+            R(lambda v: {}),
+            R(lambda v: {'tactics': {1: True}, 'quick': True}),
+            QUICK_WAITING,
+            A(),
+            R(lambda v: {'marking': {v.eleven[9]: v.opp[0]}}),
+            A()],
+        'half_time': [R(lambda v: {'speed': 3}), R(lambda v: {'taker': v.eleven[9]}), A()]},
+}
+
+
+def answer_t78(name, match, d, left):
+    """The next answers of a T78 match's script at this decision: the refused ones, then one that is taken."""
+    from types import SimpleNamespace
+    from original_match.match import MatchError
+    eleven, bench = d.get('eleven', []), [w for w in d.get('bench', []) if w]
+    pos = dict(d.get('positions', []))
+    view = SimpleNamespace(d=d, eleven=eleven, bench=bench, pos=pos, fit=[w for w in bench if pos[w] != 0 and match._available(w)],
+                           opp=match._squad(match.opts['second' if match.side == 0 else 'first']))
+    script = left.get(d['context'], [])
+    while script:
+        step = script.pop(0)
+        if step is QUICK_WAITING:
+            act = match.quick
+        else:
+            args = step.make(view) | ({'edit_only': True} if step.edit else {})
+            act = lambda args=args: match.answer(**args)
+        if not step.refused:
+            act()
+            return
+        try:
+            act()
+        except (ValueError, MatchError):
+            continue
+        raise AssertionError(f'{name}: the Python kit took an answer the script expects it to refuse')
+    match.answer()
+
+
 def answer_kit(name, match, d, seen):
     """The answers of the T76 matches. `seen` counts this match's decisions by context."""
     context = d['context']
@@ -104,9 +223,10 @@ def answer_kit(name, match, d, seen):
 def play_kit_match(name, cache, constants=None):
     from original_match import Fixture, Image, Match
     from original_match.assets import reference_image
-    kind, index, pauses, options = KIT_MATCHES[name]
+    kind, index, pauses, options = (KIT_MATCHES | T78_MATCHES)[name]
     options = dict(options)
-    first, second = 7, 19
+    first, second = options.pop('teams', (7, 19))
+    quicks, scripts = T78_QUICKS.get(name, ()), {k: list(v) for k, v in T78_SCRIPTS.get(name, {}).items()}
     declaration = options.pop('declared', None)
     if declaration is None:
         image = Image.from_savestate(reference_image(cache))
@@ -127,20 +247,36 @@ def play_kit_match(name, cache, constants=None):
         options['captain'] = image.squad(7)[3]
     started = time.process_time()
     match = Match(image, Fixture(first=first, second=second, index=index, kind=kind), engine='port', timeout_s=1800, **options)
-    contexts, seen, paused = [], collections.Counter(), set()
+    contexts, seen, paused, quicked = [], collections.Counter(), set(), set()
     for event in match.events():
         if event.kind == 'minute' and event.minute in pauses and event.minute not in paused:
             paused.add(event.minute)
             match.pause()
+        if event.kind == 'minute' and event.minute in quicks and event.minute not in quicked:
+            quicked.add(event.minute)
+            match.quick()
         if event.kind == 'decision':
             context = event.data['context']
             contexts.append(context)
             seen[context] += 1
-            answer_kit(name, match, event.data, seen)
+            if name in T78_MATCHES:
+                answer_t78(name, match, event.data, scripts)
+            else:
+                answer_kit(name, match, event.data, seen)
     cpu = time.process_time() - started
     about = {'match': name, 'fixture': [first, second, index, kind], 'managed': match.opts['managed'], 'answers': name,
              'source': declaration or 'reference'}
     return match, contexts, cpu, about
+
+
+class QuietTap:
+    """A site tap that records nothing (see `install`)."""
+
+    def site_enter(self, *args, **kwargs):
+        pass
+
+    def site_leave(self, *args, **kwargs):
+        pass
 
 
 class Recorder:
@@ -286,6 +422,22 @@ def install(rec):
             rec.context.pop()
 
     P.write, P.set_reg, P.write_as, P._dispatch, P.fire, P._listen = w, s, wa, d, f, l
+    # [T78] goal2's faster engine (its T150) writes a port's stack words straight to memory and skips `write_as` where nothing listens.
+    # The recorder has to see every write, in the order and grouping the port makes them, so the port's view takes its ordinary path.
+    View = engine._PortMemory
+    View.stack_raw = None                       # the stack words are collected and written in runs, through `_write`
+    View.plain_registers = None                 # a guest call sets the registers and pushes through the machine
+    View.w8 = lambda self, linear, value, at: self.m.write_as(linear, 1, value & 0xFF, self._at(at))
+    View.w16 = lambda self, linear, value, at: self.m.write_as(linear, 2, value & 0xFFFF, self._at(at))
+    # ...and its run loop dispatches in place unless a tap listens: a tap that says nothing sends every step through `_dispatch`.
+    run = P.run
+
+    def tapped(self, *args, **kwargs):
+        if self.site_tap is None:
+            self.site_tap = QuietTap()
+        return run(self, *args, **kwargs)
+
+    P.run = tapped
     for name in ('key', 'keypressed'):
         original = getattr(M._PortKeys, name)
 
@@ -384,7 +536,7 @@ def play(name, cache, constants=None):
     With `constants` (GOAL.EXE's tables), the image is built from goal2's state of the source's and them."""
     if '/' in name:
         return play_declared(name, cache, constants)
-    if name in KIT_MATCHES:
+    if name in KIT_MATCHES or name in T78_MATCHES:
         return play_kit_match(name, cache, constants)
     from original_match import Fixture, Image, Match
     from original_match.port import tables
@@ -435,6 +587,7 @@ class KitLog:
     def install(self):
         from original_match import match as M
         init, events, answer, pause = M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause
+        quick = getattr(M.Match, 'quick', None)          # not in the kit before goal2's T148
         log = self
 
         def wrapped_init(self, image, fixture, **options):
@@ -452,15 +605,26 @@ class KitLog:
                 log.events.append({'kind': event.kind, 'minute': event.minute, 'score': list(event.score), 'data': event.data})
                 yield event
 
+        def given(entry, act):
+            log.actions.append(entry)
+            try:
+                return act()
+            except Exception:
+                entry['refused'] = True
+                raise
+
         def wrapped_answer(self, **args):
-            log.actions.append({'at': len(log.events), 'kind': 'answer', 'args': args})
-            return answer(self, **args)
+            return given({'at': len(log.events), 'kind': 'answer', 'args': args}, lambda: answer(self, **args))
 
         def wrapped_pause(self):
-            log.actions.append({'at': len(log.events), 'kind': 'pause'})
-            return pause(self)
+            return given({'at': len(log.events), 'kind': 'pause'}, lambda: pause(self))
+
+        def wrapped_quick(self):
+            return given({'at': len(log.events), 'kind': 'quick'}, lambda: quick(self))
 
         M.Match.__init__, M.Match.events, M.Match.answer, M.Match.pause = wrapped_init, wrapped_events, wrapped_answer, wrapped_pause
+        if quick:
+            M.Match.quick = wrapped_quick
 
     def write(self, out, match):
         result = dict(match.result())
@@ -524,6 +688,8 @@ if __name__ == '__main__':
         print('\n'.join(MATCHES))
     elif args[0] == '--list-kit':
         print('\n'.join(KIT_MATCHES))
+    elif args[0] == '--list-t78':
+        print('\n'.join(T78_MATCHES))
     elif args[0] == '--list-declared':
         print('\n'.join(declared()))
     elif args[0] == '--plain':

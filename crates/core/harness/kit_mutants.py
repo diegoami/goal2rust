@@ -1,6 +1,6 @@
 """T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
 
-    python3 kit_mutants.py MATCHES OUT.json [--part I/N]     run (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78]   run (T78's list with --t78) (in a tree of its own: it edits the sources)
     python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
 
 MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
@@ -82,7 +82,7 @@ MUTANTS = [
     (K, 'let decided = matches!(context.as_str(), "half_time" | "pause" | "extra_time") ||', 'let decided = matches!(context.as_str(), "half_time" | "extra_time") ||', 'menu: a pause not decided'),
     (K, 'if self.rd(screens::SUBS_ALLOWED, 1)? == 0 && !answer.substitutions.is_empty() {', 'if false && !answer.substitutions.is_empty() {', 'pause: the request not remembered'),
     (K, 'let key = if speed < now { screens::RIGHT } else { screens::LEFT };', 'let key = if speed > now { screens::RIGHT } else { screens::LEFT };', 'speed: the other arrow'),
-    (K, 'self.st.poll_keys.push(screens::KEY_R);', 'self.st.poll_keys.push(screens::KEY_T);', 'quick: another key'),
+    (K, 'if a.quick {\n            self.st.poll_keys.push(screens::KEY_R);', 'if a.quick {\n            self.st.poll_keys.push(screens::KEY_T);', 'quick: another key'),
     (K, 'self.st.pending_subs.retain(|&(a, b)| !done.contains(&screens::Job::Sub(a, b)));', 'self.st.pending_subs.retain(|_| true);', 'close: made substitutions still pending'),
     (K, 'data.insert("byte".into(), json!(byte));', 'data.insert("byte".into(), json!(byte ^ 1));', 'tactics event: the byte'),
     (K, 'self.emit("refused", json!({"job": job.kind(), "player": job.player(), "target": target, "reason": why}))?;', 'let _ = (target, why);', 'refused event: not emitted'),
@@ -117,19 +117,67 @@ EQUIVALENT = {
         'quick engine commits at most one goal a call and a watched goal stops play, so the flush at each tick never holds two goals of one team',
     'full time: still live': 'after 0791:F2E3 no watched byte changes in any recorded match (the rest of run_match and the post-match update write '
         'records, not the match\'s counters); not shown for matches that were not recorded',
+    'refusal: names alone at a closed bench': 'the original\'s bench is open at every half time and substitution stoppage of the recorded '
+        'matches (268 decisions), so the second arm is never needed; it repeats the Python kit\'s guard; not shown beyond them',
+    'refusal: any position code at a pause': 'the general check of positions below refuses the same values (a code past 13, a player outside '
+        'the squad), so the earlier check changes no outcome; it repeats the Python kit\'s order of checks',
     'flush: a shoot-out entry marked extra time': 'the mark is put on goals, cards and substitutions, and a shoot-out makes none of them: its kicks '
         'are events of their own, and the flush at its start runs before the shoot-out is noted',
 }
 
 
+# T78: faults in the stopped-menu edits, the rename and quick(). A list of their own: T76's receipt stays that of its own list.
+T78_MUTANTS = [
+    (K, 'self.st.editing_menu = true;\n                let requested', 'let requested', 'edit: the menu not kept open'),
+    (K, 'self.st.editing_menu = true;\n                return Ok(Some(screens::ESC));', 'return Ok(Some(screens::ESC));', 'edit in the squad: tactics lose the parent menu'),
+    (K, 'if !answer.tactics.is_empty() {\n                // team tactics', 'if false {\n                // team tactics', 'edit in the squad: tactics stay in the squad screen'),
+    (K, 'let edit_done = plan.edit_only && key == Ok(screens::ESC);', 'let edit_done = false;', 'edit in the squad: the screen is left'),
+    (K, 'data.insert("edited".into(), json!(true));\n        self.decide(&context, data)\n', 'self.decide(&context, data)\n', 'edit in the squad: the decision not marked edited'),
+    (K, 'data.insert("requested".into(), json!(requested));\n                data.insert("edited"', 'data.insert("edited"', 'edit at the menu: no requests listed'),
+    (K, '|| self.st.editing_menu\n', '\n', 'edit: the next visit does not ask again'),
+    (K, 'plan.edit_only = a.edit_only;', 'plan.edit_only = false;', 'edit: plays on'),
+    (K, 'plan.require_protected_mark = a.edit_only && self.st.menu_context.as_deref() == Some("pause");', 'plan.require_protected_mark = false;', 'pause: protected zone left automatic'),
+    (K, 'self.menu.as_mut().expect("checked").mark_status = status;', 'self.menu.as_mut().expect("checked").mark_status = status | 0x40;', 'pause: every mark read as explicit'),
+    (S, 'pub const KEY_F2: u8 = 0xA0;', 'pub const KEY_F2: u8 = 0xA1;', 'rename: another key'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();', 'self.name_keys = text.bytes().chain([ESC]).collect();', 'rename: the editor ended by Esc'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();', 'self.name_keys = text.bytes().skip(1).chain([ENTER]).collect();', 'rename: a character lost'),
+    (K, 'let initial = char::from(self.byte(self.far(INITIALS_PTR)? + u32::from(p))?);', "let initial = char::from(self.byte(self.far(INITIALS_PTR)? + u32::from(p) + 1)?);", 'rename: the next initial'),
+    (K, 'self.emit("player_name", json!({"player": p, "initial": initial.to_string(), "name": name}))?;', 'let _ = (initial, name);', 'rename: no event'),
+    (K, 'recorded["edit_only"] = json!(true);', '', 'result: an edit not recorded as one'),
+    (K, 'recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());', '', 'result: the names not recorded'),
+    (K, '&& (allowed || (given("names") && !any(', '&& (allowed || (false && !any(', 'refusal: names alone at a closed bench'),
+    (K, 'let paused_tactics = (pause || context == "extra_time") && (tactics_given || given("names"))', 'let paused_tactics = (pause || context == "extra_time") && (tactics_given)', 'refusal: names not an edit at a pause'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pause) || play_on {', 'refusal: any edit at a pause'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) {', 'refusal: an edit with a quick result'),
+    (K, 'if p == 0 || !managed.contains(&p) || !v.as_u64().is_some_and(|c| c <= 13) {', 'if p == 0 || !managed.contains(&p) {', 'refusal: any position code at a pause'),
+    (K, 'if p == 0 || !squad.contains(&p) || position < 2 ||', 'if p == 0 || !squad.contains(&p) ||', 'refusal: the keeper marks'),
+    (K, 'if p == 0 || names.iter().any(|(q, _)| *q == p) || !squad.contains(&p) {', 'if p == 0 {', 'refusal: any player renamed'),
+    (K, '!(1..=screens::NAME_MAX).contains(&text.len())', '!(0..=screens::NAME_MAX + 1).contains(&text.len())', 'refusal: the name length'),
+    (K, "|| text.starts_with(' ') {", "{", 'refusal: a leading space'),
+    (K, '!(0x20..=0x7E).contains(&c)', '!(0x20..=0xFF).contains(&c)', 'refusal: a name past ASCII'),
+    (K, 'if !empty("names") && (!edit_only ||', 'if !empty("names") && (false ||', 'refusal: names without an edit'),
+    (K, 'if paused_personal && !v.as_object()', 'if false && !v.as_object()', 'refusal: own tactics that change nothing'),
+    (K, 'if !self.st.poll_keys.contains(&screens::KEY_R) {\n            self.st.poll_keys.push(screens::KEY_R);', 'if !self.st.poll_keys.contains(&screens::KEY_R) {\n            self.st.poll_keys.push(screens::KEY_T);', 'quick(): another key'),
+    (K, 'return Err("a decision is waiting: answer it (with quick for the quick result)".to_string());', '', 'quick(): taken while a decision waits'),
+    (K, 'Hook::NameReturn => self.on_name_return(replay),', 'Hook::NameReturn => Ok(()),', 'rename: the return not witnessed'),
+]
+
+LISTS = (MUTANTS, T78_MUTANTS)
+
+
+def list_of(rows):
+    """The fault list a receipt is of."""
+    return next((faults for faults in LISTS if [r['what'] for r in rows] == [m[3] for m in faults]), None)
+
+
 def check(paths):
     problems = []
-    for file, old, new, what in MUTANTS:
+    for file, old, new, what in MUTANTS + T78_MUTANTS:
         if (CRATE / file).read_text().count(old) != 1:
             problems.append(f'{what}: its text does not occur once')
     for path in paths:
         rows = json.loads(Path(path).read_text())
-        if [r['what'] for r in rows] != [m[3] for m in MUTANTS]:
+        if list_of(rows) is None:
             problems.append(f'{path}: not the faults of this file')
         problems += [f"{path}: caught by no match: {r['what']}" for r in rows if not r['caught'] and r['what'] not in EQUIVALENT]
         problems += [f"{path}: classified equivalent but caught: {r['what']}" for r in rows if r['caught'] and r['what'] in EQUIVALENT]
@@ -165,7 +213,7 @@ def shows(binary, match, work):
     return bool(match_receipt.differences(match, work, log))
 
 
-def run(matches, out, part):
+def run(matches, out, part, faults=MUTANTS):
     index, parts = (int(x) for x in part.split('/'))
     folders = sorted((p.parent for p in Path(matches).glob('*/after.bin')), key=order)
     binary = ROOT / 'target' / 'release' / 'case'
@@ -175,7 +223,7 @@ def run(matches, out, part):
         work = Path(tmp)
         assert build(), 'the tree does not build'
         assert not shows(binary, folders[0], work), 'the tree without a fault differs'
-        for file, old, new, what in MUTANTS[index::parts]:
+        for file, old, new, what in faults[index::parts]:
             if what in done:
                 continue
             path = CRATE / file
@@ -196,4 +244,5 @@ def run(matches, out, part):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    run(sys.argv[1], sys.argv[2], sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == '--part' else '0/1')
+    args = [a for a in sys.argv[1:] if a != '--t78']
+    run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', T78_MUTANTS if '--t78' in sys.argv else MUTANTS)

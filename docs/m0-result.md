@@ -2174,3 +2174,32 @@ The Rust times in WebAssembly are about 1.3 times T76's native times for the sam
 One cloud machine and one browser, headless: no Firefox, Safari or phone. Nothing is drawn or paced, and no frame crosses to a page's main thread. goal2 ran once per match (two trial runs of the first match gave 125.3 and 123.6 s). The three matches are set up as T76's kit takes them. goal2's career matches start inside its career code (route entry), with pre-match edits, live player records and substitution offers, which the Rust kit still refuses; and the career itself would still need Pyodide, so the module adds to the download and does not replace it.
 
 **Input for the owner.** Speed is no longer the question: in this browser the Rust engine leaves a wide margin over goal2's normal speed, which goal2's own engine does not reach. What adopting it would take, in order: the pin moved to current goal2 and what changed there translated; route entry, pre-match edits, live player records and substitution offers in the Rust kit; and JavaScript glue behind the web app's match messages. It also means keeping two copies of the match code equal from then on.
+
+## Fortieth sample (T78, the kit at current goal2)
+
+[designed: owner, 2026-12-27] "Start step 1" of [the career-matches plan](career-matches-plan.md). Receipts in `out/T78/`.
+
+### What was done
+
+The oracle pin moved from goal2 `10fe5feb` to `09c98da`. goal2 had since changed its match code and, separately, made its Python engine faster by letting a routine write memory without the usual path. The Rust kit now translates what is new (`quick()`, renaming a player, position, tactics and marking edits at a pause) and the `edit_only` visits those need, which T76 had left out: at half time, a substitution notice, a pause and extra time, both from the team menu and from inside SELECT TEAM, which the original keeps open between edits.
+
+### Results
+
+| | |
+|---|---|
+| T76's 104 matches, recorded again at the new pin | equal in steps, digest, memory, registers, events, result and `records_after` |
+| 7 further matches | every new answer and action, every context that takes an edit, and 18 refused answers that both kits refuse: all equal |
+| Planted faults in the new code (`m3-kit-mutants-v1.json`) | 32: **30 caught, 2 equivalent** |
+| Per-routine cases at the new pin | equal (CI) |
+
+The two equivalents: names alone at a closed bench (no half time or substitution notice of the recorded matches has one, in 268 decisions; not shown beyond them), and the position range at a pause, which the general check below it repeats. Three faults survived the first scripts because no match edited at the team menu of a substitution notice, and two because the player chosen for protected zone already had a mark; the scripts were changed, not the faults.
+
+### What the move took
+
+- **The recorder** saw only a hundredth of the steps at the new pin: goal2's run loop now dispatches in place unless something taps the machine. With the ordinary path forced (a tap that says nothing, and the port's view writing through `write_as`), two matches recorded byte for byte as before, down to every write and the step digest.
+- **The case harness** logged one register read more: the new view looks at SS early to see whether it may write directly. Same remedy.
+- **Two CI jobs stay on the previous pin.** The hybrid engine of T04 to T29 counts the old oracle's routines and compares its outcomes (3,149 comparisons differ at the new pin), and the pure executor has replaced it; the T38 survey is a record of the old source. Both put `oracle/earlier/10fe5feb/` back and run unchanged.
+
+### Limits
+
+All matches come from two images. Edits before kick-off, substitution requests and offers, live player records, route entry, post-match review and the 22-player squad are still refused: they are the plan's steps 3 to 5. Nothing was timed: T76's and T77's figures are of the previous pin, and no measure here says what the new one costs the Rust side.

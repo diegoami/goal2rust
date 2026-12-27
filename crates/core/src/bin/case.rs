@@ -107,10 +107,17 @@ fn kit_mode(dir: &str, tables: &str) {
         while let Some(event) = game.next_event()? {
             events.push(event.to_json());
             while at < actions.len() && actions[at]["at"].as_u64() == Some(events.len() as u64) {
-                match actions[at]["kind"].as_str() {
-                    Some("answer") => game.answer(&actions[at]["args"])?,
-                    Some("pause") => game.pause()?,
+                let done = match actions[at]["kind"].as_str() {
+                    Some("answer") => game.answer(&actions[at]["args"]),
+                    Some("pause") => game.pause(),
+                    Some("quick") => game.quick(),
                     other => return Err(format!("an action of kind {other:?}")),
+                };
+                // what the Python kit refused, this kit must refuse too
+                match (actions[at]["refused"].as_bool(), done) {
+                    (Some(true), Ok(())) => return Err(format!("action {at} was taken; the Python kit refused it")),
+                    (Some(true), Err(_)) => {}
+                    (_, done) => done?,
                 }
                 at += 1;
             }

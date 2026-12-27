@@ -1,0 +1,162 @@
+[
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit: the menu not kept open",
+  "caught": "kit-edit-notice"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit in the squad: tactics lose the parent menu",
+  "caught": "kit-edit-notice"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit in the squad: tactics stay in the squad screen",
+  "caught": "kit-edit-half"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit in the squad: the screen is left",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit in the squad: the decision not marked edited",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit at the menu: no requests listed",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit: the next visit does not ask again",
+  "caught": "kit-edit-notice"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "edit: plays on",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pause: protected zone left automatic",
+  "caught": "kit-edit-pause"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "pause: every mark read as explicit",
+  "caught": "kit-edit-pause"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "rename: another key",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "rename: the editor ended by Esc",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "rename: a character lost",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "rename: the next initial",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "rename: no event",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result: an edit not recorded as one",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "result: the names not recorded",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: names alone at a closed bench",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: names not an edit at a pause",
+  "caught": "kit-edit-extra"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: any edit at a pause",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: an edit with a quick result",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: any position code at a pause",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: the keeper marks",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: any player renamed",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: the name length",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: a leading space",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: a name past ASCII",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: names without an edit",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "refusal: own tactics that change nothing",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "quick(): another key",
+  "caught": "kit-quick-computer"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "quick(): taken while a decision waits",
+  "caught": "kit-refusals"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "rename: the return not witnessed",
+  "caught": "kit-edit-extra"
+ }
+]
