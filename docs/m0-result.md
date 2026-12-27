@@ -2203,3 +2203,31 @@ The two equivalents: names alone at a closed bench (no half time or substitution
 ### Limits
 
 All matches come from two images. Edits before kick-off, substitution requests and offers, live player records, route entry, post-match review and the 22-player squad are still refused: they are the plan's steps 3 to 5. Nothing was timed: T76's and T77's figures are of the previous pin, and no measure here says what the new one costs the Rust side.
+
+## Forty-first sample (T79, goal2's career matches recorded)
+
+[designed: owner, 2026-12-27] "Start step 2" of [the career-matches plan](career-matches-plan.md). Receipt `out/T79/m1-career-v1.json`. Nothing was translated.
+
+### What was built
+
+`career_record.py` plays goal2's season forward from a saved game with the season code of the pinned oracle, and configures each match as goal2 does. For each match it records the memory and registers handed over, every answer, and what comes back: events, result, memory, registers, the writes to the random seeds, the step digest, and the season's state after the handback. It can replay a record with no season code at all.
+
+### Results
+
+| | |
+|---|---|
+| Recorded | 18 matches: 8 managed and 1 watched computer match from each of the two saved games |
+| Replayed from the record alone | all 18: events, result, memory, registers, seed writes, steps and digest |
+| Recorded a second time | all 18 byte for byte |
+| Kinds | friendly and competitive, both sides, 24 set-piece prompts |
+
+### What the records show for the next steps
+
+- **goal2 turns every option on.** A match with no changes still asks for the pre-match decision, gives a post-match review to leave, and carries player records in all 80 decisions. Step 3 needs all three, which the plan had spread over steps 4 and 5.
+- **"No changes" is not always possible.** In 4 of the 16 managed matches an earlier match had left a player ineligible, the game refused the eleven, and it asked again until a fit player was swapped in. Those four need step 4's edits; the other 12 and the 2 computer matches are step 3's.
+- **No substitution offer came up**, so the records do not yet hold one. Step 5 will need matches that do.
+- The season takes each match back and goes on, several matches from one save: the two saves give more varied situations than two.
+
+### Limits
+
+Two saved games, so two careers. The answers are one policy. The times in the receipt are of recording, not of play, and say nothing about speed.

@@ -92,6 +92,7 @@ jobs:
           python crates/core/harness/kit_mutants.py --check out/T76/m3-kit-mutants-v1.json out/T78/m3-kit-mutants-v1.json
           python crates/core/harness/match_receipt.py check out/T74/m1-matches-v1.json out/T75/m1-all75-v1.json out/T76/m1-kit-v1.json out/T78/m1-kit-v1.json
           python crates/core/harness/browser_probe.py check out/T77/m1-browser-v1.json
+          python crates/core/harness/career_record.py check out/T79/m1-career-v1.json
       - name: every oracle line, branch and jump the steered cases never reach is classified (T37)
         env:
           PYTHONHASHSEED: "0"
