@@ -5945,5 +5945,53 @@ class T81Career(unittest.TestCase):
         import kit_mutants
         self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T81' / 'm3-kit-mutants-v1.json')]), 0)
 
+
+class T82Kit(unittest.TestCase):
+    """T82: the substitution request and the 22-player squad (no private data here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def receipt(self, name):
+        return json.loads((self.ROOT / 'out' / 'T82' / name).read_text())
+
+    def test_the_kit_receipt_has_requests_and_extended_squads_all_equal(self):
+        import match_receipt
+        import match_record
+        rows = self.receipt('m1-kit-v1.json')['matches']
+        self.assertEqual(match_receipt.check_kit(rows), [])
+        self.assertEqual(set(match_receipt.T82_MARKS), set(match_record.T82_MATCHES))
+        self.assertLessEqual(set(match_record.T82_MATCHES), {r['match'] for r in rows})
+        for row in rows:
+            row['given'] = [a for a in row['given'] if a != 'request_substitution']
+            row['options'] = [o for o in row['options'] if o != 'extra_players']
+        self.assertEqual(match_receipt.check_kit(rows), ["answers no match gives: ['request_substitution']",
+                                                         "options no match gives: ['extra_players']"])
+
+    def test_the_extended_squads_before_kick_off_are_equal_and_a_missing_kind_fails(self):
+        import career_record
+
+        def problems(change):
+            data = self.receipt('m2-edits-v1.json')
+            change(data['edits'])
+            return career_record.edit_problems(data)
+        self.assertEqual(problems(lambda r: None), [])
+        self.assertEqual(problems(lambda r: [row.update(recruited=False) for row in r]),
+                         ['missing: a player taken in from outside the squad'])
+        self.assertEqual(problems(lambda r: [row.update(extras=2) for row in r]), ['missing: four extra places'])
+        self.assertIn("missing matches: ['extra-together']", problems(lambda r: r.pop()))
+
+    def test_extra_words_are_the_first_fit_outfield_players_of_the_pool(self):
+        import match_record
+
+        class Image:
+            def players(self):
+                record = lambda position, energy, status: bytes(6) + bytes([position]) + bytes(7) + bytes([energy, 0, status])
+                return [record(*p) for p in ((0, 0, 0), (0, 50, 0), (2, 50, 0), (3, 0, 0), (4, 200, 0), (5, 50, 4), (6, 50, 0), (7, 50, 0))]
+        with mock.patch.object(match_record, 'made_pool', lambda image: [1, 0, 2, 3, 4, 5, 6, 7]):
+            self.assertEqual(match_record.extra_words(Image(), 2), [2, 6])
+
+    def test_every_planted_fault_of_t82_was_caught(self):
+        import kit_mutants
+        self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T82' / 'm3-kit-mutants-v1.json')]), 0)
+
 if __name__ == '__main__':
     unittest.main()

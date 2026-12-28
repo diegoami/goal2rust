@@ -280,6 +280,7 @@ T82_MATCHES = {
     'extra-each': ('reference-01', [
         no(lambda v: {'substitutions': [[v.outfield(1), v.opponents[1]]]}),
         Edit(swap(lambda v: v.outfield(1), lambda v: v.extras[0])),                   # an extra takes a place in the eleven
+        Edit(swap(lambda v: v.data['national_squad'][19], lambda v: v.extras[1])),    # the last of the bench for another
         Edit(lambda v: {'positions': {v.extras[1]: 5}}),
         Edit(lambda v: {'own_tactics': {v.extras[1]: {2: True}}}),
         Edit(lambda v: {'names': {v.extras[0]: 'Extra One'}}),

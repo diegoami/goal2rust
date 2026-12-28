@@ -122,6 +122,8 @@ EQUIVALENT = {
         'matches (268 decisions), so the second arm is never needed; it repeats the Python kit\'s guard; not shown beyond them',
     'refusal: any position code at a pause': 'the general check of positions below refuses the same values (a code past 13, a player outside '
         'the squad), so the earlier check changes no outcome; it repeats the Python kit\'s order of checks',
+    'extras: a selected extra also a pool player': 'an answer looks for an incoming player in the squad before the pool, and everything else asks '
+        'whether he is in either, so leaving a selected extra in the pool list as well changes no outcome; it repeats the Python kit\'s filter',
     'flush: a shoot-out entry marked extra time': 'the mark is put on goals, cards and substitutions, and a shoot-out makes none of them: its kicks '
         'are events of their own, and the flush at its start runs before the shoot-out is noted',
 }
