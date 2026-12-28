@@ -2312,9 +2312,9 @@ The last two things goal2's kit takes that the Rust kit refused. A substitution 
 | 8 new kit matches: 5 with requests, 3 with extra players | equal: events, result, memory, registers, steps and digest |
 | 2 career handoffs with extra places and a script before kick-off (`m2-edits-v1.json`) | equal; goal2's replay of each repeats |
 | 124 kit matches, these 8 and the 116 of T80 (`m1-kit-v1.json`) | all equal |
-| Planted faults (`m3-kit-mutants-v1.json`) | 19: all caught |
+| Planted faults (`m3-kit-mutants-v1.json`) | 19: 18 caught, 1 equivalent |
 
-All ten new matches were equal on their first comparison. Two faults of T78 targeted a line that changed here; they were pointed at it and run again, and both are still caught.
+All ten new matches were equal on their first comparison. The equivalent fault leaves a selected extra in the pool list too: every lookup takes the squad first, so nothing changes. One fault survived the first run, displacing the player a swap also wants: no script swapped an extra with the last of the bench, the only case it matters; one does now. Two faults of T78 targeted a line that changed here; they were pointed at it and run again, and both are still caught.
 
 ### Limits
 
