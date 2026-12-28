@@ -2291,6 +2291,8 @@ The season gives only one kind of edit on its own, so goal2's kit recorded eight
 
 The first comparison of a scripted match failed: the Rust kit refused a rename before kick-off, which goal2 allows. After that fix the eight were equal. Two faults survived the first run, both gaps in the test and not in the kit. The refusal meant to show that the other keeper cannot be marked used a marker in position 1, who may not mark at all, so the target was never read; it now uses one who may. The fault meant to drop the route entry's captain only removed its membership check, which a unit test covers; it now drops the captain.
 
+The changes moved the targets of nine faults of T76 and T78. Each was pointed at the new code and run again against the kit matches; all nine are still caught.
+
 ### Limits
 
 Still refused by name: `request_substitution` and the 22-player squad (step 5). The scripts start from two saved games. No script reaches the original's own refusal of a pool player (a national squad's finals), which belongs to the 22-player squad. Nothing was timed: T80's browser figures stand.
