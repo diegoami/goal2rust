@@ -170,6 +170,8 @@ pub struct Options {
     pub ticks: bool,
     pub record_draws: bool,
     pub set_piece: bool,
+    /// the extra places of a 22-player national squad (`extra_players`), out of the manager's pool; empty without them
+    pub extra_players: Vec<u16>,
     pub tail: bool,
     /// the managed squad's player records at every decision
     pub live_players: bool,
@@ -228,6 +230,18 @@ impl Options {
                 "tail" => o.tail = x.as_bool().ok_or("tail: a boolean")?,
                 "live_players" => o.live_players = x.as_bool().ok_or("live_players: a boolean")?,
                 "substitution_control" => o.substitution_control = x.as_bool().ok_or("substitution_control: a boolean")?,
+                "extra_players" => {
+                    let words = match x {
+                        Value::Null => vec![],
+                        Value::Array(a) => a.iter().map(|w| w.as_u64().filter(|w| (1..=3060).contains(w)).map(|w| w as u16))
+                            .collect::<Option<Vec<u16>>>().ok_or("extra_players needs up to4 distinct integer player words")?,
+                        _ => return Err("extra_players needs up to4 distinct integer player words".to_string()),
+                    };
+                    if words.len() > 4 || words.iter().enumerate().any(|(i, w)| words[..i].contains(w)) {
+                        return Err("extra_players needs up to4 distinct integer player words".to_string());
+                    }
+                    o.extra_players = words;
+                }
                 other => return Err(format!("the Rust kit does not translate the option `{other}`")),
             }
         }
@@ -236,7 +250,7 @@ impl Options {
 }
 
 impl Options {
-    /// `Match.configure_route_entry`'s keyword arguments. The 22-player squad is not translated.
+    /// `Match.configure_route_entry`'s keyword arguments.
     pub fn route_config(v: &Value) -> Result<Options, String> {
         let map = v.as_object().ok_or("options: an object")?;
         let mut rest = map.clone();
@@ -246,12 +260,7 @@ impl Options {
         };
         let pre_match_edits = flag(&mut rest, "pre_match_edits")?;
         let post_match_review = flag(&mut rest, "post_match_review")?;
-        for key in ["extra_players"] {
-            if rest.remove(key).is_some_and(|x| !x.is_null()) {
-                return Err(format!("the Rust kit does not translate the option `{key}` at a route entry"));
-            }
-        }
-        if let Some(key) = rest.keys().find(|k| !["substitutions", "ticks", "record_draws", "set_piece", "live_players", "substitution_control", "captain"].contains(&k.as_str())) {
+        if let Some(key) = rest.keys().find(|k| !["substitutions", "ticks", "record_draws", "set_piece", "live_players", "substitution_control", "captain", "extra_players"].contains(&k.as_str())) {
             return Err(format!("`{key}` is no option of a route entry"));
         }
         let mut o = Options::from_json(&Value::Object(rest))?;
@@ -284,8 +293,8 @@ impl Event {
 }
 
 /// The arguments of `Match.answer` the kit translates.
-const ANSWERS: [&str; 14] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker",
-                             "edit_only", "names", "opportunity", "post_match_exit", "captain"];
+const ANSWERS: [&str; 15] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker",
+                             "edit_only", "names", "opportunity", "post_match_exit", "captain", "request_substitution"];
 
 /// An answer's arguments; one the kit does not translate is refused, whatever the match is waiting for.
 fn answer_keys(args: &Value) -> Result<&Map<String, Value>, String> {
@@ -313,6 +322,8 @@ struct Answer {
     names: Vec<(u16, String)>,
     /// the key a substitution offer is answered with: Some(None) lets it time out
     opportunity: Option<Option<u8>>,
+    /// a substitution to stand requested, or not, after a paused edit
+    request: Option<bool>,
 }
 
 impl Answer {
@@ -384,6 +395,8 @@ struct State {
     board: Option<Value>,
     ticks: u64,
     kickoff_seed: Option<u16>,
+    /// the twenty and the extra places, when the match has them (`st["national_roster"]`)
+    national_roster: Option<Vec<u16>>,
     /// the captain chosen at the decision before kick-off, over the configured one; Some(None) is the original's own
     kickoff_captain: Option<Option<u16>>,
     live: bool,
@@ -512,10 +525,12 @@ impl Kit {
             }
         }
         kit.opts = o.clone();
+        let roster = kit.extended_roster()?;
         kit.write_fixture(index)?;
         let at = u32::from(kit.ds()) * 16 + u32::from(DELAY_COUNT);
         kit.declare("delay calibration dword DS:A9FF", at, &20u32.to_le_bytes())?;
         kit.session()?;
+        kit.st.national_roster = roster;
         kit.call(RUN_MATCH)?;
         Ok(kit)
     }
@@ -616,7 +631,9 @@ impl Kit {
         }
         kit.fixture_ptr = (segment, u32::from(offset));
         kit.opts = o;
+        let roster = kit.extended_roster()?;
         kit.session()?;
+        kit.st.national_roster = roster;
         kit.st.fresh = true;
         Ok(kit)
     }
@@ -1294,7 +1311,9 @@ impl Kit {
             let base = self.far(PLAYERS_PTR)?;
             let (cursor, allowed, request, subs_left) = (self.rd(screens::SELECT_CURSOR, 2)? as u16, self.rd(screens::SUBS_ALLOWED, 1)? as u16,
                                                          self.rd(screens::SUBS_REQUEST, 1)? as u16, self.rd(screens::SUBS_LEFT + u16::from(side), 1)? as u16);
-            let position = |p: u16| self.memory.get(base as usize + PLAYER_SIZE * usize::from(p) + PLAYER_POSITION).copied().unwrap_or(0);
+            // the players as they are: what a promotion writes is the squad and pool words, not these records
+            let players = self.memory[(base as usize).min(self.memory.len())..].iter().take(PLAYER_SIZE * N_PLAYERS).copied().collect::<Vec<u8>>();
+            let position = |p: u16| players.get(PLAYER_SIZE * usize::from(p) + PLAYER_POSITION).copied().unwrap_or(0);
             // before kick-off the plan drives the pool pane too: its scroll (+0x52) and cursor (+0x5E) words of the current manager
             let (pool, pool_scroll, pool_cursor) = if plan.pre.is_some() {
                 let manager = self.far(GAME_PTR)?;
@@ -1303,9 +1322,12 @@ impl Kit {
             } else {
                 (vec![], 0, 0)
             };
-            let club_position = |p: u16| self.memory.get(base as usize + PLAYER_SIZE * usize::from(p) + 7).copied().unwrap_or(0);
-            let key = plan.select_key(&SelectState { cursor, squad, allowed, request, subs_left, position: &position, pool, pool_scroll,
-                                                     pool_cursor, club_position: &club_position });
+            let club_position = |p: u16| players.get(PLAYER_SIZE * usize::from(p) + 7).copied().unwrap_or(0);
+            let extended = self.st.national_roster.is_some();
+            let mut ensure = |wanted: u16, protected: &[u16]| self.ensure_selected(wanted, protected);
+            let key = plan.select_key(&mut SelectState { cursor, squad, allowed, request, subs_left, position: &position, pool, pool_scroll,
+                                                         pool_cursor, club_position: &club_position,
+                                                         ensure: if extended { Some(&mut ensure) } else { None } });
             let edit_done = plan.edit_only && key == Ok(screens::ESC);
             self.menu = Some(plan);
             if edit_done {
@@ -1389,6 +1411,9 @@ impl Kit {
         } else {
             MenuPlan::new(side, &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own, &a.names)
         };
+        if let Some(goal) = a.request {
+            plan.request(goal);
+        }
         plan.edit_only = a.edit_only;
         plan.require_protected_mark = a.edit_only && self.st.menu_context.as_deref() == Some("pause");
         plan
@@ -1401,9 +1426,14 @@ impl Kit {
             return Ok(());
         }
         let mut plan = self.menu.take().expect("checked");
+        let pending = plan.pending_swap();
         let seen = self.watch_pre_match(hook, &mut plan);
         self.menu = Some(plan);
-        seen
+        seen?;
+        if matches!(hook, Hook::PreSwap) {
+            self.recruit(pending)?;
+        }
+        Ok(())
     }
 
     fn watch_pre_match(&mut self, hook: Hook, plan: &mut MenuPlan) -> Result<(), String> {
@@ -1690,7 +1720,10 @@ impl Kit {
     fn decide(&mut self, context: &str, mut data: Map<String, Value>) -> Result<(), String> {
         self.flush()?;
         let side = self.side.ok_or("a decision for no managed side")?;
-        let squad = self.squad(self.managed)?;
+        let squad = self.selected_squad()?;
+        if self.st.national_roster.is_some() {
+            data.insert("national_squad".into(), json!(squad));
+        }
         let injured: Vec<u16> = self.st.injuries.iter().filter(|(team, p, _)| *team == usize::from(side) && squad[..11].contains(p)).map(|&(_, p, _)| p).collect();
         let mut positions = vec![];
         for &w in squad.iter().filter(|&&w| w != 0) {
@@ -1734,6 +1767,83 @@ impl Kit {
         let base = u32::from(self.word_at(u32::from(self.ds()) * 16 + 0x6D18 + 2 * manager)?);
         let words = self.far(0xA927)?;
         (0..80).map(|i| self.word_at(words + 2 * (base + i))).collect()
+    }
+
+    /// `Match._validate_extra_players`: the roster of a squad with its extra places, or None without them.
+    fn extended_roster(&self) -> Result<Option<Vec<u16>>, String> {
+        let extras = &self.opts.extra_players;
+        if extras.is_empty() {
+            return Ok(None);
+        }
+        let (core, pool) = (self.squad(self.managed)?, self.pool()?);
+        let distinct = |words: &[u16]| words.iter().enumerate().all(|(i, w)| *w != 0 && !words[..i].contains(w));
+        if self.side.is_none() || core.len() != 20 || !distinct(&core) || pool.len() != 80 || !distinct(&pool)
+            || core.iter().any(|w| pool.contains(w)) || !extras.iter().all(|w| pool.contains(w)) {
+            return Err("extra_players needs the current complete managed twenty/made pool".to_string());
+        }
+        Ok(Some(core.iter().chain(extras).copied().collect()))
+    }
+
+    /// `Match._selected_squad`: the managed twenty, then the roster's members outside it.
+    fn selected_squad(&self) -> Result<Vec<u16>, String> {
+        let core = self.squad(self.managed)?;
+        let Some(members) = &self.st.national_roster else { return Ok(core) };
+        let extras = self.opts.extra_players.len();
+        let distinct = members.iter().enumerate().all(|(i, w)| !members[..i].contains(w));
+        let pool = self.pool()?;
+        if !(1..=4).contains(&extras) || members.len() != 20 + extras || !distinct || !core.iter().all(|w| members.contains(w))
+            || !members.iter().all(|w| core.contains(w) || pool.contains(w)) {
+            return Err("extended selected roster differs from the current native twenty/pool".to_string());
+        }
+        Ok(core.iter().copied().chain(members.iter().copied().filter(|w| !core.contains(w))).collect())
+    }
+
+    /// `Match._ensure_selected`: a selected extra who is wanted takes a bench place by two declared words (the country's squad
+    /// word and the pool's); the player he replaces stays selected.
+    fn ensure_selected(&mut self, wanted: u16, protected: &[u16]) -> Result<Option<(Vec<u16>, Vec<u16>)>, String> {
+        let Some(members) = self.st.national_roster.clone().filter(|m| m.contains(&wanted)) else { return Ok(None) };
+        let (mut core, mut pool) = (self.squad(self.managed)?, self.pool()?);
+        self.selected_squad()?;
+        if !core.contains(&wanted) {
+            let index = pool.iter().position(|&w| w == wanted).ok_or("selected extra is outside the current made pool")? as u32;
+            let choices: Vec<usize> = (11..20).rev().filter(|&i| !protected.contains(&core[i])).collect();
+            let mut slot = None;
+            for &i in &choices {
+                if !self.available(core[i])? {
+                    slot = Some(i);
+                    break;
+                }
+            }
+            let slot = slot.or(choices.first().copied()).ok_or("no native bench slot available for selected extra")?;
+            let old = core[slot];
+            let country_at = self.country(self.managed)? + 2 * slot as u32;
+            let manager = u32::from(self.byte(self.far(GAME_PTR)? + 1)?);
+            let base = u32::from(self.word_at(u32::from(self.ds()) * 16 + 0x6D18 + 2 * manager)?);
+            let pool_at = self.far(0xA927)? + 2 * (base + index);
+            self.declare("extended selected bench input: native word", country_at, &wanted.to_le_bytes())?;
+            self.declare("extended selected bench input: displaced word", pool_at, &old.to_le_bytes())?;
+            (core, pool) = (self.squad(self.managed)?, self.pool()?);
+            let selected = self.selected_squad()?;
+            if selected.len() != members.len() || !selected.iter().all(|w| members.contains(w)) {
+                return Err("extended bench promotion lost selected membership".to_string());
+            }
+        }
+        Ok(Some((core, pool)))
+    }
+
+    /// A swap before kick-off that takes a pool player into the squad takes him into the roster too.
+    fn recruit(&mut self, pending: Option<(u16, u16)>) -> Result<(), String> {
+        let (Some(members), Some((off, on))) = (self.st.national_roster.as_mut(), pending) else { return Ok(()) };
+        if members.contains(&on) {
+            return Ok(());
+        }
+        let at = members.iter().position(|&w| w == off);
+        let core = self.squad(self.managed)?;
+        match at.filter(|_| core.contains(&on)) {
+            Some(i) => self.st.national_roster.as_mut().expect("checked")[i] = on,
+            None => return Err(self.fail("extended outside recruitment has no original pair witness")),
+        }
+        Ok(())
     }
 
     /// The decision asked again after an edit inside SELECT TEAM.
@@ -1889,8 +1999,15 @@ impl Kit {
         let a = u32::from(self.stack_word(6)?) * 16 + u32::from(self.stack_word(4)?);
         let n = self.byte(a)?;
         let text = join_words(&cp437(self.read(a + 1, usize::from(n))?));
+        // a national squad's pool player may be refused during a tour or finals: the plan gives that swap up
+        let lower = text.to_lowercase();
+        let closed_squad = self.st.national_roster.is_some() && self.st.menu_context.as_deref() == Some("pre_match")
+            && lower.contains("cannot alter squad") && (lower.contains("finals") || lower.contains("tour"));
         if let Some(plan) = self.menu.as_mut() {
             plan.last_message = Some(text.clone());
+            if closed_squad {
+                plan.reject_pool_selection(&text);
+            }
         }
         self.st.message = Some(text);
         Ok(())
@@ -2043,6 +2160,9 @@ impl Kit {
                    "injured": a.is_some_and(|a| a[2] == 0)})
         }).collect();
         result["players"] = Value::Array(players);
+        if self.st.national_roster.is_some() {
+            result["national_squad_after"] = json!(self.selected_squad()?);
+        }
         self.st.over = true;
         // the oracle's `_emit("end", score=...)` binds `score` to its own parameter, then stamps over it: the event's data is empty
         self.emit("end", json!({}))?;
@@ -2527,6 +2647,19 @@ impl Kit {
                 Some(v) => Err(format!("a map, not {v}")),
             }
         };
+        let request = match map.get("request_substitution") {
+            None | Some(Value::Null) => None,
+            Some(v) => {
+                let ordinary = self.opts.substitution_control && context == "pause" && edit_only && self.rd(screens::SUBS_ALLOWED, 1)? == 0
+                    && !["substitutions", "positions", "marking", "own_tactics", "names"].iter().any(|k| !empty(k))
+                    && !map.get("quick").is_some_and(truth)
+                    && ["speed", "taker", "shootout_order"].iter().all(|k| matches!(map.get(*k), None | Some(Value::Null)));
+                match v.as_bool().filter(|_| ordinary) {
+                    Some(goal) => Some(goal),
+                    None => return Err("request_substitution needs a desired boolean at an opt-in ordinary paused edit".to_string()),
+                }
+            }
+        };
         // an edit is a real stopped-menu visit without Play: which menus take which edit
         let mut paused_personal = false;
         if edit_only {
@@ -2555,7 +2688,7 @@ impl Kit {
             let pre_match = context == "pre_match" && self.opts.pre_match_edits
                 && (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking", "names"]));
             let play_on = map.get("quick").is_some_and(truth) || !matches!(map.get("speed"), None | Some(Value::Null));
-            if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {
+            if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || request.is_some()) || play_on {
                 return Err("edit_only needs a legal stopped bench, a supported paused-menu edit or a configured pre-match edit, without play-on inputs".to_string());
             }
         }
@@ -2573,10 +2706,13 @@ impl Kit {
             None | Some(Value::Null) => None,
             Some(v) => Some(v.as_u64().filter(|&s| s <= 5).ok_or("speed is 0..5")? as u8),
         };
-        let squad = self.squad(self.managed)?;
+        let squad = self.selected_squad()?;
         // at a configured edit before kick-off the incoming player may also be of the made pool, and either block of the twenty
         let before_kick_off = edit_only && context == "pre_match" && self.opts.pre_match_edits;
-        let pool = if before_kick_off { self.pool()? } else { vec![] };
+        let mut pool = if before_kick_off { self.pool()? } else { vec![] };
+        if self.st.national_roster.is_some() {
+            pool.retain(|w| !squad.contains(w));
+        }
         let (mut live_squad, mut live_pool) = (squad.clone(), pool.clone());
         let mut substitutions = vec![];
         for pair in list(map.get("substitutions"))? {
@@ -2620,7 +2756,7 @@ impl Kit {
         }
         let other = self.squad(if side == 0 { self.opts.second } else { self.opts.first })?;
         let personal = before_kick_off || paused_personal;
-        let personal_squad = if paused_personal { squad.clone() } else { live_squad.clone() };
+        let personal_squad = if paused_personal { self.squad(self.managed)? } else { live_squad.clone() };
         let mut marking = vec![];
         if personal && !is_map("marking") {
             return Err("marking needs a player map".to_string());
@@ -2666,7 +2802,7 @@ impl Kit {
                     .ok_or("own_tactics: {player of the managed squad: {element 1..4: True, False or None}}")?;
                 settings.push((e as u8, if value.is_null() { None } else { Some(truth(&value)) }));
             }
-            let member = if paused_personal { squad.contains(&p) } else if before_kick_off { squad.contains(&p) || pool.contains(&p) } else { squad.contains(&p) };
+            let member = if paused_personal { personal_squad.contains(&p) } else if before_kick_off { squad.contains(&p) || pool.contains(&p) } else { squad.contains(&p) };
             if !member || (personal && p == 0) {
                 return Err("own_tactics: {player of the managed squad (before kick-off, or pool): {element 1..4: True, False or None}}".to_string());
             }
@@ -2716,12 +2852,15 @@ impl Kit {
             recorded["captain"] = json!(captain);
             self.st.kickoff_captain = Some(captain);
         }
+        if let Some(goal) = request {
+            recorded["request_substitution"] = json!(goal);
+        }
         if !renamed.is_empty() {
             recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());
         }
         self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": recorded}));
         self.st.answer = Some(Answer { substitutions, tactics, positions, marking, own, quick, speed, taker: None, shootout_order: vec![], edit_only,
-                                       names, opportunity: None });
+                                       names, opportunity: None, request });
         self.st.waiting = None;
         Ok(())
     }
@@ -2744,7 +2883,7 @@ mod tests {
 
     #[test]
     fn every_answer_outside_the_scope_is_refused() {
-        for key in ["request_substitution", "unknown"] {
+        for key in ["unknown"] {
             let e = answer_keys(&json!({key: true})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
@@ -2757,7 +2896,7 @@ mod tests {
             "substitution_control": true, "pre_match_edits": true, "post_match_review": true, "substitutions": 5, "captain": 7})).unwrap();
         assert!(o.ticks && o.live_players && o.substitution_control && o.pre_match_edits && o.post_match_review);
         assert_eq!((o.substitutions, o.captain), (Some([5, 5]), Some(7)));
-        for (key, value) in [("extra_players", json!([1])), ("seed", json!(1)), ("tail", json!(true))] {
+        for (key, value) in [("seed", json!(1)), ("tail", json!(true))] {
             let e = Options::route_config(&json!({key: value})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
@@ -2826,6 +2965,19 @@ mod tests {
         let (image, entry) = entered();                 // the squad of the made-up memory is all zeros
         let e = Kit::route_entry(image, &entry, Options { captain: Some(7), ..Options::default() }).err().expect("taken");
         assert!(e.contains("captain"), "{e}");
+    }
+
+    #[test]
+    fn extra_players_are_up_to_four_distinct_words() {
+        let read = |words: Value| Options::from_json(&json!({"extra_players": words})).map(|o| o.extra_players);
+        assert_eq!(read(json!([5, 6, 7, 8])), Ok(vec![5, 6, 7, 8]));
+        assert_eq!(read(Value::Null), Ok(vec![]));
+        for bad in [json!([1, 2, 3, 4, 5]), json!([5, 5]), json!([0]), json!([3061]), json!(["5"]), json!(5)] {
+            assert!(read(bad.clone()).is_err(), "{bad}");
+        }
+        let (image, entry) = entered();                 // the squad of the made-up memory is all zeros
+        let e = Kit::route_entry(image, &entry, Options { extra_players: vec![5], ..Options::default() }).err().expect("taken");
+        assert!(e.contains("extra_players"), "{e}");
     }
 
     #[test]

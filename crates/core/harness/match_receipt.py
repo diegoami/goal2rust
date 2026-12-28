@@ -133,7 +133,7 @@ def kit(source, out):
         given |= {'quick()' if a['kind'] == 'quick' else a['kind'] for a in taken if a['kind'] != 'answer'}    # not the answer `quick`
         if len(taken) < len(actions):
             given.add('refused')
-        used = sorted(k for k in options if k in OPTIONS + T80_OPTIONS and options[k] is not None)
+        used = sorted(k for k in options if k in OPTIONS + T80_OPTIONS + T82_OPTIONS and options[k] is not None)
         if options.get('managed') is None:
             used.append('managed from the image')
         if options.get('tail') is False:
@@ -174,6 +174,9 @@ T78_MARKS = ('kit-edit-half', 'kit-edit-pause', 'kit-edit-notice', 'kit-edit-ext
 
 T80_OPTIONS = ('live_players', 'substitution_control')
 T80_MARKS = ('kit-offer-accept', 'kit-offer-dismiss', 'kit-offer-timeout', 'kit-offer-refusals', 'kit-offer-away')
+T82_OPTIONS = ('extra_players',)
+T82_MARKS = ('kit-request', 'kit-request-cancel', 'kit-request-twice', 'kit-request-none', 'kit-request-off', 'kit-extra-half',
+             'kit-extra-notice', 'kit-extra-four')
 
 
 def check_kit(rows):
@@ -187,6 +190,8 @@ def check_kit(rows):
     want_options = (*OPTIONS, 'managed from the image', 'no tail')
     if any(r['match'] in T80_MARKS for r in rows):              # ...and T80's offer and live records
         want_answers, want_options = want_answers + ('opportunity',), want_options + T80_OPTIONS
+    if any(r['match'] in T82_MARKS for r in rows):              # ...and T82's requests and 22-player squads
+        want_answers, want_options = want_answers + ('request_substitution',), want_options + T82_OPTIONS
     for what, have, want in (('answers', given, want_answers), ('options', used, want_options)):
         missing = [w for w in want if w not in have]
         if missing:

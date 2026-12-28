@@ -182,6 +182,63 @@ T78_SCRIPTS |= {
 }
 
 
+# -- T82: substitution requests and the 22-player squad. `extra`: that many extra places, filled from the manager's made pool.
+
+
+_REQUESTS = {'substitution_control': True, 'live_players': True}
+_EXTRA = _REQUESTS | {'extra': 2}
+T82_MATCHES = {
+    'kit-request': (1, 40, (10, 40), _REQUESTS),                          # asked, offered at a stoppage, taken; refusals
+    'kit-request-cancel': (1, 40, (10,), _REQUESTS),                      # asked and taken back
+    'kit-request-twice': (1, 40, (10, 20), _REQUESTS),                    # asked twice, and with a tactics change
+    'kit-request-none': (1, 40, (10,), _REQUESTS | {'substitutions': 0}),        # no substitution left: the original refuses
+    'kit-request-off': (1, 40, (10,), {}),                                # without the offers, the request is not taken
+    'kit-extra-half': (1, 40, (10,), _EXTRA),                             # extras renamed at a pause, brought on at half time
+    'kit-extra-notice': (1, 40, (), _EXTRA | {'declared': 'S/injury-70'}),        # an extra replaces the injured
+    'kit-extra-four': (1, 40, (10,), _REQUESTS | {'extra': 4}),           # four extras, each brought to the bench in turn
+}
+_ASK = lambda goal: E(lambda v: {'request_substitution': goal})
+_TAKE = {'substitution_opportunity': [_OFFER('accept')] * 6, 'substitution': [_SWAP] * 6}
+T78_SCRIPTS |= {
+    'kit-request': _TAKE | {
+        'pause': [R(lambda v: {'request_substitution': True}, edit=False), R(lambda v: {'request_substitution': 'yes'}),
+                  R(lambda v: {'request_substitution': True, 'substitutions': [[v.eleven[10], v.fit[0]]]}),
+                  R(lambda v: {'request_substitution': True, 'names': {v.eleven[0]: 'Ann Other'}}),
+                  R(lambda v: {'request_substitution': True, 'quick': True}), _ASK(True), A(), _ASK(False), _ASK(True), A()],
+        'half_time': [R(lambda v: {'request_substitution': True}), A()]},
+    'kit-request-cancel': _TAKE | {'pause': [_ASK(True), _ASK(False), A()]},
+    'kit-request-twice': _TAKE | {'pause': [_ASK(True), _ASK(True), A(),
+                                            E(lambda v: {'request_substitution': True, 'tactics': {1: True, 5: True}}), A()]},
+    'kit-request-none': _TAKE | {'pause': [_ASK(True), A()]},
+    'kit-request-off': {'pause': [R(lambda v: {'request_substitution': True}), A()]},
+    'kit-extra-half': {
+        'pause': [R(lambda v: {'own_tactics': {v.extras[1]: {1: True}}}), R(lambda v: {'positions': {v.extras[1]: 3}}),
+                  E(lambda v: {'names': {v.extras[0]: 'Ex Tra'}}), A()],
+        'half_time': [E(lambda v: {'substitutions': [[v.eleven[10], v.extras[1]]]}), E(lambda v: {'own_tactics': {v.extras[0]: {1: True}}}),
+                      E(lambda v: {'positions': {v.extras[0]: 5}}), A()]},
+    'kit-extra-notice': {'substitution_opportunity': [_OFFER('accept')],
+                         'substitution': [A(lambda v: {'substitutions': [[(v.d['injured'] or [v.eleven[10]])[0], v.extras[0]]]})]},
+    'kit-extra-four': {
+        'pause': [E(lambda v: {'names': {w: f'Extra {k}' for k, w in enumerate(v.extras)}}), A()],
+        'half_time': [E(lambda v: {'substitutions': [[v.eleven[9], v.extras[3]], [v.eleven[10], v.extras[2]]]}), A()]},
+}
+
+
+def made_pool(image):
+    """The current manager's made pool, eighty words (`Match._pool`), read from the image."""
+    word = lambda a: int.from_bytes(image.memory[a:a + 2], 'little')
+    game = image.far(0xA923)
+    base, words = image.rd(0x6D18 + 2 * image.memory[game + 1]), image.far(0xA927)
+    return [word(words + 2 * (base + i)) for i in range(80)]
+
+
+def extra_words(image, n):
+    """The first `n` available outfield players of the made pool."""
+    players = image.players()
+    fit = lambda w: players[w][6] != 0 and 0 < players[w][0x0E] < 128 and not players[w][0x10] & 0xA4
+    return [w for w in made_pool(image) if w and fit(w)][:n]
+
+
 def answer_t78(name, match, d, left):
     """The next answers of a T78 match's script at this decision: the refused ones, then one that is taken."""
     from types import SimpleNamespace
@@ -189,7 +246,8 @@ def answer_t78(name, match, d, left):
     eleven, bench = d.get('eleven', []), [w for w in d.get('bench', []) if w]
     pos = dict(d.get('positions', []))
     view = SimpleNamespace(d=d, eleven=eleven, bench=bench, pos=pos, fit=[w for w in bench if pos[w] != 0 and match._available(w)],
-                           opp=match._squad(match.opts['second' if match.side == 0 else 'first']))
+                           opp=match._squad(match.opts['second' if match.side == 0 else 'first']),
+                           extras=match.opts.get('extra_players', []))
     script = left.get(d['context'], [])
     while script:
         step = script.pop(0)
@@ -254,7 +312,7 @@ def answer_kit(name, match, d, seen):
 def play_kit_match(name, cache, constants=None):
     from original_match import Fixture, Image, Match
     from original_match.assets import reference_image
-    kind, index, pauses, options = (KIT_MATCHES | T78_MATCHES | T80_MATCHES)[name]
+    kind, index, pauses, options = (KIT_MATCHES | T78_MATCHES | T80_MATCHES | T82_MATCHES)[name]
     options = dict(options)
     first, second = options.pop('teams', (7, 19))
     quicks, scripts = T78_QUICKS.get(name, ()), {k: list(v) for k, v in T78_SCRIPTS.get(name, {}).items()}
@@ -276,6 +334,8 @@ def play_kit_match(name, cache, constants=None):
     if declaration is not None and spec.edits:
         options['players'], options['countries'] = families.apply_edits(image.players(), image.countries(), spec.edits)
     options.setdefault('managed', 7)
+    if 'extra' in options:
+        options['extra_players'] = extra_words(image, options.pop('extra'))
     if options.get('captain') == 'fourth':
         options['captain'] = image.squad(7)[3]
     started = time.process_time()
@@ -292,7 +352,7 @@ def play_kit_match(name, cache, constants=None):
             context = event.data['context']
             contexts.append(context)
             seen[context] += 1
-            if name in T78_MATCHES or name in T80_MATCHES:
+            if name in T78_MATCHES or name in T80_MATCHES or name in T82_MATCHES:
                 answer_t78(name, match, event.data, scripts)
             else:
                 answer_kit(name, match, event.data, seen)
@@ -582,7 +642,7 @@ def play(name, cache, constants=None):
     With `constants` (GOAL.EXE's tables), the image is built from goal2's state of the source's and them."""
     if '/' in name:
         return play_declared(name, cache, constants)
-    if name in KIT_MATCHES or name in T78_MATCHES or name in T80_MATCHES:
+    if name in KIT_MATCHES or name in T78_MATCHES or name in T80_MATCHES or name in T82_MATCHES:
         return play_kit_match(name, cache, constants)
     from original_match import Fixture, Image, Match
     from original_match.port import tables
@@ -738,6 +798,8 @@ if __name__ == '__main__':
         print('\n'.join(T78_MATCHES))
     elif args[0] == '--list-t80':
         print('\n'.join(T80_MATCHES))
+    elif args[0] == '--list-t82':
+        print('\n'.join(T82_MATCHES))
     elif args[0] == '--list-declared':
         print('\n'.join(declared()))
     elif args[0] == '--plain':

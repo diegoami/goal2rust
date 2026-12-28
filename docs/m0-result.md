@@ -2296,3 +2296,26 @@ The changes moved the targets of nine faults of T76 and T78. Each was pointed at
 ### Limits
 
 Still refused by name: `request_substitution` and the 22-player squad (step 5). The scripts start from two saved games. No script reaches the original's own refusal of a pool player (a national squad's finals), which belongs to the 22-player squad. Nothing was timed: T80's browser figures stand.
+
+## Forty-fourth sample (T82, substitution requests and the 22-player squad)
+
+[designed: owner, 2026-12-28] "Start step 5" of [the career-matches plan](career-matches-plan.md). Receipts in `out/T82/`.
+
+### What was built
+
+The last two things goal2's kit takes that the Rust kit refused. A substitution can be asked for, and taken back, at a paused menu. A national squad may have up to four extra places (`extra_players`): the menus show them, an answer may name them, an extra who is wanted takes a bench place by the kit's two declared words, a player taken in from the pool joins the squad, and the result says who is in it. The Rust kit now takes every option and answer goal2's kit takes for a match.
+
+### How it was proven
+
+| | |
+|---|---|
+| 8 new kit matches: 5 with requests, 3 with extra players | equal: events, result, memory, registers, steps and digest |
+| 2 career handoffs with extra places and a script before kick-off (`m2-edits-v1.json`) | equal; goal2's replay of each repeats |
+| 124 kit matches, these 8 and the 116 of T80 (`m1-kit-v1.json`) | all equal |
+| Planted faults (`m3-kit-mutants-v1.json`) | 19: 18 caught, 1 equivalent |
+
+All ten new matches were equal on their first comparison. The equivalent fault leaves a selected extra in the pool list too: every lookup takes the squad first, so nothing changes. One fault survived the first run, displacing the player a swap also wants: no script swapped an extra with the last of the bench, the only case it matters; one does now. Two faults of T78 targeted a line that changed here; they were pointed at it and run again, and both are still caught.
+
+### Limits
+
+The pool player the original refuses a national squad during a tour or finals is in no recorded match: no saved game is in either. That path is covered by a unit test of the plan only. The extra players are chosen by the harness from the made pool; no campaign of goal2 was played. Nothing was timed.

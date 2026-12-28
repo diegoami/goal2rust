@@ -1,0 +1,97 @@
+[
+ {
+  "file": "src/kit/screens.rs",
+  "what": "request: Enter pressed when it already stands",
+  "caught": "kit-request"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "request: the wrong key",
+  "caught": "kit-request"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "request: not made",
+  "caught": "kit-request"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "request: taken without the offers",
+  "caught": "kit-request-off"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "request: taken with a player edit",
+  "caught": "kit-request"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "request: not recorded",
+  "caught": "kit-request"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the roster without them",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the decision's squad not shown",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: a decision without them",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: an answer may not name them",
+  "caught": "kit-extra-four"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the first bench place, not the last",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the unavailable not replaced first",
+  "caught": "kit-extra-four"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the player wanted with him displaced",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the displaced not put in the pool",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: a selected extra also a pool player",
+  "caught": null
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: a player taken in not selected",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "extras: the result's squad",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "extras: none brought to the bench before kick-off",
+  "caught": "extra-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "extras: none brought to the bench at a stopped menu",
+  "caught": "kit-extra-four"
+ }
+]

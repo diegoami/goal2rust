@@ -176,6 +176,8 @@ class Menu:
         self.pool = [w for w in data.get('pool', []) if w]
         self.position = dict(data['positions'])
         self.opponents = match._squad(match.opts['second' if match.side == 0 else 'first'])
+        self.extras = match.opts.get('extra_players', [])                    # a 22-player squad's (T82)
+        self.outside = [w for w in self.pool if w not in data.get('national_squad', [])]
 
     def fit(self, words, keeper=False):
         """The available players of `words`, keepers or outfield."""
@@ -273,9 +275,31 @@ T81_MATCHES = {
 }
 
 
+# T82: a 22-player squad, its extra places filled from the made pool (`extra` of them), before kick-off
+T82_MATCHES = {
+    'extra-each': ('reference-01', [
+        no(lambda v: {'substitutions': [[v.outfield(1), v.opponents[1]]]}),
+        Edit(swap(lambda v: v.outfield(1), lambda v: v.extras[0])),                   # an extra takes a place in the eleven
+        Edit(swap(lambda v: v.data['national_squad'][19], lambda v: v.extras[1])),    # the last of the bench for another
+        Edit(lambda v: {'positions': {v.extras[1]: 5}}),
+        Edit(lambda v: {'own_tactics': {v.extras[1]: {2: True}}}),
+        Edit(lambda v: {'names': {v.extras[0]: 'Extra One'}}),
+        Edit(swap(lambda v: v.bench[1], lambda v: v.fit(v.outside)[0])),              # one from outside the squad is taken in
+        play_on(),
+    ], {'extra': 2}),
+    'extra-together': ('stage8-05', [
+        Edit(lambda v: {'substitutions': [[v.outfield(1), v.extras[2]], [v.outfield(2), v.fit(v.outside)[0]]],
+                        'positions': {v.extras[3]: 'club'}, 'own_tactics': {v.extras[3]: {1: True, 4: True}},
+                        'names': {v.extras[1]: 'Extra Two'}}),
+        play_on(),
+    ], {'extra': 4}),
+}
+EDIT_MATCHES = T81_MATCHES | T82_MATCHES
+
+
 def scripted(name):
     """What answers match `name`'s decisions: the script's steps before kick-off, `answer_for` elsewhere."""
-    left = list(T81_MATCHES[name][1])
+    left = list((T81_MATCHES | T82_MATCHES)[name][1])
 
     def answers(match, data):
         if data['context'] != 'pre_match' or not left:
@@ -297,14 +321,17 @@ def record_edits(records, out, names):
     tables = port_tables.load(str(ROOT / '.cache' / 'T07-tables'))
     rec = R.Recorder()
     R.install(rec)
-    for name in names or T81_MATCHES:
-        source, _, extra = T81_MATCHES[name]
+    for name in names or EDIT_MATCHES:
+        source, _, extra = (T81_MATCHES | T82_MATCHES)[name]
         folder = Path(out) / name
         folder.mkdir(parents=True, exist_ok=True)
         for file in ('header.bin', 'memory.bin'):
             (folder / file).write_bytes((Path(records) / source / file).read_bytes())
         handoff = read_json(Path(records) / source / 'handoff.json')
         match, seeds = recorded_match(Path(records) / source, rec, tables)
+        if 'extra' in extra:                                      # the first available outfield players of the made pool
+            fit = [w for w in match._pool() if w and match._available(w) and match._player(w, 6) != 0]
+            extra = {'extra_players': fit[:extra['extra']]}
         if extra.get('captain') == 'eleven-3':
             extra = extra | {'captain': match._squad(match.opts['managed'])[3]}
         handoff['options'] = handoff['options'] | extra
@@ -340,7 +367,9 @@ def edit_row(name, folder, work):
         if a['args'].get('substitutions'):
             pool = events[a['at'] - 1]['data'].get('pool', [])
             pool_swap |= any(on in pool for _, on in a['args']['substitutions'])
-    return {'match': name, 'from': T81_MATCHES[name][0], 'kind': handoff['fixture']['kind'], 'side': handoff['side'], 'answers': len(actions),
+    squads = [e['data']['national_squad'] for e in events if e['kind'] == 'decision' and 'national_squad' in e['data']]
+    return {'match': name, 'from': (T81_MATCHES | T82_MATCHES)[name][0], 'extras': len(handoff['options'].get('extra_players', [])),
+            'recruited': bool(squads) and set(squads[0]) != set(squads[-1]), 'kind': handoff['fixture']['kind'], 'side': handoff['side'], 'answers': len(actions),
             'refused_answers': sum(a.get('refused', False) for a in actions),
             'refused_by_game': sum(e['kind'] == 'decision' and bool(e['data'].get('refused')) for e in events),
             'given': sorted(given), 'pool_swap': pool_swap, 'captain_option': handoff['options'].get('captain') is not None,
@@ -349,27 +378,35 @@ def edit_row(name, folder, work):
             'differs': rust_differences(folder, work, log)}
 
 
-def edits_receipt(edits, out):
+def edits_receipt(edits, out, table=None, step=4):
     """Every scripted match in the Rust kit and once more in goal2's, from its record."""
     from original_match.port import tables as port_tables
     tables = port_tables.load(str(ROOT / '.cache' / 'T07-tables'))
     rec = R.Recorder()
     R.install(rec)
     rows = []
-    for name in T81_MATCHES:
+    for name in table or T81_MATCHES:
         folder = Path(edits) / name
         with tempfile.TemporaryDirectory() as tmp:
             row = edit_row(name, folder, Path(tmp))
         row['replay_differs'] = replay(folder, rec, tables)
         rows.append(row)
         print(name, row['differs'] or 'equal', row['replay_differs'] or 'replays', flush=True)
-    write_json(out, {'edits': rows})
+    write_json(out, {'edits': rows, **({'step': step} if step != 4 else {})})
 
 
 def edit_problems(data):
     rows = data['edits']
     found = [f"{r['match']}: Rust differs in {r['differs']}" for r in rows if r['differs']]
     found += [f"{r['match']}: goal2's replay differs in {r['replay_differs']}" for r in rows if r['replay_differs']]
+    if data.get('step') == 5:                                                     # T82's: the 22-player squad before kick-off
+        missing = sorted(set(T82_MATCHES) - {r['match'] for r in rows})
+        for what, seen in (('two extra places', any(r['extras'] == 2 for r in rows)), ('four extra places', any(r['extras'] == 4 for r in rows)),
+                           ('a player taken in from outside the squad', any(r['recruited'] for r in rows)),
+                           ('an answer both kits refuse', sum(r['refused_answers'] for r in rows) >= 1)):
+            if not seen:
+                found.append(f'missing: {what}')
+        return found + ([f'missing matches: {missing}'] if missing else [])
     missing = sorted(set(T81_MATCHES) - {r['match'] for r in rows})
     if missing:
         found.append(f'missing matches: {missing}')
@@ -697,8 +734,11 @@ if __name__ == '__main__':
         sys.exit(1 if bad else 0)
     elif args[0] == 'edits':                                  # edits RECORDS OUT [NAMES]: T81's matches, in goal2's kit
         record_edits(args[1], args[2], args[3:])
-    elif args[0] == 'edits-receipt':
-        edits_receipt(args[1], args[2])
+    elif args[0] == 'edits-receipt':                          # edits-receipt EDITS RECEIPT [--t82]
+        if '--t82' in args:
+            edits_receipt(args[1], args[2], T82_MATCHES, 5)
+        else:
+            edits_receipt(args[1], args[2])
     elif args[0] == 'chain':                                  # chain RECORDS RECEIPT
         found = []
         for career in CAREERS:
