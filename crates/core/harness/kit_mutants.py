@@ -284,7 +284,11 @@ def order(folder):
 def shows(binary, match, work):
     if (match / 'handoff.json').exists():                       # a career record (T79): the season's handoff, not a kit match
         career_record.CASE = binary
-        return bool(career_record.rust_differences(match, work, career_record.play_rust(match, work)))
+        try:
+            log = career_record.play_rust(match, work)
+        except subprocess.TimeoutExpired:                       # a fault that loops is caught
+            return True
+        return bool(career_record.rust_differences(match, work, log))
     try:
         log = match_receipt.play_kit(binary, match, work)
     except subprocess.TimeoutExpired:

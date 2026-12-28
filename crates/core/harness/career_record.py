@@ -141,7 +141,7 @@ def play_rust(folder, work):
             (work / name).write_bytes((folder / name).read_bytes())
     for name in ('rust.bin', 'rust-regs.json', 'rust-events.json', 'rust-result.json'):
         (work / name).unlink(missing_ok=True)
-    r = subprocess.run([str(CASE), '--career', str(work)], capture_output=True, text=True, timeout=1800)
+    r = subprocess.run([str(CASE), '--career', str(work)], capture_output=True, text=True, timeout=900)
     return r.stdout.strip() or r.stderr.strip()[-300:]
 
 
