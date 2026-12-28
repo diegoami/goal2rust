@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: diegoami/goal2
-          ref: e5067f18769577c5500bde5a0e2b9b16198248b7
+          ref: c01bdd28afeccfebc512238907e53a437e88576c
           path: goal2
       - uses: actions/setup-python@v5
         with:
