@@ -80,6 +80,22 @@ pub struct SelectState<'a> {
     pub pool_scroll: u16,
     pub pool_cursor: u16,
     pub club_position: &'a dyn Fn(u16) -> u8,
+    /// with a 22-player squad: put a wanted extra on the bench, and the squad and pool as they then are
+    pub ensure: Option<Ensure<'a>>,
+}
+
+/// `Match._ensure_selected(wanted, protected)`: None when nothing was changed.
+pub type Ensure<'a> = &'a mut dyn FnMut(u16, &[u16]) -> Result<Option<(Vec<u16>, Vec<u16>)>, String>;
+
+impl SelectState<'_> {
+    fn select(&mut self, wanted: u16, protected: &[u16]) -> Result<(), String> {
+        if let Some(ensure) = self.ensure.as_mut() {
+            if let Some((squad, pool)) = ensure(wanted, protected)? {
+                (self.squad, self.pool) = (squad, pool);
+            }
+        }
+        Ok(())
+    }
 }
 
 /// What the plan before kick-off keeps besides a visit's (`route_team.PreMatchPlan`): the swaps are made by DEA6 before play, and every
@@ -144,6 +160,9 @@ pub struct MenuPlan {
     name_entered: bool,
     name_returned: bool,
     pub pre: Option<Box<Pre>>,
+    /// whether a substitution is to stand requested when this visit ends, and whether Enter was pressed for it
+    request_goal: Option<bool>,
+    request_attempted: bool,
 }
 
 pub type Own = Vec<(u16, Vec<(u8, Option<bool>)>)>;
@@ -174,7 +193,33 @@ impl MenuPlan {
         MenuPlan { side, tactics: tactics.to_vec(), jobs, steps, in_screen: None, job: 0, sub_marked: false, presses: 0, in_own: false,
                    own_failed: false, done: vec![], refused: vec![], requested: false, menu_reads_after_play: 0, pending_check: None,
                    last_message: None, moves: 0, closed: false, edit_only: false, require_protected_mark: false, mark_status: 0, in_name: false,
-                   name_keys: VecDeque::new(), name_entered: false, name_returned: false, pre: None }
+                   name_keys: VecDeque::new(), name_entered: false, name_returned: false, pre: None, request_goal: None,
+                   request_attempted: false }
+    }
+
+    /// `request_substitution`: SELECT TEAM is visited for it, whatever else the answer asks.
+    pub fn request(&mut self, goal: bool) {
+        self.request_goal = Some(goal);
+        if !self.steps.contains(&Screen::Select) {
+            self.steps.insert(self.steps.len() - 1, Screen::Select);
+        }
+    }
+
+    /// `PreMatchPlan.reject_pool_selection`: the original refused to mark the requested pool player of a national squad.
+    pub fn reject_pool_selection(&mut self, message: &str) -> bool {
+        let marked = self.sub_marked && self.pending_check.is_none() && matches!(self.jobs.get(self.job), Some(Job::Sub(..)));
+        let Some(pre) = self.pre.as_mut().filter(|pre| pre.pool_pane && marked) else { return false };
+        (pre.expected_swap, pre.swap_observed) = (None, false);
+        self.next_job(Some(message.to_string()));
+        true
+    }
+
+    /// The incoming player of a swap before kick-off that has not yet been witnessed: (outgoing, incoming).
+    pub fn pending_swap(&self) -> Option<(u16, u16)> {
+        match self.pending_check {
+            Some(Job::Sub(off, on)) => Some((off, on)),
+            _ => None,
+        }
     }
 
     /// `PreMatchPlan`: the visit before kick-off. The position changes come before the own tactics and renames.
@@ -261,7 +306,19 @@ impl MenuPlan {
         self.presses = 0;
     }
 
-    pub fn select_key(&mut self, s: &SelectState) -> Result<u8, String> {
+    pub fn select_key(&mut self, s: &mut SelectState) -> Result<u8, String> {
+        if let Some(goal) = self.request_goal {
+            // Enter toggles the latch when swaps are not allowed; no player is paired
+            if s.allowed != 0 {
+                return Err("standalone request reached a substitution-enabled SELECT TEAM".to_string());
+            }
+            if !self.request_attempted && (s.request != 0) != goal {
+                self.request_attempted = true;
+                return Ok(self.act(ENTER));
+            }
+            // one Enter also bounds a refusal with no substitution left: the next decision shows the byte
+            self.request_goal = None;
+        }
         if self.pre.is_some() {
             return self.pre_select_key(s);
         }
@@ -294,6 +351,10 @@ impl MenuPlan {
                 Job::Sub(_, on) if self.sub_marked => on,
                 _ => player,
             };
+            if !s.squad.contains(&want) {
+                let protected: Vec<u16> = if is_sub { vec![player] } else { vec![] };
+                s.select(want, &protected)?;
+            }
             let Some(index) = s.squad.iter().position(|&w| w == want) else {
                 self.next_job(Some(format!("player {want} is not in the squad")));
                 continue;
@@ -463,7 +524,7 @@ impl MenuPlan {
         Ok(None)
     }
 
-    fn pre_select_key(&mut self, s: &SelectState) -> Result<u8, String> {
+    fn pre_select_key(&mut self, s: &mut SelectState) -> Result<u8, String> {
         if self.pre().position_visit.is_some() {
             let pre = self.pre();
             if !pre.position_observed {
@@ -500,6 +561,16 @@ impl MenuPlan {
             return Ok(self.act(ESC));
         }
         let job = self.jobs[self.job].clone();
+        let wanted = match job {
+            Job::Sub(off, on) => vec![off, on],
+            _ => vec![job.player()],
+        };
+        for &word in &wanted {
+            if !s.squad.contains(&word) {
+                let protected: Vec<u16> = wanted.iter().copied().filter(|&w| w != word && s.squad.contains(&w)).collect();
+                s.select(word, &protected)?;
+            }
+        }
         match job {
             Job::Position(player, goal) => {
                 if let Some(key) = self.reach(s, player, "position")? {
@@ -765,8 +836,9 @@ mod tests {
 
     fn squad_key(plan: &mut MenuPlan) -> Result<u8, String> {
         let position = |_| 3;
-        plan.select_key(&SelectState { cursor: 2, squad: vec![4, 5], allowed: 1, request: 0, subs_left: 2, position: &position, pool: vec![],
-                                       pool_scroll: 0, pool_cursor: 0, club_position: &position })
+        plan.select_key(&mut SelectState { cursor: 2, squad: vec![4, 5], allowed: 1, request: 0, subs_left: 2, position: &position, pool: vec![],
+                                       pool_scroll: 0, pool_cursor: 0, club_position: &position,
+                                       ensure: None })
     }
 
     #[test]
