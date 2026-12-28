@@ -1,6 +1,6 @@
 """T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
 
-    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80|--t81]   run (that task's list) (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80|--t81|--t82]   run (that task's list) (in a tree of its own: it edits the sources)
     python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
 
 MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
@@ -148,8 +148,8 @@ T78_MUTANTS = [
     (K, 'recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());', '', 'result: the names not recorded'),
     (K, '&& (allowed || (given("names") && !any(', '&& (allowed || (false && !any(', 'refusal: names alone at a closed bench'),
     (K, 'let paused_tactics = (pause || context == "extra_time") && (tactics_given || given("names"))', 'let paused_tactics = (pause || context == "extra_time") && (tactics_given)', 'refusal: names not an edit at a pause'),
-    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || pause) || play_on {', 'refusal: any edit at a pause'),
-    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) {', 'refusal: an edit with a quick result'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || request.is_some()) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || request.is_some() || pause) || play_on {', 'refusal: any edit at a pause'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || request.is_some()) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || request.is_some()) {', 'refusal: an edit with a quick result'),
     (K, 'if p == 0 || !managed.contains(&p) || !v.as_u64().is_some_and(|c| c <= 13) {', 'if p == 0 || !managed.contains(&p) {', 'refusal: any position code at a pause'),
     (K, 'if p == 0 || !personal_squad.contains(&p) || position < 2 ||', 'if p == 0 || !personal_squad.contains(&p) ||', 'refusal: the keeper marks'),
     (K, 'if p == 0 || names.iter().any(|(q, _)| *q == p) || !(squad.contains(&p) || (before_kick_off && pool.contains(&p))) {', 'if p == 0 {', 'refusal: any player renamed'),
@@ -238,7 +238,37 @@ T81_MUTANTS = [
 ]
 
 
-LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS, T81_MUTANTS)
+T82_MUTANTS = [
+    # -- the request
+    (S, 'if !self.request_attempted && (s.request != 0) != goal {', 'if !self.request_attempted {', 'request: Enter pressed when it already stands'),
+    (S, 'self.request_attempted = true;\n                return Ok(self.act(ENTER));', 'self.request_attempted = true;\n                return Ok(self.act(ESC));',
+     'request: the wrong key'),
+    (K, 'plan.request(goal);', 'let _ = goal;', 'request: not made'),
+    (K, 'let ordinary = self.opts.substitution_control && context == "pause"', 'let ordinary = context == "pause"', 'request: taken without the offers'),
+    (K, '&& !["substitutions", "positions", "marking", "own_tactics", "names"].iter().any(|k| !empty(k))\n                    && !map.get("quick")',
+     '&& !map.get("quick")', 'request: taken with a player edit'),
+    (K, 'recorded["request_substitution"] = json!(goal);', '', 'request: not recorded'),
+    # -- the 22-player squad
+    (K, 'Ok(Some(core.iter().chain(extras).copied().collect()))', 'Ok(Some(core.iter().copied().collect()))', 'extras: the roster without them'),
+    (K, 'if self.st.national_roster.is_some() {\n            data.insert("national_squad"', 'if false {\n            data.insert("national_squad"',
+     "extras: the decision's squad not shown"),
+    (K, 'let squad = self.selected_squad()?;\n        if self.st.national_roster', 'let squad = self.squad(self.managed)?;\n        if self.st.national_roster',
+     'extras: a decision without them'),
+    (K, 'let squad = self.selected_squad()?;\n        // at a configured edit', 'let squad = self.squad(self.managed)?;\n        // at a configured edit',
+     'extras: an answer may not name them'),
+    (K, 'let choices: Vec<usize> = (11..20).rev()', 'let choices: Vec<usize> = (11..20)', 'extras: the first bench place, not the last'),
+    (K, 'if !self.available(core[i])? {\n                    slot', 'if false {\n                    slot', 'extras: the unavailable not replaced first'),
+    (K, '.filter(|&i| !protected.contains(&core[i])).collect();', '.collect();', 'extras: the player wanted with him displaced'),
+    (K, 'self.declare("extended selected bench input: displaced word", pool_at, &old.to_le_bytes())?;', '', "extras: the displaced not put in the pool"),
+    (K, 'if self.st.national_roster.is_some() {\n            pool.retain', 'if false {\n            pool.retain', 'extras: a selected extra also a pool player'),
+    (K, 'Some(i) => self.st.national_roster.as_mut().expect("checked")[i] = on,', 'Some(_) => {}', 'extras: a player taken in not selected'),
+    (K, 'result["national_squad_after"] = json!(self.selected_squad()?);', '', "extras: the result's squad"),
+    (S, 's.select(word, &protected)?;', '', 'extras: none brought to the bench before kick-off'),
+    (S, 's.select(want, &protected)?;', '', 'extras: none brought to the bench at a stopped menu'),
+]
+
+
+LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS, T81_MUTANTS, T82_MUTANTS)
 
 
 def list_of(rows):
@@ -248,7 +278,7 @@ def list_of(rows):
 
 def check(paths):
     problems = []
-    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS + T81_MUTANTS:
+    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS + T81_MUTANTS + T82_MUTANTS:
         if (CRATE / file).read_text().count(old) != 1:
             problems.append(f'{what}: its text does not occur once')
     for path in paths:
@@ -273,7 +303,7 @@ def build():
 def order(folder):
     """The matches tried first: T76's own, then the knockout and the set-piece taker, then quick ones, then the rest."""
     name = folder.name
-    if name.startswith('kit-') or name == 'edit-each':          # edit-each: T81's widest script
+    if name.startswith('kit-') or name in ('edit-each', 'extra-each'):          # the widest scripts of T81 and T82
         return 0, name
     for k, start in enumerate(('knockout', 'S_set-piece', 'R_quick', 'S_', 'O8', 'F40'), 1):
         if name.startswith(start):
@@ -327,6 +357,6 @@ def run(matches, out, part, faults=MUTANTS):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80', '--t81')]
-    faults = next((f for flag, f in (('--t78', T78_MUTANTS), ('--t80', T80_MUTANTS), ('--t81', T81_MUTANTS)) if flag in sys.argv), MUTANTS)
+    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80', '--t81', '--t82')]
+    faults = next((f for flag, f in (('--t78', T78_MUTANTS), ('--t80', T80_MUTANTS), ('--t81', T81_MUTANTS), ('--t82', T82_MUTANTS)) if flag in sys.argv), MUTANTS)
     run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', faults)

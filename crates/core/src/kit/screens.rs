@@ -885,4 +885,37 @@ mod tests {
         assert!(plan.observe_mark_visit(6, 64, 9).unwrap_err().contains("witness"));
         assert!(plan.observe_mark_visit(8, 64, 9).is_ok());                    // a player with no mark asked for
     }
+
+    #[test]
+    fn a_refused_pool_player_of_a_national_squad_gives_up_that_swap_only() {
+        let swaps = [(1, 9), (2, 8)];
+        let visit = || MenuPlan::before_kick_off(0, &[], &swaps, &[], &[], &vec![], &[]);
+        let mut plan = visit();
+        assert!(!plan.reject_pool_selection("no"));                       // nothing is marked in the pool
+        plan.sub_marked = true;
+        assert!(!plan.reject_pool_selection("no"));                       // marked, but in the squad pane
+        plan.pre.as_mut().unwrap().pool_pane = true;
+        assert!(plan.reject_pool_selection("cannot alter squad during a tour"));
+        assert_eq!((plan.job, plan.sub_marked, plan.refused.len()), (1, false, 1));
+        let mut stopped = MenuPlan::new(0, &[], &swaps, &[], &[], &vec![], &[]);
+        stopped.sub_marked = true;
+        assert!(!stopped.reject_pool_selection("no"));                    // only the plan before kick-off has a pool pane
+    }
+
+    #[test]
+    fn a_request_visits_select_team_presses_enter_once_and_not_at_all_when_it_stands() {
+        let position = |_| 3;
+        for (standing, goal, key) in [(0, true, screens_enter()), (1, true, ESC), (1, false, screens_enter()), (0, false, ESC)] {
+            let mut plan = MenuPlan::new(0, &[], &[], &[], &[], &vec![], &[]);
+            plan.request(goal);
+            assert_eq!(plan.steps, [Screen::Select, Screen::Play]);
+            let state = || SelectState { cursor: 1, squad: vec![4], allowed: 0, request: standing, subs_left: 2, position: &position,
+                                         pool: vec![], pool_scroll: 0, pool_cursor: 0, club_position: &position, ensure: None };
+            assert_eq!(plan.select_key(&mut state()), Ok(key), "{standing} {goal}");
+        }
+    }
+
+    fn screens_enter() -> u8 {
+        ENTER
+    }
 }

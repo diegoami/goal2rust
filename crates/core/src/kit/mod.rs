@@ -2896,7 +2896,7 @@ mod tests {
             "substitution_control": true, "pre_match_edits": true, "post_match_review": true, "substitutions": 5, "captain": 7})).unwrap();
         assert!(o.ticks && o.live_players && o.substitution_control && o.pre_match_edits && o.post_match_review);
         assert_eq!((o.substitutions, o.captain), (Some([5, 5]), Some(7)));
-        for (key, value) in [("extra_players", json!([1])), ("seed", json!(1)), ("tail", json!(true))] {
+        for (key, value) in [("seed", json!(1)), ("tail", json!(true))] {
             let e = Options::route_config(&json!({key: value})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
@@ -2965,6 +2965,19 @@ mod tests {
         let (image, entry) = entered();                 // the squad of the made-up memory is all zeros
         let e = Kit::route_entry(image, &entry, Options { captain: Some(7), ..Options::default() }).err().expect("taken");
         assert!(e.contains("captain"), "{e}");
+    }
+
+    #[test]
+    fn extra_players_are_up_to_four_distinct_words() {
+        let read = |words: Value| Options::from_json(&json!({"extra_players": words})).map(|o| o.extra_players);
+        assert_eq!(read(json!([5, 6, 7, 8])), Ok(vec![5, 6, 7, 8]));
+        assert_eq!(read(Value::Null), Ok(vec![]));
+        for bad in [json!([1, 2, 3, 4, 5]), json!([5, 5]), json!([0]), json!([3061]), json!(["5"]), json!(5)] {
+            assert!(read(bad.clone()).is_err(), "{bad}");
+        }
+        let (image, entry) = entered();                 // the squad of the made-up memory is all zeros
+        let e = Kit::route_entry(image, &entry, Options { extra_players: vec![5], ..Options::default() }).err().expect("taken");
+        assert!(e.contains("extra_players"), "{e}");
     }
 
     #[test]
