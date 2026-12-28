@@ -43,7 +43,7 @@ const SITE_NAME_KEY: &str = "214B:112B"; // 214B:1086's key read: the name edito
 const KP_NAME: &str = "214B:0DB9"; // the editor's wait for a key
 const INITIALS_PTR: u16 = 0x9B70; // far pointer to the players' initials, one byte a word
 /// The decisions whose team menu opens SELECT TEAM, where F2 renames (a pre-match rename needs pre-match edits, not translated).
-const NAME_CONTEXTS: [&str; 4] = ["half_time", "substitution", "pause", "extra_time"];
+const NAME_CONTEXTS: [&str; 5] = ["pre_match", "half_time", "substitution", "pause", "extra_time"];
 const KP_POLL: &str = "0791:93C2";
 const KP_WAIT: &str = "0791:CC54";
 const KP_PROMPT: &str = "0791:CEDE";
@@ -54,6 +54,7 @@ const STATUS: usize = 0x10;
 const PLAYER_POSITION: usize = 0x06;
 const PLAYER_ENERGY: usize = 0x0E;
 const OWN_TACTICS: usize = 0x0F;
+const PLAYER_STATUS: usize = 0x10;
 const SUSPENDED: u8 = 0x80;
 const SENT_OFF: u8 = 0x20;
 const CARRIED_BOOKING: u8 = 0x08;
@@ -100,6 +101,13 @@ enum Hook {
     TakerAccepted,
     NameEntry,
     NameReturn,
+    PreSwap,
+    PrePositionEntry,
+    PrePosition,
+    PreOwnEntry,
+    PreOwn,
+    PreMarkEntry,
+    PreMarkReturn,
     Tick,
     Play,
     Played,
@@ -228,7 +236,7 @@ impl Options {
 }
 
 impl Options {
-    /// `Match.configure_route_entry`'s keyword arguments. The captain's choice and the 22-player squad are not translated.
+    /// `Match.configure_route_entry`'s keyword arguments. The 22-player squad is not translated.
     pub fn route_config(v: &Value) -> Result<Options, String> {
         let map = v.as_object().ok_or("options: an object")?;
         let mut rest = map.clone();
@@ -238,12 +246,12 @@ impl Options {
         };
         let pre_match_edits = flag(&mut rest, "pre_match_edits")?;
         let post_match_review = flag(&mut rest, "post_match_review")?;
-        for key in ["captain", "extra_players"] {
+        for key in ["extra_players"] {
             if rest.remove(key).is_some_and(|x| !x.is_null()) {
                 return Err(format!("the Rust kit does not translate the option `{key}` at a route entry"));
             }
         }
-        if let Some(key) = rest.keys().find(|k| !["substitutions", "ticks", "record_draws", "set_piece", "live_players", "substitution_control"].contains(&k.as_str())) {
+        if let Some(key) = rest.keys().find(|k| !["substitutions", "ticks", "record_draws", "set_piece", "live_players", "substitution_control", "captain"].contains(&k.as_str())) {
             return Err(format!("`{key}` is no option of a route entry"));
         }
         let mut o = Options::from_json(&Value::Object(rest))?;
@@ -276,8 +284,8 @@ impl Event {
 }
 
 /// The arguments of `Match.answer` the kit translates.
-const ANSWERS: [&str; 13] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker",
-                             "edit_only", "names", "opportunity", "post_match_exit"];
+const ANSWERS: [&str; 14] = ["substitutions", "tactics", "positions", "marking", "own_tactics", "quick", "speed", "shootout_order", "taker",
+                             "edit_only", "names", "opportunity", "post_match_exit", "captain"];
 
 /// An answer's arguments; one the kit does not translate is refused, whatever the match is waiting for.
 fn answer_keys(args: &Value) -> Result<&Map<String, Value>, String> {
@@ -294,7 +302,8 @@ struct Answer {
     substitutions: Vec<(u16, u16)>,
     tactics: Vec<(u8, bool)>,
     positions: Vec<(u16, u16)>,
-    marking: Vec<(u16, u16)>,
+    /// None: the default target, given before kick-off
+    marking: Vec<(u16, Option<u16>)>,
     own: Own,
     quick: bool,
     speed: Option<u8>,
@@ -375,6 +384,8 @@ struct State {
     board: Option<Value>,
     ticks: u64,
     kickoff_seed: Option<u16>,
+    /// the captain chosen at the decision before kick-off, over the configured one; Some(None) is the original's own
+    kickoff_captain: Option<Option<u16>>,
     live: bool,
     pending: Vec<Pending>,
     goals: Vec<Value>,
@@ -594,9 +605,15 @@ impl Kit {
             return Err("route entry managed country does not match its existing manager".to_string());
         }
         (o.first, o.second, o.index, o.kind, o.tail) = (entry.first, entry.second, Some(index), entry.kind, false);
-        (o.managed, o.captain, o.seed, o.delay_byte, o.players, o.countries) = (Some(managed), None, None, None, None, None);
+        let captain = o.captain;
+        (o.managed, o.seed, o.delay_byte, o.players, o.countries) = (Some(managed), None, None, None, None);
         kit.managed = managed;
         kit.side = if managed == entry.first { Some(0) } else if managed == entry.second { Some(1) } else { None };
+        if let Some(captain) = captain {
+            if kit.side.is_none() || !kit.squad(managed)?[..11].contains(&captain) {
+                return Err("route entry captain must belong to the current managed eleven".to_string());
+            }
+        }
         kit.fixture_ptr = (segment, u32::from(offset));
         kit.opts = o;
         kit.session()?;
@@ -616,6 +633,8 @@ impl Kit {
             ("214B:0723", Hook::KeyPressed), ("214B:08DD", Hook::ReadKey), ("0791:ED8A", Hook::TeamMenu), ("0791:7FCF", Hook::Notice),
             ("0791:CC7B", Hook::Prompt), ("0791:CC2E", Hook::Wait), ("0791:D010", Hook::TakerAccepted), ("0791:970C", Hook::Tick),
             ("1771:4859", Hook::NameEntry), ("0791:E700", Hook::NameReturn),
+            ("0791:DF29", Hook::PreSwap), ("1771:4952", Hook::PrePositionEntry), ("0791:E72A", Hook::PrePosition),
+            ("1771:4B61", Hook::PreOwnEntry), ("0791:E75D", Hook::PreOwn), ("1771:49B8", Hook::PreMarkEntry), ("1771:4C2B", Hook::PreMarkReturn),
             ("0791:F098", Hook::Play), ("0791:F2E3", Hook::Played), ("214B:1765", Hook::Message), ("0791:A10A", Hook::Shootout),
             ("0791:A006", Hook::Kick), ("0791:A1EF", Hook::Kicked), ("000E:05F6", Hook::WaitFamily), ("000E:0572", Hook::WaitFamily),
             ("000E:04F5", Hook::WaitFamily), ("000E:045D", Hook::WaitFamily), ("0791:798D", Hook::Candidate(Card::Booking)),
@@ -1104,6 +1123,8 @@ impl Kit {
             Hook::TakerAccepted => self.on_taker_accepted(replay),
             Hook::NameEntry => self.on_name_entry(replay),
             Hook::NameReturn => self.on_name_return(replay),
+            Hook::PreSwap | Hook::PrePositionEntry | Hook::PrePosition | Hook::PreOwnEntry | Hook::PreOwn | Hook::PreMarkEntry
+            | Hook::PreMarkReturn => self.on_pre_match(hook, replay),
             Hook::Tick => self.on_tick(replay),
             Hook::Play => self.on_play(replay),
             Hook::Played => {
@@ -1274,7 +1295,17 @@ impl Kit {
             let (cursor, allowed, request, subs_left) = (self.rd(screens::SELECT_CURSOR, 2)? as u16, self.rd(screens::SUBS_ALLOWED, 1)? as u16,
                                                          self.rd(screens::SUBS_REQUEST, 1)? as u16, self.rd(screens::SUBS_LEFT + u16::from(side), 1)? as u16);
             let position = |p: u16| self.memory.get(base as usize + PLAYER_SIZE * usize::from(p) + PLAYER_POSITION).copied().unwrap_or(0);
-            let key = plan.select_key(&SelectState { cursor, squad, allowed, request, subs_left, position: &position });
+            // before kick-off the plan drives the pool pane too: its scroll (+0x52) and cursor (+0x5E) words of the current manager
+            let (pool, pool_scroll, pool_cursor) = if plan.pre.is_some() {
+                let manager = self.far(GAME_PTR)?;
+                let at = manager + 2 * u32::from(self.byte(manager + 1)?);
+                (self.pool()?, self.word_at(at + 0x52)?, self.word_at(at + 0x5E)?)
+            } else {
+                (vec![], 0, 0)
+            };
+            let club_position = |p: u16| self.memory.get(base as usize + PLAYER_SIZE * usize::from(p) + 7).copied().unwrap_or(0);
+            let key = plan.select_key(&SelectState { cursor, squad, allowed, request, subs_left, position: &position, pool, pool_scroll,
+                                                     pool_cursor, club_position: &club_position });
             let edit_done = plan.edit_only && key == Ok(screens::ESC);
             self.menu = Some(plan);
             if edit_done {
@@ -1353,10 +1384,71 @@ impl Kit {
 
     fn plan_of(&self, a: &Answer) -> MenuPlan {
         let side = self.side.expect("a decision is a managed side's");
-        let mut plan = MenuPlan::new(side, &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own, &a.names);
+        let mut plan = if self.st.menu_context.as_deref() == Some("pre_match") && self.opts.pre_match_edits {
+            MenuPlan::before_kick_off(side, &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own, &a.names)
+        } else {
+            MenuPlan::new(side, &a.tactics, &a.substitutions, &a.positions, &a.marking, &a.own, &a.names)
+        };
         plan.edit_only = a.edit_only;
         plan.require_protected_mark = a.edit_only && self.st.menu_context.as_deref() == Some("pause");
         plan
+    }
+
+    // -- what the plan before kick-off watches ------------------------------------------------------------
+    /// The original's own routines make each change the plan asked for; their entries and returns are read, never written.
+    fn on_pre_match(&mut self, hook: Hook, replay: bool) -> Result<(), String> {
+        if replay || self.st.menu_context.as_deref() != Some("pre_match") || !self.menu.as_ref().is_some_and(|m| m.pre.is_some()) {
+            return Ok(());
+        }
+        let mut plan = self.menu.take().expect("checked");
+        let seen = self.watch_pre_match(hook, &mut plan);
+        self.menu = Some(plan);
+        seen
+    }
+
+    fn watch_pre_match(&mut self, hook: Hook, plan: &mut MenuPlan) -> Result<(), String> {
+        let seen = match hook {
+            // DF29: the word swap has returned, its sort has not run
+            Hook::PreSwap => plan.observe_swap(&self.squad(self.managed)?, &self.pool()?),
+            // 4952's far entry: the player at SP+4
+            Hook::PrePositionEntry => plan.observe_position_entry(self.stack_word(4)?, self.rd(KEY, 1)? as u8),
+            // after the call the discarded player is still at SP-2
+            Hook::PrePosition => {
+                let player = self.stack_word(-2)?;
+                plan.observe_position(player, self.player(player, PLAYER_POSITION)?, self.rd(KEY, 1)? as u8)
+            }
+            // 4B61's far arguments: the pane at SP+4, the player at SP+6
+            Hook::PreOwnEntry => {
+                let player = self.stack_word(6)?;
+                plan.observe_own_entry(player, (self.stack_word(4)? & 0xFF) as u8, self.rd(KEY, 1)? as u8, self.player(player, OWN_TACTICS)?)
+            }
+            Hook::PreOwn => {
+                let player = self.stack_word(-2)?;
+                let country = self.player(player, 0)?;
+                let default = self.byte(self.country(u16::from(country))? + TACTICS as u32)?;
+                let (pane, own, key) = ((self.stack_word(-4)? & 0xFF) as u8, self.player(player, OWN_TACTICS)?, self.rd(KEY, 1)? as u8);
+                plan.observe_own(player, pane, own, key, default).and_then(|()| {
+                    let squad = self.squad(self.managed)?;
+                    let side = u16::from(self.side.expect("a plan is a managed side's"));
+                    let word = match squad.iter().position(|&w| w == player) {
+                        Some(i) => self.rd(screens::MARKING - 2 + 0x28 * side + 2 * (i as u16 + 1), 2)? as u16,
+                        None => 0,
+                    };
+                    plan.observe_mark_visit(player, self.player(player, PLAYER_STATUS)?, word)
+                })
+            }
+            // 49B8's near entry: the parent's BP at SP+2; its return: BP restored
+            Hook::PreMarkEntry | Hook::PreMarkReturn => {
+                let entry = matches!(hook, Hook::PreMarkEntry);
+                let bp = if entry { u32::from(self.stack_word(2)?) } else { self.sreg(EBP) };
+                let player = self.frame_word(bp, 8)?;
+                let pane = (self.frame_word(bp, 6)? & 0xFF) as u8;
+                let (key, row) = (self.rd(KEY, 1)? as u8, self.rd(screens::OWN_ROW, 2)? as u16);
+                if entry { plan.observe_mark_entry(player, pane, key, row) } else { plan.observe_mark_return(player, pane, key, row) }
+            }
+            _ => unreachable!("not a watch point before kick-off"),
+        };
+        seen.map_err(|e| self.fail(&e))
     }
 
     // -- the name editor ----------------------------------------------------------------------------------
@@ -1507,7 +1599,7 @@ impl Kit {
         for (job, why) in refused {
             let target = match &job {
                 screens::Job::Sub(_, on) => json!(on),
-                screens::Job::Position(_, code) => json!(code),
+                screens::Job::Position(_, code) => if *code == screens::CLUB { json!("club") } else { json!(code) },
                 screens::Job::Own(_, _, mark) => json!(mark),
                 screens::Job::Name(_, text) => json!(text),
             };
@@ -1526,6 +1618,7 @@ impl Kit {
         for job in done {
             match job {
                 screens::Job::Position(p, code) => {
+                    let code = if code == screens::CLUB { u16::from(self.player(p, PLAYER_POSITION)?) } else { code };
                     let name = self.name(p)?;
                     self.emit("position", json!({"player": p, "name": name, "position": code}))?;
                 }
@@ -1714,7 +1807,8 @@ impl Kit {
 
     fn captain_key(&mut self) -> Result<u8, String> {
         let Some(p) = self.st.prompt.clone() else { return Err(self.fail("a key read at the captain prompt the kit did not ask for")) };
-        let want = if p.role == 1 { if p.initial { self.opts.captain } else { None } } else { p.target };
+        let initial = self.st.kickoff_captain.unwrap_or(self.opts.captain);
+        let want = if p.role == 1 { if p.initial { initial } else { None } } else { p.target };
         if let Some(want) = want {
             let slot = self.squad(self.managed)?.iter().position(|&w| w == want).ok_or("the wanted player is not in the squad")? as u16 + 1;
             let here = self.frame_word(self.sreg(EBP), screens::PROMPT_SLOT_BP)?;
@@ -2320,7 +2414,7 @@ impl Kit {
         if map.get("names").is_some_and(|v| !v.is_null() && !v.is_object()) {
             return Err("names needs a {player word: text} map".to_string());
         }
-        if !empty("names") && (!edit_only || !NAME_CONTEXTS.contains(&context.as_str())) {
+        if !empty("names") && (!edit_only || !NAME_CONTEXTS.contains(&context.as_str()) || (context == "pre_match" && !self.opts.pre_match_edits)) {
             return Err(format!("names (F2) need edit_only at a stopped team menu of {}, not at {context}", NAME_CONTEXTS.join(", ")));
         }
         // anything but the one answer: a tactics map, a speed, a taker or an order counts even when empty
@@ -2334,6 +2428,30 @@ impl Kit {
             self.st.answer = Some(Answer::default());
             self.st.waiting = None;
             return Ok(());
+        }
+        let mut captain = None;
+        if let Some(chosen) = map.get("captain") {
+            let tactics = match map.get("tactics") {
+                None | Some(Value::Null) => true,
+                Some(Value::Object(o)) => o.is_empty(),
+                Some(_) => false,
+            };
+            if context != "pre_match" || !self.opts.pre_match_edits || edit_only || !tactics || map.get("quick").is_some_and(truth)
+                || ["substitutions", "positions", "marking", "own_tactics", "names"].iter().any(|k| !empty(k))
+                || ["speed", "taker", "shootout_order", "opportunity"].iter().any(|k| !matches!(map.get(*k), None | Some(Value::Null)))
+            {
+                return Err("captain is a configured pre-match Play input only, without other changes".to_string());
+            }
+            captain = Some(match chosen {
+                Value::Null => None,
+                v => {
+                    let w = player(v)?;
+                    if !self.squad(self.managed)?[..11].contains(&w) || !self.available(w)? {
+                        return Err("captain must be an available player of the current managed eleven".to_string());
+                    }
+                    Some(w)
+                }
+            });
         }
         if context == "substitution_opportunity" || !matches!(map.get("opportunity"), None | Some(Value::Null)) {
             let response = map.get("opportunity").and_then(Value::as_str).unwrap_or("");
@@ -2350,9 +2468,6 @@ impl Kit {
             self.st.decisions.push(json!({"context": context, "minute": self.st.minute, "answer": {"opportunity": response}}));
             self.st.waiting = None;
             return Ok(());
-        }
-        if context == "pre_match" && ["substitutions", "tactics", "positions", "marking", "own_tactics", "edit_only", "names"].iter().any(|k| !empty(k)) {
-            return Err("the Rust kit does not translate edits before kick-off".to_string());
         }
         if context == "set_piece" {
             if others("taker") {
@@ -2437,9 +2552,11 @@ impl Kit {
             }
             let legal_bench = (context == "half_time" || context == "substitution")
                 && (allowed || (given("names") && !any(&["substitutions", "positions", "marking", "own_tactics"])));
+            let pre_match = context == "pre_match" && self.opts.pre_match_edits
+                && (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking", "names"]));
             let play_on = map.get("quick").is_some_and(truth) || !matches!(map.get("speed"), None | Some(Value::Null));
-            if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {
-                return Err("edit_only needs a legal stopped bench or a supported paused-menu edit, without play-on inputs".to_string());
+            if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {
+                return Err("edit_only needs a legal stopped bench, a supported paused-menu edit or a configured pre-match edit, without play-on inputs".to_string());
             }
         }
         let tactics: Vec<(u8, bool)> = match map.get("tactics") {
@@ -2457,47 +2574,90 @@ impl Kit {
             Some(v) => Some(v.as_u64().filter(|&s| s <= 5).ok_or("speed is 0..5")? as u8),
         };
         let squad = self.squad(self.managed)?;
+        // at a configured edit before kick-off the incoming player may also be of the made pool, and either block of the twenty
+        let before_kick_off = edit_only && context == "pre_match" && self.opts.pre_match_edits;
+        let pool = if before_kick_off { self.pool()? } else { vec![] };
+        let (mut live_squad, mut live_pool) = (squad.clone(), pool.clone());
         let mut substitutions = vec![];
         for pair in list(map.get("substitutions"))? {
             let (off, on) = (player(&pair[0])?, player(&pair[1])?);
-            if !squad[..11].contains(&off) || !squad[11..].contains(&on) {
-                return Err(format!("substitution ({off}, {on}): the first must be in the eleven, the second on the bench"));
+            if before_kick_off {
+                // membership is followed on copies, so that a bad later pair consumes none of the batch
+                let i = live_squad.iter().position(|&w| w == off);
+                let (j, k) = (live_squad.iter().position(|&w| w == on), live_pool.iter().position(|&w| w == on));
+                match (i, j, k) {
+                    (Some(i), Some(j), _) if on != 0 && off != on => live_squad.swap(i, j),
+                    (Some(i), None, Some(k)) if on != 0 && off != on => std::mem::swap(&mut live_squad[i], &mut live_pool[k]),
+                    _ => return Err(format!("pre-match swap ({off}, {on}): distinct current squad/pool words, outgoing in the squad and incoming nonzero")),
+                }
+            } else if !squad[..11].contains(&off) || !squad[11..].contains(&on) {
+                return Err(format!("substitution ({off}, {on}): the first must be in the eleven, the second on the bench or, at a pre-match edit, in the pool"));
             }
             substitutions.push((off, on));
         }
         let side = self.side.ok_or("no managed side")?;
-        if context == "pre_match" && ["positions", "own_tactics", "marking"].iter().any(|k| !empty(k)) {
+        if context == "pre_match" && ["positions", "own_tactics", "marking"].iter().any(|k| !empty(k)) && !before_kick_off {
             return Err("pre-match personal inputs need configured edit_only".to_string());
         }
+        // a squad or pool word of a map of the answer
+        let is_map = |key: &str| matches!(map.get(key), None | Some(Value::Null) | Some(Value::Object(_)));
         let mut positions = vec![];
+        if before_kick_off && !is_map("positions") {
+            return Err("pre-match positions need a player map".to_string());
+        }
         for (k, v) in entries(map.get("positions"))? {
-            let (p, c) = (key_number(&k, 0xFFFF)? as u16, v.as_u64().filter(|&c| c <= 13));
-            match c {
-                Some(c) if squad.contains(&p) => positions.push((p, c as u16)),
-                _ => return Err("positions: {player of the managed squad: position code 0..13}".to_string()),
+            let p = key_number(&k, 0xFFFF)? as u16;
+            let code = match v.as_u64().filter(|&c| c <= 13) {
+                Some(c) => Some(c as u16),
+                None if before_kick_off && v.as_str() == Some("club") => Some(screens::CLUB),
+                None => None,
+            };
+            let member = squad.contains(&p) || (before_kick_off && p != 0 && pool.contains(&p));
+            match code {
+                Some(c) if member && (!before_kick_off || p != 0) => positions.push((p, c)),
+                _ => return Err("positions: {player of the managed squad (before kick-off, or pool): position code 0..13, or club}".to_string()),
             }
         }
         let other = self.squad(if side == 0 { self.opts.second } else { self.opts.first })?;
+        let personal = before_kick_off || paused_personal;
+        let personal_squad = if paused_personal { squad.clone() } else { live_squad.clone() };
         let mut marking = vec![];
+        if personal && !is_map("marking") {
+            return Err("marking needs a player map".to_string());
+        }
         for (k, v) in entries(map.get("marking"))? {
-            let (p, o) = (key_number(&k, 0xFFFF)? as u16, player(&v)?);
-            if paused_personal {
-                let position = if squad.contains(&p) { self.player(p, PLAYER_POSITION)? } else { 0 };
-                if p == 0 || !squad.contains(&p) || position < 2 || !self.available(p)? || self.rd(0x0C1E, 1)? == 0 {
+            let p = key_number(&k, 0xFFFF)? as u16;
+            let o = if before_kick_off && v.is_null() { None } else { Some(player(&v)?) };
+            if personal {
+                let position = if !personal_squad.contains(&p) {
+                    0
+                } else {
+                    match positions.iter().find(|(q, _)| *q == p) {
+                        Some(&(_, screens::CLUB)) => self.player(p, 7)?,
+                        Some(&(_, code)) => code as u8,
+                        None => self.player(p, PLAYER_POSITION)?,
+                    }
+                };
+                if p == 0 || !personal_squad.contains(&p) || position < 2 || !self.available(p)? || self.rd(0x0C1E, 1)? == 0 {
                     return Err("marking needs an available outfield squad player during setup".to_string());
                 }
-                if o != 0 && (!other[1..11].contains(&o) || !self.available(o)?) {
-                    return Err("marking target is outside available opponent slots 2..11".to_string());
+                if let Some(o) = o.filter(|&o| o != 0) {
+                    if !other[1..11].contains(&o) || !self.available(o)? {
+                        return Err("marking target is outside available opponent slots 2..11".to_string());
+                    }
                 }
-            } else if !squad[..11].contains(&p) || (o != 0 && !other[..11].contains(&o)) {
+            } else if !squad[..11].contains(&p) || o.is_some_and(|o| o != 0 && !other[..11].contains(&o)) {
                 return Err("marking: {player of the managed eleven: an opponent of their eleven, or 0}".to_string());
             }
             marking.push((p, o));
         }
         let mut own: Own = vec![];
+        if personal && !is_map("own_tactics") {
+            return Err("own tactics need a player map".to_string());
+        }
         for (k, v) in entries(map.get("own_tactics"))? {
             let p = key_number(&k, 0xFFFF)? as u16;
-            if paused_personal && !v.as_object().is_some_and(|o| !o.is_empty() && o.values().all(|x| x.is_null() || x.is_boolean())) {
+            if personal && !v.as_object().is_some_and(|o| !o.is_empty() && o.values().all(|x| x.is_null() || x.is_boolean())) {
                 return Err("own tactics need nonempty element maps of False/True/None".to_string());
             }
             let mut settings = vec![];
@@ -2506,8 +2666,9 @@ impl Kit {
                     .ok_or("own_tactics: {player of the managed squad: {element 1..4: True, False or None}}")?;
                 settings.push((e as u8, if value.is_null() { None } else { Some(truth(&value)) }));
             }
-            if !squad.contains(&p) || (paused_personal && p == 0) {
-                return Err("own_tactics: {player of the managed squad: {element 1..4: True, False or None}}".to_string());
+            let member = if paused_personal { squad.contains(&p) } else if before_kick_off { squad.contains(&p) || pool.contains(&p) } else { squad.contains(&p) };
+            if !member || (personal && p == 0) {
+                return Err("own_tactics: {player of the managed squad (before kick-off, or pool): {element 1..4: True, False or None}}".to_string());
             }
             own.push((p, settings));
         }
@@ -2516,7 +2677,7 @@ impl Kit {
         for (k, v) in entries(map.get("names"))? {
             let p = key_number(&k, 0xFFFF)? as u16;
             let text = v.as_str().ok_or("names: {player word: text}")?;
-            if p == 0 || names.iter().any(|(q, _)| *q == p) || !squad.contains(&p) {
+            if p == 0 || names.iter().any(|(q, _)| *q == p) || !(squad.contains(&p) || (before_kick_off && pool.contains(&p))) {
                 return Err("names: a distinct player of the current managed squad".to_string());
             }
             if !(1..=screens::NAME_MAX).contains(&text.len()) || text.bytes().any(|c| !(0x20..=0x7E).contains(&c)) || text.starts_with(' ') {
@@ -2531,10 +2692,11 @@ impl Kit {
             (*p, s)
         }).collect();
         recorded_own.sort_by_key(|x| x.0);
-        let sorted = |mut v: Vec<(u16, u16)>| {
+        fn sorted<T: Ord + Copy>(v: &[(u16, T)]) -> Vec<(u16, T)> {
+            let mut v = v.to_vec();
             v.sort_unstable();
             v
-        };
+        }
         let mut recorded_tactics = tactics.clone();
         recorded_tactics.sort_by_key(|x| x.0);
         let pairs = |v: &[(u16, u16)]| v.iter().map(|&(a, b)| json!([a, b])).collect::<Vec<_>>();
@@ -2543,11 +2705,16 @@ impl Kit {
         let mut recorded = json!({
             "substitutions": pairs(&substitutions),
             "tactics": recorded_tactics.iter().map(|&(e, v)| json!([e, v])).collect::<Vec<_>>(),
-            "positions": pairs(&sorted(positions.clone())), "marking": pairs(&sorted(marking.clone())),
+            "positions": sorted(&positions).iter().map(|&(p, c)| if c == screens::CLUB { json!([p, "club"]) } else { json!([p, c]) }).collect::<Vec<_>>(),
+            "marking": sorted(&marking).iter().map(|&(p, o)| json!([p, o])).collect::<Vec<_>>(),
             "own_tactics": recorded_own.iter().map(|(p, s)| json!([p, s.iter().map(|&(e, v)| json!([e, v])).collect::<Vec<_>>()])).collect::<Vec<_>>(),
             "quick": quick, "speed": speed});
         if edit_only {
             recorded["edit_only"] = json!(true);
+        }
+        if let Some(captain) = captain {
+            recorded["captain"] = json!(captain);
+            self.st.kickoff_captain = Some(captain);
         }
         if !renamed.is_empty() {
             recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());
@@ -2577,7 +2744,7 @@ mod tests {
 
     #[test]
     fn every_answer_outside_the_scope_is_refused() {
-        for key in ["request_substitution", "captain", "unknown"] {
+        for key in ["request_substitution", "unknown"] {
             let e = answer_keys(&json!({key: true})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }
@@ -2587,10 +2754,10 @@ mod tests {
     #[test]
     fn a_route_entry_takes_goal2s_options_and_refuses_what_is_not_translated() {
         let o = Options::route_config(&json!({"ticks": true, "record_draws": true, "set_piece": true, "live_players": true,
-            "substitution_control": true, "pre_match_edits": true, "post_match_review": true, "substitutions": 5, "captain": null})).unwrap();
+            "substitution_control": true, "pre_match_edits": true, "post_match_review": true, "substitutions": 5, "captain": 7})).unwrap();
         assert!(o.ticks && o.live_players && o.substitution_control && o.pre_match_edits && o.post_match_review);
-        assert_eq!(o.substitutions, Some([5, 5]));
-        for (key, value) in [("captain", json!(7)), ("extra_players", json!([1])), ("seed", json!(1)), ("tail", json!(true))] {
+        assert_eq!((o.substitutions, o.captain), (Some([5, 5]), Some(7)));
+        for (key, value) in [("extra_players", json!([1])), ("seed", json!(1)), ("tail", json!(true))] {
             let e = Options::route_config(&json!({key: value})).err().unwrap_or_else(|| panic!("{key} was taken"));
             assert!(e.contains(key), "{e}");
         }

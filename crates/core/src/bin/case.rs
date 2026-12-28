@@ -120,7 +120,13 @@ fn career_mode(dir: &str) {
         while let Some(event) = game.next_event()? {
             events.push(event.to_json());
             while at < actions.len() && actions[at]["at"].as_u64() == Some(events.len() as u64) {
-                game.answer(&actions[at]["args"])?;
+                let done = game.answer(&actions[at]["args"]);
+                // what the Python kit refused, this kit must refuse too
+                match (actions[at]["refused"].as_bool(), done) {
+                    (Some(true), Ok(())) => return Err(format!("action {at} was taken; the Python kit refused it")),
+                    (Some(true), Err(_)) => {}
+                    (_, done) => done?,
+                }
                 at += 1;
             }
         }

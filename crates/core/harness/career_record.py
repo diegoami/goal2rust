@@ -3,6 +3,7 @@
     PYTHONPATH=<oracle> PYTHONHASHSEED=0 pypy3 career_record.py run CAREER OUT [--matches N]    play a season forward and record
     ... career_record.py replay OUT                      every recorded match again, from its record alone (no season code)
     ... career_record.py receipt OUT AGAIN RECEIPT       replay OUT, compare it byte for byte with a second recording, write counts
+    ... career_record.py edits OUT EDITS [NAMES]         T81: recorded matches of OUT again with a script of edits before kick-off
     ... career_record.py chain OUT RECEIPT               T80: the seasons again, the matches the Rust kit translates taken from it
     python3 career_record.py check RECEIPT               what T79 asks of the receipt
 
@@ -78,9 +79,22 @@ def seed_writes(record, since):
     return [list(e[1:5]) for e in record[since:] if e[0] == 'rng' and e[-1] == 'match']
 
 
-def run_match(match, actions=None):
+def give(match, args, refused):
+    """One answer; a refused one must be refused and leave the decision waiting."""
+    from original_match.match import MatchError
+    try:
+        match.answer(**args)
+    except (ValueError, MatchError):
+        if refused:
+            return
+        raise
+    if refused:
+        raise RuntimeError(f"goal2's kit took an answer it was expected to refuse: {args}")
+
+
+def run_match(match, actions=None, answers=None):
     """Play the match to its end: (events, the actions given). With `actions` (a replay) they are given at their places; else
-    `answer_for` answers each decision."""
+    `answers` (default `answer_for`) answers each decision with a list of (arguments, refused)."""
     events, given, at = [], [], 0
     for event in match.events():
         events.append({'kind': event.kind, 'minute': event.minute, 'score': list(event.score), 'data': event.data})
@@ -89,12 +103,13 @@ def run_match(match, actions=None):
             if event.kind == 'decision':
                 if len(given) > 60:
                     raise RuntimeError('the same match keeps asking')
-                args = answer_for(match, event.data)
-                given.append({'at': len(events), 'args': args})
-                match.answer(**args)
+                for args, refused in answers(match, event.data) if answers else [(answer_for(match, event.data), False)]:
+                    args = json.loads(json.dumps(args))                  # as a replay reads them: the maps' keys are text
+                    given.append({'at': len(events), 'args': args, **({'refused': True} if refused else {})})
+                    give(match, args, refused)
         else:
             while at < len(actions) and actions[at]['at'] == len(events):
-                match.answer(**actions[at]['args'])
+                give(match, actions[at]['args'], actions[at].get('refused'))
                 at += 1
     if actions is not None and at != len(actions):
         raise RuntimeError(f'{len(actions) - at} recorded answers were never asked for')
@@ -147,6 +162,163 @@ def rust_registers(folder, work):
     """The Rust kit's registers, with FS and GS, which no port and no hook touches, as they came in."""
     context = read_json(folder / 'handoff.json')['context']
     return {**read_json(work / 'rust-regs.json'), 'FS': context['FS'], 'GS': context['GS']}
+
+
+# -- the edits before kick-off (T81) -----------------------------------------------------------------------------------------------
+
+class Menu:
+    """The decision before kick-off as a script reads it: the current words, and who can play where."""
+
+    def __init__(self, match, data):
+        self.match, self.data = match, data
+        self.eleven, self.bench = data['eleven'], [w for w in data['bench'] if w]
+        self.pool = [w for w in data.get('pool', []) if w]
+        self.position = dict(data['positions'])
+        self.opponents = match._squad(match.opts['second' if match.side == 0 else 'first'])
+
+    def fit(self, words, keeper=False):
+        """The available players of `words`, keepers or outfield."""
+        return [w for w in words if w and self.match._available(w) and (self.match._player(w, 6) == 0) == keeper]
+
+    def outfield(self, k):
+        return self.fit(self.eleven)[k]
+
+
+class Edit:
+    """One step of a script: the answer `make` gives; `refused` when both kits must refuse it."""
+
+    def __init__(self, make, edit=True, refused=False):
+        self.make, self.edit, self.refused = make, edit, refused
+
+    def args(self, view):
+        return self.make(view) | ({'edit_only': True} if self.edit else {})
+
+
+def play_on(make=lambda v: {}):
+    return Edit(make, edit=False)
+
+
+def no(make, edit=True):
+    return Edit(make, edit=edit, refused=True)
+
+
+def swap(off, on):
+    return lambda v: {'substitutions': [[off(v), on(v)]]}
+
+
+REFUSALS = [
+    no(lambda v: {'captain': v.eleven[0], 'substitutions': [[v.eleven[1], v.bench[0]]]}, edit=False),
+    no(lambda v: {'captain': v.bench[0]}, edit=False),
+    no(lambda v: {'captain': v.eleven[1]}),
+    no(lambda v: {'substitutions': [[v.pool[0], v.bench[0]]]}),
+    no(lambda v: {'substitutions': [[v.eleven[1], v.eleven[1]]]}),
+    no(lambda v: {'substitutions': [[v.eleven[1], v.bench[0]], [v.pool[0], v.bench[1]]]}),   # a bad later pair
+    no(lambda v: {'substitutions': [[v.eleven[1], v.opponents[0]]]}),
+    no(lambda v: {'positions': {v.outfield(0): 14}}),
+    no(lambda v: {'positions': {v.opponents[0]: 3}}),
+    no(lambda v: {'own_tactics': {v.outfield(0): {5: True}}}),
+    no(lambda v: {'own_tactics': {v.outfield(0): {}}}),
+    no(lambda v: {'marking': {v.fit(v.eleven, keeper=True)[0]: 0}}),
+    no(lambda v: {'marking': {v.outfield(0): v.opponents[0]}}),
+    no(lambda v: {'names': {v.eleven[0]: ' Lead'}}),
+    no(lambda v: {'names': {v.opponents[0]: 'Other'}}),
+    no(lambda v: {'tactics': {9: True}}),
+    no(lambda v: {'tactics': {1: True}, 'quick': True}),
+    no(lambda v: {'positions': {v.outfield(0): 3}}, edit=False),
+    no(lambda v: {'own_tactics': {v.outfield(0): {1: True}}}, edit=False),
+    no(lambda v: {'substitutions': [[v.eleven[1], v.pool[0]]]}, edit=False),
+]
+
+# name: (the recorded match it starts from, the script at the decision before kick-off, options over the record's)
+T81_MATCHES = {
+    'edit-each': ('reference-01', REFUSALS + [
+        Edit(lambda v: {'tactics': {1: True, 3: False, 8: True}}),
+        Edit(swap(lambda v: v.outfield(1), lambda v: v.fit(v.bench)[0])),
+        Edit(lambda v: {'substitutions': [[v.bench[0], v.bench[2]]]}),                   # two of the bench
+        Edit(swap(lambda v: v.bench[1], lambda v: v.fit(v.pool)[0])),                    # one out of the made pool
+        Edit(lambda v: {'positions': {v.outfield(0): (v.position[v.outfield(0)] % 13) + 1, v.outfield(2): 'club'}}),
+        Edit(lambda v: {'positions': {v.fit(v.pool)[1]: 5}}),                            # a pool player's
+        Edit(lambda v: {'own_tactics': {v.outfield(0): {1: True, 2: False}, v.fit(v.pool)[2]: {4: True}}}),
+        Edit(lambda v: {'own_tactics': {v.outfield(0): {1: None}}}),                     # back to the team's
+        Edit(lambda v: {'marking': {v.outfield(3): v.opponents[5], v.outfield(4): 0}}),
+        Edit(lambda v: {'marking': {v.outfield(3): None}}),                              # the default
+        Edit(lambda v: {'names': {v.eleven[0]: 'Ada Lovelace', v.fit(v.pool)[3]: 'Zed'}}),
+        play_on(),
+    ], {}),
+    'edit-together': ('stage8-05', [
+        Edit(lambda v: {'tactics': 0x5A, 'substitutions': [[v.outfield(1), v.fit(v.bench)[0]], [v.outfield(2), v.fit(v.pool)[0]]],
+                        'positions': {v.outfield(0): 'club', v.outfield(3): 7}, 'own_tactics': {v.outfield(0): {2: True, 3: True}},
+                        'marking': {v.outfield(3): v.opponents[9], v.outfield(4): 0}, 'names': {v.outfield(0): 'Grace Hopper'}}),
+        play_on(),
+    ], {}),
+    'edit-and-play': ('stage8-06', [                                                     # the changes given without edit_only
+        play_on(lambda v: {'tactics': {2: True, 4: True}, 'substitutions': [[v.outfield(1), v.fit(v.bench)[0]]]}),
+    ], {}),
+    'captain-chosen': ('stage8-02', [play_on(lambda v: {'captain': v.eleven[7]})], {}),
+    'captain-configured': ('reference-04', [play_on()], {'captain': 'eleven-3'}),
+    'captain-default': ('reference-07', [play_on(lambda v: {'captain': None})], {'captain': 'eleven-3'}),
+    'captain-and-tactics': ('reference-06', [Edit(lambda v: {'tactics': {6: True}}), play_on(lambda v: {'captain': v.eleven[2]})], {}),
+    'eleven-refused': ('stage8-07', [
+        Edit(swap(lambda v: v.outfield(1), lambda v: v.fit(v.bench, keeper=True)[0])),     # a second keeper
+        play_on(),                                                                       # the game refuses, and asks again
+        no(lambda v: {'captain': v.bench[0]}, edit=False),
+        Edit(swap(lambda v: v.fit(v.eleven, keeper=True)[1], lambda v: v.fit(v.bench)[0])),
+        play_on(),
+    ], {}),
+}
+
+
+def scripted(name):
+    """What answers match `name`'s decisions: the script's steps before kick-off, `answer_for` elsewhere."""
+    left = list(T81_MATCHES[name][1])
+
+    def answers(match, data):
+        if data['context'] != 'pre_match' or not left:
+            return [(answer_for(match, data), False)]
+        given = []
+        view = Menu(match, data)
+        while left:
+            step = left.pop(0)
+            given.append((step.args(view), step.refused))
+            if not step.refused:
+                return given
+        return given
+
+    return answers, left
+
+
+def record_edits(records, out, names):
+    from original_match.port import tables as port_tables
+    tables = port_tables.load(str(ROOT / '.cache' / 'T07-tables'))
+    rec = R.Recorder()
+    R.install(rec)
+    for name in names or T81_MATCHES:
+        source, _, extra = T81_MATCHES[name]
+        folder = Path(out) / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for file in ('header.bin', 'memory.bin'):
+            (folder / file).write_bytes((Path(records) / source / file).read_bytes())
+        handoff = read_json(Path(records) / source / 'handoff.json')
+        match, seeds = recorded_match(Path(records) / source, rec, tables)
+        if extra.get('captain') == 'eleven-3':
+            extra = extra | {'captain': match._squad(match.opts['managed'])[3]}
+        handoff['options'] = handoff['options'] | extra
+        write_json(folder / 'handoff.json', handoff)
+        match.configure_route_entry(**handoff['options'])
+        answers, left = scripted(name)
+        events, given = run_match(match, answers=answers)
+        if left:
+            raise RuntimeError(f'{name}: {len(left)} steps of the script were never asked for')
+        steps, digest = rec.step, rec.end()
+        rec.only = object()
+        result, memory, regs = outcome(match)
+        write_json(folder / 'actions.json', given)
+        write_json(folder / 'events.json', events)
+        write_json(folder / 'result.json', result)
+        (folder / 'after.bin').write_bytes(memory)
+        write_json(folder / 'after.json', {'regs': regs, 'steps': steps, 'digest': digest})
+        print(name, 'from', source, 'score', result['score'], 'steps', steps, 'answers', len(given),
+              'refused', sum(a.get('refused', False) for a in given), flush=True)
 
 
 # -- recording a season ------------------------------------------------------------------------------------------------------------
@@ -328,8 +500,8 @@ def career_problems(data):
 
 # -- replaying a record on its own ------------------------------------------------------------------------------------------------
 
-def replay(folder, rec, tables):
-    """The match built from its record alone and given the recorded answers: what differs from the record."""
+def recorded_match(folder, rec, tables):
+    """The match a record was handed, built from the record alone and not yet configured; the list its seed writes go to."""
     from original_match import Fixture, Image, Match, route
     from original_match.machine import DS_PARAGRAPH
     folder = Path(folder)
@@ -348,6 +520,14 @@ def replay(folder, rec, tables):
         match.m.watch(match.m.DS * 16 + off, 2, step)
     rec.__init__()
     rec.only = match.m
+    return match, seeds
+
+
+def replay(folder, rec, tables):
+    """The match built from its record alone and given the recorded answers: what differs from the record."""
+    folder = Path(folder)
+    handoff = read_json(folder / 'handoff.json')
+    match, seeds = recorded_match(folder, rec, tables)
     match.configure_route_entry(**handoff['options'])
     events, _ = run_match(match, read_json(folder / 'actions.json'))
     steps, digest = rec.step, rec.end()
@@ -448,6 +628,8 @@ if __name__ == '__main__':
             bad += bool(differs)
             print(folder.name, differs or 'replays', flush=True)
         sys.exit(1 if bad else 0)
+    elif args[0] == 'edits':                                  # edits RECORDS OUT [NAMES]: T81's matches, in goal2's kit
+        record_edits(args[1], args[2], args[3:])
     elif args[0] == 'chain':                                  # chain RECORDS RECEIPT
         found = []
         for career in CAREERS:
