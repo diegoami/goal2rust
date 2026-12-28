@@ -54,7 +54,7 @@ One task and one pull request each. Every task is done when its matches equal th
 | 3 | Start and end inside the season (**done, T80**) | Career matches with no changes made, and watched computer matches; with them the pre-match decision, the post-match review and player records, which goal2 asks of every match (T79) | Both saved games |
 | 4 | Edits before kick-off (**done, T81**) | Every pre-match change | A match per kind of change, refusals included |
 | 5 | The rest during the match (**done, T82**; offers in T80) | Substitution offers and requests, 22-player squad | The same |
-| 6 | Web app | The adapter, the hook, the WebAssembly in goal2's build | goal2's own tests with Rust on; a whole career round in Chromium, timed |
+| 6 | Web app (**done, T83** and goal2's T430) | The adapter, the hook, the WebAssembly in goal2's build | goal2's own tests with Rust on; a whole career round in Chromium, timed |
 | 7 | Desktop | The native library, Windows included | goal2's tests, a Windows run, your playtest |
 
 **Early check:** after step 3 a real career match can be timed in the browser, before the larger steps 4 and 5. If the gain is disappointing there, stop. **Done (T80):** two career matches took 11.8 and 11.9 s in Rust against 130 and 133 s on goal2's engine, 11 times faster.

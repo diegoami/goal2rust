@@ -1,0 +1,14 @@
+[package]
+name = "goal2-kit"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "goal2rust T83: a match session behind a plain C interface, for goal2 (WebAssembly in the browser, a shared library elsewhere)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+goal2-core = { path = "../core" }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }

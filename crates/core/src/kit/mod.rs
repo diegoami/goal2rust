@@ -690,6 +690,11 @@ impl Kit {
         Ok(u16::from_le_bytes([b[0], b[1]]))
     }
     /// The linear address of the game's data segment (for a host that reads what it draws from `memory`, T77).
+    /// `Match.over`: the original has returned and the result is made.
+    pub fn over(&self) -> bool {
+        self.st.over
+    }
+
     pub fn data_linear(&self) -> usize {
         usize::from(self.ds()) * 16
     }

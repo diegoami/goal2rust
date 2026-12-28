@@ -1,0 +1,677 @@
+{
+ "goal2": "583954f7f33a728a386d3857de879e237e83d377",
+ "adapter_sha256": "0d386fe7c02ea17dd82627d1e001b5bfd18a560e819f954a441c39164e9298f5",
+ "season_sha256": "9b8f78f9343ca9e97c91bb4ecf674f083321d0e1419967350f85996ff13b874d",
+ "matches": [
+  {
+   "frames": 4258,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "b3cc6114f72b059bfad00e6652b00aeee34b7df497079f3e2eb65c75dca34d1d",
+   "career": "reference",
+   "script": "plain",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 4490,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "set_piece",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "set_piece",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "half_time",
+    "half_time",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    1,
+    1
+   ],
+   "result_sha256": "8ed5bec5a4a1af33caa2f49e1745d1179c67ee113e89443c4c5b5e7a7cf2aaa6",
+   "career": "reference",
+   "script": "edits",
+   "side": 0,
+   "kind": 2
+  },
+  {
+   "frames": 4145,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    3,
+    0
+   ],
+   "result_sha256": "bc3805a37e4ef3dbd90e7063ed3cfdd1dfa24de0f1ff4f12c58b5693a9d869c4",
+   "career": "reference",
+   "script": "watched",
+   "side": null,
+   "kind": 1
+  },
+  {
+   "frames": 4491,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    2,
+    2
+   ],
+   "result_sha256": "6dcf621fcab27e6c7744704ea4aa68b8bb68842a52cc69c3ab3ac29c78ff4c27",
+   "career": "reference",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4145,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pause",
+    "pause",
+    "pause",
+    "substitution_opportunity",
+    "substitution",
+    "pause",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 2,
+   "previews": 0,
+   "refusals": 1,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "1b549672d97154112460ed8e3d330cab1cb340e6cb9dce158cd917f71c0bf28c",
+   "career": "reference",
+   "script": "pause",
+   "side": 0,
+   "kind": 1
+  },
+  {
+   "frames": 404,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 1,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    0,
+    0
+   ],
+   "result_sha256": "9a3d0a33e0cdb23c5c78b951c524a264b534dabcaf362bc1bd8c525e1f384cb0",
+   "career": "reference",
+   "script": "quick",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 4166,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 3,
+   "refusals": 0,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "5d45437f11f99606ba4c2e037ef16369beb8dff2b2c96c208ba941e5d4aa5cb0",
+   "career": "reference",
+   "script": "previews",
+   "side": 1,
+   "kind": 2
+  },
+  {
+   "frames": 4447,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    1,
+    2
+   ],
+   "result_sha256": "9015437fdb7882665683ece304337ac4a10dc336bb783042770d8f0c333457be",
+   "career": "reference",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4313,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 3,
+   "score": [
+    2,
+    1
+   ],
+   "result_sha256": "ef61cde74bce8f8afcb6065b340c960f27dfe4117432c3d6f391b74cc3acd87a",
+   "career": "reference",
+   "script": "refusals",
+   "side": 0,
+   "kind": 1
+  },
+  {
+   "frames": 4320,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "set_piece",
+    "half_time",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "5ec839b4e9d840ae86f8291ba72041135ab78266c378a61013ba3d7e28f80a7d",
+   "career": "reference",
+   "script": "edits",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 4368,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pause",
+    "pause",
+    "pause",
+    "substitution_opportunity",
+    "substitution",
+    "pause",
+    "set_piece",
+    "set_piece",
+    "half_time",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 2,
+   "previews": 0,
+   "refusals": 1,
+   "score": [
+    0,
+    0
+   ],
+   "result_sha256": "931eb5df63eb3343b6b16acd9709de42d58c88e6e9aa03804f3fa97b76fd8ccb",
+   "career": "reference",
+   "script": "pause",
+   "side": 1,
+   "kind": 2
+  },
+  {
+   "frames": 4521,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    3,
+    1
+   ],
+   "result_sha256": "1129e5169cdd94b6d37f48e2c5395d79720282c812470889ed3c9050c20729e4",
+   "career": "stage8",
+   "script": "plain",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 4564,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    2,
+    5
+   ],
+   "result_sha256": "ced47f5c7aefd3cb2420b22db1389123c7138c6f931ea52fd6751870844e2ea6",
+   "career": "stage8",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4087,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    2,
+    1
+   ],
+   "result_sha256": "d3c9a46a94a7ef930fd79be9c0752f22ac05ae4879e99a1be02698b49e14b3bb",
+   "career": "stage8",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4765,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "set_piece",
+    "set_piece",
+    "half_time",
+    "half_time",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    1,
+    3
+   ],
+   "result_sha256": "43956ff9fcf3ccfac53180e2c746ed403f4f8e166ac33fe09963a5d73c623da4",
+   "career": "stage8",
+   "script": "edits",
+   "side": 0,
+   "kind": 1
+  },
+  {
+   "frames": 4270,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    2,
+    3
+   ],
+   "result_sha256": "949098f8f96cff2c5306002f375dac9093dabc41297aef5c91e27f6d51e08920",
+   "career": "stage8",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4089,
+   "decisions": [
+    "pre_match",
+    "pause",
+    "pause",
+    "pause",
+    "substitution_opportunity",
+    "substitution",
+    "pause",
+    "set_piece",
+    "half_time",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 2,
+   "previews": 0,
+   "refusals": 1,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "d63e4f86f5d7281e634203ccbcdc7c0745d64e2b9310cab2c622171a1b9039fe",
+   "career": "stage8",
+   "script": "pause",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 405,
+   "decisions": [
+    "pre_match",
+    "half_time",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "post_match"
+   ],
+   "quick": 1,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    1,
+    0
+   ],
+   "result_sha256": "dd1818866f777871d954ccc857849e8cabb852595107681c59afb3ca1bf47e5f",
+   "career": "stage8",
+   "script": "quick",
+   "side": 0,
+   "kind": 2
+  },
+  {
+   "frames": 4379,
+   "decisions": [],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 1,
+   "refusals": 0,
+   "score": [
+    0,
+    0
+   ],
+   "result_sha256": "ee2a6e0d62677c36aeff1c6ce861f45f2a188245bf80f6203fb64ca65d527a4c",
+   "career": "stage8",
+   "script": "watched",
+   "side": null,
+   "kind": 2
+  },
+  {
+   "frames": 4582,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "set_piece",
+    "set_piece",
+    "half_time",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 7,
+   "refusals": 0,
+   "score": [
+    0,
+    1
+   ],
+   "result_sha256": "7b825a99ba2558242abe6b2010622e55dd9f0ff7b8f1f15baad473003a91c4c8",
+   "career": "stage8",
+   "script": "previews",
+   "side": 0,
+   "kind": 1
+  },
+  {
+   "frames": 4533,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "half_time",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "set_piece",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "set_piece",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "substitution_opportunity",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 3,
+   "score": [
+    0,
+    0
+   ],
+   "result_sha256": "679500da6f73d67696179a8a407e98146245ab4888bd503b6c568ac7173c9545",
+   "career": "stage8",
+   "script": "refusals",
+   "side": 1,
+   "kind": 1
+  },
+  {
+   "frames": 4413,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "half_time",
+    "half_time",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 0,
+   "previews": 0,
+   "refusals": 0,
+   "score": [
+    2,
+    0
+   ],
+   "result_sha256": "eb4f61e86a924bcbbb01950b7e1f09be2bd227f337be5b40960c99aaf38d6373",
+   "career": "stage8",
+   "script": "edits",
+   "side": 1,
+   "kind": 2
+  },
+  {
+   "frames": 4713,
+   "decisions": [
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pre_match",
+    "pause",
+    "pause",
+    "pause",
+    "substitution_opportunity",
+    "substitution",
+    "substitution",
+    "set_piece",
+    "pause",
+    "set_piece",
+    "half_time",
+    "set_piece",
+    "set_piece",
+    "set_piece",
+    "post_match"
+   ],
+   "quick": 0,
+   "pauses": 2,
+   "previews": 0,
+   "refusals": 1,
+   "score": [
+    1,
+    0
+   ],
+   "result_sha256": "b227024a9714128ae301dd320c67d6a24e6349b5f8778479db2857c9a95e91b1",
+   "career": "stage8",
+   "script": "pause",
+   "side": 1,
+   "kind": 2
+  }
+ ],
+ "careers": {
+  "reference": {
+   "managed": 8,
+   "computer": 3,
+   "replies_sha256": "e678f5fcda9dd3a45639ce142bd6c50b06c0dd10e32321849126cddd8852ebaf",
+   "requests": 1918,
+   "refusals_worded_differently": 1
+  },
+  "stage8": {
+   "managed": 8,
+   "computer": 4,
+   "replies_sha256": "ad55e39911b146d48efcdecc41bef625c8d40660c08c767d12b8153f984d70db",
+   "requests": 2332,
+   "refusals_worded_differently": 1
+  }
+ }
+}

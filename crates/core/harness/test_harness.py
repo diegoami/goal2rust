@@ -5993,5 +5993,41 @@ class T82Kit(unittest.TestCase):
         import kit_mutants
         self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T82' / 'm3-kit-mutants-v1.json')]), 0)
 
+
+class T83Seam(unittest.TestCase):
+    """T83: the two engines through goal2's season worker and the career records through the session: the receipts (no private data)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def receipt(self, name):
+        return json.loads((self.ROOT / 'out' / 'T83' / name).read_text())
+
+    def test_both_seasons_through_goal2_are_equal_and_cover_the_actions(self):
+        import goal2_seam
+        data = self.receipt('m1-season-v1.json')
+        self.assertEqual(goal2_seam.problems_of(data), [])
+
+        def problems(change):
+            data = self.receipt('m1-season-v1.json')
+            change(data['matches'])
+            return goal2_seam.problems_of(data)
+        self.assertEqual(problems(lambda m: [r.update(quick=0) for r in m]), ['missing: a quick result'])
+        self.assertEqual(problems(lambda m: [r.update(pauses=0, decisions=[d for d in r['decisions'] if d != 'pause']) for r in m]),
+                         ['missing: a pause taken', 'missing: a paused menu'])
+        self.assertEqual(problems(lambda m: [r.update(refusals=0) for r in m]), ['missing: a refused answer'])
+        self.assertIn('stage8: no watched computer match',
+                      problems(lambda m: [r.update(side=0) for r in m if r['career'] == 'stage8' and r['side'] is None]))
+
+    def test_every_career_record_is_equal_through_the_session(self):
+        import goal2_seam
+        data = self.receipt('m2-records-v1.json')
+        self.assertEqual(goal2_seam.problems_of(data), [])
+        data['records'][0]['differs'] = ['memory']
+        data['records'].pop()
+        self.assertEqual(goal2_seam.problems_of(data), [f"{data['records'][0]['record']} differs in ['memory']", '17 career records, not all 18'])
+
+    def test_the_pipe_form_keeps_bytes_and_tuples_comparable(self):
+        import goal2_seam
+        self.assertEqual(goal2_seam.as_json({'a': (1, b'\x02')}), {'a': [1, '02']})
+
 if __name__ == '__main__':
     unittest.main()
