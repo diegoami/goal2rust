@@ -222,7 +222,7 @@ T81_MUTANTS = [
      'captain: the configured one ignored'),
     (K, 'if !self.squad(self.managed)?[..11].contains(&w) || !self.available(w)? {', 'if !self.squad(self.managed)?.contains(&w) || !self.available(w)? {',
      'captain: a bench player taken'),
-    (K, 'let captain = o.captain;\n        (o.managed', 'let captain = None;\n        (o.managed', "captain: the route entry's dropped"),
+    (K, '(o.managed, o.seed, o.delay_byte', 'o.captain = None;\n        (o.managed, o.seed, o.delay_byte', "captain: the route entry's dropped"),
     (K, '(Some(i), Some(j), _) if on != 0 && off != on => live_squad.swap(i, j),', '(Some(i), Some(j), _) if on != 0 => live_squad.swap(i, j),',
      'answer: a player swapped with himself'),
     (K, '&& (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking", "names"]));',

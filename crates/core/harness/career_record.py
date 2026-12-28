@@ -184,6 +184,10 @@ class Menu:
     def outfield(self, k):
         return self.fit(self.eleven)[k]
 
+    def marker(self, k):
+        """One who may be given a mark: an available player of the eleven at position 2 or above."""
+        return [w for w in self.fit(self.eleven) if self.match._player(w, 6) >= 2][k]
+
 
 class Edit:
     """One step of a script: the answer `make` gives; `refused` when both kits must refuse it."""
@@ -220,7 +224,7 @@ REFUSALS = [
     no(lambda v: {'own_tactics': {v.outfield(0): {5: True}}}),
     no(lambda v: {'own_tactics': {v.outfield(0): {}}}),
     no(lambda v: {'marking': {v.fit(v.eleven, keeper=True)[0]: 0}}),
-    no(lambda v: {'marking': {v.outfield(0): v.opponents[0]}}),
+    no(lambda v: {'marking': {v.marker(0): v.opponents[0]}}),                     # their keeper is no target
     no(lambda v: {'names': {v.eleven[0]: ' Lead'}}),
     no(lambda v: {'names': {v.opponents[0]: 'Other'}}),
     no(lambda v: {'tactics': {9: True}}),

@@ -2822,6 +2822,13 @@ mod tests {
     }
 
     #[test]
+    fn a_route_entrys_captain_must_be_of_the_managed_eleven() {
+        let (image, entry) = entered();                 // the squad of the made-up memory is all zeros
+        let e = Kit::route_entry(image, &entry, Options { captain: Some(7), ..Options::default() }).err().expect("taken");
+        assert!(e.contains("captain"), "{e}");
+    }
+
+    #[test]
     fn options_read_their_values_and_refuse_wrong_ones() {
         let o = Options::from_json(&json!({"first": 7, "second": 19, "kind": 200, "substitutions": 3, "managed": null, "tail": false})).unwrap();
         assert_eq!((o.first, o.second, o.kind, o.substitutions, o.managed, o.tail), (7, 19, 200, Some([3, 3]), None, false));

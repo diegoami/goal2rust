@@ -798,4 +798,19 @@ mod tests {
         plan.mark_status = 0x40; // now chosen
         assert_eq!(plan.own_key(5, 0, 0, true), Ok(ESC));
     }
+
+    #[test]
+    fn the_plan_before_kick_off_puts_positions_first_and_demands_the_originals_witness() {
+        let own: Own = vec![(5, vec![(1, Some(true))])];
+        let mut plan = MenuPlan::before_kick_off(0, &[], &[(1, 2)], &[(5, 3)], &[(6, None)], &own, &[(7, "A".to_string())]);
+        let kinds: Vec<&str> = plan.jobs.iter().map(Job::kind).collect();
+        assert_eq!(kinds, ["sub", "position", "own", "own", "name"]);
+        assert!(plan.observe_swap(&[1], &[]).unwrap_err().contains("unexpected"));
+        assert!(plan.observe_position(5, 3, 0).unwrap_err().contains("return differs"));
+        assert!(plan.observe_position_entry(5, b'R').unwrap_err().contains("entry differs"));
+        assert!(plan.observe_own_entry(5, 1, b'T', 0).unwrap_err().contains("entry differs"));
+        assert!(plan.observe_mark_return(6, 1, 13, 5).unwrap_err().contains("return differs"));
+        assert!(plan.observe_mark_visit(6, 64, 9).unwrap_err().contains("witness"));
+        assert!(plan.observe_mark_visit(8, 64, 9).is_ok());                    // a player with no mark asked for
+    }
 }

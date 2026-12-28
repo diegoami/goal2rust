@@ -5869,5 +5869,81 @@ class T80Career(unittest.TestCase):
         self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T80' / 'm4-kit-mutants-v1.json')]), 0)
 
 
+class T81Career(unittest.TestCase):
+    """T81: the scripted edits before kick-off, the refused answers and the receipts (no private data here)."""
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def receipt(self, name):
+        return json.loads((self.ROOT / 'out' / 'T81' / name).read_text())
+
+    def test_every_scripted_match_is_equal_and_every_kind_of_edit_is_among_them(self):
+        import career_record
+        self.assertEqual(career_record.edit_problems(self.receipt('m1-edits-v1.json')), [])
+
+    def test_a_difference_or_a_missing_edit_fails_the_edit_receipt(self):
+        import career_record
+
+        def problems(change):
+            data = self.receipt('m1-edits-v1.json')
+            change(data['edits'])
+            return career_record.edit_problems(data)
+        first = self.receipt('m1-edits-v1.json')['edits'][0]['match']
+        self.assertEqual(problems(lambda r: r[0]['differs'].append('memory')), [f"{first}: Rust differs in ['memory']"])
+        self.assertEqual(problems(lambda r: r[0]['replay_differs'].append('events')), [f"{first}: goal2's replay differs in ['events']"])
+        self.assertIn('missing: captain', problems(lambda r: [row['given'].remove('captain') for row in r if 'captain' in row['given']]))
+        self.assertIn('missing: a swap with the made pool', problems(lambda r: [row.update(pool_swap=False) for row in r]))
+        self.assertIn('missing: an eleven the game refuses', problems(lambda r: [row.update(refused_by_game=0) for row in r]))
+        self.assertIn("missing matches: ['eleven-refused']",
+                      problems(lambda r: r.remove(next(row for row in r if row['match'] == 'eleven-refused'))))
+
+    def test_both_seasons_are_played_with_every_match_from_rust(self):
+        import career_record
+        data = self.receipt('m2-career-rust-v1.json')
+        self.assertEqual(career_record.career_problems(data), [])
+        self.assertEqual({r['played_by'] for r in data['matches']}, {'rust'})
+        next(r for r in data['matches'] if r['edited'])['played_by'] = 'python'
+        self.assertIn('17 of 18 matches played by Rust, not all 18', career_record.career_problems(data))
+        data = self.receipt('m2-career-rust-v1.json')
+        for r in data['matches']:
+            r['edited'] = False
+        self.assertIn('0 matches beginning with a swap played by Rust, not 4', career_record.career_problems(data))
+
+    def test_an_answer_expected_to_be_refused_must_be_and_another_error_is_not_swallowed(self):
+        import career_record
+
+        class Match:
+            def __init__(self, error):
+                self.error = error
+
+            def answer(self, **args):
+                if self.error:
+                    raise self.error('no')
+        career_record.give(Match(ValueError), {}, True)
+        career_record.give(Match(None), {}, False)
+        with self.assertRaisesRegex(RuntimeError, 'expected to refuse'):
+            career_record.give(Match(None), {}, True)
+        with self.assertRaises(ValueError):
+            career_record.give(Match(ValueError), {}, False)
+
+    def test_a_script_answers_before_kick_off_only_its_refused_steps_first(self):
+        import career_record
+        from unittest import mock
+        script = [career_record.no(lambda v: {'captain': 1}), career_record.Edit(lambda v: {'tactics': {1: True}}),
+                  career_record.play_on()]
+        with mock.patch.dict(career_record.T81_MATCHES, {'t': ('x', script, {})}), \
+                mock.patch.object(career_record, 'Menu', lambda match, data: None), \
+                mock.patch.object(career_record, 'answer_for', lambda match, data: {'default': data['context']}):
+            answers, left = career_record.scripted('t')
+            self.assertEqual(answers(None, {'context': 'half_time'}), [({'default': 'half_time'}, False)])
+            self.assertEqual(answers(None, {'context': 'pre_match'}),
+                             [({'captain': 1, 'edit_only': True}, True), ({'tactics': {1: True}, 'edit_only': True}, False)])
+            self.assertEqual(answers(None, {'context': 'pre_match'}), [({}, False)])
+            self.assertEqual(left, [])
+            self.assertEqual(answers(None, {'context': 'pre_match'}), [({'default': 'pre_match'}, False)])
+
+    def test_every_planted_fault_of_t81_was_caught(self):
+        import kit_mutants
+        self.assertEqual(kit_mutants.check([str(self.ROOT / 'out' / 'T81' / 'm3-kit-mutants-v1.json')]), 0)
+
 if __name__ == '__main__':
     unittest.main()
