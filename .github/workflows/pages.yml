@@ -1,0 +1,54 @@
+name: pages
+
+# [T84] A test copy of goal2's web app, its matches played by the Rust engine, on this repository's GitHub Pages (docs/tasks/T84.md).
+# A pull request builds it; `main` and a manual run publish it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pages.yml]
+  pull_request:
+    paths: [.github/workflows/pages.yml, "tools/pages/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/goal2
+          ref: e5067f18769577c5500bde5a0e2b9b16198248b7
+          path: goal2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: node --test tools/pages/data_worker.test.mjs
+      - name: Build the web app
+        # GOAL.DAT is not in the site: the page fetches it from the owner's bucket (tools/pages/data_worker.mjs)
+        run: python goal2/tools/build_web.py build --out dist/web --goal-dat-url https://goal2rust-data.diego-amicabile.workers.dev/GOAL.DAT
+      - name: Refuse any original file
+        run: python -c "import sys; sys.path.insert(0, 'goal2/tools'); import deploy_web; print(len(deploy_web.files('dist/web')), 'files')"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
