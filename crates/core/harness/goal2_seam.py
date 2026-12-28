@@ -2,6 +2,7 @@
 with goal2's adapter over the Rust session library. Every reply must be equal.
 
     PYTHONHASHSEED=0 pypy3 goal2_seam.py run GOAL2 LIBRARY OUT.json [--matches N] [--career NAME]
+    python3 goal2_seam.py records GOAL2 LIBRARY CAREER_RECORDS OUT.json    T79's records through the session interface
     python3 goal2_seam.py check RECEIPT...
 
 GOAL2 is a goal2 checkout holding goal2/game/rust_match.py, LIBRARY the shared library of crates/goal2-kit. The saved games are private and
@@ -77,7 +78,8 @@ class Pair:
         """The one field that must differ: the record of which engine ran, and with it the hash of the result."""
         expected = {'names': ['goal2rust'], 'calls': {}}
         mine, theirs = copy.deepcopy(reply), copy.deepcopy(other)
-        if theirs['result'].pop('ports') != expected or not mine['result'].pop('ports')['names'] == ['all']:
+        python, rust = mine['result'].pop('ports'), theirs['result'].pop('ports')
+        if rust != expected or 'quick' not in python['names']:          # the Python one lists the port modules that ran
             raise AssertionError('completed_preview: the engine record is not what it should be')
         for side in (mine, theirs):
             side['preview'].pop('result_hash')
@@ -113,6 +115,11 @@ class Manager:
             out = [w for w in eleven if not match._available(w)]
             spare = [w for w in [*bench, *data.get('pool', [])] if w and match._available(w)]
             pairs = []
+            if not out:                      # too many of one position (an earlier match's position edit)
+                position = lambda w: match._player(w, 6)
+                crowded = next(w for w in eleven if position(w) and sum(position(x) == position(w) for x in eleven) > 3)
+                room = next(w for w in spare if position(w) and sum(position(x) == position(w) for x in eleven) < 3)
+                pairs.append([crowded, room])
             for off in out:
                 on = next((w for w in spare if (match._player(w, 6) == 0) == (match._player(off, 6) == 0)), spare[0])
                 spare.remove(on)
@@ -245,7 +252,57 @@ def run(goal2, library, out, wanted, careers):
         Path(out).write_text(json.dumps(receipt, indent=1) + '\n')
 
 
+def play_record(backend, folder):
+    """A career record (T79) through the session interface: what differs from it."""
+    handoff, actions = read_json(folder / 'handoff.json'), read_json(folder / 'actions.json')
+    header, memory = (folder / 'header.bin').read_bytes(), (folder / 'memory.bin').read_bytes()
+    request = json.dumps(dict(load=handoff['load'], context=handoff['context'], fixture=handoff['fixture'], options=handoff['options'],
+                              header_len=len(header))).encode()
+    match = backend.open(len(request).to_bytes(4, 'little') + request + header + memory)
+    events, at = [], 0
+    try:
+        while True:
+            status, out = backend.next(match)
+            if status == 1:
+                break
+            assert status == 0, out
+            events.append(json.loads(out))
+            while at < len(actions) and actions[at]['at'] == len(events):
+                status, out = backend.answer(match, json.dumps(actions[at]['args']).encode())
+                assert (status == 2) == bool(actions[at].get('refused')), out
+                at += 1
+        assert at == len(actions), 'a recorded answer was never asked for'
+        after = read_json(folder / 'after.json')
+        registers = dict(json.loads(backend.regs(match)[1]), FS=handoff['context']['FS'], GS=handoff['context']['GS'])
+        size = (folder / 'after.bin').stat().st_size
+        # after the end: no more events, and an answer, a pause or R is refused, not a crash
+        late = [backend.next(match)[0], backend.answer(match, b'{}')[0]]
+        checks = (('after the end', late == [1, 2]), ('events', events == read_json(folder / 'events.json')),
+                  ('result', json.loads(backend.result(match)[1]) == read_json(folder / 'result.json')),
+                  ('memory', backend.read(match, 0, size) == (folder / 'after.bin').read_bytes()),
+                  ('registers', registers == after['regs']), ('over', backend.over(match)[1] == b'true'))
+        return [what for what, same in checks if not same], len(events)
+    finally:
+        backend.close(match)
+
+
+def records(goal2, library, source, out):
+    sys.path.insert(0, str(Path(goal2).resolve()))
+    from goal2.game import rust_match
+    backend = rust_match.CtypesBackend(library)
+    rows = []
+    for folder in sorted(p.parent for p in Path(source).glob('*/record.json')):
+        differs, events = play_record(backend, folder)
+        rows.append({'record': folder.name, 'events': events, 'differs': differs})
+        print(folder.name, differs or 'equal', flush=True)
+    Path(out).write_text(json.dumps({'records': rows}, indent=1) + '\n')
+
+
 def problems_of(data):
+    if 'records' in data:
+        rows = data['records']
+        found = [f"{r['record']} differs in {r['differs']}" for r in rows if r['differs']]
+        return found + ([] if len(rows) >= 18 else [f'{len(rows)} career records, not all 18'])
     rows, found = data['matches'], []
     for career in CAREERS:
         mine = [r for r in rows if r['career'] == career]
@@ -272,7 +329,8 @@ def check(paths):
         problems = problems_of(data)
         for p in problems:
             print(p)
-        print(f"{path}: {len(data['matches'])} matches through goal2's season worker, {len(problems)} problems")
+        what = f"{len(data['records'])} career records" if 'records' in data else f"{len(data['matches'])} matches through goal2's season worker"
+        print(f'{path}: {what}, {len(problems)} problems')
         failed |= bool(problems)
     return int(failed)
 
@@ -288,6 +346,8 @@ if __name__ == '__main__':
         careers, args = [args[at + 1]], args[:at] + args[at + 2:]
     if args[0] == 'run':
         run(args[1], args[2], args[3], wanted, careers)
+    elif args[0] == 'records':
+        records(args[1], args[2], args[3], args[4])
     else:
         assert args[0] == 'check'
         sys.exit(check(args[1:]))

@@ -2319,3 +2319,28 @@ All ten new matches were equal on their first comparison. The equivalent fault l
 ### Limits
 
 The pool player the original refuses a national squad during a tour or finals is in no recorded match: no saved game is in either. That path is covered by a unit test of the plan only. The extra players are chosen by the harness from the made pool; no campaign of goal2 was played. Nothing was timed.
+
+## Forty-fifth sample (T83, the Rust match in goal2's web app)
+
+[designed: owner, 2026-12-28] "Start step 6" of [the career-matches plan](career-matches-plan.md), with write access to goal2. Receipts in `out/T83/`; goal2's side is its task T430.
+
+### What was built
+
+- `crates/goal2-kit`: a match as a session behind a C interface (open from the season's handoff; next event, answer, pause, quick, result, registers, memory), built as WebAssembly without imports and as a shared library. `tools/build_goal2_kit.py` writes the module and its record into a goal2 checkout; the same source and toolchain give the same bytes from any folder.
+- In goal2 (T430): an adapter over the season's Python match. The match plays in Rust and its memory, registers and result go back into the Python match before the season resumes. goal2's own `season.py` chooses the engine, so goal2-archaeology needed no change. Rust plays only while every vendored engine file is one it was proven against; otherwise, and when the module does not load, matches run in Python.
+
+### Results
+
+| | |
+|---|---|
+| Both seasons through goal2's `SeasonWorker`, Python and Rust side by side (`m1-season-v1.json`) | 23 matches, 7 of them watched computer matches: every reply equal, every pitch sample, preview and season state; 4,250 requests, with 10 refused answers, 2 quick results, 8 pauses and 17 previews |
+| T79's 18 career records through the session (`m2-records-v1.json`) | equal: events, result, memory, registers |
+| A round of a new career in headless Chromium (goal2 `measurements/T430`) | every reply equal; the own match 20.6 s in Rust, 138.3 s in Python |
+
+Two differences are by design. A result's record of which parts ran (`ports`) names `goal2rust`: goal2 requires the field. And 2 of the 10 refused answers are refused in other words than Python's.
+
+The first run found one real defect, in goal2's wiring: the season read the match's registers from its continuation even without a Rust engine, which goal2's own tests caught.
+
+### Limits
+
+The round in Chromium is one round of one new career, on one machine. The speed there includes the page's round trips. The desktop plays in Python (step 7). A watched match no longer waits for the engine; whether its pace now looks right is a playtest's question, not measured. A vendored engine change turns Rust off until it is proven again here.
