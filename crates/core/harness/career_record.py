@@ -4,7 +4,8 @@
     ... career_record.py replay OUT                      every recorded match again, from its record alone (no season code)
     ... career_record.py receipt OUT AGAIN RECEIPT       replay OUT, compare it byte for byte with a second recording, write counts
     ... career_record.py edits OUT EDITS [NAMES]         T81: recorded matches of OUT again with a script of edits before kick-off
-    ... career_record.py chain OUT RECEIPT               T80: the seasons again, the matches the Rust kit translates taken from it
+    ... career_record.py chain OUT RECEIPT               T80, T81: the seasons again, the matches taken from the Rust kit
+    ... career_record.py edits-receipt EDITS RECEIPT     T81: the scripted matches in both kits
     python3 career_record.py check RECEIPT               what T79 asks of the receipt
 
 CAREER is `reference` or `stage8`, a saved game. The match options are goal2's (goal2 `prematch_seam.py`, `native_season.py`). The
@@ -317,8 +318,68 @@ def record_edits(records, out, names):
         write_json(folder / 'result.json', result)
         (folder / 'after.bin').write_bytes(memory)
         write_json(folder / 'after.json', {'regs': regs, 'steps': steps, 'digest': digest})
+        write_json(folder / 'seeds.json', seeds)
         print(name, 'from', source, 'score', result['score'], 'steps', steps, 'answers', len(given),
               'refused', sum(a.get('refused', False) for a in given), flush=True)
+
+
+def edit_row(name, folder, work):
+    """What a scripted match's record and the Rust kit's run of it show, in counts and digests."""
+    handoff, events = read_json(folder / 'handoff.json'), read_json(folder / 'events.json')
+    actions, after = read_json(folder / 'actions.json'), read_json(folder / 'after.json')
+    log = play_rust(folder, work)
+    given, pool_swap = set(), False
+    for a in actions:
+        if a.get('refused'):
+            continue
+        given |= {k for k, v in a['args'].items() if k != 'edit_only' and (v or k == 'captain')}
+        if a['args'].get('substitutions'):
+            pool = events[a['at'] - 1]['data'].get('pool', [])
+            pool_swap |= any(on in pool for _, on in a['args']['substitutions'])
+    return {'match': name, 'from': T81_MATCHES[name][0], 'kind': handoff['fixture']['kind'], 'side': handoff['side'], 'answers': len(actions),
+            'refused_answers': sum(a.get('refused', False) for a in actions),
+            'refused_by_game': sum(e['kind'] == 'decision' and bool(e['data'].get('refused')) for e in events),
+            'given': sorted(given), 'pool_swap': pool_swap, 'captain_option': handoff['options'].get('captain') is not None,
+            'events': len(events), 'steps': after['steps'], 'digest': after['digest'],
+            'events_sha256': sha((folder / 'events.json').read_bytes()), 'memory_sha256': sha((folder / 'after.bin').read_bytes()),
+            'differs': rust_differences(folder, work, log)}
+
+
+def edits_receipt(edits, out):
+    """Every scripted match in the Rust kit and once more in goal2's, from its record."""
+    from original_match.port import tables as port_tables
+    tables = port_tables.load(str(ROOT / '.cache' / 'T07-tables'))
+    rec = R.Recorder()
+    R.install(rec)
+    rows = []
+    for name in T81_MATCHES:
+        folder = Path(edits) / name
+        with tempfile.TemporaryDirectory() as tmp:
+            row = edit_row(name, folder, Path(tmp))
+        row['replay_differs'] = replay(folder, rec, tables)
+        rows.append(row)
+        print(name, row['differs'] or 'equal', row['replay_differs'] or 'replays', flush=True)
+    write_json(out, {'edits': rows})
+
+
+def edit_problems(data):
+    rows = data['edits']
+    found = [f"{r['match']}: Rust differs in {r['differs']}" for r in rows if r['differs']]
+    found += [f"{r['match']}: goal2's replay differs in {r['replay_differs']}" for r in rows if r['replay_differs']]
+    missing = sorted(set(T81_MATCHES) - {r['match'] for r in rows})
+    if missing:
+        found.append(f'missing matches: {missing}')
+    given = {k for r in rows for k in r['given']}
+    for what, seen in [(k, k in given) for k in ('substitutions', 'tactics', 'positions', 'own_tactics', 'marking', 'names', 'captain')] + [
+            ('a swap with the made pool', any(r['pool_swap'] for r in rows)),
+            ('a captain set when the match is configured', any(r['captain_option'] for r in rows)),
+            ('answers both kits refuse', sum(r['refused_answers'] for r in rows) >= 15),
+            ('an eleven the game refuses', any(r['refused_by_game'] for r in rows)),
+            ('both sides', {r['side'] for r in rows} == {0, 1}),
+            ('a competitive match', any(r['kind'] != 1 for r in rows))]:
+        if not seen:
+            found.append(f'missing: {what}')
+    return found
 
 
 # -- recording a season ------------------------------------------------------------------------------------------------------------
@@ -446,8 +507,8 @@ def take_rust_result(match, folder, work):
 
 
 def chain(career, records, rows, wanted):
-    """The season played again with each match the Rust kit translates taken from Rust: every handoff and every state after
-    it against the record."""
+    """The season played again with every match taken from Rust: every handoff and every state after it against the record. (T80's
+    receipt was made when the four matches that begin with a swap were still played by Python.)"""
     from original_match import route
     from original_match.machine import MEM_SIZE
 
@@ -459,24 +520,17 @@ def chain(career, records, rows, wanted):
                    'side': match.side, 'options': options_of(match.opts['kind'], match.side)}
         same_handoff = (handoff == recorded and match.image_header == (folder / 'header.bin').read_bytes()
                         and match.m.read(0, MEM_SIZE) + match.image_tail == (folder / 'memory.bin').read_bytes())
-        edit = needs_edit(folder)
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            log = play_rust(folder, work)
-            differs, refusal = ([], log.split(' (steps')[0]) if edit else (rust_differences(folder, work, log), None)
-            if edit:                        # step 4's: the season goes on from the Python match, given the recorded answers
-                match.configure_route_entry(**handoff['options'])
-                run_match(match, read_json(folder / 'actions.json'))
-            else:
-                take_rust_result(match, folder, work)
+            differs = rust_differences(folder, work, play_rust(folder, work))
+            take_rust_result(match, folder, work)
             step = route.resume_round(continuation, match)
         season = {'status': step.status, 'state': step.state, 'fixtures_played': len(step.played_fixtures)}
         same_season = json.dumps(season, separators=(',', ':')) + '\n' == (folder / 'season.json').read_text()
         after = read_json(folder / 'after.json')
-        rows.append({'match': name, 'side': match.side, 'played_by': 'python' if edit else 'rust', 'refused': refusal,
-                     'differs': differs, 'same_handoff': same_handoff, 'same_season_after': same_season,
+        rows.append({'match': name, 'side': match.side, 'played_by': 'rust', 'edited': needs_edit(folder), 'differs': differs, 'same_handoff': same_handoff, 'same_season_after': same_season,
                      'steps': after['steps'], 'digest': after['digest']})
-        print(name, rows[-1]['played_by'], differs or refusal or 'equal', 'handoff', same_handoff, 'season', same_season, flush=True)
+        print(name, differs or 'equal', 'edited' if rows[-1]['edited'] else '', 'handoff', same_handoff, 'season', same_season, flush=True)
         return step
 
     play_season(career, wanted, on_match)
@@ -487,11 +541,17 @@ def career_problems(data):
     found = [f"{r['match']}: Rust differs in {r['differs']}" for r in rows if r['differs']]
     found += [f"{r['match']}: the season's {what} differs" for r in rows for key, what in (('same_handoff', 'handoff'), ('same_season_after', 'state after'))
               if not r[key]]
-    found += [f"{r['match']}: an edit before kick-off was not refused by name" for r in rows
-              if r['played_by'] == 'python' and 'edits before kick-off' not in (r['refused'] or '')]
     rust = [r for r in rows if r['played_by'] == 'rust']
-    if len(rust) < 14:
-        found.append(f'{len(rust)} matches played by Rust, not the 14 that need no edit')
+    if rows and 'edited' in rows[0]:                                  # T81's: every match is Rust's
+        if len(rust) != len(rows) or len(rows) < 18:
+            found.append(f'{len(rust)} of {len(rows)} matches played by Rust, not all 18')
+        if sum(r['edited'] for r in rust) < 4:
+            found.append(f"{sum(r['edited'] for r in rust)} matches beginning with a swap played by Rust, not 4")
+    else:                                                             # T80's
+        found += [f"{r['match']}: an edit before kick-off was not refused by name" for r in rows
+                  if r['played_by'] == 'python' and 'edits before kick-off' not in (r['refused'] or '')]
+        if len(rust) < 14:
+            found.append(f'{len(rust)} matches played by Rust, not the 14 that need no edit')
     for career in CAREERS:
         if not any(r['match'].startswith(career) and r['side'] is None for r in rust):
             found.append(f'{career}: no watched computer match played by Rust')
@@ -600,12 +660,15 @@ def check(paths):
     failed = 0
     for path in paths:
         data = read_json(path)
-        of_rust = bool(data['matches']) and 'played_by' in data['matches'][0]          # T80's receipt, else T79's
-        problems = career_problems(data) if of_rust else problems_of(data)
+        if 'edits' in data:                                                           # T81's scripted matches
+            problems, about = edit_problems(data), f"{len(data['edits'])} matches with edits before kick-off"
+        else:
+            of_rust = bool(data['matches']) and 'played_by' in data['matches'][0]      # T80's or T81's chain, else T79's
+            problems = career_problems(data) if of_rust else problems_of(data)
+            about = f"{len(data['matches'])} career matches ({sum(r['side'] is None for r in data['matches'])} computer)"
         for p in problems:
             print(p)
-        computer = sum(r['side'] is None for r in data['matches'])
-        print(f"{path}: {len(data['matches'])} career matches ({computer} computer), {len(problems)} problems")
+        print(f"{path}: {about}, {len(problems)} problems")
         failed |= bool(problems)
     return int(failed)
 
@@ -630,6 +693,8 @@ if __name__ == '__main__':
         sys.exit(1 if bad else 0)
     elif args[0] == 'edits':                                  # edits RECORDS OUT [NAMES]: T81's matches, in goal2's kit
         record_edits(args[1], args[2], args[3:])
+    elif args[0] == 'edits-receipt':
+        edits_receipt(args[1], args[2])
     elif args[0] == 'chain':                                  # chain RECORDS RECEIPT
         found = []
         for career in CAREERS:

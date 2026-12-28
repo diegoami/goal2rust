@@ -1,6 +1,6 @@
 """T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
 
-    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80]   run (that task's list) (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80|--t81]   run (that task's list) (in a tree of its own: it edits the sources)
     python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
 
 MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
@@ -190,7 +190,55 @@ T80_MUTANTS = [
     (K, 'if context != "post_match" || map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'if map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'refusal: an exit anywhere'),
 ]
 
-LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS)
+T81_MUTANTS = [
+    # -- the plan before kick-off (screens.rs)
+    (S, 'let at = plan.jobs.iter().position(|j| matches!(j, Job::Own(..) | Job::Name(..))).unwrap_or(plan.jobs.len());',
+     'let at = plan.jobs.len();', 'before kick-off: positions after the own tactics'),
+    (S, 'if self.pre().pool_pane {\n                self.pre().pool_pane = false;', 'if false {\n                self.pre().pool_pane = false;',
+     'before kick-off: the pool pane left open'),
+    (S, ".expect(\"checked\") as u16 + 2;\n            if here != target {", ".expect(\"checked\") as u16 + 3;\n            if here != target {",
+     'before kick-off: the pool row one down'),
+    (S, 'return Ok(self.act(KEY_C));', 'return Ok(self.act(KEY_R));', "before kick-off: the club's position key"),
+    (S, 'let want = if self.sub_marked { off } else { on };', 'let want = if self.sub_marked { on } else { off };',
+     'before kick-off: the outgoing player marked first'),
+    (S, 'if self.pre().pool_pane == marked {', 'if self.pre().pool_pane != marked {', 'before kick-off: the pool pane for the wrong half of a pool swap'),
+    (S, 'squad.swap(i, j);', '', 'before kick-off: a swap inside the twenty not expected'),
+    (S, 'v.map_or(!has, |v| has && value == v)', 'v.map_or(true, |v| has && value == v)', "before kick-off: the team's setting not put back"),
+    (S, 'if row != 5 {\n                        return self.moved(row, 5);', 'if row != 4 {\n                        return self.moved(row, 4);',
+     'before kick-off: the marking row'),
+    (S, 'None => status & 64 == 0,', 'None => true,', 'before kick-off: the default mark not put back'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();\n                Ok(', 'self.name_keys = text.bytes().skip(1).chain([ENTER]).collect();\n                Ok(',
+     "before kick-off: a name's first character not typed"),
+    # -- the kit (mod.rs)
+    (K, 'if self.st.menu_context.as_deref() == Some("pre_match") && self.opts.pre_match_edits {\n            MenuPlan::before_kick_off',
+     'if self.st.menu_context.as_deref() == Some("pre-match") && self.opts.pre_match_edits {\n            MenuPlan::before_kick_off',
+     "before kick-off: a stopped menu's plan"),
+    (K, 'PLAYER_SIZE * usize::from(p) + 7).copied()', 'PLAYER_SIZE * usize::from(p) + 6).copied()', "before kick-off: the club position's byte"),
+    (K, 'self.word_at(at + 0x52)?', 'self.word_at(at + 0x54)?', "before kick-off: the pool's scroll word"),
+    (K, 'let code = if code == screens::CLUB { u16::from(self.player(p, PLAYER_POSITION)?) } else { code };', '',
+     "before kick-off: the club position's event"),
+    (K, 'let initial = self.st.kickoff_captain.unwrap_or(self.opts.captain);', 'let initial = self.opts.captain;', 'captain: the choice ignored'),
+    (K, 'let initial = self.st.kickoff_captain.unwrap_or(self.opts.captain);', 'let initial = self.st.kickoff_captain.unwrap_or(None);',
+     'captain: the configured one ignored'),
+    (K, 'if !self.squad(self.managed)?[..11].contains(&w) || !self.available(w)? {', 'if !self.squad(self.managed)?.contains(&w) || !self.available(w)? {',
+     'captain: a bench player taken'),
+    (K, 'let captain = o.captain;\n        (o.managed', 'let captain = None;\n        (o.managed', "captain: the route entry's dropped"),
+    (K, '(Some(i), Some(j), _) if on != 0 && off != on => live_squad.swap(i, j),', '(Some(i), Some(j), _) if on != 0 => live_squad.swap(i, j),',
+     'answer: a player swapped with himself'),
+    (K, '&& (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking", "names"]));',
+     '&& (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking"]));', 'answer: a rename alone before kick-off'),
+    (K, 'let code = match v.as_u64().filter(|&c| c <= 13) {', 'let code = match v.as_u64().filter(|&c| c <= 14) {', 'answer: position 14'),
+    (K, '&& !before_kick_off {\n            return Err("pre-match personal inputs', '&& false {\n            return Err("pre-match personal inputs',
+     'answer: personal edits without edit_only'),
+    (K, '|| position < 2 || !self.available(p)?', '|| position < 1 && p == 0 || !self.available(p)?', 'answer: a keeper given a mark'),
+    (K, 'if !other[1..11].contains(&o) || !self.available(o)? {', 'if !other[..11].contains(&o) || !self.available(o)? {',
+     "answer: the other keeper marked"),
+    (K, 'if c == screens::CLUB { json!([p, "club"]) } else { json!([p, c]) }', 'json!([p, c])', "answer: the club position as recorded"),
+    (K, 'const NAME_CONTEXTS: [&str; 5] = ["pre_match", ', 'const NAME_CONTEXTS: [&str; 4] = [', 'answer: no rename before kick-off'),
+]
+
+
+LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS, T81_MUTANTS)
 
 
 def list_of(rows):
@@ -200,7 +248,7 @@ def list_of(rows):
 
 def check(paths):
     problems = []
-    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS:
+    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS + T81_MUTANTS:
         if (CRATE / file).read_text().count(old) != 1:
             problems.append(f'{what}: its text does not occur once')
     for path in paths:
@@ -275,6 +323,6 @@ def run(matches, out, part, faults=MUTANTS):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80')]
-    faults = T78_MUTANTS if '--t78' in sys.argv else T80_MUTANTS if '--t80' in sys.argv else MUTANTS
+    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80', '--t81')]
+    faults = next((f for flag, f in (('--t78', T78_MUTANTS), ('--t80', T80_MUTANTS), ('--t81', T81_MUTANTS)) if flag in sys.argv), MUTANTS)
     run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', faults)
