@@ -173,6 +173,12 @@ pub extern "C" fn kit_quick(handle: u32) -> u32 {
     on(handle, |s| s.game().quick().map(|()| (OK, vec![])))
 }
 
+/// Whether the match is over, as `true` or `false` in the output: set before the last events have been read.
+#[no_mangle]
+pub extern "C" fn kit_over(handle: u32) -> u32 {
+    on(handle, |s| Ok((OK, json!(s.cx().h().over()).to_string().into_bytes())))
+}
+
 /// The completed match's result, as JSON.
 #[no_mangle]
 pub extern "C" fn kit_result(handle: u32) -> u32 {
@@ -236,7 +242,7 @@ mod tests {
             let (ptr, len) = given(b"{}");
             unsafe { kit_answer(7, ptr, len) }
         };
-        for status in [kit_next(7), answered(), kit_pause(7), kit_quick(7), kit_result(7), kit_regs(7)] {
+        for status in [kit_next(7), answered(), kit_pause(7), kit_quick(7), kit_over(7), kit_result(7), kit_regs(7)] {
             assert_eq!(status, ERROR);
             assert!(output().contains("no match session 7"), "{}", output());
         }
