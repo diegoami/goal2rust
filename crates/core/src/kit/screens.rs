@@ -14,6 +14,9 @@ pub const KEY_T: u8 = b'T';
 pub const KEY_F2: u8 = 0xA0;
 /// The characters 1771:4859 lets its editor take, the initial included.
 pub const NAME_MAX: usize = 12;
+/// The position goal that is the club's position (the original's C on SELECT TEAM), in place of a code 0..13.
+pub const CLUB: u16 = 0xFFFF;
+const KEY_C: u8 = b'C';
 pub const MENU_ITEM_BP: i32 = -7;
 pub const TACTICS_ROW: u16 = 0x0D8E;
 pub const TACTICS_ELEMENT_OF_ROW: u16 = 0x6BBF;
@@ -72,6 +75,41 @@ pub struct SelectState<'a> {
     pub request: u16,
     pub subs_left: u16,
     pub position: &'a dyn Fn(u16) -> u8,
+    /// before kick-off: the made pool, the pool pane's scroll and cursor words, a player's club position
+    pub pool: Vec<u16>,
+    pub pool_scroll: u16,
+    pub pool_cursor: u16,
+    pub club_position: &'a dyn Fn(u16) -> u8,
+}
+
+/// What the plan before kick-off keeps besides a visit's (`route_team.PreMatchPlan`): the swaps are made by DEA6 before play, and every
+/// change is witnessed in the original's own routine.
+#[derive(Default)]
+pub struct Pre {
+    /// each marked player's goal: None the default, 0 the protected zone, else the opponent
+    marking: Vec<(u16, Option<u16>)>,
+    mark_pressed: u32,
+    mark_calls: u32,
+    mark_pending: bool,
+    /// player, the position expected after the key, the key (0 for R, which the original clears)
+    position_visit: Option<(u16, u8, u8)>,
+    position_entered: bool,
+    position_observed: bool,
+    /// player, pane (1 the squad's)
+    own_visit: Option<(u16, u8)>,
+    own_entered: bool,
+    own_returned: bool,
+    own_initial: u8,
+    pool_pane: bool,
+    expected_swap: Option<(Vec<u16>, Vec<u16>)>,
+    swap_observed: bool,
+}
+
+fn mark_reached(status: u8, word: u16, goal: Option<u16>) -> bool {
+    match goal {
+        None => status & 64 == 0,
+        Some(target) => status & 64 != 0 && word == target,
+    }
 }
 
 /// One visit of the team menu, from a decision: tactics, then SELECT TEAM (substitutions, positions, own tactics and man-marking), then
@@ -105,13 +143,14 @@ pub struct MenuPlan {
     pub name_keys: VecDeque<u8>,
     name_entered: bool,
     name_returned: bool,
+    pub pre: Option<Box<Pre>>,
 }
 
 pub type Own = Vec<(u16, Vec<(u8, Option<bool>)>)>;
 
 impl MenuPlan {
     #[allow(clippy::too_many_arguments)]
-    pub fn new(side: u8, tactics: &[(u8, bool)], subs: &[(u16, u16)], positions: &[(u16, u16)], marking: &[(u16, u16)], own: &Own,
+    pub fn new(side: u8, tactics: &[(u8, bool)], subs: &[(u16, u16)], positions: &[(u16, u16)], marking: &[(u16, Option<u16>)], own: &Own,
                names: &[(u16, String)]) -> MenuPlan {
         let mut jobs: Vec<Job> = subs.iter().map(|&(a, b)| Job::Sub(a, b)).collect();
         jobs.extend(positions.iter().map(|&(p, c)| Job::Position(p, c)));
@@ -120,7 +159,7 @@ impl MenuPlan {
         players.dedup();
         for p in players {
             let settings = own.iter().find(|(q, _)| *q == p).map(|(_, s)| s.clone()).unwrap_or_default();
-            jobs.push(Job::Own(p, settings, marking.iter().find(|(q, _)| *q == p).map(|&(_, o)| o)));
+            jobs.push(Job::Own(p, settings, marking.iter().find(|(q, _)| *q == p).and_then(|&(_, o)| o)));
         }
         // a rename is the last job of a visit: the editor changes no squad order, position or marking
         jobs.extend(names.iter().map(|(p, t)| Job::Name(*p, t.clone())));
@@ -135,7 +174,20 @@ impl MenuPlan {
         MenuPlan { side, tactics: tactics.to_vec(), jobs, steps, in_screen: None, job: 0, sub_marked: false, presses: 0, in_own: false,
                    own_failed: false, done: vec![], refused: vec![], requested: false, menu_reads_after_play: 0, pending_check: None,
                    last_message: None, moves: 0, closed: false, edit_only: false, require_protected_mark: false, mark_status: 0, in_name: false,
-                   name_keys: VecDeque::new(), name_entered: false, name_returned: false }
+                   name_keys: VecDeque::new(), name_entered: false, name_returned: false, pre: None }
+    }
+
+    /// `PreMatchPlan`: the visit before kick-off. The position changes come before the own tactics and renames.
+    pub fn before_kick_off(side: u8, tactics: &[(u8, bool)], subs: &[(u16, u16)], positions: &[(u16, u16)], marking: &[(u16, Option<u16>)],
+                           own: &Own, names: &[(u16, String)]) -> MenuPlan {
+        let mut plan = MenuPlan::new(side, tactics, subs, &[], marking, own, names);
+        let at = plan.jobs.iter().position(|j| matches!(j, Job::Own(..) | Job::Name(..))).unwrap_or(plan.jobs.len());
+        plan.jobs.splice(at..at, positions.iter().map(|&(p, c)| Job::Position(p, c)));
+        if !positions.is_empty() && !plan.steps.contains(&Screen::Select) {
+            plan.steps.insert(plan.steps.len() - 1, Screen::Select);
+        }
+        plan.pre = Some(Box::new(Pre { marking: marking.to_vec(), ..Pre::default() }));
+        plan
     }
 
     fn moved(&mut self, current: u16, target: u16) -> Result<u8, String> {
@@ -210,6 +262,9 @@ impl MenuPlan {
     }
 
     pub fn select_key(&mut self, s: &SelectState) -> Result<u8, String> {
+        if self.pre.is_some() {
+            return self.pre_select_key(s);
+        }
         if let Some(job) = self.pending_check.take() {
             let made = match job {
                 Job::Sub(off, on) => s.squad[..11].contains(&on) && !s.squad[..11].contains(&off),
@@ -310,6 +365,31 @@ impl MenuPlan {
         let Job::Own(_, mut wanted, mark) = job.clone() else {
             return Err("the own-tactics screen without an own-tactics job".to_string());
         };
+        if let Some(pre) = &self.pre {
+            let reached = wanted.iter().all(|&(e, v)| {
+                let (has, value) = (own_set >> (e + 3) & 1 != 0, own_set >> (e - 1) & 1 != 0);
+                v.map_or(!has, |v| has && value == v)
+            });
+            if reached {
+                let player = job.player();
+                let goal = pre.marking.iter().find(|(p, _)| *p == player).map(|&(_, goal)| goal);
+                if goal.is_some_and(|goal| !mark_reached(self.mark_status, marking_word, goal)) {
+                    if !can_mark {
+                        return Err("original pre-match player has no marking row".to_string());
+                    }
+                    if row != 5 {
+                        return self.moved(row, 5);
+                    }
+                    let pre = self.pre.as_mut().expect("checked");
+                    pre.mark_pressed += 1;
+                    if pre.mark_pressed > 13 {
+                        return Err("original pre-match marking goal was not reached".to_string());
+                    }
+                    return Ok(self.act(ENTER));
+                }
+                return Ok(self.act(ESC));
+            }
+        }
         wanted.sort_by_key(|&(e, _)| e);
         let n = wanted.len() as u32;
         for (e, v) in wanted {
@@ -346,6 +426,297 @@ impl MenuPlan {
             }
         }
         Ok(self.act(ESC))
+    }
+
+    // -- before kick-off (route_team.PreMatchPlan) --------------------------------------------------------
+    fn pre(&mut self) -> &mut Pre {
+        self.pre.as_mut().expect("a plan before kick-off")
+    }
+
+    /// The player's pane and row under the cursor: Ok(None) when there, else the key that goes on.
+    fn reach(&mut self, s: &SelectState, player: u16, what: &str) -> Result<Option<u8>, String> {
+        let in_pool = !s.squad.contains(&player);
+        if in_pool && !s.pool.contains(&player) {
+            return Err(format!("pre-match {what} player left squad/pool"));
+        }
+        if self.pre().pool_pane != in_pool {
+            self.pre().pool_pane = in_pool;
+            return Ok(Some(self.act(LEFT)));
+        }
+        if in_pool {
+            // the made pool's list index is scroll + cursor - 2
+            let here = s.pool_scroll + s.pool_cursor;
+            let target = s.pool.iter().position(|&w| w == player).expect("checked") as u16 + 2;
+            if here != target {
+                self.moves += 1;
+                if self.moves > 2 * MAX_MOVES {
+                    return Err(format!("pool cursor did not reach the {what} player"));
+                }
+                return Ok(Some(if here < target { DOWN } else { UP }));
+            }
+        } else {
+            let target = s.squad.iter().position(|&w| w == player).expect("checked") as u16 + 1;
+            if s.cursor != target {
+                return self.moved(s.cursor, target).map(Some);
+            }
+        }
+        Ok(None)
+    }
+
+    fn pre_select_key(&mut self, s: &SelectState) -> Result<u8, String> {
+        if self.pre().position_visit.is_some() {
+            let pre = self.pre();
+            if !pre.position_observed {
+                return Err("original pre-match position input has no return witness".to_string());
+            }
+            (pre.position_visit, pre.position_observed, pre.position_entered) = (None, false, false);
+            if let Job::Position(_, CLUB) = self.jobs[self.job] {
+                self.done.push(self.jobs[self.job].clone());
+                self.next_job(None);
+            }
+        }
+        if let Some(job) = self.pending_check.take() {
+            let sorted = |words: &[u16]| {
+                let mut v = words.to_vec();
+                v.sort_unstable();
+                v
+            };
+            let pre = self.pre();
+            let made = pre.swap_observed && pre.expected_swap.as_ref().is_some_and(|(squad, pool)| {
+                sorted(&s.squad[..11]) == sorted(&squad[..11]) && sorted(&s.squad[11..]) == sorted(&squad[11..]) && &s.pool == pool
+            });
+            if !made {
+                return Err(format!("the original did not make the pre-match swap {job:?}"));
+            }
+            pre.expected_swap = None;
+            self.done.push(job);
+        }
+        if self.job == self.jobs.len() {
+            // the next visit starts in the squad pane: the original's own toggle back
+            if self.pre().pool_pane {
+                self.pre().pool_pane = false;
+                return Ok(self.act(LEFT));
+            }
+            return Ok(self.act(ESC));
+        }
+        let job = self.jobs[self.job].clone();
+        match job {
+            Job::Position(player, goal) => {
+                if let Some(key) = self.reach(s, player, "position")? {
+                    return Ok(key);
+                }
+                if goal == CLUB {
+                    self.pre().position_visit = Some((player, (s.club_position)(player), KEY_C));
+                    return Ok(self.act(KEY_C));
+                }
+                let now = (s.position)(player);
+                if u16::from(now) == goal {
+                    self.done.push(job);
+                    self.next_job(None);
+                    return self.select_key(s);
+                }
+                // R wraps 0..13 and clears the key word before it returns
+                self.pre().position_visit = Some((player, (now + 1) % N_POSITIONS as u8, 0));
+                Ok(self.act(KEY_R))
+            }
+            Job::Own(player, _, _) => {
+                if self.in_own {
+                    if !self.pre().own_returned || self.own_failed {
+                        return Err("original pre-match own input has no completed visit".to_string());
+                    }
+                    self.done.push(job);
+                    self.in_own = false;
+                    let pre = self.pre();
+                    (pre.own_visit, pre.own_entered, pre.own_returned) = (None, false, false);
+                    self.next_job(None);
+                    return self.select_key(s);
+                }
+                if let Some(key) = self.reach(s, player, "own-tactic")? {
+                    return Ok(key);
+                }
+                (self.in_own, self.own_failed, self.presses) = (true, false, 0);
+                let squad_pane = u8::from(s.squad.contains(&player));
+                let pre = self.pre();
+                (pre.own_visit, pre.mark_pressed, pre.mark_calls, pre.mark_pending) = (Some((player, squad_pane)), 0, 0, false);
+                Ok(self.act(KEY_T))
+            }
+            Job::Name(player, ref text) => {
+                if self.in_name {
+                    if !(self.name_entered && self.name_returned) {
+                        return Err("the original's name editor was not visited for the requested rename".to_string());
+                    }
+                    (self.in_name, self.name_entered, self.name_returned) = (false, false, false);
+                    self.done.push(job.clone());
+                    self.next_job(None);
+                    return self.select_key(s);
+                }
+                if let Some(key) = self.reach(s, player, "rename")? {
+                    return Ok(key);
+                }
+                self.in_name = true;
+                self.name_keys = text.bytes().chain([ENTER]).collect();
+                Ok(self.act(KEY_F2))
+            }
+            Job::Sub(off, on) => {
+                if !s.squad.contains(&on) && s.pool.contains(&on) {
+                    return self.pool_key(s, off, on);
+                }
+                // the incoming player is marked first: DEA6 refuses to mark an empty outgoing slot
+                let want = if self.sub_marked { off } else { on };
+                let slot = s.squad.iter().position(|&w| w == want).ok_or_else(|| format!("pre-match player {want} is no longer in the squad"))? as u16 + 1;
+                if s.cursor != slot {
+                    return self.moved(s.cursor, slot);
+                }
+                self.sub_marked = !self.sub_marked;
+                if !self.sub_marked {
+                    self.expect_swap(s, off, on);
+                    self.pending_check = Some(Job::Sub(off, on));
+                    self.job += 1;
+                }
+                Ok(self.act(ENTER))
+            }
+        }
+    }
+
+    /// The incoming player is a made-pool word: mark it in the pool pane, then the outgoing one in the squad pane.
+    fn pool_key(&mut self, s: &SelectState, off: u16, on: u16) -> Result<u8, String> {
+        let marked = self.sub_marked;
+        if self.pre().pool_pane == marked {
+            self.pre().pool_pane = !marked;
+            return Ok(self.act(LEFT));
+        }
+        if !marked {
+            let at = s.pool_scroll + s.pool_cursor;
+            let target = s.pool.iter().position(|&w| w == on).ok_or_else(|| format!("pre-match pool player {on} is no longer in the pool"))? as u16 + 2;
+            if at != target {
+                self.moves += 1;
+                if self.moves > 2 * MAX_MOVES {
+                    return Err(format!("the pool cursor does not reach pool index {}", target - 2));
+                }
+                return Ok(self.act(if at < target { DOWN } else { UP }));
+            }
+            self.sub_marked = true;
+            return Ok(self.act(ENTER));
+        }
+        let slot = s.squad.iter().position(|&w| w == off).ok_or_else(|| format!("pre-match player {off} is no longer in the squad"))? as u16 + 1;
+        if s.cursor != slot {
+            return self.moved(s.cursor, slot);
+        }
+        self.sub_marked = false;
+        self.expect_swap(s, off, on);
+        self.pending_check = Some(Job::Sub(off, on));
+        self.job += 1;
+        Ok(self.act(ENTER))
+    }
+
+    /// The word lists as DEA6's swap leaves them, before either original sort.
+    fn expect_swap(&mut self, s: &SelectState, off: u16, on: u16) {
+        let (mut squad, mut pool) = (s.squad.clone(), s.pool.clone());
+        if let Some(i) = squad.iter().position(|&w| w == off) {
+            if let Some(j) = squad.iter().position(|&w| w == on) {
+                squad.swap(i, j);
+            } else if let Some(j) = pool.iter().position(|&w| w == on) {
+                std::mem::swap(&mut squad[i], &mut pool[j]);
+            }
+        }
+        pool.retain(|&w| w != 0);
+        let pre = self.pre();
+        (pre.expected_swap, pre.swap_observed) = (Some((squad, pool)), false);
+    }
+
+    /// DF29: the original's word swap has returned, its sort has not run.
+    pub fn observe_swap(&mut self, squad: &[u16], pool: &[u16]) -> Result<(), String> {
+        let pending = self.pending_check.is_some();
+        let pre = self.pre();
+        let Some((want_squad, want_pool)) = pre.expected_swap.as_ref().filter(|_| pending) else {
+            return Err("unexpected pre-match word swap".to_string());
+        };
+        if squad != want_squad.as_slice() || pool != want_pool.as_slice() {
+            return Err("original pre-match word swap differs from requested pair".to_string());
+        }
+        pre.swap_observed = true;
+        Ok(())
+    }
+
+    pub fn observe_position_entry(&mut self, player: u16, key: u8) -> Result<(), String> {
+        let pre = self.pre();
+        let right = pre.position_visit.is_some_and(|(p, _, k)| p == player && key == if k != 0 { KEY_C } else { KEY_R });
+        if !right || pre.position_entered {
+            return Err("original pre-match position entry differs from requested input".to_string());
+        }
+        pre.position_entered = true;
+        Ok(())
+    }
+
+    pub fn observe_position(&mut self, player: u16, position: u8, key: u8) -> Result<(), String> {
+        let pre = self.pre();
+        if !pre.position_entered || pre.position_visit != Some((player, position, key)) {
+            return Err("original pre-match position return differs from requested input".to_string());
+        }
+        pre.position_observed = true;
+        Ok(())
+    }
+
+    pub fn observe_own_entry(&mut self, player: u16, pane: u8, key: u8, own_set: u8) -> Result<(), String> {
+        let pre = self.pre();
+        if pre.own_visit != Some((player, pane)) || pre.own_entered || key != KEY_T {
+            return Err("original pre-match own entry differs from requested input".to_string());
+        }
+        (pre.own_entered, pre.own_initial) = (true, own_set);
+        Ok(())
+    }
+
+    pub fn observe_own(&mut self, player: u16, pane: u8, own_set: u8, key: u8, default: u8) -> Result<(), String> {
+        let job = self.jobs.get(self.job).cloned();
+        let pre = self.pre();
+        if !pre.own_entered || pre.own_visit != Some((player, pane)) || key != ESC {
+            return Err("original pre-match own return differs from requested input".to_string());
+        }
+        let Some(Job::Own(_, settings, _)) = job else {
+            return Err("original pre-match own return differs from requested input".to_string());
+        };
+        for (element, goal) in settings {
+            let bit = |byte: u8, k: u8| byte >> k & 1 != 0;
+            let (has, value) = (bit(own_set, element + 3), bit(own_set, element - 1));
+            match goal {
+                None if has || (bit(pre.own_initial, element + 3) && value != bit(default, element - 1)) => {
+                    return Err("original pre-match own inheritance was not reached".to_string());
+                }
+                Some(goal) if !has || value != goal => return Err("original pre-match own value was not reached".to_string()),
+                _ => {}
+            }
+        }
+        pre.own_returned = true;
+        Ok(())
+    }
+
+    pub fn observe_mark_entry(&mut self, player: u16, pane: u8, key: u8, row: u16) -> Result<(), String> {
+        let pre = self.pre();
+        if pre.own_visit != Some((player, pane)) || !pre.marking.iter().any(|(p, _)| *p == player) || !pre.own_entered || pre.mark_pending
+            || pre.mark_calls >= pre.mark_pressed || pane != 1 || key != ENTER || row != 5 {
+            return Err("original pre-match marking entry differs from requested row5".to_string());
+        }
+        pre.mark_pending = true;
+        Ok(())
+    }
+
+    pub fn observe_mark_return(&mut self, player: u16, pane: u8, key: u8, row: u16) -> Result<(), String> {
+        let pre = self.pre();
+        if !pre.mark_pending || pre.own_visit != Some((player, pane)) || key != ENTER || row != 5 {
+            return Err("original pre-match marking return differs from requested row5".to_string());
+        }
+        pre.mark_pending = false;
+        pre.mark_calls += 1;
+        Ok(())
+    }
+
+    pub fn observe_mark_visit(&mut self, player: u16, status: u8, word: u16) -> Result<(), String> {
+        let pre = self.pre();
+        let goal = pre.marking.iter().find(|(p, _)| *p == player).map(|&(_, goal)| goal);
+        if goal.is_some_and(|goal| !pre.own_returned || pre.mark_pending || pre.mark_calls != pre.mark_pressed || !mark_reached(status, word, goal)) {
+            return Err("original pre-match marking goal or call witness was not reached".to_string());
+        }
+        Ok(())
     }
 
     // -- the name editor (1771:4859 over 214B:1086) ------------------------------------------------------
@@ -394,7 +765,8 @@ mod tests {
 
     fn squad_key(plan: &mut MenuPlan) -> Result<u8, String> {
         let position = |_| 3;
-        plan.select_key(&SelectState { cursor: 2, squad: vec![4, 5], allowed: 1, request: 0, subs_left: 2, position: &position })
+        plan.select_key(&SelectState { cursor: 2, squad: vec![4, 5], allowed: 1, request: 0, subs_left: 2, position: &position, pool: vec![],
+                                       pool_scroll: 0, pool_cursor: 0, club_position: &position })
     }
 
     #[test]
@@ -417,7 +789,7 @@ mod tests {
 
     #[test]
     fn protected_zone_is_chosen_where_an_automatic_mark_would_look_the_same() {
-        let marking = || MenuPlan::new(0, &[], &[], &[], &[(5, 0)], &vec![], &[]);
+        let marking = || MenuPlan::new(0, &[], &[], &[], &[(5, Some(0))], &vec![], &[]);
         assert_eq!(marking().own_key(5, 0, 0, true), Ok(ESC)); // the marking word already reads 0
         let mut plan = marking();
         plan.require_protected_mark = true;
@@ -425,5 +797,20 @@ mod tests {
         assert_eq!(plan.own_key(5, 0, 0, true), Ok(ENTER));
         plan.mark_status = 0x40; // now chosen
         assert_eq!(plan.own_key(5, 0, 0, true), Ok(ESC));
+    }
+
+    #[test]
+    fn the_plan_before_kick_off_puts_positions_first_and_demands_the_originals_witness() {
+        let own: Own = vec![(5, vec![(1, Some(true))])];
+        let mut plan = MenuPlan::before_kick_off(0, &[], &[(1, 2)], &[(5, 3)], &[(6, None)], &own, &[(7, "A".to_string())]);
+        let kinds: Vec<&str> = plan.jobs.iter().map(Job::kind).collect();
+        assert_eq!(kinds, ["sub", "position", "own", "own", "name"]);
+        assert!(plan.observe_swap(&[1], &[]).unwrap_err().contains("unexpected"));
+        assert!(plan.observe_position(5, 3, 0).unwrap_err().contains("return differs"));
+        assert!(plan.observe_position_entry(5, b'R').unwrap_err().contains("entry differs"));
+        assert!(plan.observe_own_entry(5, 1, b'T', 0).unwrap_err().contains("entry differs"));
+        assert!(plan.observe_mark_return(6, 1, 13, 5).unwrap_err().contains("return differs"));
+        assert!(plan.observe_mark_visit(6, 64, 9).unwrap_err().contains("witness"));
+        assert!(plan.observe_mark_visit(8, 64, 9).is_ok());                    // a player with no mark asked for
     }
 }

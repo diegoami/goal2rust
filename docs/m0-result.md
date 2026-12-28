@@ -2269,3 +2269,30 @@ The gain holds for career matches: about eleven times, against twelve on T77's k
 ### Limits
 
 Two saved games. The 4 career matches that begin with a refused eleven wait for step 4, as do all edits before kick-off and the captain's choice there. `request_substitution` and the 22-player squad are step 5's. The list of seed writes the season keeps is not produced: goal2 does not read it. A career match whose offer is accepted is proven only on the kit's own matches, since no career record has an offer.
+
+## Forty-third sample (T81, the edits before kick-off)
+
+[designed: owner, 2026-12-28] "Start step 4" of [the career-matches plan](career-matches-plan.md). Receipts in `out/T81/`.
+
+### What was built
+
+The Rust kit takes everything the manager can change before a career match: team tactics; swaps within the twenty and with the made pool; positions, the club's included; a player's own tactics; marking; renaming; and the captain, chosen at the menu or when the match is configured. As goal2's kit does (`route_team.PreMatchPlan`), it presses the original's keys and watches the original's own routines make each change; it writes no player, squad or status byte.
+
+### How it was proven
+
+The season gives only one kind of edit on its own, so goal2's kit recorded eight of T79's handoffs again, each with a script at the pre-match menu (`career_record.py edits`). The scripts hold the edits and 21 answers that both kits must refuse.
+
+| | |
+|---|---|
+| 8 scripted matches (`m1-edits-v1.json`) | equal: events, result, memory, registers, steps and digest; goal2's replay of each repeats |
+| Both seasons with all 18 matches from Rust, the 4 that begin with a swap included (`m2-career-rust-v1.json`) | every later handoff and every season state is the recorded one byte for byte |
+| 116 kit matches (`m4-kit-v1.json`) | all equal |
+| Planted faults (`m3-kit-mutants-v1.json`) | 27: all caught |
+
+The first comparison of a scripted match failed: the Rust kit refused a rename before kick-off, which goal2 allows. After that fix the eight were equal. Two faults survived the first run, both gaps in the test and not in the kit. The refusal meant to show that the other keeper cannot be marked used a marker in position 1, who may not mark at all, so the target was never read; it now uses one who may. The fault meant to drop the route entry's captain only removed its membership check, which a unit test covers; it now drops the captain.
+
+The changes moved the targets of nine faults of T76 and T78. Each was pointed at the new code and run again against the kit matches; all nine are still caught.
+
+### Limits
+
+Still refused by name: `request_substitution` and the 22-player squad (step 5). The scripts start from two saved games. No script reaches the original's own refusal of a pool player (a national squad's finals), which belongs to the 22-player squad. Nothing was timed: T80's browser figures stand.

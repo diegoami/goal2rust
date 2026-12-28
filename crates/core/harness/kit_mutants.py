@@ -1,6 +1,6 @@
 """T76: faults planted in the Rust kit, each to be caught by playing recorded matches and comparing everything it produces.
 
-    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80]   run (that task's list) (in a tree of its own: it edits the sources)
+    python3 kit_mutants.py MATCHES OUT.json [--part I/N] [--t78|--t80|--t81]   run (that task's list) (in a tree of its own: it edits the sources)
     python3 kit_mutants.py --check RECEIPT...                every planted text still occurs once and every fault was caught
 
 MATCHES is a folder of matches recorded with `match_record.py --kit` (private). A fault is caught when some match's digest, memory,
@@ -53,7 +53,7 @@ MUTANTS = [
     (K, 'if taker && self.stack_word(0)? == 0xCED9 {', 'if taker && self.stack_word(0)? == 0xCED8 {', 'wait: the taker prompt'),
     (K, 'self.declare("main seed DS:7B62 at the captain prompt", at, &seed.to_le_bytes())?;', 'let _ = (at, seed);', 'wait: the seed not written'),
     (K, 'let at = self.far(GAME_PTR)? + 0x3F;\n            self.declare("delay byte [A923]+0x3F at the captain prompt"', 'let at = self.far(GAME_PTR)? + 0x3E;\n            self.declare("delay byte [A923]+0x3F at the captain prompt"', 'wait: the speed byte'),
-    (K, 'let want = if p.role == 1 { if p.initial { self.opts.captain } else { None } } else { p.target };', 'let want = if p.role == 1 { None } else { p.target };', 'captain: the chosen one ignored'),
+    (K, 'let want = if p.role == 1 { if p.initial { initial } else { None } } else { p.target };', 'let want = if p.role == 1 { None } else { p.target };', 'captain: the chosen one ignored'),
     (K, 'self.emit("set_piece", json!({"role": role, "player": player, "team": self.side}))?;', 'self.emit("set_piece", json!({"role": role, "player": player + 1, "team": self.side}))?;', 'taker event: the player'),
     (K, 'self.declare("substitution budget DS:9B3A (team 0, team 1) after the set-up\'s (A605)", ds + u32::from(screens::SUBS_LEFT), &budget)?;', 'let _ = budget;', 'play: the budget not written'),
     (K, 'self.st.budget = Some([b[0], b[1]]);', 'self.st.budget = Some([b[0], b[0]]);', 'play: the budget reported'),
@@ -95,7 +95,7 @@ MUTANTS = [
     (S, 'if s.request == 0 && s.subs_left != 0 && !self.requested {', 'if s.request != 0 && s.subs_left != 0 && !self.requested {', 'plan: the request latch'),
     (S, 'return Ok(self.act(KEY_R));', 'return Ok(self.act(ENTER));', 'plan: the position key'),
     (S, 'let has = own_set >> (e + 3) & 1 != 0;', 'let has = own_set >> (e + 2) & 1 != 0;', 'plan: whether he has a setting'),
-    (S, 'return self.moved(row, 5);', 'return self.moved(row, 4);', 'plan: the marking row'),
+    (S, 'return self.moved(row, 5);\n                }\n                self.presses', 'return self.moved(row, 4);\n                }\n                self.presses', 'plan: the marking row'),
     (S, 'self.refused.push((job, why));\n                self.own_failed = true;', 'self.own_failed = true;', 'unused'),
     (K, 'want.pop_front();', 'want.pop_back();', 'shoot-out order: the takers crossed'),
     # -- result and records_after
@@ -140,24 +140,24 @@ T78_MUTANTS = [
     (K, 'plan.require_protected_mark = a.edit_only && self.st.menu_context.as_deref() == Some("pause");', 'plan.require_protected_mark = false;', 'pause: protected zone left automatic'),
     (K, 'self.menu.as_mut().expect("checked").mark_status = status;', 'self.menu.as_mut().expect("checked").mark_status = status | 0x40;', 'pause: every mark read as explicit'),
     (S, 'pub const KEY_F2: u8 = 0xA0;', 'pub const KEY_F2: u8 = 0xA1;', 'rename: another key'),
-    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();', 'self.name_keys = text.bytes().chain([ESC]).collect();', 'rename: the editor ended by Esc'),
-    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();', 'self.name_keys = text.bytes().skip(1).chain([ENTER]).collect();', 'rename: a character lost'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();\n                    return', 'self.name_keys = text.bytes().chain([ESC]).collect();\n                    return', 'rename: the editor ended by Esc'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();\n                    return', 'self.name_keys = text.bytes().skip(1).chain([ENTER]).collect();\n                    return', 'rename: a character lost'),
     (K, 'let initial = char::from(self.byte(self.far(INITIALS_PTR)? + u32::from(p))?);', "let initial = char::from(self.byte(self.far(INITIALS_PTR)? + u32::from(p) + 1)?);", 'rename: the next initial'),
     (K, 'self.emit("player_name", json!({"player": p, "initial": initial.to_string(), "name": name}))?;', 'let _ = (initial, name);', 'rename: no event'),
     (K, 'recorded["edit_only"] = json!(true);', '', 'result: an edit not recorded as one'),
     (K, 'recorded["names"] = Value::Array(renamed.iter().map(|(p, t)| json!([p, t])).collect());', '', 'result: the names not recorded'),
     (K, '&& (allowed || (given("names") && !any(', '&& (allowed || (false && !any(', 'refusal: names alone at a closed bench'),
     (K, 'let paused_tactics = (pause || context == "extra_time") && (tactics_given || given("names"))', 'let paused_tactics = (pause || context == "extra_time") && (tactics_given)', 'refusal: names not an edit at a pause'),
-    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pause) || play_on {', 'refusal: any edit at a pause'),
-    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions) {', 'refusal: an edit with a quick result'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match || pause) || play_on {', 'refusal: any edit at a pause'),
+    (K, 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) || play_on {', 'if !(legal_bench || paused_tactics || paused_personal || paused_positions || pre_match) {', 'refusal: an edit with a quick result'),
     (K, 'if p == 0 || !managed.contains(&p) || !v.as_u64().is_some_and(|c| c <= 13) {', 'if p == 0 || !managed.contains(&p) {', 'refusal: any position code at a pause'),
-    (K, 'if p == 0 || !squad.contains(&p) || position < 2 ||', 'if p == 0 || !squad.contains(&p) ||', 'refusal: the keeper marks'),
-    (K, 'if p == 0 || names.iter().any(|(q, _)| *q == p) || !squad.contains(&p) {', 'if p == 0 {', 'refusal: any player renamed'),
+    (K, 'if p == 0 || !personal_squad.contains(&p) || position < 2 ||', 'if p == 0 || !personal_squad.contains(&p) ||', 'refusal: the keeper marks'),
+    (K, 'if p == 0 || names.iter().any(|(q, _)| *q == p) || !(squad.contains(&p) || (before_kick_off && pool.contains(&p))) {', 'if p == 0 {', 'refusal: any player renamed'),
     (K, '!(1..=screens::NAME_MAX).contains(&text.len())', '!(0..=screens::NAME_MAX + 1).contains(&text.len())', 'refusal: the name length'),
     (K, "|| text.starts_with(' ') {", "{", 'refusal: a leading space'),
     (K, '!(0x20..=0x7E).contains(&c)', '!(0x20..=0xFF).contains(&c)', 'refusal: a name past ASCII'),
     (K, 'if !empty("names") && (!edit_only ||', 'if !empty("names") && (false ||', 'refusal: names without an edit'),
-    (K, 'if paused_personal && !v.as_object()', 'if false && !v.as_object()', 'refusal: own tactics that change nothing'),
+    (K, 'if personal && !v.as_object()', 'if false && !v.as_object()', 'refusal: own tactics that change nothing'),
     (K, 'if !self.st.poll_keys.contains(&screens::KEY_R) {\n            self.st.poll_keys.push(screens::KEY_R);', 'if !self.st.poll_keys.contains(&screens::KEY_R) {\n            self.st.poll_keys.push(screens::KEY_T);', 'quick(): another key'),
     (K, 'return Err("a decision is waiting: answer it (with quick for the quick result)".to_string());', '', 'quick(): taken while a decision waits'),
     (K, 'Hook::NameReturn => self.on_name_return(replay),', 'Hook::NameReturn => Ok(()),', 'rename: the return not witnessed'),
@@ -190,7 +190,55 @@ T80_MUTANTS = [
     (K, 'if context != "post_match" || map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'if map.get("post_match_exit") != Some(&Value::Bool(true)) || besides("post_match_exit") {', 'refusal: an exit anywhere'),
 ]
 
-LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS)
+T81_MUTANTS = [
+    # -- the plan before kick-off (screens.rs)
+    (S, 'let at = plan.jobs.iter().position(|j| matches!(j, Job::Own(..) | Job::Name(..))).unwrap_or(plan.jobs.len());',
+     'let at = plan.jobs.len();', 'before kick-off: positions after the own tactics'),
+    (S, 'if self.pre().pool_pane {\n                self.pre().pool_pane = false;', 'if false {\n                self.pre().pool_pane = false;',
+     'before kick-off: the pool pane left open'),
+    (S, ".expect(\"checked\") as u16 + 2;\n            if here != target {", ".expect(\"checked\") as u16 + 3;\n            if here != target {",
+     'before kick-off: the pool row one down'),
+    (S, 'return Ok(self.act(KEY_C));', 'return Ok(self.act(KEY_R));', "before kick-off: the club's position key"),
+    (S, 'let want = if self.sub_marked { off } else { on };', 'let want = if self.sub_marked { on } else { off };',
+     'before kick-off: the outgoing player marked first'),
+    (S, 'if self.pre().pool_pane == marked {', 'if self.pre().pool_pane != marked {', 'before kick-off: the pool pane for the wrong half of a pool swap'),
+    (S, 'squad.swap(i, j);', '', 'before kick-off: a swap inside the twenty not expected'),
+    (S, 'v.map_or(!has, |v| has && value == v)', 'v.map_or(true, |v| has && value == v)', "before kick-off: the team's setting not put back"),
+    (S, 'if row != 5 {\n                        return self.moved(row, 5);', 'if row != 4 {\n                        return self.moved(row, 4);',
+     'before kick-off: the marking row'),
+    (S, 'None => status & 64 == 0,', 'None => true,', 'before kick-off: the default mark not put back'),
+    (S, 'self.name_keys = text.bytes().chain([ENTER]).collect();\n                Ok(', 'self.name_keys = text.bytes().skip(1).chain([ENTER]).collect();\n                Ok(',
+     "before kick-off: a name's first character not typed"),
+    # -- the kit (mod.rs)
+    (K, 'if self.st.menu_context.as_deref() == Some("pre_match") && self.opts.pre_match_edits {\n            MenuPlan::before_kick_off',
+     'if self.st.menu_context.as_deref() == Some("pre-match") && self.opts.pre_match_edits {\n            MenuPlan::before_kick_off',
+     "before kick-off: a stopped menu's plan"),
+    (K, 'PLAYER_SIZE * usize::from(p) + 7).copied()', 'PLAYER_SIZE * usize::from(p) + 6).copied()', "before kick-off: the club position's byte"),
+    (K, 'self.word_at(at + 0x52)?', 'self.word_at(at + 0x54)?', "before kick-off: the pool's scroll word"),
+    (K, 'let code = if code == screens::CLUB { u16::from(self.player(p, PLAYER_POSITION)?) } else { code };', '',
+     "before kick-off: the club position's event"),
+    (K, 'let initial = self.st.kickoff_captain.unwrap_or(self.opts.captain);', 'let initial = self.opts.captain;', 'captain: the choice ignored'),
+    (K, 'let initial = self.st.kickoff_captain.unwrap_or(self.opts.captain);', 'let initial = self.st.kickoff_captain.unwrap_or(None);',
+     'captain: the configured one ignored'),
+    (K, 'if !self.squad(self.managed)?[..11].contains(&w) || !self.available(w)? {', 'if !self.squad(self.managed)?.contains(&w) || !self.available(w)? {',
+     'captain: a bench player taken'),
+    (K, '(o.managed, o.seed, o.delay_byte', 'o.captain = None;\n        (o.managed, o.seed, o.delay_byte', "captain: the route entry's dropped"),
+    (K, '(Some(i), Some(j), _) if on != 0 && off != on => live_squad.swap(i, j),', '(Some(i), Some(j), _) if on != 0 => live_squad.swap(i, j),',
+     'answer: a player swapped with himself'),
+    (K, '&& (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking", "names"]));',
+     '&& (tactics_given || any(&["substitutions", "positions", "own_tactics", "marking"]));', 'answer: a rename alone before kick-off'),
+    (K, 'let code = match v.as_u64().filter(|&c| c <= 13) {', 'let code = match v.as_u64().filter(|&c| c <= 14) {', 'answer: position 14'),
+    (K, '&& !before_kick_off {\n            return Err("pre-match personal inputs', '&& false {\n            return Err("pre-match personal inputs',
+     'answer: personal edits without edit_only'),
+    (K, '|| position < 2 || !self.available(p)?', '|| position < 1 && p == 0 || !self.available(p)?', 'answer: a keeper given a mark'),
+    (K, 'if !other[1..11].contains(&o) || !self.available(o)? {', 'if !other[..11].contains(&o) || !self.available(o)? {',
+     "answer: the other keeper marked"),
+    (K, 'if c == screens::CLUB { json!([p, "club"]) } else { json!([p, c]) }', 'json!([p, c])', "answer: the club position as recorded"),
+    (K, 'const NAME_CONTEXTS: [&str; 5] = ["pre_match", ', 'const NAME_CONTEXTS: [&str; 4] = [', 'answer: no rename before kick-off'),
+]
+
+
+LISTS = (MUTANTS, T78_MUTANTS, T80_MUTANTS, T81_MUTANTS)
 
 
 def list_of(rows):
@@ -200,7 +248,7 @@ def list_of(rows):
 
 def check(paths):
     problems = []
-    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS:
+    for file, old, new, what in MUTANTS + T78_MUTANTS + T80_MUTANTS + T81_MUTANTS:
         if (CRATE / file).read_text().count(old) != 1:
             problems.append(f'{what}: its text does not occur once')
     for path in paths:
@@ -225,7 +273,7 @@ def build():
 def order(folder):
     """The matches tried first: T76's own, then the knockout and the set-piece taker, then quick ones, then the rest."""
     name = folder.name
-    if name.startswith('kit-'):
+    if name.startswith('kit-') or name == 'edit-each':          # edit-each: T81's widest script
         return 0, name
     for k, start in enumerate(('knockout', 'S_set-piece', 'R_quick', 'S_', 'O8', 'F40'), 1):
         if name.startswith(start):
@@ -236,7 +284,11 @@ def order(folder):
 def shows(binary, match, work):
     if (match / 'handoff.json').exists():                       # a career record (T79): the season's handoff, not a kit match
         career_record.CASE = binary
-        return bool(career_record.rust_differences(match, work, career_record.play_rust(match, work)))
+        try:
+            log = career_record.play_rust(match, work)
+        except subprocess.TimeoutExpired:                       # a fault that loops is caught
+            return True
+        return bool(career_record.rust_differences(match, work, log))
     try:
         log = match_receipt.play_kit(binary, match, work)
     except subprocess.TimeoutExpired:
@@ -275,6 +327,6 @@ def run(matches, out, part, faults=MUTANTS):
 if __name__ == '__main__':
     if sys.argv[1] == '--check':
         sys.exit(check(sys.argv[2:]))
-    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80')]
-    faults = T78_MUTANTS if '--t78' in sys.argv else T80_MUTANTS if '--t80' in sys.argv else MUTANTS
+    args = [a for a in sys.argv[1:] if a not in ('--t78', '--t80', '--t81')]
+    faults = next((f for flag, f in (('--t78', T78_MUTANTS), ('--t80', T80_MUTANTS), ('--t81', T81_MUTANTS)) if flag in sys.argv), MUTANTS)
     run(args[0], args[1], args[3] if len(args) > 3 and args[2] == '--part' else '0/1', faults)

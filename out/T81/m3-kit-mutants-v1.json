@@ -1,0 +1,137 @@
+[
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: positions after the own tactics",
+  "caught": "edit-together"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the pool pane left open",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the pool row one down",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the club's position key",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the outgoing player marked first",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the pool pane for the wrong half of a pool swap",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: a swap inside the twenty not expected",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the team's setting not put back",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the marking row",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: the default mark not put back",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/screens.rs",
+  "what": "before kick-off: a name's first character not typed",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "before kick-off: a stopped menu's plan",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "before kick-off: the club position's byte",
+  "caught": "edit-together"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "before kick-off: the pool's scroll word",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "before kick-off: the club position's event",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "captain: the choice ignored",
+  "caught": "captain-and-tactics"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "captain: the configured one ignored",
+  "caught": "captain-configured"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "captain: a bench player taken",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "captain: the route entry's dropped",
+  "caught": "captain-configured"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: a player swapped with himself",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: a rename alone before kick-off",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: position 14",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: personal edits without edit_only",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: a keeper given a mark",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: the other keeper marked",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: the club position as recorded",
+  "caught": "edit-each"
+ },
+ {
+  "file": "src/kit/mod.rs",
+  "what": "answer: no rename before kick-off",
+  "caught": "edit-each"
+ }
+]
