@@ -273,7 +273,7 @@ def build():
 def order(folder):
     """The matches tried first: T76's own, then the knockout and the set-piece taker, then quick ones, then the rest."""
     name = folder.name
-    if name.startswith('kit-'):
+    if name.startswith('kit-') or name == 'edit-each':          # edit-each: T81's widest script
         return 0, name
     for k, start in enumerate(('knockout', 'S_set-piece', 'R_quick', 'S_', 'O8', 'F40'), 1):
         if name.startswith(start):
