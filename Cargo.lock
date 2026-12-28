@@ -87,6 +87,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "goal2-kit"
+version = "0.1.0"
+dependencies = [
+ "goal2-core",
+ "serde_json",
+]
+
+[[package]]
 name = "goal2-wasm-probe"
 version = "0.1.0"
 dependencies = [

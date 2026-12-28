@@ -1,5 +1,5 @@
 [workspace]
-members = ["engine", "crates/core", "crates/wasm-probe"]
+members = ["engine", "crates/core", "crates/wasm-probe", "crates/goal2-kit"]
 resolver = "2"
 
 [profile.release]
