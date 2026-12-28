@@ -52,7 +52,7 @@ One task and one pull request each. Every task is done when its matches equal th
 | 1 | Move to current goal2 (**done, T78**) | The pin moved; `quick()`, and every edit that keeps the menu open: half time, stoppage, pause and extra time, renaming included | The 104 matches again, plus matches for each new action |
 | 2 | Record career matches (**done, T79**) | A harness that drives goal2's season and records each handoff | The Python recording repeats itself, and each record replays on its own |
 | 3 | Start and end inside the season (**done, T80**) | Career matches with no changes made, and watched computer matches; with them the pre-match decision, the post-match review and player records, which goal2 asks of every match (T79) | Both saved games |
-| 4 | Edits before kick-off | Every pre-match change | A match per kind of change, refusals included |
+| 4 | Edits before kick-off (**done, T81**) | Every pre-match change | A match per kind of change, refusals included |
 | 5 | The rest during the match | Substitution offers and requests, 22-player squad | The same |
 | 6 | Web app | The adapter, the hook, the WebAssembly in goal2's build | goal2's own tests with Rust on; a whole career round in Chromium, timed |
 | 7 | Desktop | The native library, Windows included | goal2's tests, a Windows run, your playtest |
